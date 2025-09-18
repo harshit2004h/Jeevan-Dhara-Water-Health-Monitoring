@@ -1,14 +1,23 @@
 import { Router } from "express";
-// import {} from "../controllers/adminControllers";
+import { 
+	getAllAdmins,
+	getAdminById,
+	getSystemOverview,
+	getUserManagement,
+	getReportsManagement,
+	getAlertsManagement
+} from "../controllers/adminControllers";
 
 const router = Router();
 
-// TODO: Implement admin routes when adminControllers.ts is populated
-// Example routes:
-// router.get("/", getAllAdmins);
-// router.get("/:id", getAdminById);
-// router.post("/", createAdmin);
-// router.put("/:id", updateAdmin);
-// router.delete("/:id", deleteAdmin);
+// Basic admin routes
+router.get("/", getAllAdmins);
+router.get("/:id", getAdminById);
+
+// Admin dashboard and management routes
+router.get("/dashboard/overview", getSystemOverview);
+router.get("/management/users", getUserManagement);
+router.get("/management/reports", getReportsManagement);
+router.get("/management/alerts", getAlertsManagement);
 
 export default router;

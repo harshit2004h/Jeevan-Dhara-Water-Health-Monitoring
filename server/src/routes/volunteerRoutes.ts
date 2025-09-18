@@ -1,14 +1,19 @@
 import { Router } from "express";
-// import {} from "../controllers/volunteerControllers";
+import { 
+	getAllVolunteers,
+	getVolunteerById,
+	getVolunteerReports,
+	getVolunteerAlerts
+} from "../controllers/volunteerControllers";
 
 const router = Router();
 
-// TODO: Implement volunteer routes when volunteerControllers.ts is populated
-// Example routes:
-// router.get("/", getAllVolunteers);
-// router.get("/:id", getVolunteerById);
-// router.post("/", createVolunteer);
-// router.put("/:id", updateVolunteer);
-// router.delete("/:id", deleteVolunteer);
+// Basic volunteer routes
+router.get("/", getAllVolunteers);
+router.get("/:id", getVolunteerById);
+
+// Volunteer specific functionality routes
+router.get("/:id/reports", getVolunteerReports);
+router.get("/:id/alerts", getVolunteerAlerts);
 
 export default router;

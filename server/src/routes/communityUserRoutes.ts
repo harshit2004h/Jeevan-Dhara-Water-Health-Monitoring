@@ -1,14 +1,19 @@
 import { Router } from "express";
-// import {} from "../controllers/communityUserControllers";
+import { 
+	getAllCommunityUsers,
+	getCommunityUserById,
+	getCommunityUserReports,
+	getCommunityUserAlerts
+} from "../controllers/communityUserControllers";
 
 const router = Router();
 
-// TODO: Implement community user routes when communityUserControllers.ts is populated
-// Example routes:
-// router.get("/", getAllCommunityUsers);
-// router.get("/:id", getCommunityUserById);
-// router.post("/", createCommunityUser);
-// router.put("/:id", updateCommunityUser);
-// router.delete("/:id", deleteCommunityUser);
+// Basic community user routes
+router.get("/", getAllCommunityUsers);
+router.get("/:id", getCommunityUserById);
+
+// Community user specific functionality routes
+router.get("/:id/reports", getCommunityUserReports);
+router.get("/:id/alerts", getCommunityUserAlerts);
 
 export default router;
