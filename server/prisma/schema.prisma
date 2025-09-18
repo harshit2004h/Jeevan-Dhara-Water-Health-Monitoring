@@ -11,8 +11,7 @@ datasource db {
 
 enum Role {
   VOLUNTEER
-  COMMUNITY_USER
-  NGO
+  COMMUNITY_USER  
   HEALTH_OFFICIAL
   ADMIN
 }

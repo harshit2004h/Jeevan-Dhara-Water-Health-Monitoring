@@ -1,14 +1,14 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+// import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
-export const globalSlice = createSlice({
-  name: "global",
+// export const globalSlice = createSlice({
+//   name: "global",
 //   initialState,
-  reducers: {
+//   reducers: {
 
-  },
-});
+//   },
+// });
 
-export const {} =
-  globalSlice.actions;
+// export const {} =
+//   globalSlice.actions;
 
-export default globalSlice.reducer;
+// export default globalSlice.reducer;

@@ -5,7 +5,6 @@ import twilio from "twilio";
 const prisma = new PrismaClient();
 const twilioClient = twilio(process.env.TWILIO_ACCOUNT_SID, process.env.TWILIO_AUTH_TOKEN);
 
-
 export const getPhoneNumbersFromCluster = async (req: Request, res: Response) => {
   const { clusterId } = req.body;
 
