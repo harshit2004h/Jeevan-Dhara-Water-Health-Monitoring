@@ -9,6 +9,7 @@ export const getHealthReports = async (req: Request, res: Response) => {
     const reports = await prisma.healthReport.findMany();
     res.status(200).json(reports);
   } catch (error) {
+    console.error("Error fetching health reports:", error);
     res.status(500).json({ error: "Error getting Health Report" });
   }
 };
@@ -24,6 +25,7 @@ export const getHealthReportsByLocation = async (
     });
     res.status(200).json(reports);
   } catch (error) {
+    console.error("Error fetching health reports by location:", error);
     res.status(500).json({ error: "Error getting Health Repotts by Location" });
   }
 };
@@ -37,6 +39,7 @@ export const getHealthReportById = async (req: Request, res: Response) => {
 
     res.status(200).json(report);
   } catch (error) {
+    console.error("Error fetching health report by ID:", error);
     res.status(500).json({ error: "Error getting Health Report by ID" });
   }
 };
@@ -88,7 +91,7 @@ export const createHealthReport = async (req: Request, res: Response) => {
     try {
       newReport = await prisma.healthReport.create({
         data: {
-          userId: Number(userId),
+          userCognitoId: Number(userId),
           locationId: location.id,
           symptopms,
           diseasePred,
@@ -96,6 +99,10 @@ export const createHealthReport = async (req: Request, res: Response) => {
           taste,
           looks,
           source,
+        },
+        include: {
+          location: true,
+          users: true,
         },
       });
       console.log("Health report created successfully:", newReport);
