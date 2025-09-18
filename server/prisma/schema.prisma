@@ -11,8 +11,7 @@ datasource db {
 
 enum Role {
   VOLUNTEER
-  COMMUNITY_USER
-  NGO
+  COMMUNITY_USER  
   HEALTH_OFFICIAL
   ADMIN
 }
@@ -36,13 +35,13 @@ enum Severity {
 
 model User {
   id         Int      @id @default(autoincrement())
-  clerkId    String   @unique
+  userCognitoId    String   @unique
   name       String
   email      String   @unique
   password   String
   role       Role
   phone      String
-  abhaId     String
+  abhaId     String?
   age        Int
   locationId Int
   createdAt  DateTime @default(now())
@@ -82,7 +81,7 @@ model HealthReport {
   locationId    Int
   createdAt     DateTime @default(now())
 
-  user     User     @relation(fields: [userCognitoId], references: [clerkId])
+  user     User     @relation(fields: [userCognitoId], references: [userCognitoId])
   location Location @relation(fields: [locationId], references: [id])
 }
 

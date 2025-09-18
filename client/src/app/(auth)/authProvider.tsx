@@ -82,7 +82,6 @@ const components = {
             <Radio value="healthOfficial">Health Official</Radio>
             <Radio value="communityUser">Community User</Radio>
             <Radio value="admin">Admin</Radio>
-            <Radio value="ngo">NGO</Radio>
           </RadioGroupField>
         </>
       );
@@ -154,7 +153,7 @@ const Auth = ({ children }: { children: React.ReactNode }) => {
   const pathname = usePathname();
   const isAuthPage = pathname.match(/^\/(signin|signup)$/);
   const isDashboardPage =
-    pathname.startsWith("/volunteers") || pathname.startsWith("/communityUsers") || pathname.startsWith("/admin") || pathname.startsWith("/ngo") || pathname.startsWith("/healthOfficials");
+    pathname.startsWith("/volunteers") || pathname.startsWith("/communityUsers") || pathname.startsWith("/admin") || pathname.startsWith("/healthOfficials");
 
   useEffect(() => {
     if (user && isAuthPage) {

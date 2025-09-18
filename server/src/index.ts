@@ -7,6 +7,14 @@ import morgan from "morgan";
 import { AuthMiddleware } from "./middlewares/authMiddleware";
 
 /*ROUTE IMPORTS*/
+import waterQualityReportRoutes from "./routes/waterQualityReportRoutes";
+import userRoutes from "./routes/userRoutes";
+import alertRoutes from "./routes/alertRoutes";
+import healthReportRoutes from "./routes/healthReportRoutes";
+import adminRoutes from "./routes/adminRoutes";
+import communityUserRoutes from "./routes/communityUserRoutes";
+import healthOfficialRoutes from "./routes/healthOfficialRoutes";
+import volunteerRoutes from "./routes/volunteerRoutes";
 
 
 /*CONFIGURATION*/
@@ -24,6 +32,16 @@ app.use(cors());
 app.get("/", (req, res) => {
   res.send("This is home route");
 });
+
+// API Routes
+app.use("/api/water-quality-reports", waterQualityReportRoutes);
+app.use("/api/users", userRoutes);
+app.use("/api/alerts", alertRoutes);
+app.use("/api/health-reports", healthReportRoutes);
+app.use("/api/admin", adminRoutes);
+app.use("/api/community-users", communityUserRoutes);
+app.use("/api/health-officials", healthOfficialRoutes);
+app.use("/api/volunteers", volunteerRoutes);
 
 
 /*SERVER*/

@@ -41,9 +41,10 @@ export const api = createApi({
               ? `/communityUsers/${user.userId}`
               : userRole === "admin"
               ? `/admin/${user.userId}`
-              : userRole === "ngo"
-              ? `/ngo/${user.userId}`
               : `/healthOfficials/${user.userId}`
+
+          // force user to input phoneNumber, age, address in Cognito if not present
+
 
           let userDetailsResponse = await fetchWithBQ(endpoint);
 
@@ -63,7 +64,7 @@ export const api = createApi({
           return {
             data: {
               cognitoInfo: { ...user },
-              userInfo: userDetailsResponse.data as Volunteer | CommunityUser | Admin | NGO | HealthOfficial,
+              userInfo: userDetailsResponse.data as User,
               userRole,
             },
           };
@@ -72,5 +73,7 @@ export const api = createApi({
         }
       },
     }),
+
+    
   }),
 });

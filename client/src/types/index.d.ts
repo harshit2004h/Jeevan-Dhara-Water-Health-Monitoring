@@ -11,7 +11,6 @@ declare global {
     VOLUNTEER = "VOLUNTEER",
     COMMUNITY_USER = "COMMUNITY_USER",
     ADMIN = "ADMIN",
-    NGO = "NGO",
     HEALTH_OFFICIAL = "HEALTH_OFFICIAL",
   }
 
@@ -34,7 +33,7 @@ declare global {
 
   interface User {
     cognitoInfo: AuthUser;
-    userInfo: Volunteer | CommunityUser | Admin | NGO | HealthOfficial;
+    userInfo: Volunteer | CommunityUser | Admin | HealthOfficial;
     userRole: JsonObject | JsonPrimitive | JsonArray;
   }
 }
