@@ -48,42 +48,30 @@ export const createHealthReport = async (req: Request, res: Response) => {
   try {
     const {
       userId,
-      address,
-      state,
-      city,
-      latitude,
-      longitude,
-      symptopms,
+      symptoms,
       taste,
       looks,
       source,
     } = req.body;
 
+    //fetch user
+    const user = await prisma.user.findUnique({
+      where: { userCognitoId: userId },
+      include: { location: true },  
+    });
+
+    if (!user || !user.location) {
+      return res.status(404).json({ error: "User or user location not found" });
+    }
+
     // use ml model to predict disease and severity
     const mlResponse = await axios.post("http://fastapi:8000/predictDisease", {
-      symptopms,
+      symptoms,
       taste,
       looks,
       source,
     });
     const { diseasePred, severity } = mlResponse.data;
-
-    // create location
-    console.log("Creating location...");
-    let location;
-    try {
-      const locationResult = await prisma.$queryRaw<any[]>`
-        INSERT INTO "Location" (address, city, state, country, coordinates)
-        VALUES (${address}, ${city}, ${state}, "India", 
-                ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326))
-        RETURNING id, address, city, state, country,;
-      `;
-      location = locationResult[0];
-      console.log("Location created successfully:", location);
-    } catch (locationError: any) {
-      console.error("Location creation error:", locationError);
-      throw new Error(`Failed to create location: ${locationError.message}`);
-    }
 
     // create health report
     console.log("Creating health report...");
@@ -91,9 +79,9 @@ export const createHealthReport = async (req: Request, res: Response) => {
     try {
       newReport = await prisma.healthReport.create({
         data: {
-          userCognitoId: Number(userId),
-          locationId: location.id,
-          symptopms,
+          userCognitoId: userId,
+          locationId: user.location.id,
+          symptoms,
           diseasePred,
           severity,
           taste,
@@ -102,7 +90,7 @@ export const createHealthReport = async (req: Request, res: Response) => {
         },
         include: {
           location: true,
-          users: true,
+          user: true,
         },
       });
       console.log("Health report created successfully:", newReport);

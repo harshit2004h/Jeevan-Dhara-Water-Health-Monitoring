@@ -53,6 +53,8 @@ export const broadcastSmsToCluster = async (req: Request, res: Response) => {
 
     const newAlert = await prisma.alert.create({
       data: {
+        message: "CRITICAL Health Alert: Chances of water-borne disease outbreak in your area. Boil all drinking water. If you have diarrhea or vomiting, visit the nearest health center immediately.",
+        severity: "CRITICAL",
         clusterId,
         notifiedUsers: {
           connect: usersToAlert.map((user: { id: number }) => ({ id: user.id })),
@@ -102,6 +104,8 @@ export const broadcastCallsToCluster = async (req: Request, res: Response) => {
 
     const newAlert = await prisma.alert.create({
       data: {
+        message: "CRITICAL Health Alert: Chances of water-borne disease outbreak in your area. Boil all drinking water. If you have diarrhea or vomiting, visit the nearest health center immediately.",
+        severity: "CRITICAL",
         clusterId,
         notifiedUsers: {
           connect: usersToAlert.map((user: { id: number }) => ({ id: user.id })),

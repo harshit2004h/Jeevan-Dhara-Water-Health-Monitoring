@@ -3,6 +3,7 @@ import {
   createUser,
   getAllUsers,
   getUserById,
+  checkUserByCognitoId,
   updateUser,
   deleteUser,
 } from "../controllers/userControllers";
@@ -10,6 +11,7 @@ import {
 const router = Router();
 
 router.get("/", getAllUsers);
+router.get("/check/:cognitoId", checkUserByCognitoId);
 router.get("/:id", getUserById);
 router.post("/", createUser);
 router.put("/:id", updateUser);

@@ -21,7 +21,7 @@ export const getWaterQualityReportsByUser = async (
   try {
     const { userId } = req.params;
     const reports = await prisma.waterQualityReport.findMany({
-      where: { userId: userId },
+      where: { userId: Number(userId) },
     });
     res.status(200).json(reports);
   } catch (error) {
@@ -36,11 +36,6 @@ export const createWaterQualityReport = async (req: Request, res: Response) => {
   try {
     const {
       userId,
-      address,
-      state,
-      city,
-      latitude,
-      longitude,
       pHlevel,
       hardness,
       tds,
@@ -50,15 +45,12 @@ export const createWaterQualityReport = async (req: Request, res: Response) => {
       organicCarbon,
       trihalomethanes,
       turbidity,
-      deviceId
+      deviceId,
     } = req.body;
 
     // Validate required fields
     if (
       !userId ||
-      !address ||
-      !state ||
-      !city ||
       pHlevel === undefined ||
       hardness === undefined ||
       tds === undefined ||
@@ -67,8 +59,8 @@ export const createWaterQualityReport = async (req: Request, res: Response) => {
       conductivity === undefined ||
       organicCarbon === undefined ||
       trihalomethanes === undefined ||
-      turbidity === undefined || 
-      deviceId === undefined 
+      turbidity === undefined ||
+      deviceId === undefined
     ) {
       return res.status(400).json({ error: "Missing required fields" });
     }
@@ -89,21 +81,16 @@ export const createWaterQualityReport = async (req: Request, res: Response) => {
       }
     );
 
-    //create location
-    console.log("Creating location...");
-    let location;
-    try {
-      const locationResult = await prisma.$queryRaw<any[]>`
-        INSERT INTO "Location" (address, city, state, country, coordinates)
-        VALUES (${address}, ${city}, ${state}, "India", 
-                ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326))
-        RETURNING id, address, city, state, country,;
-      `;
-      location = locationResult[0];
-      console.log("Location created successfully:", location);
-    } catch (locationError: any) {
-      console.error("Location creation error:", locationError);
-      throw new Error(`Failed to create location: ${locationError.message}`);
+    const qualityPrediction = qualityPred.data; // Extract the prediction value
+
+    //fetch user
+    const user = await prisma.user.findUnique({
+      where: { userCognitoId: userId },
+      include: { location: true },
+    });
+
+    if (!user || !user.location) {
+      return res.status(404).json({ error: "User or user location not found" });
     }
 
     //create water quality report
@@ -112,24 +99,24 @@ export const createWaterQualityReport = async (req: Request, res: Response) => {
     try {
       newReport = await prisma.waterQualityReport.create({
         data: {
-          userCognitoId: Number(userId),
-          locationId: location.id,
+          userId: Number(userId),
+          locationId: user?.location?.id ,
           pHlevel,
-          qualityPred,
+          qualityPred: qualityPrediction,
           hardness,
           tds,
           chloramines,
-          sulfdates,
+          suflates: sulfdates,
           conductivity,
           organicCarbon,
           deviceId,
           trihalomethanes,
           turbidity,
         },
-        include:{
-            location:true,
-            users: true
-        }
+        include: {
+          location: true,
+          user: true,
+        },
       });
       console.log("Water quality report created successfully:", newReport);
     } catch (reportError: any) {
