@@ -59,7 +59,6 @@ model Location {
   city        String
   state       String
   country     String
-  postalCode  String
   coordinates Unsupported("geography(Point, 4326)")
   clusterId   Int?
 
@@ -71,15 +70,18 @@ model Location {
 }
 
 model HealthReport {
-  id          Int      @id @default(autoincrement())
-  userClerkId String
-  symptoms    String[]
-  severity    Int //1 to 10
-  diseasePred Disease
-  locationId  Int
-  createdAt   DateTime @default(now())
+  id            Int      @id @default(autoincrement())
+  userCognitoId String
+  symptoms      String[]
+  severity      Float
+  diseasePred   Disease
+  taste         String
+  looks         String
+  source        String
+  locationId    Int
+  createdAt     DateTime @default(now())
 
-  user     User     @relation(fields: [userClerkId], references: [clerkId])
+  user     User     @relation(fields: [userCognitoId], references: [clerkId])
   location Location @relation(fields: [locationId], references: [id])
 }
 
