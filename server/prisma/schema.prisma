@@ -51,6 +51,7 @@ model User {
   reports      HealthReport[]
   waterReports WaterQualityReport[]
   location     Location?            @relation(fields: [locationId], references: [id])
+  alerts Alert[] @relation("UserAlerts")
 }
 
 model Location {
@@ -116,4 +117,7 @@ model Alert {
   createdAt DateTime @default(now())
 
   cluster LocationCluster @relation(fields: [clusterId], references: [id])
+  notifiedUsers User[] @relation("UserAlerts")
 }
+
+
