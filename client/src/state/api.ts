@@ -1,7 +1,6 @@
-import { cleanParams, createNewUserInDatabase, withToast } from "@/lib/utils";
+import { createNewUserInDatabase } from "@/lib/utils";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { fetchAuthSession, getCurrentUser } from "aws-amplify/auth";
-import { toast } from "react-hot-toast";
 
 export const api = createApi({
   baseQuery: fetchBaseQuery({
@@ -35,9 +34,15 @@ export const api = createApi({
           const userRole = idToken?.payload["custom:role"] as string;
 
           const endpoint =
-            userRole === "manager"
-              ? `/volunteer/${user.userId}`
-              : `/user/${user.userId}`;
+            userRole === "volunteer"
+              ? `/volunteers/${user.userId}`
+              : userRole === "communityUser"
+              ? `/communityUsers/${user.userId}`
+              : userRole === "admin"
+              ? `/admin/${user.userId}`
+              : userRole === "ngo"
+              ? `/ngo/${user.userId}`
+              : `/healthOfficials/${user.userId}`
 
           let userDetailsResponse = await fetchWithBQ(endpoint);
 
@@ -57,7 +62,7 @@ export const api = createApi({
           return {
             data: {
               cognitoInfo: { ...user },
-              userInfo: userDetailsResponse.data as Tenant | Manager,
+              userInfo: userDetailsResponse.data as Volunteer | CommunityUser | Admin | NGO | HealthOfficial,
               userRole,
             },
           };
@@ -66,6 +71,5 @@ export const api = createApi({
         }
       },
     }),
-
   }),
 });

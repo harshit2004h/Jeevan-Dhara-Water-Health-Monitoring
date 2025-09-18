@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { PrismaClient } from "@prisma/client";
+import axios from "axios";
 
 const prisma = new PrismaClient();
 
@@ -37,5 +38,16 @@ export const getHealthReportById = async (req: Request, res: Response) => {
     res.status(200).json(report);
   } catch (error) {
     res.status(500).json({ error: "Error getting Health Report by ID" });
+  }
+};
+
+export const createHealthReport = async (req: Request, res: Response) => {
+  try {
+    const { }
+
+    res.status(201).json(newReport);
+  } catch (error) {
+    console.error("Error creating health report:", error);
+    res.status(500).json({ message: "Error creating health report" });
   }
 };

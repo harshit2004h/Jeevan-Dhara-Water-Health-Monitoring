@@ -78,8 +78,11 @@ const components = {
             hasError={!!validationErrors?.["custom:role"]}
             isRequired
           >
-            <Radio value="tenant">Tenant</Radio>
-            <Radio value="manager">Manager</Radio>
+            <Radio value="volunteer">Volunteer</Radio>
+            <Radio value="healthOfficial">Health Official</Radio>
+            <Radio value="communityUser">Community User</Radio>
+            <Radio value="admin">Admin</Radio>
+            <Radio value="ngo">NGO</Radio>
           </RadioGroupField>
         </>
       );
@@ -151,7 +154,7 @@ const Auth = ({ children }: { children: React.ReactNode }) => {
   const pathname = usePathname();
   const isAuthPage = pathname.match(/^\/(signin|signup)$/);
   const isDashboardPage =
-    pathname.startsWith("/managers") || pathname.startsWith("/tenants");
+    pathname.startsWith("/volunteers") || pathname.startsWith("/communityUsers") || pathname.startsWith("/admin") || pathname.startsWith("/ngo") || pathname.startsWith("/healthOfficials");
 
   useEffect(() => {
     if (user && isAuthPage) {
