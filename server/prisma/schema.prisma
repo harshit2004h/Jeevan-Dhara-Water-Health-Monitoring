@@ -1,0 +1,119 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [postgis]
+}
+
+enum Role {
+  VOLUNTEER
+  COMMUNITY_USER
+  NGO
+  HEALTH_OFFICIAL
+  ADMIN
+}
+
+enum Disease {
+  CHOLERA
+  DYSENTERY
+  TYPHOID
+  HEPATITIS_A
+  GIARDIASIS
+  CRYPTOSPORIDIOSIS
+  OTHER
+}
+
+enum Severity {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+model User {
+  id         Int      @id @default(autoincrement())
+  clerkId    String   @unique
+  name       String
+  email      String   @unique
+  password   String
+  role       Role
+  phone      String
+  abhaId     String
+  age        Int
+  locationId Int
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  reports      HealthReport[]
+  waterReports WaterQualityReport[]
+  location     Location?            @relation(fields: [locationId], references: [id])
+}
+
+model Location {
+  id          Int                                   @id @default(autoincrement())
+  address     String
+  city        String
+  state       String
+  country     String
+  postalCode  String
+  coordinates Unsupported("geography(Point, 4326)")
+  clusterId   Int?
+
+  HealthReport HealthReport[]
+
+  User               User[]
+  WaterQualityReport WaterQualityReport[]
+  cluster            LocationCluster?     @relation(fields: [clusterId], references: [id])
+}
+
+model HealthReport {
+  id          Int      @id @default(autoincrement())
+  userClerkId String
+  symptoms    String[]
+  severity    Int //1 to 10
+  diseasePred Disease
+  locationId  Int
+  createdAt   DateTime @default(now())
+
+  user     User     @relation(fields: [userClerkId], references: [clerkId])
+  location Location @relation(fields: [locationId], references: [id])
+}
+
+model WaterQualityReport {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  turbidity   Float
+  ph          Float
+  bacteria    Float
+  qualityPred Float
+  deviceId    Int
+  locationId  Int
+  createdAt   DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id])
+  location Location @relation(fields: [locationId], references: [id])
+}
+
+model LocationCluster {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String
+  createdAt   DateTime @default(now())
+
+  locations Location[]
+  alerts    Alert[]
+}
+
+model Alert {
+  id        Int      @id @default(autoincrement())
+  message   String
+  severity  Severity
+  clusterId Int
+  createdAt DateTime @default(now())
+
+  cluster LocationCluster @relation(fields: [clusterId], references: [id])
+}
