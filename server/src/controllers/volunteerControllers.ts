@@ -144,7 +144,7 @@ export const getVolunteerAlerts = async (req: Request, res: Response) => {
 
 		const alerts = await prisma.alert.findMany({
 			where: {
-				users: {
+				notifiedUsers: {
 					some: { id: volunteer.id }
 				}
 			},

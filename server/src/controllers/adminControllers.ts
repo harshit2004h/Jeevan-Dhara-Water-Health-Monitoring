@@ -90,7 +90,7 @@ export const getSystemOverview = async (req: Request, res: Response) => {
 			prisma.location.count()
 		]);
 
-        
+
 
 		// Get recent activity
 		const recentHealthReports = await prisma.healthReport.findMany({
@@ -219,7 +219,7 @@ export const getAlertsManagement = async (req: Request, res: Response) => {
 	try {
 		const alerts = await prisma.alert.findMany({
 			include: {
-				users: {
+				notifiedUsers: {
 					select: {
 						id: true,
 						name: true,

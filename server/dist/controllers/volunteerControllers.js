@@ -143,7 +143,7 @@ const getVolunteerAlerts = (req, res) => __awaiter(void 0, void 0, void 0, funct
         }
         const alerts = yield prisma.alert.findMany({
             where: {
-                users: {
+                notifiedUsers: {
                     some: { id: volunteer.id }
                 }
             },
