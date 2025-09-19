@@ -8,27 +8,89 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
         step((generator = generator.apply(thisArg, _arguments || [])).next());
     });
 };
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.deleteUser = exports.updateUser = exports.getUserById = exports.checkUserByCognitoId = exports.getAllUsers = exports.createUser = void 0;
 const client_1 = require("@prisma/client");
+const axios_1 = __importDefault(require("axios"));
 const prisma = new client_1.PrismaClient();
 // Create user
 const createUser = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
-    const { userCognitoId, name, email, role, phoneNumber, age, address, city, state, latitude, longitude, } = req.body;
+    const { userCognitoId, name, email, role, phoneNumber, address, city, state, postalcode, } = req.body;
     if (!userCognitoId ||
         !name ||
         !email ||
         !role ||
         !phoneNumber ||
-        !age ||
         !address ||
         !city ||
         !state ||
-        !latitude ||
-        !longitude) {
+        !postalcode) {
         return res.status(400).json({
             message: "All fields are required",
         });
+    }
+    const country = "India";
+    const geocodingUrl1 = `https://nominatim.openstreetmap.org/search?${new URLSearchParams({
+        q: `${address}, ${city}, ${state}, ${country}, ${postalcode}`,
+        format: "json",
+        limit: "1",
+        addressdetails: "1",
+    }).toString()}`;
+    // Method 2: Structured query (alternative approach)
+    const geocodingUrl2 = `https://nominatim.openstreetmap.org/search?${new URLSearchParams({
+        street: address,
+        city: city,
+        state: state,
+        country: country,
+        postalcode: postalcode,
+        format: "json",
+        limit: "5",
+        addressdetails: "1",
+    }).toString()}`;
+    console.log("Starting geocoding...");
+    let geocodingResponse = yield axios_1.default.get(geocodingUrl1, {
+        headers: {
+            "User-Agent": "RealEstateRental (testdesk.personal@gmail.com)",
+            "Accept-Language": "en",
+        },
+    });
+    if (!geocodingResponse.data || geocodingResponse.data.length === 0) {
+        console.log("Trying structured query...");
+        geocodingResponse = yield axios_1.default.get(geocodingUrl2, {
+            headers: {
+                "User-Agent": "RealEstateRental (testdesk.personal@gmail.com)",
+                "Accept-Language": "en",
+            },
+        });
+    }
+    if (!geocodingResponse.data || geocodingResponse.data.length === 0) {
+        console.log("Trying city-level geocoding...");
+        const fallbackUrl = `https://nominatim.openstreetmap.org/search?${new URLSearchParams({
+            q: `${city}, ${state}, ${country}`,
+            format: "json",
+            limit: "1",
+        }).toString()}`;
+        geocodingResponse = yield axios_1.default.get(fallbackUrl, {
+            headers: {
+                "User-Agent": "RealEstateRental (testdesk.personal@gmail.com)",
+                "Accept-Language": "en",
+            },
+        });
+    }
+    const result = geocodingResponse.data[0];
+    if (!result || !result.lon || !result.lat) {
+        throw new Error(`Geocoding failed for address: ${address}, ${city}, ${state}, ${country}`);
+    }
+    const longitude = parseFloat(result.lon);
+    const latitude = parseFloat(result.lat);
+    console.log(`Geocoded coordinates: ${latitude}, ${longitude}`);
+    console.log(`Display name: ${result.display_name}`);
+    // Basic coordinate validation
+    if (latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) {
+        throw new Error("Invalid coordinates returned from geocoding service");
     }
     //create location
     console.log("Creating location...");
@@ -36,7 +98,7 @@ const createUser = (req, res) => __awaiter(void 0, void 0, void 0, function* () 
     try {
         const locationResult = yield prisma.$queryRaw `
         INSERT INTO "Location" (address, city, state, country, coordinates)
-        VALUES (${address}, ${city}, ${state}, "India", 
+        VALUES (${address}, ${city}, ${state}, ${country}, 
                 ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326))
         RETURNING id, address, city, state, country;
       `;
@@ -57,8 +119,8 @@ const createUser = (req, res) => __awaiter(void 0, void 0, void 0, function* () 
                 name,
                 email,
                 role,
+                age: 25,
                 phone: phoneNumber, // Note: Prisma schema uses 'phone', not 'phoneNumber'
-                age,
                 locationId: location.id,
             },
         });
@@ -164,7 +226,7 @@ const updateUser = (req, res) => __awaiter(void 0, void 0, void 0, function* () 
                 phone: phoneNumber, // Map phoneNumber to phone field
                 abhaId,
                 age,
-                locationId
+                locationId,
             },
         });
         if (!updatedUser) {

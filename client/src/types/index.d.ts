@@ -31,10 +31,15 @@ declare global {
     CRITICAL = "CRITICAL",
   }
 
-  interface User {
+  interface AuthUserPayload {
     cognitoInfo: AuthUser;
-    userInfo: Volunteer | CommunityUser | Admin | HealthOfficial;
+    userInfo: User;
     userRole: JsonObject | JsonPrimitive | JsonArray;
+    userAddress: JsonObject | JsonPrimitive | JsonArray;
+    userCity: JsonObject | JsonPrimitive | JsonArray;
+    userState: JsonObject | JsonPrimitive | JsonArray;
+    postalcode: JsonObject | JsonPrimitive | JsonArray;
+    userPhone: JsonObject | JsonPrimitive | JsonArray;
   }
 }
 

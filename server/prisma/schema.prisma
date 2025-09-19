@@ -58,6 +58,7 @@ model Location {
   city        String
   state       String
   country     String
+  postalCode  String
   coordinates Unsupported("geography(Point, 4326)")
   clusterId   Int?
 

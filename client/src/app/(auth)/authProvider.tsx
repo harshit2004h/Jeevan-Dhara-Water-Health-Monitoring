@@ -6,6 +6,7 @@ import {
   Heading,
   Radio,
   RadioGroupField,
+  TextField,
   useAuthenticator,
   View,
 } from "@aws-amplify/ui-react";
@@ -31,7 +32,7 @@ const components = {
           level={3}
           className="!text-2xl !font-bold !flex !justify-center"
         >
-          <Image src="/logoNoBg.png" alt="SwiftStay" width={37} height={37} />
+          <Image src="/file.svg" alt="SwiftStay" width={37} height={37} />
           <Image
             src="/logoTextNoBg.png"
             alt="SwiftStay"
@@ -71,6 +72,51 @@ const components = {
       return (
         <>
           <Authenticator.SignUp.FormFields />
+          <TextField
+            name="custom:phone"
+            label="Phone Number"
+            placeholder="Enter your phone number"
+            errorMessage={validationErrors?.["custom:phone"]}
+            hasError={!!validationErrors?.["custom:phone"]}
+            isRequired
+          />
+
+          <TextField
+            name="custom:address"
+            label="Address"
+            placeholder="Enter your address"
+            errorMessage={validationErrors?.["custom:address"]}
+            hasError={!!validationErrors?.["custom:address"]}
+            isRequired
+          />
+
+          <TextField
+            name="custom:city"
+            label="City"
+            placeholder="Enter your city"
+            errorMessage={validationErrors?.["custom:city"]}
+            hasError={!!validationErrors?.["custom:city"]}
+            isRequired
+          />
+
+          <TextField
+            name="custom:state"
+            label="State"
+            placeholder="Enter your state"
+            errorMessage={validationErrors?.["custom:state"]}
+            hasError={!!validationErrors?.["custom:state"]}
+            isRequired
+          />
+
+          <TextField
+            name="custom:postalcode"
+            label="Postal Code"
+            placeholder="Enter your postal code"
+            errorMessage={validationErrors?.["custom:postalcode"]}
+            hasError={!!validationErrors?.["custom:postalcode"]}
+            isRequired
+          />
+
           <RadioGroupField
             legend="Role"
             name="custom:role"
@@ -79,9 +125,9 @@ const components = {
             isRequired
           >
             <Radio value="volunteer">Volunteer</Radio>
-            <Radio value="healthOfficial">Health Official</Radio>
             <Radio value="communityUser">Community User</Radio>
             <Radio value="admin">Admin</Radio>
+            <Radio value="healthOfficial">Health Official</Radio>
           </RadioGroupField>
         </>
       );
@@ -132,14 +178,20 @@ const formFields = {
       label: "Email",
       isRequired: true,
     },
-    password: {
+    name: {
       order: 3,
+      placeholder: "Enter your full name",
+      label: "Full Name",
+      isRequired: true,
+    },
+    password: {
+      order: 4,
       placeholder: "Create a password",
       label: "Password",
       isRequired: true,
     },
     confirm_password: {
-      order: 4,
+      order: 5,
       placeholder: "Confirm your password",
       label: "Confirm Password",
       isRequired: true,
@@ -153,7 +205,10 @@ const Auth = ({ children }: { children: React.ReactNode }) => {
   const pathname = usePathname();
   const isAuthPage = pathname.match(/^\/(signin|signup)$/);
   const isDashboardPage =
-    pathname.startsWith("/volunteers") || pathname.startsWith("/communityUsers") || pathname.startsWith("/admin") || pathname.startsWith("/healthOfficials");
+    pathname.startsWith("/volunteer") ||
+    pathname.startsWith("/communityUser") ||
+    pathname.startsWith("/admin") ||
+    pathname.startsWith("/healthOfficial");
 
   useEffect(() => {
     if (user && isAuthPage) {

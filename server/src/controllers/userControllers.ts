@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { PrismaClient } from "@prisma/client";
+import axios from "axios";
 
 const prisma = new PrismaClient();
 
@@ -11,12 +12,10 @@ export const createUser = async (req: Request, res: Response) => {
     email,
     role,
     phoneNumber,
-    age,
     address,
     city,
     state,
-    latitude,
-    longitude,
+    postalcode,
   } = req.body;
 
   if (
@@ -25,16 +24,94 @@ export const createUser = async (req: Request, res: Response) => {
     !email ||
     !role ||
     !phoneNumber ||
-    !age ||
     !address ||
     !city ||
     !state ||
-    !latitude ||
-    !longitude
+    !postalcode
   ) {
     return res.status(400).json({
       message: "All fields are required",
     });
+  }
+
+  const country = "India";
+
+  const geocodingUrl1 = `https://nominatim.openstreetmap.org/search?${new URLSearchParams(
+    {
+      q: `${address}, ${city}, ${state}, ${country}, ${postalcode}`,
+      format: "json",
+      limit: "1",
+      addressdetails: "1",
+    }
+  ).toString()}`;
+
+  // Method 2: Structured query (alternative approach)
+  const geocodingUrl2 = `https://nominatim.openstreetmap.org/search?${new URLSearchParams(
+    {
+      street: address,
+      city: city,
+      state: state,
+      country: country,
+      postalcode: postalcode,
+      format: "json",
+      limit: "5",
+      addressdetails: "1",
+    }
+  ).toString()}`;
+
+  console.log("Starting geocoding...");
+  let geocodingResponse = await axios.get(geocodingUrl1, {
+    headers: {
+      "User-Agent": "RealEstateRental (testdesk.personal@gmail.com)",
+      "Accept-Language": "en",
+    },
+  });
+
+  if (!geocodingResponse.data || geocodingResponse.data.length === 0) {
+    console.log("Trying structured query...");
+    geocodingResponse = await axios.get(geocodingUrl2, {
+      headers: {
+        "User-Agent": "RealEstateRental (testdesk.personal@gmail.com)",
+        "Accept-Language": "en",
+      },
+    });
+  }
+
+  if (!geocodingResponse.data || geocodingResponse.data.length === 0) {
+    console.log("Trying city-level geocoding...");
+    const fallbackUrl = `https://nominatim.openstreetmap.org/search?${new URLSearchParams(
+      {
+        q: `${city}, ${state}, ${country}`,
+        format: "json",
+        limit: "1",
+      }
+    ).toString()}`;
+
+    geocodingResponse = await axios.get(fallbackUrl, {
+      headers: {
+        "User-Agent": "RealEstateRental (testdesk.personal@gmail.com)",
+        "Accept-Language": "en",
+      },
+    });
+  }
+
+  const result = geocodingResponse.data[0];
+
+  if (!result || !result.lon || !result.lat) {
+    throw new Error(
+      `Geocoding failed for address: ${address}, ${city}, ${state}, ${country}`
+    );
+  }
+
+  const longitude = parseFloat(result.lon);
+  const latitude = parseFloat(result.lat);
+
+  console.log(`Geocoded coordinates: ${latitude}, ${longitude}`);
+  console.log(`Display name: ${result.display_name}`);
+
+  // Basic coordinate validation
+  if (latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) {
+    throw new Error("Invalid coordinates returned from geocoding service");
   }
 
   //create location
@@ -43,7 +120,7 @@ export const createUser = async (req: Request, res: Response) => {
   try {
     const locationResult = await prisma.$queryRaw<any[]>`
         INSERT INTO "Location" (address, city, state, country, coordinates)
-        VALUES (${address}, ${city}, ${state}, "India", 
+        VALUES (${address}, ${city}, ${state}, ${country}, 
                 ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326))
         RETURNING id, address, city, state, country;
       `;
@@ -64,8 +141,8 @@ export const createUser = async (req: Request, res: Response) => {
         name,
         email,
         role,
+        age: 25,
         phone: phoneNumber, // Note: Prisma schema uses 'phone', not 'phoneNumber'
-        age,
         locationId: location.id,
       },
     });
@@ -167,14 +244,14 @@ export const updateUser = async (req: Request, res: Response) => {
   try {
     const updatedUser = await prisma.user.update({
       where: { id: Number(id) },
-      data: { 
-        name, 
-        email, 
-        role, 
+      data: {
+        name,
+        email,
+        role,
         phone: phoneNumber, // Map phoneNumber to phone field
-        abhaId, 
-        age, 
-        locationId 
+        abhaId,
+        age,
+        locationId,
       },
     });
 

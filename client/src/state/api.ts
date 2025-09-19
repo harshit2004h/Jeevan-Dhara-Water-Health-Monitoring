@@ -1,5 +1,14 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { createNewUserInDatabase } from "@/lib/utils";
+import { cleanParams, createNewUserInDatabase, withToast } from "@/lib/utils";
+import {
+  User,
+  Location,
+  HealthReport,
+  WaterQualityReport,
+  LocationCluster,
+  Alert,
+} from "@/types/prismaTypes";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { fetchAuthSession, getCurrentUser } from "aws-amplify/auth";
 
@@ -16,49 +25,44 @@ export const api = createApi({
     },
   }),
   reducerPath: "api",
-  tagTypes: [
-    "Managers",
-    "Tenants",
-    "Properties",
-    "PropertyDetails",
-    "Leases",
-    "Payments",
-    "Applications",
-  ],
+  tagTypes: ["User"],
   endpoints: (build) => ({
-    getAuthUser: build.query<User, void>({
+    getAuthUser: build.query<AuthUserPayload, void>({
       queryFn: async (_, _queryApi, _extraoptions, fetchWithBQ) => {
         try {
           const session = await fetchAuthSession();
           const { idToken } = session.tokens ?? {};
           const user = await getCurrentUser();
           const userRole = idToken?.payload["custom:role"] as string;
+          const userAddress = idToken?.payload["custom:address"] as string;
+          const userCity = idToken?.payload["custom:city"] as string;
+          const userState = idToken?.payload["custom:state"] as string;
+          const postalcode = idToken?.payload["custom:postalcode"] as string;
+          const userPhone = idToken?.payload["custom:phone"] as string;
 
-          const endpoint =
-            userRole === "volunteer"
-              ? `/volunteers/${user.userId}`
-              : userRole === "communityUser"
-              ? `/communityUsers/${user.userId}`
-              : userRole === "admin"
-              ? `/admin/${user.userId}`
-              : `/healthOfficials/${user.userId}`
-
-          // force user to input phoneNumber, age, address in Cognito if not present
-
-
+          const endpoint = `/users/${user.userId}`;
           let userDetailsResponse = await fetchWithBQ(endpoint);
 
           // if user doesn't exist, create new user
-          if (
-            userDetailsResponse.error &&
-            userDetailsResponse.error.status === 404
-          ) {
-            userDetailsResponse = await createNewUserInDatabase(
-              user,
-              userRole,
-              fetchWithBQ,
-              idToken
-            );
+          try {
+            if (
+              userDetailsResponse.error &&
+              userDetailsResponse.error.status === 404
+            ) {
+              userDetailsResponse = await createNewUserInDatabase(
+                user,
+                userRole,
+                userAddress,
+                userCity,
+                userState,
+                postalcode,
+                userPhone,
+                fetchWithBQ,
+                idToken
+              );
+            }
+          } catch (error) {
+            console.error("Could not connect to database");
           }
 
           return {
@@ -66,6 +70,11 @@ export const api = createApi({
               cognitoInfo: { ...user },
               userInfo: userDetailsResponse.data as User,
               userRole,
+              userAddress,
+              userCity,
+              userState,
+              postalcode,
+              userPhone,
             },
           };
         } catch (error: any) {
@@ -73,7 +82,7 @@ export const api = createApi({
         }
       },
     }),
-
-    
   }),
 });
+
+export const { useGetAuthUserQuery } = api;
