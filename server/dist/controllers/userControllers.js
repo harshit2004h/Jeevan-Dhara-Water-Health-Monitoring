@@ -137,10 +137,41 @@ exports.createUser = createUser;
 // Get all users
 const getAllUsers = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
-        const users = yield prisma.user.findMany();
-        if (!users || users.length === 0) {
-            return res.status(404).json({ message: "No users found." });
+        const { latitude, longitude } = req.query;
+        let whereConditions = [];
+        if (latitude && longitude) {
+            const lat = parseFloat(latitude);
+            const lng = parseFloat(longitude);
+            const radiusInKilometers = 1000;
+            const degrees = radiusInKilometers / 111; // Converts kilometers to degrees
+            whereConditions.push(client_1.Prisma.sql `ST_DWithin(
+          l.coordinates::geometry,
+          ST_SetSRID(ST_MakePoint(${lng}, ${lat}), 4326),
+          ${degrees}
+        )`);
         }
+        const completeQuery = client_1.Prisma.sql `
+      SELECT 
+        u.*,
+        json_build_object(
+          'id', l.id,
+          'address', l.address,
+          'city', l.city,
+          'state', l.state,
+          'country', l.country,
+          'postalCode', l."postalCode",
+          'coordinates', json_build_object(
+            'longitude', ST_X(l."coordinates"::geometry),
+            'latitude', ST_Y(l."coordinates"::geometry)
+          )
+        ) as location
+      FROM "User" u
+      JOIN "Location" l ON u."locationId" = l.id
+      ${whereConditions.length > 0
+            ? client_1.Prisma.sql `WHERE ${client_1.Prisma.join(whereConditions, " AND ")}`
+            : client_1.Prisma.empty}
+    `;
+        const users = yield prisma.$queryRaw(completeQuery);
         res.status(200).json(users);
     }
     catch (error) {

@@ -11,6 +11,7 @@ import {
 } from "@/types/prismaTypes";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { fetchAuthSession, getCurrentUser } from "aws-amplify/auth";
+import { FiltersState } from ".";
 
 export const api = createApi({
   baseQuery: fetchBaseQuery({
@@ -77,7 +78,7 @@ export const api = createApi({
               userState,
               postalcode,
               userPhone,
-              userFullName
+              userFullName,
             },
           };
         } catch (error: any) {
@@ -99,7 +100,35 @@ export const api = createApi({
         });
       },
     }),
+
+    getUserByFilter: build.query<User[], Partial<FiltersState>>({
+      query: (filters) => {
+        const params = cleanParams({
+          location: filters.location,
+          latitude: filters.coordinates?.[1],
+          longitude: filters.coordinates?.[0],
+        });
+
+        return { url: "users", params };
+      },
+      providesTags: (result) =>
+        result
+          ? [
+              ...result.map(({ id }) => ({ type: "User" as const, id })),
+              { type: "User", id: "LIST" },
+            ]
+          : [{ type: "User", id: "LIST" }],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch users",
+        });
+      },
+    }),
   }),
 });
 
-export const { useGetAuthUserQuery, useGetUserByIdQuery } = api;
+export const {
+  useGetAuthUserQuery,
+  useGetUserByIdQuery,
+  useGetUserByFilterQuery,
+} = api;

@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SwiftStay - Book your stay",
+  title: "Jeevan Dhara - Water Health Monitoring",
   description:
-    "This is a real estate rental application that allows users to book their stay in various properties.",
+    "Smart Community Health Monitoring and Early Warning System for Water-Borne Diseases in Rural Northeast India",
 };
 
 export default function RootLayout({

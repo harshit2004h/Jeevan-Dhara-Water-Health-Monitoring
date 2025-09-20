@@ -11,7 +11,7 @@ datasource db {
 
 enum Role {
   VOLUNTEER
-  COMMUNITY_USER  
+  COMMUNITY_USER
   HEALTH_OFFICIAL
   ADMIN
 }
@@ -34,22 +34,22 @@ enum Severity {
 }
 
 model User {
-  id         Int      @id @default(autoincrement())
-  userCognitoId    String   @unique
-  name       String
-  email      String   @unique
-  role       Role
-  phone      String
-  abhaId     String?
-  age        Int
-  locationId Int
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  id            Int      @id @default(autoincrement())
+  userCognitoId String   @unique
+  name          String
+  email         String   @unique
+  role          Role
+  phone         String
+  abhaId        String?
+  age           Int
+  locationId    Int
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 
   reports      HealthReport[]
   waterReports WaterQualityReport[]
   location     Location?            @relation(fields: [locationId], references: [id])
-  alerts Alert[] @relation("UserAlerts")
+  alerts       Alert[]              @relation("UserAlerts")
 }
 
 model Location {
@@ -86,16 +86,16 @@ model HealthReport {
 }
 
 model WaterQualityReport {
-  id          Int      @id @default(autoincrement())
-  userId      Int
-  turbidity   Float
-  pHlevel     Float
-  hardness    Float
-  tds         Float
-  chloramines Float
-  suflates   Float
-  conductivity Float
-  organicCarbon Float
+  id              Int   @id @default(autoincrement())
+  userId          Int
+  turbidity       Float
+  pHlevel         Float
+  hardness        Float
+  tds             Float
+  chloramines     Float
+  suflates        Float
+  conductivity    Float
+  organicCarbon   Float
   trihalomethanes Float
 
   qualityPred Float
@@ -124,8 +124,6 @@ model Alert {
   clusterId Int
   createdAt DateTime @default(now())
 
-  cluster LocationCluster @relation(fields: [clusterId], references: [id])
-  notifiedUsers User[] @relation("UserAlerts")
+  cluster       LocationCluster @relation(fields: [clusterId], references: [id])
+  notifiedUsers User[]          @relation("UserAlerts")
 }
-
-
