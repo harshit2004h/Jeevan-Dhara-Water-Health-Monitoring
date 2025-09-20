@@ -39,6 +39,7 @@ export const api = createApi({
           const userState = idToken?.payload["custom:state"] as string;
           const postalcode = idToken?.payload["custom:postalcode"] as string;
           const userPhone = idToken?.payload["custom:phone"] as string;
+          const userFullName = idToken?.payload["name"] as string;
 
           const endpoint = `/users/${user.userId}`;
           let userDetailsResponse = await fetchWithBQ(endpoint);
@@ -57,6 +58,7 @@ export const api = createApi({
                 userState,
                 postalcode,
                 userPhone,
+                userFullName,
                 fetchWithBQ,
                 idToken
               );
@@ -75,6 +77,7 @@ export const api = createApi({
               userState,
               postalcode,
               userPhone,
+              userFullName
             },
           };
         } catch (error: any) {
@@ -82,7 +85,21 @@ export const api = createApi({
         }
       },
     }),
+
+    //get User by ID
+    getUserById: build.query<User, { id: string }>({
+      query: ({ id }) => ({
+        url: `/users/${id}`,
+        method: "GET",
+      }),
+      providesTags: ["User"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch user",
+        });
+      },
+    }),
   }),
 });
 
-export const { useGetAuthUserQuery } = api;
+export const { useGetAuthUserQuery, useGetUserByIdQuery } = api;

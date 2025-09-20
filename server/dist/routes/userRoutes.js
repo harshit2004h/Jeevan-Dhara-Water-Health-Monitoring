@@ -5,7 +5,7 @@ const userControllers_1 = require("../controllers/userControllers");
 const router = (0, express_1.Router)();
 router.get("/", userControllers_1.getAllUsers);
 router.get("/check/:cognitoId", userControllers_1.checkUserByCognitoId);
-router.get("/:id", userControllers_1.getUserById);
+router.get("/:cognitoId", userControllers_1.getUserById);
 router.post("/", userControllers_1.createUser);
 router.put("/:id", userControllers_1.updateUser);
 router.delete("/:id", userControllers_1.deleteUser);

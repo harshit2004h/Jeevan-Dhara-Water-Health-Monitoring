@@ -50,6 +50,7 @@ export const createNewUserInDatabase = async (
   userState: string,
   postalcode: string,
   userPhone: string,
+  userFullName: string,
   fetchWithBQ: any,
   idToken: any
 ) => {
@@ -64,14 +65,14 @@ export const createNewUserInDatabase = async (
     method: "POST",
     body: {
       userCognitoId: user.userId,
-      name: user.name || user.username || "",
+      name: userFullName || user.username || "",
       email: idToken?.payload?.email || "",
+      role: userTemp || "COMMUNITY_USER",
+      phoneNumber: userPhone || "",
       address: userAddress || "",
       city: userCity || "",
       state: userState || "",
-      postalcode: postalcode || "",
-      role: userTemp,
-      phoneNumber: userPhone || "",
+      postalCode: postalcode || "",
     },
   });
 

@@ -15,7 +15,7 @@ export const createUser = async (req: Request, res: Response) => {
     address,
     city,
     state,
-    postalcode,
+    postalCode,
   } = req.body;
 
   if (
@@ -27,7 +27,7 @@ export const createUser = async (req: Request, res: Response) => {
     !address ||
     !city ||
     !state ||
-    !postalcode
+    !postalCode
   ) {
     return res.status(400).json({
       message: "All fields are required",
@@ -36,9 +36,10 @@ export const createUser = async (req: Request, res: Response) => {
 
   const country = "India";
 
+  // Geocoding - Method 1: Combined query
   const geocodingUrl1 = `https://nominatim.openstreetmap.org/search?${new URLSearchParams(
     {
-      q: `${address}, ${city}, ${state}, ${country}, ${postalcode}`,
+      q: `${address}, ${city}, ${state}, ${country}, ${postalCode}`,
       format: "json",
       limit: "1",
       addressdetails: "1",
@@ -52,7 +53,7 @@ export const createUser = async (req: Request, res: Response) => {
       city: city,
       state: state,
       country: country,
-      postalcode: postalcode,
+      postalcode: postalCode,
       format: "json",
       limit: "5",
       addressdetails: "1",
@@ -99,7 +100,7 @@ export const createUser = async (req: Request, res: Response) => {
 
   if (!result || !result.lon || !result.lat) {
     throw new Error(
-      `Geocoding failed for address: ${address}, ${city}, ${state}, ${country}`
+      `Geocoding failed for address: ${address}, ${city}, ${state}`
     );
   }
 
@@ -114,23 +115,21 @@ export const createUser = async (req: Request, res: Response) => {
     throw new Error("Invalid coordinates returned from geocoding service");
   }
 
-  //create location
+  // Create location with better error handling
   console.log("Creating location...");
   let location;
   try {
     const locationResult = await prisma.$queryRaw<any[]>`
-        INSERT INTO "Location" (address, city, state, country, coordinates)
-        VALUES (${address}, ${city}, ${state}, ${country}, 
+        INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates)
+        VALUES (${address}, ${city}, ${state}, ${country}, ${postalCode}, 
                 ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326))
-        RETURNING id, address, city, state, country;
+        RETURNING id, address, city, state, country, "postalCode";
       `;
     location = locationResult[0];
     console.log("Location created successfully:", location);
   } catch (locationError: any) {
     console.error("Location creation error:", locationError);
-    return res.status(500).json({
-      message: `Failed to create location: ${locationError.message}`,
-    });
+    throw new Error(`Failed to create location: ${locationError.message}`);
   }
 
   try {
@@ -199,13 +198,13 @@ export const checkUserByCognitoId = async (req: Request, res: Response) => {
 
 // Get user by ID
 export const getUserById = async (req: Request, res: Response) => {
-  const { id } = req.params;
-  if (!id) {
+  const { cognitoId } = req.params;
+  if (!cognitoId) {
     return res.status(400).json({ message: "User ID is required." });
   }
   try {
     const user = await prisma.user.findUnique({
-      where: { id: Number(id) },
+      where: { userCognitoId: cognitoId },
     });
     if (!user) {
       return res.status(404).json({ message: "User not found." });

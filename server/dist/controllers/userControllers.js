@@ -18,7 +18,7 @@ const axios_1 = __importDefault(require("axios"));
 const prisma = new client_1.PrismaClient();
 // Create user
 const createUser = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
-    const { userCognitoId, name, email, role, phoneNumber, address, city, state, postalcode, } = req.body;
+    const { userCognitoId, name, email, role, phoneNumber, address, city, state, postalCode, } = req.body;
     if (!userCognitoId ||
         !name ||
         !email ||
@@ -27,14 +27,15 @@ const createUser = (req, res) => __awaiter(void 0, void 0, void 0, function* () 
         !address ||
         !city ||
         !state ||
-        !postalcode) {
+        !postalCode) {
         return res.status(400).json({
             message: "All fields are required",
         });
     }
     const country = "India";
+    // Geocoding - Method 1: Combined query
     const geocodingUrl1 = `https://nominatim.openstreetmap.org/search?${new URLSearchParams({
-        q: `${address}, ${city}, ${state}, ${country}, ${postalcode}`,
+        q: `${address}, ${city}, ${state}, ${country}, ${postalCode}`,
         format: "json",
         limit: "1",
         addressdetails: "1",
@@ -45,7 +46,7 @@ const createUser = (req, res) => __awaiter(void 0, void 0, void 0, function* () 
         city: city,
         state: state,
         country: country,
-        postalcode: postalcode,
+        postalcode: postalCode,
         format: "json",
         limit: "5",
         addressdetails: "1",
@@ -82,7 +83,7 @@ const createUser = (req, res) => __awaiter(void 0, void 0, void 0, function* () 
     }
     const result = geocodingResponse.data[0];
     if (!result || !result.lon || !result.lat) {
-        throw new Error(`Geocoding failed for address: ${address}, ${city}, ${state}, ${country}`);
+        throw new Error(`Geocoding failed for address: ${address}, ${city}, ${state}`);
     }
     const longitude = parseFloat(result.lon);
     const latitude = parseFloat(result.lat);
@@ -92,24 +93,22 @@ const createUser = (req, res) => __awaiter(void 0, void 0, void 0, function* () 
     if (latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) {
         throw new Error("Invalid coordinates returned from geocoding service");
     }
-    //create location
+    // Create location with better error handling
     console.log("Creating location...");
     let location;
     try {
         const locationResult = yield prisma.$queryRaw `
-        INSERT INTO "Location" (address, city, state, country, coordinates)
-        VALUES (${address}, ${city}, ${state}, ${country}, 
+        INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates)
+        VALUES (${address}, ${city}, ${state}, ${country}, ${postalCode}, 
                 ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326))
-        RETURNING id, address, city, state, country;
+        RETURNING id, address, city, state, country, "postalCode";
       `;
         location = locationResult[0];
         console.log("Location created successfully:", location);
     }
     catch (locationError) {
         console.error("Location creation error:", locationError);
-        return res.status(500).json({
-            message: `Failed to create location: ${locationError.message}`,
-        });
+        throw new Error(`Failed to create location: ${locationError.message}`);
     }
     try {
         console.log("Creating user...");
@@ -178,13 +177,13 @@ const checkUserByCognitoId = (req, res) => __awaiter(void 0, void 0, void 0, fun
 exports.checkUserByCognitoId = checkUserByCognitoId;
 // Get user by ID
 const getUserById = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
-    const { id } = req.params;
-    if (!id) {
+    const { cognitoId } = req.params;
+    if (!cognitoId) {
         return res.status(400).json({ message: "User ID is required." });
     }
     try {
         const user = yield prisma.user.findUnique({
-            where: { id: Number(id) },
+            where: { userCognitoId: cognitoId },
         });
         if (!user) {
             return res.status(404).json({ message: "User not found." });

@@ -12,7 +12,7 @@ const router = Router();
 
 router.get("/", getAllUsers);
 router.get("/check/:cognitoId", checkUserByCognitoId);
-router.get("/:id", getUserById);
+router.get("/:cognitoId", getUserById);
 router.post("/", createUser);
 router.put("/:id", updateUser);
 router.delete("/:id", deleteUser);

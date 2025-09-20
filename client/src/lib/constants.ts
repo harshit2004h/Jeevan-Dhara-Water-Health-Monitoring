@@ -1,0 +1,1 @@
+export const NAVBAR_HEIGHT = 52.5; // in pixels
