@@ -1,206 +1,584 @@
 import { Request, Response } from "express";
 import { PrismaClient } from "@prisma/client";
+import axios from "axios";
 
 const prisma = new PrismaClient();
 
-// Get all health officials
-export const getAllHealthOfficials = async (req: Request, res: Response) => {
-	try {
-		const healthOfficials = await prisma.user.findMany({
-			where: { role: 'HEALTH_OFFICIAL' },
-			include: {
-				location: true,
-			}
-		});
+export const createHealthOfficial = async (req: Request, res: Response) => {
+  try {
+    const {
+      userCognitoId,
+      name,
+      email,
+      role,
+      phoneNumber,
+      address,
+      city,
+      state,
+      postalCode,
+    } = req.body;
 
-		if (!healthOfficials || healthOfficials.length === 0) {
-			return res.status(404).json({ message: "No health officials found." });
-		}
+    if (
+      !userCognitoId ||
+      !name ||
+      !email ||
+      !phoneNumber ||
+      !role ||
+      !address ||
+      !city ||
+      !state ||
+      !postalCode
+    ) {
+      return res.status(400).json({ message: "All fields are required." });
+    }
+    // Check if user with same email or phone number already exists
+    const existingUser = await prisma.healthOfficial.findFirst({
+      where: {
+        OR: [{ email }, { phone: phoneNumber }],
+      },
+    });
 
-		res.status(200).json(healthOfficials);
-	} catch (error: any) {
-		res.status(500).json({ message: "Failed to fetch health officials.", error: error.message });
-	}
+    if (existingUser) {
+      return res.status(409).json({
+        message: "Health Official with same email or phone number already exists.",
+      });
+    }
+
+    const country = "India";
+
+    // Geocoding - Method 1: Combined query
+    const geocodingUrl1 = `https://nominatim.openstreetmap.org/search?${new URLSearchParams(
+      {
+        q: `${address}, ${city}, ${state}, ${country}, ${postalCode}`,
+        format: "json",
+        limit: "1",
+        addressdetails: "1",
+      }
+    ).toString()}`;
+
+    // Method 2: Structured query (alternative approach)
+    const geocodingUrl2 = `https://nominatim.openstreetmap.org/search?${new URLSearchParams(
+      {
+        street: address,
+        city: city,
+        state: state,
+        country: country,
+        postalcode: postalCode,
+        format: "json",
+        limit: "5",
+        addressdetails: "1",
+      }
+    ).toString()}`;
+
+    console.log("Starting geocoding...");
+    let geocodingResponse = await axios.get(geocodingUrl1, {
+      headers: {
+        "User-Agent": "RealEstateRental (testdesk.personal@gmail.com)",
+        "Accept-Language": "en",
+      },
+    });
+
+    if (!geocodingResponse.data || geocodingResponse.data.length === 0) {
+      console.log("Trying structured query...");
+      geocodingResponse = await axios.get(geocodingUrl2, {
+        headers: {
+          "User-Agent": "RealEstateRental (testdesk.personal@gmail.com)",
+          "Accept-Language": "en",
+        },
+      });
+    }
+
+    if (!geocodingResponse.data || geocodingResponse.data.length === 0) {
+      console.log("Trying city-level geocoding...");
+      const fallbackUrl = `https://nominatim.openstreetmap.org/search?${new URLSearchParams(
+        {
+          q: `${city}, ${state}, ${country}`,
+          format: "json",
+          limit: "1",
+        }
+      ).toString()}`;
+
+      geocodingResponse = await axios.get(fallbackUrl, {
+        headers: {
+          "User-Agent": "RealEstateRental (testdesk.personal@gmail.com)",
+          "Accept-Language": "en",
+        },
+      });
+    }
+
+    const result = geocodingResponse.data[0];
+
+    if (!result || !result.lon || !result.lat) {
+      throw new Error(
+        `Geocoding failed for address: ${address}, ${city}, ${state}`
+      );
+    }
+
+    const longitude = parseFloat(result.lon);
+    const latitude = parseFloat(result.lat);
+
+    console.log(`Geocoded coordinates: ${latitude}, ${longitude}`);
+    console.log(`Display name: ${result.display_name}`);
+
+    // Basic coordinate validation
+    if (
+      latitude < -90 ||
+      latitude > 90 ||
+      longitude < -180 ||
+      longitude > 180
+    ) {
+      throw new Error("Invalid coordinates returned from geocoding service");
+    }
+
+    // Create location with better error handling
+    console.log("Creating location...");
+    let location;
+    try {
+      const locationResult = await prisma.$queryRaw<any[]>`
+				INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates)
+				VALUES (${address}, ${city}, ${state}, ${country}, ${postalCode}, 
+						ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326))
+				RETURNING id, address, city, state, country, "postalCode";
+			  `;
+      location = locationResult[0];
+      console.log("Location created successfully:", location);
+    } catch (locationError: any) {
+      console.error("Location creation error:", locationError);
+      throw new Error(`Failed to create location: ${locationError.message}`);
+    }
+
+    // Create new health official
+    const newHealthOfficial = await prisma.healthOfficial.create({
+      data: {
+        cognitoId: userCognitoId,
+        name,
+        email,
+        phone: phoneNumber,
+        role,
+        locationId: location.id,
+      },
+    });
+
+    res.status(201).json(newHealthOfficial);
+  } catch (error: any) {
+    res.status(500).json({
+      message: "Failed to create health official.",
+      error: error.message,
+    });
+  }
 };
 
-// Get health official by ID
+export const updateHealthOfficialOnboarding = async (
+  req: Request,
+  res: Response
+) => {
+  try {
+    const { cognitoId } = req.params;
+
+    if (!cognitoId) {
+      return res
+        .status(400)
+        .json({ message: "Health official ID is required." });
+    }
+
+    const healthOfficial = await prisma.healthOfficial.findUnique({
+      where: { cognitoId: String(cognitoId) },
+    });
+
+    if (!healthOfficial) {
+      return res.status(404).json({ message: "Health official not found." });
+    }
+
+    const {
+      abhaId,
+      licenseNumber,
+      hospitalName,
+      address,
+      state,
+      city,
+      postalCode,
+      bedsAvailable,
+      specialization,
+      doctorsAvailable,
+      emergencyContact,
+      emergencyWardsAvailable,
+    } = req.body;
+
+    if (
+      !abhaId ||
+      !licenseNumber ||
+      !hospitalName ||
+      !address ||
+      !state ||
+      !city ||
+      !postalCode ||
+      !bedsAvailable ||
+      !specialization ||
+      !doctorsAvailable ||
+      !emergencyContact ||
+      !emergencyWardsAvailable
+    ) {
+      return res.status(400).json({ message: "All fields are required." });
+    }
+
+    const country = "India";
+
+    // Geocoding - Method 1: Combined query
+    const geocodingUrl1 = `https://nominatim.openstreetmap.org/search?${new URLSearchParams(
+      {
+        q: `${address}, ${city}, ${state}, ${country}, ${postalCode}`,
+        format: "json",
+        limit: "1",
+        addressdetails: "1",
+      }
+    ).toString()}`;
+
+    // Method 2: Structured query (alternative approach)
+    const geocodingUrl2 = `https://nominatim.openstreetmap.org/search?${new URLSearchParams(
+      {
+        street: address,
+        city: city,
+        state: state,
+        country: country,
+        postalcode: postalCode,
+        format: "json",
+        limit: "5",
+        addressdetails: "1",
+      }
+    ).toString()}`;
+
+    console.log("Starting geocoding...");
+    let geocodingResponse = await axios.get(geocodingUrl1, {
+      headers: {
+        "User-Agent": "RealEstateRental (testdesk.personal@gmail.com)",
+        "Accept-Language": "en",
+      },
+    });
+
+    if (!geocodingResponse.data || geocodingResponse.data.length === 0) {
+      console.log("Trying structured query...");
+      geocodingResponse = await axios.get(geocodingUrl2, {
+        headers: {
+          "User-Agent": "RealEstateRental (testdesk.personal@gmail.com)",
+          "Accept-Language": "en",
+        },
+      });
+    }
+
+    if (!geocodingResponse.data || geocodingResponse.data.length === 0) {
+      console.log("Trying city-level geocoding...");
+      const fallbackUrl = `https://nominatim.openstreetmap.org/search?${new URLSearchParams(
+        {
+          q: `${city}, ${state}, ${country}`,
+          format: "json",
+          limit: "1",
+        }
+      ).toString()}`;
+
+      geocodingResponse = await axios.get(fallbackUrl, {
+        headers: {
+          "User-Agent": "RealEstateRental (testdesk.personal@gmail.com)",
+          "Accept-Language": "en",
+        },
+      });
+    }
+
+    const result = geocodingResponse.data[0];
+
+    if (!result || !result.lon || !result.lat) {
+      throw new Error(
+        `Geocoding failed for address: ${address}, ${city}, ${state}`
+      );
+    }
+
+    const longitude = parseFloat(result.lon);
+    const latitude = parseFloat(result.lat);
+
+    console.log(`Geocoded coordinates: ${latitude}, ${longitude}`);
+    console.log(`Display name: ${result.display_name}`);
+
+    // Basic coordinate validation
+    if (
+      latitude < -90 ||
+      latitude > 90 ||
+      longitude < -180 ||
+      longitude > 180
+    ) {
+      throw new Error("Invalid coordinates returned from geocoding service");
+    }
+
+    // Create location with better error handling
+    console.log("Creating location...");
+    let location;
+    try {
+      const locationResult = await prisma.$queryRaw<any[]>`
+				INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates)
+				VALUES (${address}, ${city}, ${state}, ${country}, ${postalCode}, 
+						ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326))
+				RETURNING id, address, city, state, country, "postalCode";
+			  `;
+      location = locationResult[0];
+      console.log("Location created successfully:", location);
+    } catch (locationError: any) {
+      console.error("Location creation error:", locationError);
+      throw new Error(`Failed to create location: ${locationError.message}`);
+    }
+
+
+    const updatedHealthOfficial = await prisma.healthOfficial.update({
+      where: { cognitoId: String(cognitoId) },
+      data: {
+        abhaId,
+        licenseNumber,
+        hospitalName,
+        bedsAvailable,
+        specialization,
+        doctorsAvailable,
+        emergencyContact,
+        emergencyWardsAvailable,
+        hospitalLocationId: location.id
+      },
+    });
+
+    res.status(200).json(updatedHealthOfficial);
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    res
+      .status(500)
+      .json({
+        message: "Failed to update health official.",
+        error: errorMessage,
+      });
+  }
+};
+
 export const getHealthOfficialById = async (req: Request, res: Response) => {
-	const { id } = req.params;
-	if (!id) {
-		return res.status(400).json({ message: "Health official ID is required." });
-	}
+  try {
+    const { cognitoId } = req.params;
 
-	try {
-		const healthOfficial = await prisma.user.findFirst({
-			where: { 
-				id: Number(id),
-				role: 'HEALTH_OFFICIAL'
-			},
-			include: {
-				location: true,
-				reports: {
-					orderBy: { createdAt: 'desc' }
-				},
-				waterReports: {
-					orderBy: { createdAt: 'desc' }
-				}
-			}
-		});
+    if (!cognitoId) {
+      return res.status(400).json({ message: "Health official ID is required." });
+    }
 
-		if (!healthOfficial) {
-			return res.status(404).json({ message: "Health official not found." });
-		}
+    const healthOfficial = await prisma.healthOfficial.findUnique({
+      where: { cognitoId: String(cognitoId) },
+      include: { location: true, hospitalLocation: true}
+    });
 
-		res.status(200).json(healthOfficial);
-	} catch (error: any) {
-		res.status(500).json({ message: "Failed to fetch health official.", error: error.message });
-	}
-};
+    return res.status(200).json(healthOfficial);
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    res
+      .status(500)
+      .json({
+        message: "Failed to fetch health official.",
+        error: errorMessage,
+      });
+  }
 
-// Get health reports overview for health official
-export const getHealthReportsOverview = async (req: Request, res: Response) => {
-	const { id } = req.params;
-	if (!id) {
-		return res.status(400).json({ message: "Health official ID is required." });
-	}
+}
 
-	try {
-		const healthOfficial = await prisma.user.findFirst({
-			where: { 
-				id: Number(id),
-				role: 'HEALTH_OFFICIAL'
-			}
-		});
 
-		if (!healthOfficial) {
-			return res.status(404).json({ message: "Health official not found." });
-		}
+//Previous work on health officials (commented out)
 
-		// Get health reports in their location/area
-		const healthReports = await prisma.healthReport.findMany({
-			where: {
-				locationId: healthOfficial.locationId || undefined
-			},
-			include: {
-				user: {
-					select: {
-						id: true,
-						name: true,
-						email: true,
-						phone: true
-					}
-				},
-				location: true
-			},
-			orderBy: { createdAt: 'desc' },
-			take: 20
-		});
+// // Get all health officials
+// export const getAllHealthOfficials = async (req: Request, res: Response) => {
+// 	try {
+// 		const healthOfficials = await prisma.user.findMany({
+// 			where: { role: 'HEALTH_OFFICIAL' },
+// 			include: {
+// 				location: true,
+// 			}
+// 		});
 
-		// Get summary statistics
-		const [totalReports, criticalReports, recentReports] = await Promise.all([
-			prisma.healthReport.count({
-				where: { locationId: healthOfficial.locationId || undefined }
-			}),
-			prisma.healthReport.count({
-				where: { 
-					locationId: healthOfficial.locationId || undefined,
-					severity: { gte: 8.0 }
-				}
-			}),
-			prisma.healthReport.count({
-				where: { 
-					locationId: healthOfficial.locationId || undefined,
-					createdAt: { gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) }
-				}
-			})
-		]);
+// 		if (!healthOfficials || healthOfficials.length === 0) {
+// 			return res.status(404).json({ message: "No health officials found." });
+// 		}
 
-		const overview = {
-			healthOfficial: {
-				id: healthOfficial.id,
-				name: healthOfficial.name,
-				email: healthOfficial.email
-			},
-			statistics: {
-				totalReports,
-				criticalReports,
-				recentReports
-			},
-			reports: healthReports
-		};
+// 		res.status(200).json(healthOfficials);
+// 	} catch (error: any) {
+// 		res.status(500).json({ message: "Failed to fetch health officials.", error: error.message });
+// 	}
+// };
 
-		res.status(200).json(overview);
-	} catch (error: any) {
-		res.status(500).json({ message: "Failed to fetch health reports overview.", error: error.message });
-	}
-};
+// // Get health official by ID
+// export const getHealthOfficialById = async (req: Request, res: Response) => {
+// 	const { id } = req.params;
+// 	if (!id) {
+// 		return res.status(400).json({ message: "Health official ID is required." });
+// 	}
 
-// Get disease outbreak analysis for health official
-export const getDiseaseOutbreakAnalysis = async (req: Request, res: Response) => {
-	const { id } = req.params;
-	if (!id) {
-		return res.status(400).json({ message: "Health official ID is required." });
-	}
+// 	try {
+// 		const healthOfficial = await prisma.user.findFirst({
+// 			where: {
+// 				id: Number(id),
+// 				role: 'HEALTH_OFFICIAL'
+// 			},
+// 			include: {
+// 				location: true,
+// 				reports: {
+// 					orderBy: { createdAt: 'desc' }
+// 				},
+// 				waterReports: {
+// 					orderBy: { createdAt: 'desc' }
+// 				}
+// 			}
+// 		});
 
-	try {
-		const healthOfficial = await prisma.user.findFirst({
-			where: { 
-				id: Number(id),
-				role: 'HEALTH_OFFICIAL'
-			}
-		});
+// 		if (!healthOfficial) {
+// 			return res.status(404).json({ message: "Health official not found." });
+// 		}
 
-		if (!healthOfficial) {
-			return res.status(404).json({ message: "Health official not found." });
-		}
+// 		res.status(200).json(healthOfficial);
+// 	} catch (error: any) {
+// 		res.status(500).json({ message: "Failed to fetch health official.", error: error.message });
+// 	}
+// };
 
-		// Get disease frequency in their area
-		const diseaseAnalysis = await prisma.healthReport.groupBy({
-			by: ['diseasePred'],
-			where: {
-				locationId: healthOfficial.locationId || undefined,
-				createdAt: { gte: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000) } // Last 30 days
-			},
-			_count: {
-				diseasePred: true
-			},
-			orderBy: {
-				_count: {
-					diseasePred: 'desc'
-				}
-			}
-		});
+// // Get health reports overview for health official
+// export const getHealthReportsOverview = async (req: Request, res: Response) => {
+// 	const { id } = req.params;
+// 	if (!id) {
+// 		return res.status(400).json({ message: "Health official ID is required." });
+// 	}
 
-		// Get recent critical cases
-		const criticalCases = await prisma.healthReport.findMany({
-			where: {
-				locationId: healthOfficial.locationId || undefined,
-				severity: { gte: 8.0 },
-				createdAt: { gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) }
-			},
-			include: {
-				user: {
-					select: {
-						name: true,
-						phone: true
-					}
-				},
-				location: true
-			},
-			orderBy: { createdAt: 'desc' }
-		});
+// 	try {
+// 		const healthOfficial = await prisma.user.findFirst({
+// 			where: {
+// 				id: Number(id),
+// 				role: 'HEALTH_OFFICIAL'
+// 			}
+// 		});
 
-		const analysis = {
-			healthOfficial: {
-				id: healthOfficial.id,
-				name: healthOfficial.name
-			},
-			diseaseFrequency: diseaseAnalysis,
-			criticalCases
-		};
+// 		if (!healthOfficial) {
+// 			return res.status(404).json({ message: "Health official not found." });
+// 		}
 
-		res.status(200).json(analysis);
-	} catch (error: any) {
-		res.status(500).json({ message: "Failed to fetch disease outbreak analysis.", error: error.message });
-	}
-};
+// 		// Get health reports in their location/area
+// 		const healthReports = await prisma.healthReport.findMany({
+// 			where: {
+// 				locationId: healthOfficial.locationId || undefined
+// 			},
+// 			include: {
+// 				user: {
+// 					select: {
+// 						id: true,
+// 						name: true,
+// 						email: true,
+// 						phone: true
+// 					}
+// 				},
+// 				location: true
+// 			},
+// 			orderBy: { createdAt: 'desc' },
+// 			take: 20
+// 		});
+
+// 		// Get summary statistics
+// 		const [totalReports, criticalReports, recentReports] = await Promise.all([
+// 			prisma.healthReport.count({
+// 				where: { locationId: healthOfficial.locationId || undefined }
+// 			}),
+// 			prisma.healthReport.count({
+// 				where: {
+// 					locationId: healthOfficial.locationId || undefined,
+// 					severity: { gte: 8.0 }
+// 				}
+// 			}),
+// 			prisma.healthReport.count({
+// 				where: {
+// 					locationId: healthOfficial.locationId || undefined,
+// 					createdAt: { gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) }
+// 				}
+// 			})
+// 		]);
+
+// 		const overview = {
+// 			healthOfficial: {
+// 				id: healthOfficial.id,
+// 				name: healthOfficial.name,
+// 				email: healthOfficial.email
+// 			},
+// 			statistics: {
+// 				totalReports,
+// 				criticalReports,
+// 				recentReports
+// 			},
+// 			reports: healthReports
+// 		};
+
+// 		res.status(200).json(overview);
+// 	} catch (error: any) {
+// 		res.status(500).json({ message: "Failed to fetch health reports overview.", error: error.message });
+// 	}
+// };
+
+// // Get disease outbreak analysis for health official
+// export const getDiseaseOutbreakAnalysis = async (req: Request, res: Response) => {
+// 	const { id } = req.params;
+// 	if (!id) {
+// 		return res.status(400).json({ message: "Health official ID is required." });
+// 	}
+
+// 	try {
+// 		const healthOfficial = await prisma.user.findFirst({
+// 			where: {
+// 				id: Number(id),
+// 				role: 'HEALTH_OFFICIAL'
+// 			}
+// 		});
+
+// 		if (!healthOfficial) {
+// 			return res.status(404).json({ message: "Health official not found." });
+// 		}
+
+// 		// Get disease frequency in their area
+// 		const diseaseAnalysis = await prisma.healthReport.groupBy({
+// 			by: ['diseasePred'],
+// 			where: {
+// 				locationId: healthOfficial.locationId || undefined,
+// 				createdAt: { gte: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000) } // Last 30 days
+// 			},
+// 			_count: {
+// 				diseasePred: true
+// 			},
+// 			orderBy: {
+// 				_count: {
+// 					diseasePred: 'desc'
+// 				}
+// 			}
+// 		});
+
+// 		// Get recent critical cases
+// 		const criticalCases = await prisma.healthReport.findMany({
+// 			where: {
+// 				locationId: healthOfficial.locationId || undefined,
+// 				severity: { gte: 8.0 },
+// 				createdAt: { gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) }
+// 			},
+// 			include: {
+// 				user: {
+// 					select: {
+// 						name: true,
+// 						phone: true
+// 					}
+// 				},
+// 				location: true
+// 			},
+// 			orderBy: { createdAt: 'desc' }
+// 		});
+
+// 		const analysis = {
+// 			healthOfficial: {
+// 				id: healthOfficial.id,
+// 				name: healthOfficial.name
+// 			},
+// 			diseaseFrequency: diseaseAnalysis,
+// 			criticalCases
+// 		};
+
+// 		res.status(200).json(analysis);
+// 	} catch (error: any) {
+// 		res.status(500).json({ message: "Failed to fetch disease outbreak analysis.", error: error.message });
+// 	}
+// };

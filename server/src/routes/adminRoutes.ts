@@ -1,23 +1,13 @@
 import { Router } from "express";
 import { 
-	getAllAdmins,
+	createAdmin,
 	getAdminById,
-	getSystemOverview,
-	getUserManagement,
-	getReportsManagement,
-	getAlertsManagement
 } from "../controllers/adminControllers";
 
 const router = Router();
 
 // Basic admin routes
-router.get("/", getAllAdmins);
-router.get("/:id", getAdminById);
-
-// Admin dashboard and management routes
-router.get("/dashboard/overview", getSystemOverview);
-router.get("/management/users", getUserManagement);
-router.get("/management/reports", getReportsManagement);
-router.get("/management/alerts", getAlertsManagement);
+router.post("/", createAdmin);
+router.get("/:cognitoId", getAdminById);
 
 export default router;
