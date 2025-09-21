@@ -1,19 +1,12 @@
 import { Router } from "express";
 import { 
-	getAllVolunteers,
-	getVolunteerById,
-	getVolunteerReports,
-	getVolunteerAlerts
+	createVolunteer,
+	getVolunteerById
 } from "../controllers/volunteerControllers";
 
 const router = Router();
 
-// Basic volunteer routes
-router.get("/", getAllVolunteers);
-router.get("/:id", getVolunteerById);
-
-// Volunteer specific functionality routes
-router.get("/:id/reports", getVolunteerReports);
-router.get("/:id/alerts", getVolunteerAlerts);
+router.post("/", createVolunteer);
+router.get("/:cognitoId", getVolunteerById);
 
 export default router;

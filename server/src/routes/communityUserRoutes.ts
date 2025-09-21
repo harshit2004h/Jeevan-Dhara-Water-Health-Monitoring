@@ -1,19 +1,13 @@
 import { Router } from "express";
 import { 
-	getAllCommunityUsers,
-	getCommunityUserById,
-	getCommunityUserReports,
-	getCommunityUserAlerts
+	createCommunityUser,
+	getCommunityUserById
 } from "../controllers/communityUserControllers";
 
 const router = Router();
 
 // Basic community user routes
-router.get("/", getAllCommunityUsers);
-router.get("/:id", getCommunityUserById);
-
-// Community user specific functionality routes
-router.get("/:id/reports", getCommunityUserReports);
-router.get("/:id/alerts", getCommunityUserAlerts);
+router.post("/", createCommunityUser);
+router.get("/:cognitoId", getCommunityUserById);
 
 export default router;
