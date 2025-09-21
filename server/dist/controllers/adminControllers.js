@@ -12,7 +12,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.getAdminById = exports.createAdmin = void 0;
+exports.updateVolunteerById = exports.deleteVolunteerById = exports.updateHealthOfficialById = exports.deleteHealthOfficialById = exports.updateCommunityUserById = exports.deleteCommunityUserById = exports.sendAlertByClusterId = exports.showAllCommunityUsers = exports.showAllVolunteers = exports.showAllHealthOfficials = exports.showAllUsers = exports.updateAdminById = exports.deleteAdminById = exports.getAdminById = exports.createAdmin = void 0;
 const client_1 = require("@prisma/client");
 const axios_1 = __importDefault(require("axios"));
 const prisma = new client_1.PrismaClient();
@@ -167,6 +167,150 @@ const getAdminById = (req, res) => __awaiter(void 0, void 0, void 0, function* (
     }
 });
 exports.getAdminById = getAdminById;
+const deleteAdminById = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        return res.status(500).json({ message: "Failed to delete admin.", error: errorMessage });
+    }
+});
+exports.deleteAdminById = deleteAdminById;
+const updateAdminById = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        return res.status(500).json({ message: "Failed to update admin.", error: errorMessage });
+    }
+});
+exports.updateAdminById = updateAdminById;
+const showAllUsers = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        return res.status(500).json({ message: "Failed to fetch users.", error: errorMessage });
+    }
+});
+exports.showAllUsers = showAllUsers;
+const showAllHealthOfficials = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        return res.status(500).json({ message: "Failed to fetch health officials.", error: errorMessage });
+    }
+});
+exports.showAllHealthOfficials = showAllHealthOfficials;
+const showAllVolunteers = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        return res.status(500).json({ message: "Failed to fetch volunteers.", error: errorMessage });
+    }
+});
+exports.showAllVolunteers = showAllVolunteers;
+const showAllCommunityUsers = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        return res.status(500).json({ message: "Failed to fetch community users.", error: errorMessage });
+    }
+});
+exports.showAllCommunityUsers = showAllCommunityUsers;
+const sendAlertByClusterId = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        return res.status(500).json({ message: "Failed to send alert by cluster ID.", error: errorMessage });
+    }
+});
+exports.sendAlertByClusterId = sendAlertByClusterId;
+const deleteCommunityUserById = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        res.status(500).json({ message: "Failed to delete community user.", error: errorMessage });
+    }
+});
+exports.deleteCommunityUserById = deleteCommunityUserById;
+const updateCommunityUserById = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        res.status(500).json({ message: "Failed to update community user.", error: errorMessage });
+    }
+});
+exports.updateCommunityUserById = updateCommunityUserById;
+const deleteHealthOfficialById = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        res
+            .status(500)
+            .json({
+            message: "Failed to delete health official.",
+            error: errorMessage,
+        });
+    }
+});
+exports.deleteHealthOfficialById = deleteHealthOfficialById;
+const updateHealthOfficialById = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        res
+            .status(500)
+            .json({
+            message: "Failed to update health official.",
+            error: errorMessage,
+        });
+    }
+});
+exports.updateHealthOfficialById = updateHealthOfficialById;
+const deleteVolunteerById = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        return res
+            .status(500)
+            .json({ message: "Failed to delete Volunteer.", error: errorMessage });
+    }
+});
+exports.deleteVolunteerById = deleteVolunteerById;
+const updateVolunteerById = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        return res
+            .status(500)
+            .json({ message: "Failed to update Volunteer.", error: errorMessage });
+    }
+});
+exports.updateVolunteerById = updateVolunteerById;
 //Old controllers
 // // Get all admins
 // export const getAllAdmins = async (req: Request, res: Response) => {

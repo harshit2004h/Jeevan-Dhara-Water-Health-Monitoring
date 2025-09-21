@@ -195,6 +195,137 @@ export const getAdminById = async (req: Request, res: Response) => {
   }
 };
 
+export const deleteAdminById = async (req: Request, res: Response) => {
+	try {
+		//
+	} catch (error) {
+		const errorMessage = error instanceof Error ? error.message : String(error);
+		return res.status(500).json({ message: "Failed to delete admin.", error: errorMessage });
+	}
+}
+
+export const updateAdminById = async (req: Request, res: Response) => {
+	try {
+		//
+	} catch (error) {
+		const errorMessage = error instanceof Error ? error.message : String(error);
+		return res.status(500).json({ message: "Failed to update admin.", error: errorMessage });
+	}
+}
+
+export const showAllUsers = async (req: Request, res: Response) => {
+	try {
+		//
+	} catch (error) {
+		const errorMessage = error instanceof Error ? error.message : String(error);
+		return res.status(500).json({ message: "Failed to fetch users.", error: errorMessage });
+	}
+}
+
+export const showAllHealthOfficials = async (req: Request, res: Response) => {
+	try {
+		//
+	} catch (error) {
+		const errorMessage = error instanceof Error ? error.message : String(error);
+		return res.status(500).json({ message: "Failed to fetch health officials.", error: errorMessage });
+	}
+}
+
+export const showAllVolunteers = async (req: Request, res: Response) => {
+	try {
+		//
+	} catch (error) {
+		const errorMessage = error instanceof Error ? error.message : String(error);
+		return res.status(500).json({ message: "Failed to fetch volunteers.", error: errorMessage });
+	}
+
+}
+
+export const showAllCommunityUsers = async (req: Request, res: Response) => {
+	try {
+		//
+	} catch (error) {
+		const errorMessage = error instanceof Error ? error.message : String(error);
+		return res.status(500).json({ message: "Failed to fetch community users.", error: errorMessage });
+	}
+}
+
+export const sendAlertByClusterId = async (req: Request, res: Response) => {
+	try {
+		//
+	} catch (error) {
+		const errorMessage = error instanceof Error ? error.message : String(error);
+		return res.status(500).json({ message: "Failed to send alert by cluster ID.", error: errorMessage });
+	}
+}
+
+export const deleteCommunityUserById = async (req: Request, res: Response) => {
+	try {
+		//
+	} catch (error) {
+		const errorMessage = error instanceof Error ? error.message : String(error);
+		res.status(500).json({ message: "Failed to delete community user.", error: errorMessage });
+	}
+}
+
+export const updateCommunityUserById = async (req: Request, res: Response) => {
+	try {
+		//
+	} catch (error) {
+		const errorMessage = error instanceof Error ? error.message : String(error);
+		res.status(500).json({ message: "Failed to update community user.", error: errorMessage });
+	}
+}
+
+export const deleteHealthOfficialById = async (req: Request, res: Response) => {
+  try {
+    //
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    res
+      .status(500)
+      .json({
+        message: "Failed to delete health official.",
+        error: errorMessage,
+      });
+  }
+}
+
+export const updateHealthOfficialById = async (req: Request, res: Response) => {
+  try {
+    //
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    res
+      .status(500)
+      .json({
+        message: "Failed to update health official.",
+        error: errorMessage,
+      });
+  }
+}
+
+export const deleteVolunteerById = async (req: Request, res: Response) => {
+	try {
+		//
+	} catch (error) {
+		const errorMessage = error instanceof Error ? error.message : String(error);
+		return res
+			.status(500)
+			.json({ message: "Failed to delete Volunteer.", error: errorMessage });
+	}
+}
+
+export const updateVolunteerById = async (req: Request, res: Response) => {
+	try {
+		//
+	} catch (error) {
+		const errorMessage = error instanceof Error ? error.message : String(error);
+		return res
+			.status(500)
+			.json({ message: "Failed to update Volunteer.", error: errorMessage });
+	}
+}
 //Old controllers
 
 // // Get all admins

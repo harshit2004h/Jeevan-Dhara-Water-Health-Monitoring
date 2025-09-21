@@ -12,7 +12,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.getCommunityUserById = exports.createCommunityUser = void 0;
+exports.updateCommunityUserById = exports.deleteCommunityUserById = exports.fetchHealthOfficialsByClusterId = exports.getCommunityUserById = exports.createCommunityUser = void 0;
 const client_1 = require("@prisma/client");
 const axios_1 = __importDefault(require("axios"));
 const prisma = new client_1.PrismaClient();
@@ -168,6 +168,36 @@ const getCommunityUserById = (req, res) => __awaiter(void 0, void 0, void 0, fun
     }
 });
 exports.getCommunityUserById = getCommunityUserById;
+const fetchHealthOfficialsByClusterId = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        res.status(500).json({ message: "Failed to fetch health officials by cluster ID.", error: errorMessage });
+    }
+});
+exports.fetchHealthOfficialsByClusterId = fetchHealthOfficialsByClusterId;
+const deleteCommunityUserById = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        res.status(500).json({ message: "Failed to delete community user.", error: errorMessage });
+    }
+});
+exports.deleteCommunityUserById = deleteCommunityUserById;
+const updateCommunityUserById = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        res.status(500).json({ message: "Failed to update community user.", error: errorMessage });
+    }
+});
+exports.updateCommunityUserById = updateCommunityUserById;
 // Old controllers
 // // Get all community users
 // export const getAllCommunityUsers = async (req: Request, res: Response) => {

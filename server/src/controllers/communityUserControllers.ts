@@ -197,6 +197,33 @@ export const getCommunityUserById = async (req: Request, res: Response) => {
   }
 };
 
+
+export const fetchHealthOfficialsByClusterId = async (req: Request, res: Response) => {
+	try {
+		//
+	} catch (error) {
+		const errorMessage = error instanceof Error ? error.message : String(error);
+		res.status(500).json({ message: "Failed to fetch health officials by cluster ID.", error: errorMessage });
+	}
+}
+
+export const deleteCommunityUserById = async (req: Request, res: Response) => {
+	try {
+		//
+	} catch (error) {
+		const errorMessage = error instanceof Error ? error.message : String(error);
+		res.status(500).json({ message: "Failed to delete community user.", error: errorMessage });
+	}
+}
+
+export const updateCommunityUserById = async (req: Request, res: Response) => {
+	try {
+		//
+	} catch (error) {
+		const errorMessage = error instanceof Error ? error.message : String(error);
+		res.status(500).json({ message: "Failed to update community user.", error: errorMessage });
+	}
+}
 // Old controllers
 
 // // Get all community users

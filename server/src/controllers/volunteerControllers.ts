@@ -194,6 +194,84 @@ export const getVolunteerById = async (req: Request, res: Response) => {
   }
 };
 
+
+export const deleteVolunteerById = async (req: Request, res: Response) => {
+	try {
+		//
+	} catch (error) {
+		const errorMessage = error instanceof Error ? error.message : String(error);
+		return res
+			.status(500)
+			.json({ message: "Failed to delete Volunteer.", error: errorMessage });
+	}
+}
+
+export const updateVolunteerById = async (req: Request, res: Response) => {
+	try {
+		//
+	} catch (error) {
+		const errorMessage = error instanceof Error ? error.message : String(error);
+		return res
+			.status(500)
+			.json({ message: "Failed to update Volunteer.", error: errorMessage });
+	}
+}
+
+export const changeTaskStatus = async (req: Request, res: Response) => {
+	try {
+		
+	} catch (error) {
+		const errorMessage = error instanceof Error ? error.message : String(error);
+		return res
+			.status(500)
+			.json({ message: "Failed to change task status.", error: errorMessage });
+	}
+}
+
+export const acceptTaskByVolunteerId = async (req: Request, res: Response) => {
+	try {
+		//
+	} catch (error) {
+		const errorMessage = error instanceof Error ? error.message : String(error);
+		return res
+			.status(500)
+			.json({ message: "Failed to accept task.", error: errorMessage });
+	}
+}
+
+export const getTasksByVolunteerId = async (req: Request, res: Response) => {
+	try {
+		//
+	} catch (error) {
+		const errorMessage = error instanceof Error ? error.message : String(error);
+		return res
+			.status(500)
+			.json({ message: "Failed to fetch tasks.", error: errorMessage });
+	}
+}
+
+export const createHealthReportForOthers = async (req: Request, res: Response) => {
+	try {
+		//
+	} catch (error) {
+		const errorMessage = error instanceof Error ? error.message : String(error);
+		return res
+			.status(500)
+			.json({ message: "Failed to create health report.", error: errorMessage });
+	}
+}
+
+export const getPeopleSurveyedByVolunteerId = async (req: Request, res: Response) => {
+	try {
+		//
+	} catch (error) {
+		const errorMessage = error instanceof Error ? error.message : String(error);
+		return res
+			.status(500)
+			.json({ message: "Failed to fetch surveyed people.", error: errorMessage });
+	}
+}
+
 // Old controllers
 
 // // Get all volunteers

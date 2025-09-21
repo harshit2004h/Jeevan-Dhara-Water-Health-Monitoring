@@ -12,7 +12,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.getHealthOfficialById = exports.updateHealthOfficialOnboarding = exports.createHealthOfficial = void 0;
+exports.getTaskCreatedByHealthOfficial = exports.getVolunteerByTaskId = exports.createTask = exports.getTotalCasesByCluster = exports.getHealthReportsOfUser = exports.getUsersByDisease = exports.getTotalCasesByCity = exports.getTotalCasesByState = exports.updateHealthOfficialById = exports.deleteHealthOfficialById = exports.getHealthOfficialById = exports.updateHealthOfficialOnboarding = exports.createHealthOfficial = void 0;
 const client_1 = require("@prisma/client");
 const axios_1 = __importDefault(require("axios"));
 const prisma = new client_1.PrismaClient();
@@ -299,6 +299,156 @@ const getHealthOfficialById = (req, res) => __awaiter(void 0, void 0, void 0, fu
     }
 });
 exports.getHealthOfficialById = getHealthOfficialById;
+const deleteHealthOfficialById = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        res
+            .status(500)
+            .json({
+            message: "Failed to delete health official.",
+            error: errorMessage,
+        });
+    }
+});
+exports.deleteHealthOfficialById = deleteHealthOfficialById;
+const updateHealthOfficialById = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        res
+            .status(500)
+            .json({
+            message: "Failed to update health official.",
+            error: errorMessage,
+        });
+    }
+});
+exports.updateHealthOfficialById = updateHealthOfficialById;
+const getTotalCasesByState = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        res
+            .status(500)
+            .json({
+            message: "Failed to fetch total cases by state.",
+            error: errorMessage,
+        });
+    }
+});
+exports.getTotalCasesByState = getTotalCasesByState;
+const getTotalCasesByCity = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        res
+            .status(500)
+            .json({
+            message: "Failed to fetch total cases by city.",
+            error: errorMessage,
+        });
+    }
+});
+exports.getTotalCasesByCity = getTotalCasesByCity;
+const getUsersByDisease = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        res
+            .status(500)
+            .json({
+            message: "Failed to fetch users by disease.",
+            error: errorMessage,
+        });
+    }
+});
+exports.getUsersByDisease = getUsersByDisease;
+const getHealthReportsOfUser = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        res
+            .status(500)
+            .json({
+            message: "Failed to fetch health reports of user.",
+            error: errorMessage,
+        });
+    }
+});
+exports.getHealthReportsOfUser = getHealthReportsOfUser;
+const getTotalCasesByCluster = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        res
+            .status(500)
+            .json({
+            message: "Failed to fetch total cases by cluster.",
+            error: errorMessage,
+        });
+    }
+});
+exports.getTotalCasesByCluster = getTotalCasesByCluster;
+const createTask = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        res
+            .status(500)
+            .json({
+            message: "Failed to create task.",
+            error: errorMessage,
+        });
+    }
+});
+exports.createTask = createTask;
+const getVolunteerByTaskId = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        res
+            .status(500)
+            .json({
+            message: "Failed to fetch volunteer by task ID.",
+            error: errorMessage,
+        });
+    }
+});
+exports.getVolunteerByTaskId = getVolunteerByTaskId;
+const getTaskCreatedByHealthOfficial = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        res
+            .status(500)
+            .json({
+            message: "Failed to fetch tasks created by health official.",
+            error: errorMessage,
+        });
+    }
+});
+exports.getTaskCreatedByHealthOfficial = getTaskCreatedByHealthOfficial;
 //Previous work on health officials (commented out)
 // // Get all health officials
 // export const getAllHealthOfficials = async (req: Request, res: Response) => {

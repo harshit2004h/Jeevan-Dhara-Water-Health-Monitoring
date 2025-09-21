@@ -12,7 +12,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.getVolunteerById = exports.createVolunteer = void 0;
+exports.getPeopleSurveyedByVolunteerId = exports.createHealthReportForOthers = exports.getTasksByVolunteerId = exports.acceptTaskByVolunteerId = exports.changeTaskStatus = exports.updateVolunteerById = exports.deleteVolunteerById = exports.getVolunteerById = exports.createVolunteer = void 0;
 const client_1 = require("@prisma/client");
 const axios_1 = __importDefault(require("axios"));
 const prisma = new client_1.PrismaClient();
@@ -166,6 +166,89 @@ const getVolunteerById = (req, res) => __awaiter(void 0, void 0, void 0, functio
     }
 });
 exports.getVolunteerById = getVolunteerById;
+const deleteVolunteerById = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        return res
+            .status(500)
+            .json({ message: "Failed to delete Volunteer.", error: errorMessage });
+    }
+});
+exports.deleteVolunteerById = deleteVolunteerById;
+const updateVolunteerById = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        return res
+            .status(500)
+            .json({ message: "Failed to update Volunteer.", error: errorMessage });
+    }
+});
+exports.updateVolunteerById = updateVolunteerById;
+const changeTaskStatus = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        return res
+            .status(500)
+            .json({ message: "Failed to change task status.", error: errorMessage });
+    }
+});
+exports.changeTaskStatus = changeTaskStatus;
+const acceptTaskByVolunteerId = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        return res
+            .status(500)
+            .json({ message: "Failed to accept task.", error: errorMessage });
+    }
+});
+exports.acceptTaskByVolunteerId = acceptTaskByVolunteerId;
+const getTasksByVolunteerId = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        return res
+            .status(500)
+            .json({ message: "Failed to fetch tasks.", error: errorMessage });
+    }
+});
+exports.getTasksByVolunteerId = getTasksByVolunteerId;
+const createHealthReportForOthers = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        return res
+            .status(500)
+            .json({ message: "Failed to create health report.", error: errorMessage });
+    }
+});
+exports.createHealthReportForOthers = createHealthReportForOthers;
+const getPeopleSurveyedByVolunteerId = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        //
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        return res
+            .status(500)
+            .json({ message: "Failed to fetch surveyed people.", error: errorMessage });
+    }
+});
+exports.getPeopleSurveyedByVolunteerId = getPeopleSurveyedByVolunteerId;
 // Old controllers
 // // Get all volunteers
 // export const getAllVolunteers = async (req: Request, res: Response) => {

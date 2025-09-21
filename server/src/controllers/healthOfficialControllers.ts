@@ -382,6 +382,148 @@ export const getHealthOfficialById = async (req: Request, res: Response) => {
   }
 };
 
+
+export const deleteHealthOfficialById = async (req: Request, res: Response) => {
+  try {
+    //
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    res
+      .status(500)
+      .json({
+        message: "Failed to delete health official.",
+        error: errorMessage,
+      });
+  }
+}
+
+export const updateHealthOfficialById = async (req: Request, res: Response) => {
+  try {
+    //
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    res
+      .status(500)
+      .json({
+        message: "Failed to update health official.",
+        error: errorMessage,
+      });
+  }
+
+}
+
+export const getTotalCasesByState = async (req: Request, res: Response) => {
+  try {
+    //
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    res
+      .status(500)
+      .json({
+        message: "Failed to fetch total cases by state.",
+        error: errorMessage,
+      });
+  }
+}
+
+export const getTotalCasesByCity = async (req: Request, res: Response) => {
+  try {
+    //
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    res
+      .status(500)
+      .json({
+        message: "Failed to fetch total cases by city.",
+        error: errorMessage,
+      });
+  }
+}
+
+export const getUsersByDisease = async (req: Request, res: Response) => {
+  try {
+    //
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    res
+      .status(500)
+      .json({
+        message: "Failed to fetch users by disease.",
+        error: errorMessage,
+      });
+  }
+}
+
+export const getHealthReportsOfUser = async (req: Request, res: Response) => {
+  try {
+    //
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    res
+      .status(500)
+      .json({
+        message: "Failed to fetch health reports of user.",
+        error: errorMessage,
+      });
+  }
+}
+
+export const getTotalCasesByCluster = async (req: Request, res: Response) => {
+  try {
+    //
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);    
+    res
+      .status(500)
+      .json({
+        message: "Failed to fetch total cases by cluster.",
+        error: errorMessage,
+      });
+  }
+}
+
+export const createTask = async (req: Request, res: Response) => {
+  try {
+    //
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    res
+      .status(500)
+      .json({
+        message: "Failed to create task.",
+        error: errorMessage,
+      });
+  }
+}
+
+export const getVolunteerByTaskId = async (req: Request, res: Response) => {
+  try {
+    //
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    res
+      .status(500)
+      .json({
+        message: "Failed to fetch volunteer by task ID.",
+        error: errorMessage,
+      });
+  }
+} 
+
+export const getTaskCreatedByHealthOfficial = async (req: Request, res: Response) => {
+  try {
+    //
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    res
+      .status(500)
+      .json({
+        message: "Failed to fetch tasks created by health official.",
+        error: errorMessage,
+      });
+  }
+}
+
 //Previous work on health officials (commented out)
 
 // // Get all health officials
