@@ -6,6 +6,7 @@ generator client {
 datasource db {
   provider   = "postgresql"
   url        = env("DATABASE_URL")
+  directUrl  = env("DIRECT_URL")
   extensions = [postgis]
 }
 
@@ -33,23 +34,234 @@ enum Severity {
   CRITICAL
 }
 
-model User {
-  id            Int      @id @default(autoincrement())
-  userCognitoId String   @unique
-  name          String
-  email         String   @unique
-  role          Role
-  phone         String
-  abhaId        String?
-  age           Int
-  locationId    Int
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+enum Specialization {
+  GENERAL_PRACTITIONER
+  PEDIATRICIAN
+  CARDIOLOGIST
+  NEUROLOGIST
+  ORTHOPEDIST
+  DERMATOLOGIST
+  GASTROENTEROLOGIST
+  PSYCHIATRIST
+  RADIOLOGIST
+  ANESTHESIOLOGIST
+  EMERGENCY_MEDICINE
+  INFECTIOUS_DISEASE
+  PUBLIC_HEALTH
+  OTHER
+}
 
-  reports      HealthReport[]
-  waterReports WaterQualityReport[]
-  location     Location?            @relation(fields: [locationId], references: [id])
-  alerts       Alert[]              @relation("UserAlerts")
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+  PREFER_NOT_TO_SAY
+}
+
+enum ReportStatus {
+  ACTIVE
+  OBSOLETE
+}
+
+enum TaskType {
+  HEALTH_ASSESSMENT
+  WATER_QUALITY_CHECK
+  DISEASE_OUTBREAK_INVESTIGATION
+  COMMUNITY_EDUCATION
+  EMERGENCY_RESPONSE
+  DATA_COLLECTION
+  EQUIPMENT_MAINTENANCE
+  OTHER
+}
+
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+  CRITICAL
+}
+
+enum TaskStatus {
+  ASSIGNED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum WaterTaste {
+  NORMAL
+  BITTER
+  SALTY
+  METALLIC
+  SWEET
+  CHLORINE_TASTE
+  EARTHY
+  FISHY
+  OTHER
+}
+
+enum WaterLooks {
+  CLEAR
+  CLOUDY
+  DISCOLORED_YELLOW
+  DISCOLORED_BROWN
+  DISCOLORED_RED
+  GREENISH
+  FOAMY
+  PARTICLES_VISIBLE
+  OTHER
+}
+
+enum WaterSource {
+  TAP_WATER
+  WELL_WATER
+  BOREHOLE
+  SPRING_WATER
+  RIVER_WATER
+  LAKE_WATER
+  RAINWATER
+  BOTTLED_WATER
+  TANKER_WATER
+  OTHER
+}
+
+model HealthOfficial {
+  id                      Int              @id @default(autoincrement())
+  cognitoId               String           @unique
+  name                    String
+  email                   String           @unique
+  role                    Role             @default(COMMUNITY_USER)
+  phone                   String
+  abhaId                  String?          @unique
+  age                     Int?
+  locationId              Int
+  licenseNumber           String?          @unique
+  hospitalName            String?
+  hospitalLocationId      Int?
+  bedsAvailable           Int?
+  specialization          Specialization[]
+  doctorsAvailable        Int?
+  emergencyContact        String?
+  emergencyWardsAvailable Int?
+  createdAt               DateTime         @default(now())
+  updatedAt               DateTime         @updatedAt
+
+  location            Location             @relation("UserLocation", fields: [locationId], references: [id], onDelete: Restrict)
+  hospitalLocation    Location?            @relation("HospitalLocation", fields: [hospitalLocationId], references: [id], onDelete: SetNull)
+  reports             HealthReportSelf[]
+  tasks               Task[]
+  waterQualityReports WaterQualityReport[]
+}
+
+model Volunteer {
+  id                Int      @id @default(autoincrement())
+  cognitoId         String   @unique
+  name              String
+  email             String   @unique
+  role              Role     @default(COMMUNITY_USER)
+  phone             String
+  age               Int?
+  locationId        Int
+  activeAssignments Int      @default(0)
+  tasksCompleted    Int      @default(0)
+  peopleHelped      Int      @default(0)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  location            Location             @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  tasks               Task[]
+  reports             HealthReportSelf[]
+  healthReportOthers  HealthReportOthers[]
+  waterQualityReports WaterQualityReport[]
+}
+
+model CommunityUser {
+  id         Int      @id @default(autoincrement())
+  cognitoId  String   @unique
+  name       String
+  email      String   @unique
+  role       Role     @default(COMMUNITY_USER)
+  phone      String
+  age        Int?
+  locationId Int
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  location            Location             @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  reports             HealthReportSelf[]
+  waterQualityReports WaterQualityReport[]
+}
+
+model Admin {
+  id         Int      @id @default(autoincrement())
+  cognitoId  String   @unique
+  name       String
+  email      String   @unique
+  role       Role     @default(COMMUNITY_USER)
+  phone      String
+  age        Int?
+  locationId Int
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  location Location @relation(fields: [locationId], references: [id], onDelete: Restrict)
+}
+
+model HealthReportSelf {
+  id               Int      @id @default(autoincrement())
+  communityUserId  String?
+  healthOfficialId String?
+  volunteerId      String?
+  userType         Role
+  symptoms         String[]
+  diseasePredicted Disease
+  severity         Float
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  healthOfficial HealthOfficial? @relation(fields: [healthOfficialId], references: [cognitoId], onDelete: Cascade)
+  volunteer      Volunteer?      @relation(fields: [volunteerId], references: [cognitoId], onDelete: Cascade)
+  communityUser  CommunityUser?  @relation(fields: [communityUserId], references: [cognitoId], onDelete: Cascade)
+}
+
+model HealthReportOthers {
+  id                Int          @id @default(autoincrement())
+  reporterId        String
+  patientName       String
+  patientAge        Int
+  patientGender     Gender
+  patientPhone      String
+  patientLocationId Int
+  symptoms          String[]
+  diseasePredicted  Disease
+  severity          Float
+  status            ReportStatus
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  reporter        Volunteer @relation(fields: [reporterId], references: [cognitoId], onDelete: Cascade)
+  patientLocation Location  @relation(fields: [patientLocationId], references: [id])
+}
+
+model Task {
+  id                Int          @id @default(autoincrement())
+  name              String?
+  description       String?
+  type              TaskType
+  priority          TaskPriority @default(MEDIUM)
+  dateCompleted     DateTime?
+  status            TaskStatus   @default(ASSIGNED)
+  locationId        Int
+  volunteerId       String?
+  healthOfficialId  String
+  volunteerRequired Int
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  location       Location       @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  volunteer      Volunteer?     @relation(fields: [volunteerId], references: [cognitoId], onDelete: SetNull)
+  healthOfficial HealthOfficial @relation(fields: [healthOfficialId], references: [cognitoId], onDelete: Cascade)
 }
 
 model Location {
@@ -61,50 +273,49 @@ model Location {
   postalCode  String
   coordinates Unsupported("geography(Point, 4326)")
   clusterId   Int?
+  createdAt   DateTime                              @default(now())
+  updatedAt   DateTime                              @updatedAt
 
-  HealthReport HealthReport[]
-
-  User               User[]
   WaterQualityReport WaterQualityReport[]
-  cluster            LocationCluster?     @relation(fields: [clusterId], references: [id])
-}
+  cluster            LocationCluster?     @relation(fields: [clusterId], references: [id], onDelete: SetNull)
 
-model HealthReport {
-  id            Int      @id @default(autoincrement())
-  userCognitoId String
-  symptoms      String[]
-  severity      Float
-  diseasePred   Disease
-  taste         String
-  looks         String
-  source        String
-  locationId    Int
-  createdAt     DateTime @default(now())
-
-  user     User     @relation(fields: [userCognitoId], references: [userCognitoId])
-  location Location @relation(fields: [locationId], references: [id])
+  healthOfficials         HealthOfficial[]     @relation("UserLocation")
+  hospitalHealthOfficials HealthOfficial[]     @relation("HospitalLocation")
+  volunteers              Volunteer[]
+  communityUsers          CommunityUser[]
+  admins                  Admin[]
+  tasks                   Task[]
+  healthReportOthers      HealthReportOthers[]
 }
 
 model WaterQualityReport {
-  id              Int   @id @default(autoincrement())
-  userId          Int
-  turbidity       Float
-  pHlevel         Float
-  hardness        Float
-  tds             Float
-  chloramines     Float
-  suflates        Float
-  conductivity    Float
-  organicCarbon   Float
-  trihalomethanes Float
+  id               Int          @id @default(autoincrement())
+  communityUserId  String?
+  healthOfficialId String?
+  volunteerId      String?
+  userType         Role
+  turbidity        Float
+  phLevel          Float
+  hardness         Float
+  tds              Float
+  chloramines      Float
+  suflates         Float
+  conductivity     Float
+  organicCarbon    Float
+  trihalomethanes  Float
+  waterTaste       WaterTaste
+  waterLooks       WaterLooks
+  waterSource      WaterSource
+  qualityPredicted Float
+  deviceId         Int
+  locationId       Int
+  status           ReportStatus
+  createdAt        DateTime     @default(now())
 
-  qualityPred Float
-  deviceId    Int
-  locationId  Int
-  createdAt   DateTime @default(now())
-
-  user     User     @relation(fields: [userId], references: [id])
-  location Location @relation(fields: [locationId], references: [id])
+  location       Location        @relation(fields: [locationId], references: [id])
+  volunteer      Volunteer?      @relation(fields: [volunteerId], references: [cognitoId], onDelete: Cascade)
+  healthOfficial HealthOfficial? @relation(fields: [healthOfficialId], references: [cognitoId], onDelete: Cascade)
+  communityUser  CommunityUser?  @relation(fields: [communityUserId], references: [cognitoId], onDelete: Cascade)
 }
 
 model LocationCluster {
@@ -112,18 +323,21 @@ model LocationCluster {
   name        String
   description String
   createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
   locations Location[]
   alerts    Alert[]
 }
 
 model Alert {
-  id        Int      @id @default(autoincrement())
-  message   String
-  severity  Severity
-  clusterId Int
-  createdAt DateTime @default(now())
+  id          Int      @id @default(autoincrement())
+  message     String
+  description String
+  disease     Disease
+  severity    Severity
+  clusterId   Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
-  cluster       LocationCluster @relation(fields: [clusterId], references: [id])
-  notifiedUsers User[]          @relation("UserAlerts")
+  cluster LocationCluster @relation(fields: [clusterId], references: [id], onDelete: Cascade)
 }
