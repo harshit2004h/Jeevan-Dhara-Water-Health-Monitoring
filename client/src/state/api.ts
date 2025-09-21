@@ -1,13 +1,15 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { cleanParams, createNewUserInDatabase, withToast } from "@/lib/utils";
+import { HealthOfficialOnboardingForm } from "@/lib/schemas";
 import {
-  User,
   Location,
-  HealthReport,
+  HealthReportSelf,
   WaterQualityReport,
   LocationCluster,
   Alert,
+  Volunteer,
+  Admin,
+  CommunityUser,
+  HealthOfficial,
 } from "@/types/prismaTypes";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { fetchAuthSession, getCurrentUser } from "aws-amplify/auth";
@@ -26,7 +28,17 @@ export const api = createApi({
     },
   }),
   reducerPath: "api",
-  tagTypes: ["User"],
+  tagTypes: [
+    "HealthOfficial",
+    "Volunteer",
+    "CommunityUser",
+    "Admin",
+    "Tasks",
+    "HealthReport",
+    "WaterQualityReport",
+    "LocationCluster",
+    "Alert",
+  ],
   endpoints: (build) => ({
     getAuthUser: build.query<AuthUserPayload, void>({
       queryFn: async (_, _queryApi, _extraoptions, fetchWithBQ) => {
@@ -42,7 +54,15 @@ export const api = createApi({
           const userPhone = idToken?.payload["custom:phone"] as string;
           const userFullName = idToken?.payload["name"] as string;
 
-          const endpoint = `/users/${user.userId}`;
+          const endpoint =
+            userRole === "admin"
+              ? `/admin/${user.userId}`
+              : userRole === "healthOfficial"
+              ? `/healthOfficial/${user.userId}`
+              : userRole === "volunteer"
+              ? `/volunteer/${user.userId}`
+              : `/communityUser/${user.userId}`;
+
           let userDetailsResponse = await fetchWithBQ(endpoint);
 
           // if user doesn't exist, create new user
@@ -71,7 +91,11 @@ export const api = createApi({
           return {
             data: {
               cognitoInfo: { ...user },
-              userInfo: userDetailsResponse.data as User,
+              userInfo: userDetailsResponse.data as
+                | HealthOfficial
+                | Volunteer
+                | CommunityUser
+                | Admin,
               userRole,
               userAddress,
               userCity,
@@ -101,26 +125,45 @@ export const api = createApi({
       },
     }),
 
-    getUserByFilter: build.query<User[], Partial<FiltersState>>({
-      query: (filters) => {
-        const params = cleanParams({
-          location: filters.location,
-          latitude: filters.coordinates?.[1],
-          longitude: filters.coordinates?.[0],
-        });
+    // getUserByFilter: build.query<User[], Partial<FiltersState>>({
+    //   query: (filters) => {
+    //     const params = cleanParams({
+    //       location: filters.location,
+    //       latitude: filters.coordinates?.[1],
+    //       longitude: filters.coordinates?.[0],
+    //     });
 
-        return { url: "users", params };
-      },
-      providesTags: (result) =>
-        result
-          ? [
-              ...result.map(({ id }) => ({ type: "User" as const, id })),
-              { type: "User", id: "LIST" },
-            ]
-          : [{ type: "User", id: "LIST" }],
+    //     return { url: "users", params };
+    //   },
+    //   providesTags: (result) =>
+    //     result
+    //       ? [
+    //           ...result.map(({ id }) => ({ type: "User" as const, id })),
+    //           { type: "User", id: "LIST" },
+    //         ]
+    //       : [{ type: "User", id: "LIST" }],
+    //   async onQueryStarted(_, { queryFulfilled }) {
+    //     await withToast(queryFulfilled, {
+    //       error: "Could not fetch users",
+    //     });
+    //   },
+    // }),
+
+    // Health Official Onboarding
+    updateHealthOfficialOnboarding: build.mutation<
+      any,
+      HealthOfficialOnboardingForm
+    >({
+      query: (data) => ({
+        url: `/health-officials/onboarding`,
+        method: "POST",
+        body: data,
+      }),
+      invalidatesTags: ["User"],
       async onQueryStarted(_, { queryFulfilled }) {
         await withToast(queryFulfilled, {
-          error: "Could not fetch users",
+          success: "Health official profile created successfully!",
+          error: "Failed to create health official profile",
         });
       },
     }),
@@ -131,4 +174,5 @@ export const {
   useGetAuthUserQuery,
   useGetUserByIdQuery,
   useGetUserByFilterQuery,
+  useUpdateHealthOfficialOnboardingMutation,
 } = api;

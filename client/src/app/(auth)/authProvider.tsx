@@ -212,7 +212,13 @@ const Auth = ({ children }: { children: React.ReactNode }) => {
 
   useEffect(() => {
     if (user && isAuthPage) {
-      router.push("/");
+      // Check if user is a health official and route to onboarding
+      const userRole = (user as any)?.attributes?.["custom:role"];
+      if (userRole === "healthOfficial") {
+        router.push("/onboarding");
+      } else {
+        router.push("/");
+      }
     }
   }, [user, isAuthPage, router]);
 

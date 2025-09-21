@@ -14,20 +14,45 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
 
 
 /**
- * Model User
+ * Model HealthOfficial
  * 
  */
-export type User = $Result.DefaultSelection<Prisma.$UserPayload>
+export type HealthOfficial = $Result.DefaultSelection<Prisma.$HealthOfficialPayload>
+/**
+ * Model Volunteer
+ * 
+ */
+export type Volunteer = $Result.DefaultSelection<Prisma.$VolunteerPayload>
+/**
+ * Model CommunityUser
+ * 
+ */
+export type CommunityUser = $Result.DefaultSelection<Prisma.$CommunityUserPayload>
+/**
+ * Model Admin
+ * 
+ */
+export type Admin = $Result.DefaultSelection<Prisma.$AdminPayload>
+/**
+ * Model HealthReportSelf
+ * 
+ */
+export type HealthReportSelf = $Result.DefaultSelection<Prisma.$HealthReportSelfPayload>
+/**
+ * Model HealthReportOthers
+ * 
+ */
+export type HealthReportOthers = $Result.DefaultSelection<Prisma.$HealthReportOthersPayload>
+/**
+ * Model Task
+ * 
+ */
+export type Task = $Result.DefaultSelection<Prisma.$TaskPayload>
 /**
  * Model Location
  * 
  */
 export type Location = $Result.DefaultSelection<Prisma.$LocationPayload>
-/**
- * Model HealthReport
- * 
- */
-export type HealthReport = $Result.DefaultSelection<Prisma.$HealthReportPayload>
 /**
  * Model WaterQualityReport
  * 
@@ -80,6 +105,125 @@ export const Severity: {
 
 export type Severity = (typeof Severity)[keyof typeof Severity]
 
+
+export const Specialization: {
+  GENERAL_PRACTITIONER: 'GENERAL_PRACTITIONER',
+  PEDIATRICIAN: 'PEDIATRICIAN',
+  CARDIOLOGIST: 'CARDIOLOGIST',
+  NEUROLOGIST: 'NEUROLOGIST',
+  ORTHOPEDIST: 'ORTHOPEDIST',
+  DERMATOLOGIST: 'DERMATOLOGIST',
+  GASTROENTEROLOGIST: 'GASTROENTEROLOGIST',
+  PSYCHIATRIST: 'PSYCHIATRIST',
+  RADIOLOGIST: 'RADIOLOGIST',
+  ANESTHESIOLOGIST: 'ANESTHESIOLOGIST',
+  EMERGENCY_MEDICINE: 'EMERGENCY_MEDICINE',
+  INFECTIOUS_DISEASE: 'INFECTIOUS_DISEASE',
+  PUBLIC_HEALTH: 'PUBLIC_HEALTH',
+  OTHER: 'OTHER'
+};
+
+export type Specialization = (typeof Specialization)[keyof typeof Specialization]
+
+
+export const Gender: {
+  MALE: 'MALE',
+  FEMALE: 'FEMALE',
+  OTHER: 'OTHER',
+  PREFER_NOT_TO_SAY: 'PREFER_NOT_TO_SAY'
+};
+
+export type Gender = (typeof Gender)[keyof typeof Gender]
+
+
+export const ReportStatus: {
+  ACTIVE: 'ACTIVE',
+  OBSOLETE: 'OBSOLETE'
+};
+
+export type ReportStatus = (typeof ReportStatus)[keyof typeof ReportStatus]
+
+
+export const TaskType: {
+  HEALTH_ASSESSMENT: 'HEALTH_ASSESSMENT',
+  WATER_QUALITY_CHECK: 'WATER_QUALITY_CHECK',
+  DISEASE_OUTBREAK_INVESTIGATION: 'DISEASE_OUTBREAK_INVESTIGATION',
+  COMMUNITY_EDUCATION: 'COMMUNITY_EDUCATION',
+  EMERGENCY_RESPONSE: 'EMERGENCY_RESPONSE',
+  DATA_COLLECTION: 'DATA_COLLECTION',
+  EQUIPMENT_MAINTENANCE: 'EQUIPMENT_MAINTENANCE',
+  OTHER: 'OTHER'
+};
+
+export type TaskType = (typeof TaskType)[keyof typeof TaskType]
+
+
+export const TaskPriority: {
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH',
+  URGENT: 'URGENT',
+  CRITICAL: 'CRITICAL'
+};
+
+export type TaskPriority = (typeof TaskPriority)[keyof typeof TaskPriority]
+
+
+export const TaskStatus: {
+  ASSIGNED: 'ASSIGNED',
+  IN_PROGRESS: 'IN_PROGRESS',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED'
+};
+
+export type TaskStatus = (typeof TaskStatus)[keyof typeof TaskStatus]
+
+
+export const WaterTaste: {
+  NORMAL: 'NORMAL',
+  BITTER: 'BITTER',
+  SALTY: 'SALTY',
+  METALLIC: 'METALLIC',
+  SWEET: 'SWEET',
+  CHLORINE_TASTE: 'CHLORINE_TASTE',
+  EARTHY: 'EARTHY',
+  FISHY: 'FISHY',
+  OTHER: 'OTHER'
+};
+
+export type WaterTaste = (typeof WaterTaste)[keyof typeof WaterTaste]
+
+
+export const WaterLooks: {
+  CLEAR: 'CLEAR',
+  CLOUDY: 'CLOUDY',
+  DISCOLORED_YELLOW: 'DISCOLORED_YELLOW',
+  DISCOLORED_BROWN: 'DISCOLORED_BROWN',
+  DISCOLORED_RED: 'DISCOLORED_RED',
+  GREENISH: 'GREENISH',
+  FOAMY: 'FOAMY',
+  PARTICLES_VISIBLE: 'PARTICLES_VISIBLE',
+  OTHER: 'OTHER'
+};
+
+export type WaterLooks = (typeof WaterLooks)[keyof typeof WaterLooks]
+
+
+export const WaterSource: {
+  TAP_WATER: 'TAP_WATER',
+  WELL_WATER: 'WELL_WATER',
+  BOREHOLE: 'BOREHOLE',
+  SPRING_WATER: 'SPRING_WATER',
+  RIVER_WATER: 'RIVER_WATER',
+  LAKE_WATER: 'LAKE_WATER',
+  RAINWATER: 'RAINWATER',
+  BOTTLED_WATER: 'BOTTLED_WATER',
+  TANKER_WATER: 'TANKER_WATER',
+  OTHER: 'OTHER'
+};
+
+export type WaterSource = (typeof WaterSource)[keyof typeof WaterSource]
+
 }
 
 export type Role = $Enums.Role
@@ -94,6 +238,42 @@ export type Severity = $Enums.Severity
 
 export const Severity: typeof $Enums.Severity
 
+export type Specialization = $Enums.Specialization
+
+export const Specialization: typeof $Enums.Specialization
+
+export type Gender = $Enums.Gender
+
+export const Gender: typeof $Enums.Gender
+
+export type ReportStatus = $Enums.ReportStatus
+
+export const ReportStatus: typeof $Enums.ReportStatus
+
+export type TaskType = $Enums.TaskType
+
+export const TaskType: typeof $Enums.TaskType
+
+export type TaskPriority = $Enums.TaskPriority
+
+export const TaskPriority: typeof $Enums.TaskPriority
+
+export type TaskStatus = $Enums.TaskStatus
+
+export const TaskStatus: typeof $Enums.TaskStatus
+
+export type WaterTaste = $Enums.WaterTaste
+
+export const WaterTaste: typeof $Enums.WaterTaste
+
+export type WaterLooks = $Enums.WaterLooks
+
+export const WaterLooks: typeof $Enums.WaterLooks
+
+export type WaterSource = $Enums.WaterSource
+
+export const WaterSource: typeof $Enums.WaterSource
+
 /**
  * ##  Prisma Client ʲˢ
  *
@@ -101,8 +281,8 @@ export const Severity: typeof $Enums.Severity
  * @example
  * ```
  * const prisma = new PrismaClient()
- * // Fetch zero or more Users
- * const users = await prisma.user.findMany()
+ * // Fetch zero or more HealthOfficials
+ * const healthOfficials = await prisma.healthOfficial.findMany()
  * ```
  *
  *
@@ -122,8 +302,8 @@ export class PrismaClient<
    * @example
    * ```
    * const prisma = new PrismaClient()
-   * // Fetch zero or more Users
-   * const users = await prisma.user.findMany()
+   * // Fetch zero or more HealthOfficials
+   * const healthOfficials = await prisma.healthOfficial.findMany()
    * ```
    *
    *
@@ -213,14 +393,74 @@ export class PrismaClient<
   }>>
 
       /**
-   * `prisma.user`: Exposes CRUD operations for the **User** model.
+   * `prisma.healthOfficial`: Exposes CRUD operations for the **HealthOfficial** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more Users
-    * const users = await prisma.user.findMany()
+    * // Fetch zero or more HealthOfficials
+    * const healthOfficials = await prisma.healthOfficial.findMany()
     * ```
     */
-  get user(): Prisma.UserDelegate<ExtArgs, ClientOptions>;
+  get healthOfficial(): Prisma.HealthOfficialDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.volunteer`: Exposes CRUD operations for the **Volunteer** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Volunteers
+    * const volunteers = await prisma.volunteer.findMany()
+    * ```
+    */
+  get volunteer(): Prisma.VolunteerDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.communityUser`: Exposes CRUD operations for the **CommunityUser** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CommunityUsers
+    * const communityUsers = await prisma.communityUser.findMany()
+    * ```
+    */
+  get communityUser(): Prisma.CommunityUserDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.admin`: Exposes CRUD operations for the **Admin** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Admins
+    * const admins = await prisma.admin.findMany()
+    * ```
+    */
+  get admin(): Prisma.AdminDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.healthReportSelf`: Exposes CRUD operations for the **HealthReportSelf** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more HealthReportSelves
+    * const healthReportSelves = await prisma.healthReportSelf.findMany()
+    * ```
+    */
+  get healthReportSelf(): Prisma.HealthReportSelfDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.healthReportOthers`: Exposes CRUD operations for the **HealthReportOthers** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more HealthReportOthers
+    * const healthReportOthers = await prisma.healthReportOthers.findMany()
+    * ```
+    */
+  get healthReportOthers(): Prisma.HealthReportOthersDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.task`: Exposes CRUD operations for the **Task** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Tasks
+    * const tasks = await prisma.task.findMany()
+    * ```
+    */
+  get task(): Prisma.TaskDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.location`: Exposes CRUD operations for the **Location** model.
@@ -231,16 +471,6 @@ export class PrismaClient<
     * ```
     */
   get location(): Prisma.LocationDelegate<ExtArgs, ClientOptions>;
-
-  /**
-   * `prisma.healthReport`: Exposes CRUD operations for the **HealthReport** model.
-    * Example usage:
-    * ```ts
-    * // Fetch zero or more HealthReports
-    * const healthReports = await prisma.healthReport.findMany()
-    * ```
-    */
-  get healthReport(): Prisma.HealthReportDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.waterQualityReport`: Exposes CRUD operations for the **WaterQualityReport** model.
@@ -711,9 +941,14 @@ export namespace Prisma {
 
 
   export const ModelName: {
-    User: 'User',
+    HealthOfficial: 'HealthOfficial',
+    Volunteer: 'Volunteer',
+    CommunityUser: 'CommunityUser',
+    Admin: 'Admin',
+    HealthReportSelf: 'HealthReportSelf',
+    HealthReportOthers: 'HealthReportOthers',
+    Task: 'Task',
     Location: 'Location',
-    HealthReport: 'HealthReport',
     WaterQualityReport: 'WaterQualityReport',
     LocationCluster: 'LocationCluster',
     Alert: 'Alert'
@@ -735,81 +970,525 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "location" | "healthReport" | "waterQualityReport" | "locationCluster" | "alert"
+      modelProps: "healthOfficial" | "volunteer" | "communityUser" | "admin" | "healthReportSelf" | "healthReportOthers" | "task" | "location" | "waterQualityReport" | "locationCluster" | "alert"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
-      User: {
-        payload: Prisma.$UserPayload<ExtArgs>
-        fields: Prisma.UserFieldRefs
+      HealthOfficial: {
+        payload: Prisma.$HealthOfficialPayload<ExtArgs>
+        fields: Prisma.HealthOfficialFieldRefs
         operations: {
           findUnique: {
-            args: Prisma.UserFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$UserPayload> | null
+            args: Prisma.HealthOfficialFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthOfficialPayload> | null
           }
           findUniqueOrThrow: {
-            args: Prisma.UserFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$UserPayload>
+            args: Prisma.HealthOfficialFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthOfficialPayload>
           }
           findFirst: {
-            args: Prisma.UserFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$UserPayload> | null
+            args: Prisma.HealthOfficialFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthOfficialPayload> | null
           }
           findFirstOrThrow: {
-            args: Prisma.UserFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$UserPayload>
+            args: Prisma.HealthOfficialFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthOfficialPayload>
           }
           findMany: {
-            args: Prisma.UserFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$UserPayload>[]
+            args: Prisma.HealthOfficialFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthOfficialPayload>[]
           }
           create: {
-            args: Prisma.UserCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$UserPayload>
+            args: Prisma.HealthOfficialCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthOfficialPayload>
           }
           createMany: {
-            args: Prisma.UserCreateManyArgs<ExtArgs>
+            args: Prisma.HealthOfficialCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
           createManyAndReturn: {
-            args: Prisma.UserCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$UserPayload>[]
+            args: Prisma.HealthOfficialCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthOfficialPayload>[]
           }
           delete: {
-            args: Prisma.UserDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$UserPayload>
+            args: Prisma.HealthOfficialDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthOfficialPayload>
           }
           update: {
-            args: Prisma.UserUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$UserPayload>
+            args: Prisma.HealthOfficialUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthOfficialPayload>
           }
           deleteMany: {
-            args: Prisma.UserDeleteManyArgs<ExtArgs>
+            args: Prisma.HealthOfficialDeleteManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateMany: {
-            args: Prisma.UserUpdateManyArgs<ExtArgs>
+            args: Prisma.HealthOfficialUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateManyAndReturn: {
-            args: Prisma.UserUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$UserPayload>[]
+            args: Prisma.HealthOfficialUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthOfficialPayload>[]
           }
           upsert: {
-            args: Prisma.UserUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$UserPayload>
+            args: Prisma.HealthOfficialUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthOfficialPayload>
           }
           aggregate: {
-            args: Prisma.UserAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateUser>
+            args: Prisma.HealthOfficialAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateHealthOfficial>
           }
           groupBy: {
-            args: Prisma.UserGroupByArgs<ExtArgs>
-            result: $Utils.Optional<UserGroupByOutputType>[]
+            args: Prisma.HealthOfficialGroupByArgs<ExtArgs>
+            result: $Utils.Optional<HealthOfficialGroupByOutputType>[]
           }
           count: {
-            args: Prisma.UserCountArgs<ExtArgs>
-            result: $Utils.Optional<UserCountAggregateOutputType> | number
+            args: Prisma.HealthOfficialCountArgs<ExtArgs>
+            result: $Utils.Optional<HealthOfficialCountAggregateOutputType> | number
+          }
+        }
+      }
+      Volunteer: {
+        payload: Prisma.$VolunteerPayload<ExtArgs>
+        fields: Prisma.VolunteerFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.VolunteerFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VolunteerPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.VolunteerFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VolunteerPayload>
+          }
+          findFirst: {
+            args: Prisma.VolunteerFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VolunteerPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.VolunteerFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VolunteerPayload>
+          }
+          findMany: {
+            args: Prisma.VolunteerFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VolunteerPayload>[]
+          }
+          create: {
+            args: Prisma.VolunteerCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VolunteerPayload>
+          }
+          createMany: {
+            args: Prisma.VolunteerCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.VolunteerCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VolunteerPayload>[]
+          }
+          delete: {
+            args: Prisma.VolunteerDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VolunteerPayload>
+          }
+          update: {
+            args: Prisma.VolunteerUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VolunteerPayload>
+          }
+          deleteMany: {
+            args: Prisma.VolunteerDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.VolunteerUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.VolunteerUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VolunteerPayload>[]
+          }
+          upsert: {
+            args: Prisma.VolunteerUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VolunteerPayload>
+          }
+          aggregate: {
+            args: Prisma.VolunteerAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateVolunteer>
+          }
+          groupBy: {
+            args: Prisma.VolunteerGroupByArgs<ExtArgs>
+            result: $Utils.Optional<VolunteerGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.VolunteerCountArgs<ExtArgs>
+            result: $Utils.Optional<VolunteerCountAggregateOutputType> | number
+          }
+        }
+      }
+      CommunityUser: {
+        payload: Prisma.$CommunityUserPayload<ExtArgs>
+        fields: Prisma.CommunityUserFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CommunityUserFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityUserPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CommunityUserFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityUserPayload>
+          }
+          findFirst: {
+            args: Prisma.CommunityUserFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityUserPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CommunityUserFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityUserPayload>
+          }
+          findMany: {
+            args: Prisma.CommunityUserFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityUserPayload>[]
+          }
+          create: {
+            args: Prisma.CommunityUserCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityUserPayload>
+          }
+          createMany: {
+            args: Prisma.CommunityUserCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CommunityUserCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityUserPayload>[]
+          }
+          delete: {
+            args: Prisma.CommunityUserDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityUserPayload>
+          }
+          update: {
+            args: Prisma.CommunityUserUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityUserPayload>
+          }
+          deleteMany: {
+            args: Prisma.CommunityUserDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CommunityUserUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CommunityUserUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityUserPayload>[]
+          }
+          upsert: {
+            args: Prisma.CommunityUserUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityUserPayload>
+          }
+          aggregate: {
+            args: Prisma.CommunityUserAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCommunityUser>
+          }
+          groupBy: {
+            args: Prisma.CommunityUserGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CommunityUserGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CommunityUserCountArgs<ExtArgs>
+            result: $Utils.Optional<CommunityUserCountAggregateOutputType> | number
+          }
+        }
+      }
+      Admin: {
+        payload: Prisma.$AdminPayload<ExtArgs>
+        fields: Prisma.AdminFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AdminFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AdminFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminPayload>
+          }
+          findFirst: {
+            args: Prisma.AdminFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AdminFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminPayload>
+          }
+          findMany: {
+            args: Prisma.AdminFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminPayload>[]
+          }
+          create: {
+            args: Prisma.AdminCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminPayload>
+          }
+          createMany: {
+            args: Prisma.AdminCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AdminCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminPayload>[]
+          }
+          delete: {
+            args: Prisma.AdminDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminPayload>
+          }
+          update: {
+            args: Prisma.AdminUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminPayload>
+          }
+          deleteMany: {
+            args: Prisma.AdminDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AdminUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AdminUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminPayload>[]
+          }
+          upsert: {
+            args: Prisma.AdminUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AdminPayload>
+          }
+          aggregate: {
+            args: Prisma.AdminAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAdmin>
+          }
+          groupBy: {
+            args: Prisma.AdminGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AdminGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AdminCountArgs<ExtArgs>
+            result: $Utils.Optional<AdminCountAggregateOutputType> | number
+          }
+        }
+      }
+      HealthReportSelf: {
+        payload: Prisma.$HealthReportSelfPayload<ExtArgs>
+        fields: Prisma.HealthReportSelfFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.HealthReportSelfFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthReportSelfPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.HealthReportSelfFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthReportSelfPayload>
+          }
+          findFirst: {
+            args: Prisma.HealthReportSelfFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthReportSelfPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.HealthReportSelfFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthReportSelfPayload>
+          }
+          findMany: {
+            args: Prisma.HealthReportSelfFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthReportSelfPayload>[]
+          }
+          create: {
+            args: Prisma.HealthReportSelfCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthReportSelfPayload>
+          }
+          createMany: {
+            args: Prisma.HealthReportSelfCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.HealthReportSelfCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthReportSelfPayload>[]
+          }
+          delete: {
+            args: Prisma.HealthReportSelfDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthReportSelfPayload>
+          }
+          update: {
+            args: Prisma.HealthReportSelfUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthReportSelfPayload>
+          }
+          deleteMany: {
+            args: Prisma.HealthReportSelfDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.HealthReportSelfUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.HealthReportSelfUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthReportSelfPayload>[]
+          }
+          upsert: {
+            args: Prisma.HealthReportSelfUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthReportSelfPayload>
+          }
+          aggregate: {
+            args: Prisma.HealthReportSelfAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateHealthReportSelf>
+          }
+          groupBy: {
+            args: Prisma.HealthReportSelfGroupByArgs<ExtArgs>
+            result: $Utils.Optional<HealthReportSelfGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.HealthReportSelfCountArgs<ExtArgs>
+            result: $Utils.Optional<HealthReportSelfCountAggregateOutputType> | number
+          }
+        }
+      }
+      HealthReportOthers: {
+        payload: Prisma.$HealthReportOthersPayload<ExtArgs>
+        fields: Prisma.HealthReportOthersFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.HealthReportOthersFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthReportOthersPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.HealthReportOthersFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthReportOthersPayload>
+          }
+          findFirst: {
+            args: Prisma.HealthReportOthersFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthReportOthersPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.HealthReportOthersFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthReportOthersPayload>
+          }
+          findMany: {
+            args: Prisma.HealthReportOthersFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthReportOthersPayload>[]
+          }
+          create: {
+            args: Prisma.HealthReportOthersCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthReportOthersPayload>
+          }
+          createMany: {
+            args: Prisma.HealthReportOthersCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.HealthReportOthersCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthReportOthersPayload>[]
+          }
+          delete: {
+            args: Prisma.HealthReportOthersDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthReportOthersPayload>
+          }
+          update: {
+            args: Prisma.HealthReportOthersUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthReportOthersPayload>
+          }
+          deleteMany: {
+            args: Prisma.HealthReportOthersDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.HealthReportOthersUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.HealthReportOthersUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthReportOthersPayload>[]
+          }
+          upsert: {
+            args: Prisma.HealthReportOthersUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HealthReportOthersPayload>
+          }
+          aggregate: {
+            args: Prisma.HealthReportOthersAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateHealthReportOthers>
+          }
+          groupBy: {
+            args: Prisma.HealthReportOthersGroupByArgs<ExtArgs>
+            result: $Utils.Optional<HealthReportOthersGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.HealthReportOthersCountArgs<ExtArgs>
+            result: $Utils.Optional<HealthReportOthersCountAggregateOutputType> | number
+          }
+        }
+      }
+      Task: {
+        payload: Prisma.$TaskPayload<ExtArgs>
+        fields: Prisma.TaskFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TaskFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TaskFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskPayload>
+          }
+          findFirst: {
+            args: Prisma.TaskFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TaskFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskPayload>
+          }
+          findMany: {
+            args: Prisma.TaskFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskPayload>[]
+          }
+          create: {
+            args: Prisma.TaskCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskPayload>
+          }
+          createMany: {
+            args: Prisma.TaskCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TaskCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskPayload>[]
+          }
+          delete: {
+            args: Prisma.TaskDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskPayload>
+          }
+          update: {
+            args: Prisma.TaskUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskPayload>
+          }
+          deleteMany: {
+            args: Prisma.TaskDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TaskUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.TaskUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskPayload>[]
+          }
+          upsert: {
+            args: Prisma.TaskUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskPayload>
+          }
+          aggregate: {
+            args: Prisma.TaskAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTask>
+          }
+          groupBy: {
+            args: Prisma.TaskGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TaskGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TaskCountArgs<ExtArgs>
+            result: $Utils.Optional<TaskCountAggregateOutputType> | number
           }
         }
       }
@@ -868,80 +1547,6 @@ export namespace Prisma {
           count: {
             args: Prisma.LocationCountArgs<ExtArgs>
             result: $Utils.Optional<LocationCountAggregateOutputType> | number
-          }
-        }
-      }
-      HealthReport: {
-        payload: Prisma.$HealthReportPayload<ExtArgs>
-        fields: Prisma.HealthReportFieldRefs
-        operations: {
-          findUnique: {
-            args: Prisma.HealthReportFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$HealthReportPayload> | null
-          }
-          findUniqueOrThrow: {
-            args: Prisma.HealthReportFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$HealthReportPayload>
-          }
-          findFirst: {
-            args: Prisma.HealthReportFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$HealthReportPayload> | null
-          }
-          findFirstOrThrow: {
-            args: Prisma.HealthReportFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$HealthReportPayload>
-          }
-          findMany: {
-            args: Prisma.HealthReportFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$HealthReportPayload>[]
-          }
-          create: {
-            args: Prisma.HealthReportCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$HealthReportPayload>
-          }
-          createMany: {
-            args: Prisma.HealthReportCreateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          createManyAndReturn: {
-            args: Prisma.HealthReportCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$HealthReportPayload>[]
-          }
-          delete: {
-            args: Prisma.HealthReportDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$HealthReportPayload>
-          }
-          update: {
-            args: Prisma.HealthReportUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$HealthReportPayload>
-          }
-          deleteMany: {
-            args: Prisma.HealthReportDeleteManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateMany: {
-            args: Prisma.HealthReportUpdateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateManyAndReturn: {
-            args: Prisma.HealthReportUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$HealthReportPayload>[]
-          }
-          upsert: {
-            args: Prisma.HealthReportUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$HealthReportPayload>
-          }
-          aggregate: {
-            args: Prisma.HealthReportAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateHealthReport>
-          }
-          groupBy: {
-            args: Prisma.HealthReportGroupByArgs<ExtArgs>
-            result: $Utils.Optional<HealthReportGroupByOutputType>[]
-          }
-          count: {
-            args: Prisma.HealthReportCountArgs<ExtArgs>
-            result: $Utils.Optional<HealthReportCountAggregateOutputType> | number
           }
         }
       }
@@ -1263,9 +1868,14 @@ export namespace Prisma {
     omit?: Prisma.GlobalOmitConfig
   }
   export type GlobalOmitConfig = {
-    user?: UserOmit
+    healthOfficial?: HealthOfficialOmit
+    volunteer?: VolunteerOmit
+    communityUser?: CommunityUserOmit
+    admin?: AdminOmit
+    healthReportSelf?: HealthReportSelfOmit
+    healthReportOthers?: HealthReportOthersOmit
+    task?: TaskOmit
     location?: LocationOmit
-    healthReport?: HealthReportOmit
     waterQualityReport?: WaterQualityReportOmit
     locationCluster?: LocationClusterOmit
     alert?: AlertOmit
@@ -1345,51 +1955,149 @@ export namespace Prisma {
 
 
   /**
-   * Count Type UserCountOutputType
+   * Count Type HealthOfficialCountOutputType
    */
 
-  export type UserCountOutputType = {
+  export type HealthOfficialCountOutputType = {
     reports: number
-    waterReports: number
-    alerts: number
+    tasks: number
+    waterQualityReports: number
   }
 
-  export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    reports?: boolean | UserCountOutputTypeCountReportsArgs
-    waterReports?: boolean | UserCountOutputTypeCountWaterReportsArgs
-    alerts?: boolean | UserCountOutputTypeCountAlertsArgs
+  export type HealthOfficialCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    reports?: boolean | HealthOfficialCountOutputTypeCountReportsArgs
+    tasks?: boolean | HealthOfficialCountOutputTypeCountTasksArgs
+    waterQualityReports?: boolean | HealthOfficialCountOutputTypeCountWaterQualityReportsArgs
   }
 
   // Custom InputTypes
   /**
-   * UserCountOutputType without action
+   * HealthOfficialCountOutputType without action
    */
-  export type UserCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type HealthOfficialCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the UserCountOutputType
+     * Select specific fields to fetch from the HealthOfficialCountOutputType
      */
-    select?: UserCountOutputTypeSelect<ExtArgs> | null
+    select?: HealthOfficialCountOutputTypeSelect<ExtArgs> | null
   }
 
   /**
-   * UserCountOutputType without action
+   * HealthOfficialCountOutputType without action
    */
-  export type UserCountOutputTypeCountReportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: HealthReportWhereInput
+  export type HealthOfficialCountOutputTypeCountReportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: HealthReportSelfWhereInput
   }
 
   /**
-   * UserCountOutputType without action
+   * HealthOfficialCountOutputType without action
    */
-  export type UserCountOutputTypeCountWaterReportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type HealthOfficialCountOutputTypeCountTasksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TaskWhereInput
+  }
+
+  /**
+   * HealthOfficialCountOutputType without action
+   */
+  export type HealthOfficialCountOutputTypeCountWaterQualityReportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: WaterQualityReportWhereInput
   }
 
+
   /**
-   * UserCountOutputType without action
+   * Count Type VolunteerCountOutputType
    */
-  export type UserCountOutputTypeCountAlertsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: AlertWhereInput
+
+  export type VolunteerCountOutputType = {
+    tasks: number
+    reports: number
+    healthReportOthers: number
+    waterQualityReports: number
+  }
+
+  export type VolunteerCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tasks?: boolean | VolunteerCountOutputTypeCountTasksArgs
+    reports?: boolean | VolunteerCountOutputTypeCountReportsArgs
+    healthReportOthers?: boolean | VolunteerCountOutputTypeCountHealthReportOthersArgs
+    waterQualityReports?: boolean | VolunteerCountOutputTypeCountWaterQualityReportsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * VolunteerCountOutputType without action
+   */
+  export type VolunteerCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VolunteerCountOutputType
+     */
+    select?: VolunteerCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * VolunteerCountOutputType without action
+   */
+  export type VolunteerCountOutputTypeCountTasksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TaskWhereInput
+  }
+
+  /**
+   * VolunteerCountOutputType without action
+   */
+  export type VolunteerCountOutputTypeCountReportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: HealthReportSelfWhereInput
+  }
+
+  /**
+   * VolunteerCountOutputType without action
+   */
+  export type VolunteerCountOutputTypeCountHealthReportOthersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: HealthReportOthersWhereInput
+  }
+
+  /**
+   * VolunteerCountOutputType without action
+   */
+  export type VolunteerCountOutputTypeCountWaterQualityReportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WaterQualityReportWhereInput
+  }
+
+
+  /**
+   * Count Type CommunityUserCountOutputType
+   */
+
+  export type CommunityUserCountOutputType = {
+    reports: number
+    waterQualityReports: number
+  }
+
+  export type CommunityUserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    reports?: boolean | CommunityUserCountOutputTypeCountReportsArgs
+    waterQualityReports?: boolean | CommunityUserCountOutputTypeCountWaterQualityReportsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * CommunityUserCountOutputType without action
+   */
+  export type CommunityUserCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityUserCountOutputType
+     */
+    select?: CommunityUserCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * CommunityUserCountOutputType without action
+   */
+  export type CommunityUserCountOutputTypeCountReportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: HealthReportSelfWhereInput
+  }
+
+  /**
+   * CommunityUserCountOutputType without action
+   */
+  export type CommunityUserCountOutputTypeCountWaterQualityReportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WaterQualityReportWhereInput
   }
 
 
@@ -1398,15 +2106,25 @@ export namespace Prisma {
    */
 
   export type LocationCountOutputType = {
-    HealthReport: number
-    User: number
     WaterQualityReport: number
+    healthOfficials: number
+    hospitalHealthOfficials: number
+    volunteers: number
+    communityUsers: number
+    admins: number
+    tasks: number
+    healthReportOthers: number
   }
 
   export type LocationCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    HealthReport?: boolean | LocationCountOutputTypeCountHealthReportArgs
-    User?: boolean | LocationCountOutputTypeCountUserArgs
     WaterQualityReport?: boolean | LocationCountOutputTypeCountWaterQualityReportArgs
+    healthOfficials?: boolean | LocationCountOutputTypeCountHealthOfficialsArgs
+    hospitalHealthOfficials?: boolean | LocationCountOutputTypeCountHospitalHealthOfficialsArgs
+    volunteers?: boolean | LocationCountOutputTypeCountVolunteersArgs
+    communityUsers?: boolean | LocationCountOutputTypeCountCommunityUsersArgs
+    admins?: boolean | LocationCountOutputTypeCountAdminsArgs
+    tasks?: boolean | LocationCountOutputTypeCountTasksArgs
+    healthReportOthers?: boolean | LocationCountOutputTypeCountHealthReportOthersArgs
   }
 
   // Custom InputTypes
@@ -1423,22 +2141,57 @@ export namespace Prisma {
   /**
    * LocationCountOutputType without action
    */
-  export type LocationCountOutputTypeCountHealthReportArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: HealthReportWhereInput
-  }
-
-  /**
-   * LocationCountOutputType without action
-   */
-  export type LocationCountOutputTypeCountUserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: UserWhereInput
-  }
-
-  /**
-   * LocationCountOutputType without action
-   */
   export type LocationCountOutputTypeCountWaterQualityReportArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: WaterQualityReportWhereInput
+  }
+
+  /**
+   * LocationCountOutputType without action
+   */
+  export type LocationCountOutputTypeCountHealthOfficialsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: HealthOfficialWhereInput
+  }
+
+  /**
+   * LocationCountOutputType without action
+   */
+  export type LocationCountOutputTypeCountHospitalHealthOfficialsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: HealthOfficialWhereInput
+  }
+
+  /**
+   * LocationCountOutputType without action
+   */
+  export type LocationCountOutputTypeCountVolunteersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: VolunteerWhereInput
+  }
+
+  /**
+   * LocationCountOutputType without action
+   */
+  export type LocationCountOutputTypeCountCommunityUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommunityUserWhereInput
+  }
+
+  /**
+   * LocationCountOutputType without action
+   */
+  export type LocationCountOutputTypeCountAdminsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AdminWhereInput
+  }
+
+  /**
+   * LocationCountOutputType without action
+   */
+  export type LocationCountOutputTypeCountTasksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TaskWhereInput
+  }
+
+  /**
+   * LocationCountOutputType without action
+   */
+  export type LocationCountOutputTypeCountHealthReportOthersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: HealthReportOthersWhereInput
   }
 
 
@@ -1483,67 +2236,44 @@ export namespace Prisma {
 
 
   /**
-   * Count Type AlertCountOutputType
-   */
-
-  export type AlertCountOutputType = {
-    notifiedUsers: number
-  }
-
-  export type AlertCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    notifiedUsers?: boolean | AlertCountOutputTypeCountNotifiedUsersArgs
-  }
-
-  // Custom InputTypes
-  /**
-   * AlertCountOutputType without action
-   */
-  export type AlertCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AlertCountOutputType
-     */
-    select?: AlertCountOutputTypeSelect<ExtArgs> | null
-  }
-
-  /**
-   * AlertCountOutputType without action
-   */
-  export type AlertCountOutputTypeCountNotifiedUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: UserWhereInput
-  }
-
-
-  /**
    * Models
    */
 
   /**
-   * Model User
+   * Model HealthOfficial
    */
 
-  export type AggregateUser = {
-    _count: UserCountAggregateOutputType | null
-    _avg: UserAvgAggregateOutputType | null
-    _sum: UserSumAggregateOutputType | null
-    _min: UserMinAggregateOutputType | null
-    _max: UserMaxAggregateOutputType | null
+  export type AggregateHealthOfficial = {
+    _count: HealthOfficialCountAggregateOutputType | null
+    _avg: HealthOfficialAvgAggregateOutputType | null
+    _sum: HealthOfficialSumAggregateOutputType | null
+    _min: HealthOfficialMinAggregateOutputType | null
+    _max: HealthOfficialMaxAggregateOutputType | null
   }
 
-  export type UserAvgAggregateOutputType = {
+  export type HealthOfficialAvgAggregateOutputType = {
     id: number | null
     age: number | null
     locationId: number | null
+    hospitalLocationId: number | null
+    bedsAvailable: number | null
+    doctorsAvailable: number | null
+    emergencyWardsAvailable: number | null
   }
 
-  export type UserSumAggregateOutputType = {
+  export type HealthOfficialSumAggregateOutputType = {
     id: number | null
     age: number | null
     locationId: number | null
+    hospitalLocationId: number | null
+    bedsAvailable: number | null
+    doctorsAvailable: number | null
+    emergencyWardsAvailable: number | null
   }
 
-  export type UserMinAggregateOutputType = {
+  export type HealthOfficialMinAggregateOutputType = {
     id: number | null
-    userCognitoId: string | null
+    cognitoId: string | null
     name: string | null
     email: string | null
     role: $Enums.Role | null
@@ -1551,13 +2281,20 @@ export namespace Prisma {
     abhaId: string | null
     age: number | null
     locationId: number | null
+    licenseNumber: string | null
+    hospitalName: string | null
+    hospitalLocationId: number | null
+    bedsAvailable: number | null
+    doctorsAvailable: number | null
+    emergencyContact: string | null
+    emergencyWardsAvailable: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
 
-  export type UserMaxAggregateOutputType = {
+  export type HealthOfficialMaxAggregateOutputType = {
     id: number | null
-    userCognitoId: string | null
+    cognitoId: string | null
     name: string | null
     email: string | null
     role: $Enums.Role | null
@@ -1565,13 +2302,20 @@ export namespace Prisma {
     abhaId: string | null
     age: number | null
     locationId: number | null
+    licenseNumber: string | null
+    hospitalName: string | null
+    hospitalLocationId: number | null
+    bedsAvailable: number | null
+    doctorsAvailable: number | null
+    emergencyContact: string | null
+    emergencyWardsAvailable: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
 
-  export type UserCountAggregateOutputType = {
+  export type HealthOfficialCountAggregateOutputType = {
     id: number
-    userCognitoId: number
+    cognitoId: number
     name: number
     email: number
     role: number
@@ -1579,27 +2323,43 @@ export namespace Prisma {
     abhaId: number
     age: number
     locationId: number
+    licenseNumber: number
+    hospitalName: number
+    hospitalLocationId: number
+    bedsAvailable: number
+    specialization: number
+    doctorsAvailable: number
+    emergencyContact: number
+    emergencyWardsAvailable: number
     createdAt: number
     updatedAt: number
     _all: number
   }
 
 
-  export type UserAvgAggregateInputType = {
+  export type HealthOfficialAvgAggregateInputType = {
     id?: true
     age?: true
     locationId?: true
+    hospitalLocationId?: true
+    bedsAvailable?: true
+    doctorsAvailable?: true
+    emergencyWardsAvailable?: true
   }
 
-  export type UserSumAggregateInputType = {
+  export type HealthOfficialSumAggregateInputType = {
     id?: true
     age?: true
     locationId?: true
+    hospitalLocationId?: true
+    bedsAvailable?: true
+    doctorsAvailable?: true
+    emergencyWardsAvailable?: true
   }
 
-  export type UserMinAggregateInputType = {
+  export type HealthOfficialMinAggregateInputType = {
     id?: true
-    userCognitoId?: true
+    cognitoId?: true
     name?: true
     email?: true
     role?: true
@@ -1607,13 +2367,20 @@ export namespace Prisma {
     abhaId?: true
     age?: true
     locationId?: true
+    licenseNumber?: true
+    hospitalName?: true
+    hospitalLocationId?: true
+    bedsAvailable?: true
+    doctorsAvailable?: true
+    emergencyContact?: true
+    emergencyWardsAvailable?: true
     createdAt?: true
     updatedAt?: true
   }
 
-  export type UserMaxAggregateInputType = {
+  export type HealthOfficialMaxAggregateInputType = {
     id?: true
-    userCognitoId?: true
+    cognitoId?: true
     name?: true
     email?: true
     role?: true
@@ -1621,13 +2388,20 @@ export namespace Prisma {
     abhaId?: true
     age?: true
     locationId?: true
+    licenseNumber?: true
+    hospitalName?: true
+    hospitalLocationId?: true
+    bedsAvailable?: true
+    doctorsAvailable?: true
+    emergencyContact?: true
+    emergencyWardsAvailable?: true
     createdAt?: true
     updatedAt?: true
   }
 
-  export type UserCountAggregateInputType = {
+  export type HealthOfficialCountAggregateInputType = {
     id?: true
-    userCognitoId?: true
+    cognitoId?: true
     name?: true
     email?: true
     role?: true
@@ -1635,133 +2409,149 @@ export namespace Prisma {
     abhaId?: true
     age?: true
     locationId?: true
+    licenseNumber?: true
+    hospitalName?: true
+    hospitalLocationId?: true
+    bedsAvailable?: true
+    specialization?: true
+    doctorsAvailable?: true
+    emergencyContact?: true
+    emergencyWardsAvailable?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
   }
 
-  export type UserAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type HealthOfficialAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which User to aggregate.
+     * Filter which HealthOfficial to aggregate.
      */
-    where?: UserWhereInput
+    where?: HealthOfficialWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Users to fetch.
+     * Determine the order of HealthOfficials to fetch.
      */
-    orderBy?: UserOrderByWithRelationInput | UserOrderByWithRelationInput[]
+    orderBy?: HealthOfficialOrderByWithRelationInput | HealthOfficialOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
      * Sets the start position
      */
-    cursor?: UserWhereUniqueInput
+    cursor?: HealthOfficialWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Users from the position of the cursor.
+     * Take `±n` HealthOfficials from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Users.
+     * Skip the first `n` HealthOfficials.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
-     * Count returned Users
+     * Count returned HealthOfficials
     **/
-    _count?: true | UserCountAggregateInputType
+    _count?: true | HealthOfficialCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to average
     **/
-    _avg?: UserAvgAggregateInputType
+    _avg?: HealthOfficialAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to sum
     **/
-    _sum?: UserSumAggregateInputType
+    _sum?: HealthOfficialSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the minimum value
     **/
-    _min?: UserMinAggregateInputType
+    _min?: HealthOfficialMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the maximum value
     **/
-    _max?: UserMaxAggregateInputType
+    _max?: HealthOfficialMaxAggregateInputType
   }
 
-  export type GetUserAggregateType<T extends UserAggregateArgs> = {
-        [P in keyof T & keyof AggregateUser]: P extends '_count' | 'count'
+  export type GetHealthOfficialAggregateType<T extends HealthOfficialAggregateArgs> = {
+        [P in keyof T & keyof AggregateHealthOfficial]: P extends '_count' | 'count'
       ? T[P] extends true
         ? number
-        : GetScalarType<T[P], AggregateUser[P]>
-      : GetScalarType<T[P], AggregateUser[P]>
+        : GetScalarType<T[P], AggregateHealthOfficial[P]>
+      : GetScalarType<T[P], AggregateHealthOfficial[P]>
   }
 
 
 
 
-  export type UserGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: UserWhereInput
-    orderBy?: UserOrderByWithAggregationInput | UserOrderByWithAggregationInput[]
-    by: UserScalarFieldEnum[] | UserScalarFieldEnum
-    having?: UserScalarWhereWithAggregatesInput
+  export type HealthOfficialGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: HealthOfficialWhereInput
+    orderBy?: HealthOfficialOrderByWithAggregationInput | HealthOfficialOrderByWithAggregationInput[]
+    by: HealthOfficialScalarFieldEnum[] | HealthOfficialScalarFieldEnum
+    having?: HealthOfficialScalarWhereWithAggregatesInput
     take?: number
     skip?: number
-    _count?: UserCountAggregateInputType | true
-    _avg?: UserAvgAggregateInputType
-    _sum?: UserSumAggregateInputType
-    _min?: UserMinAggregateInputType
-    _max?: UserMaxAggregateInputType
+    _count?: HealthOfficialCountAggregateInputType | true
+    _avg?: HealthOfficialAvgAggregateInputType
+    _sum?: HealthOfficialSumAggregateInputType
+    _min?: HealthOfficialMinAggregateInputType
+    _max?: HealthOfficialMaxAggregateInputType
   }
 
-  export type UserGroupByOutputType = {
+  export type HealthOfficialGroupByOutputType = {
     id: number
-    userCognitoId: string
+    cognitoId: string
     name: string
     email: string
     role: $Enums.Role
     phone: string
     abhaId: string | null
-    age: number
+    age: number | null
     locationId: number
+    licenseNumber: string | null
+    hospitalName: string | null
+    hospitalLocationId: number | null
+    bedsAvailable: number | null
+    specialization: $Enums.Specialization[]
+    doctorsAvailable: number | null
+    emergencyContact: string | null
+    emergencyWardsAvailable: number | null
     createdAt: Date
     updatedAt: Date
-    _count: UserCountAggregateOutputType | null
-    _avg: UserAvgAggregateOutputType | null
-    _sum: UserSumAggregateOutputType | null
-    _min: UserMinAggregateOutputType | null
-    _max: UserMaxAggregateOutputType | null
+    _count: HealthOfficialCountAggregateOutputType | null
+    _avg: HealthOfficialAvgAggregateOutputType | null
+    _sum: HealthOfficialSumAggregateOutputType | null
+    _min: HealthOfficialMinAggregateOutputType | null
+    _max: HealthOfficialMaxAggregateOutputType | null
   }
 
-  type GetUserGroupByPayload<T extends UserGroupByArgs> = Prisma.PrismaPromise<
+  type GetHealthOfficialGroupByPayload<T extends HealthOfficialGroupByArgs> = Prisma.PrismaPromise<
     Array<
-      PickEnumerable<UserGroupByOutputType, T['by']> &
+      PickEnumerable<HealthOfficialGroupByOutputType, T['by']> &
         {
-          [P in ((keyof T) & (keyof UserGroupByOutputType))]: P extends '_count'
+          [P in ((keyof T) & (keyof HealthOfficialGroupByOutputType))]: P extends '_count'
             ? T[P] extends boolean
               ? number
-              : GetScalarType<T[P], UserGroupByOutputType[P]>
-            : GetScalarType<T[P], UserGroupByOutputType[P]>
+              : GetScalarType<T[P], HealthOfficialGroupByOutputType[P]>
+            : GetScalarType<T[P], HealthOfficialGroupByOutputType[P]>
         }
       >
     >
 
 
-  export type UserSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type HealthOfficialSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    userCognitoId?: boolean
+    cognitoId?: boolean
     name?: boolean
     email?: boolean
     role?: boolean
@@ -1769,18 +2559,27 @@ export namespace Prisma {
     abhaId?: boolean
     age?: boolean
     locationId?: boolean
+    licenseNumber?: boolean
+    hospitalName?: boolean
+    hospitalLocationId?: boolean
+    bedsAvailable?: boolean
+    specialization?: boolean
+    doctorsAvailable?: boolean
+    emergencyContact?: boolean
+    emergencyWardsAvailable?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-    reports?: boolean | User$reportsArgs<ExtArgs>
-    waterReports?: boolean | User$waterReportsArgs<ExtArgs>
-    location?: boolean | User$locationArgs<ExtArgs>
-    alerts?: boolean | User$alertsArgs<ExtArgs>
-    _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["user"]>
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+    hospitalLocation?: boolean | HealthOfficial$hospitalLocationArgs<ExtArgs>
+    reports?: boolean | HealthOfficial$reportsArgs<ExtArgs>
+    tasks?: boolean | HealthOfficial$tasksArgs<ExtArgs>
+    waterQualityReports?: boolean | HealthOfficial$waterQualityReportsArgs<ExtArgs>
+    _count?: boolean | HealthOfficialCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["healthOfficial"]>
 
-  export type UserSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type HealthOfficialSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    userCognitoId?: boolean
+    cognitoId?: boolean
     name?: boolean
     email?: boolean
     role?: boolean
@@ -1788,14 +2587,23 @@ export namespace Prisma {
     abhaId?: boolean
     age?: boolean
     locationId?: boolean
+    licenseNumber?: boolean
+    hospitalName?: boolean
+    hospitalLocationId?: boolean
+    bedsAvailable?: boolean
+    specialization?: boolean
+    doctorsAvailable?: boolean
+    emergencyContact?: boolean
+    emergencyWardsAvailable?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-    location?: boolean | User$locationArgs<ExtArgs>
-  }, ExtArgs["result"]["user"]>
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+    hospitalLocation?: boolean | HealthOfficial$hospitalLocationArgs<ExtArgs>
+  }, ExtArgs["result"]["healthOfficial"]>
 
-  export type UserSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type HealthOfficialSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    userCognitoId?: boolean
+    cognitoId?: boolean
     name?: boolean
     email?: boolean
     role?: boolean
@@ -1803,14 +2611,23 @@ export namespace Prisma {
     abhaId?: boolean
     age?: boolean
     locationId?: boolean
+    licenseNumber?: boolean
+    hospitalName?: boolean
+    hospitalLocationId?: boolean
+    bedsAvailable?: boolean
+    specialization?: boolean
+    doctorsAvailable?: boolean
+    emergencyContact?: boolean
+    emergencyWardsAvailable?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-    location?: boolean | User$locationArgs<ExtArgs>
-  }, ExtArgs["result"]["user"]>
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+    hospitalLocation?: boolean | HealthOfficial$hospitalLocationArgs<ExtArgs>
+  }, ExtArgs["result"]["healthOfficial"]>
 
-  export type UserSelectScalar = {
+  export type HealthOfficialSelectScalar = {
     id?: boolean
-    userCognitoId?: boolean
+    cognitoId?: boolean
     name?: boolean
     email?: boolean
     role?: boolean
@@ -1818,175 +2635,195 @@ export namespace Prisma {
     abhaId?: boolean
     age?: boolean
     locationId?: boolean
+    licenseNumber?: boolean
+    hospitalName?: boolean
+    hospitalLocationId?: boolean
+    bedsAvailable?: boolean
+    specialization?: boolean
+    doctorsAvailable?: boolean
+    emergencyContact?: boolean
+    emergencyWardsAvailable?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userCognitoId" | "name" | "email" | "role" | "phone" | "abhaId" | "age" | "locationId" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
-  export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    reports?: boolean | User$reportsArgs<ExtArgs>
-    waterReports?: boolean | User$waterReportsArgs<ExtArgs>
-    location?: boolean | User$locationArgs<ExtArgs>
-    alerts?: boolean | User$alertsArgs<ExtArgs>
-    _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
+  export type HealthOfficialOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "cognitoId" | "name" | "email" | "role" | "phone" | "abhaId" | "age" | "locationId" | "licenseNumber" | "hospitalName" | "hospitalLocationId" | "bedsAvailable" | "specialization" | "doctorsAvailable" | "emergencyContact" | "emergencyWardsAvailable" | "createdAt" | "updatedAt", ExtArgs["result"]["healthOfficial"]>
+  export type HealthOfficialInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+    hospitalLocation?: boolean | HealthOfficial$hospitalLocationArgs<ExtArgs>
+    reports?: boolean | HealthOfficial$reportsArgs<ExtArgs>
+    tasks?: boolean | HealthOfficial$tasksArgs<ExtArgs>
+    waterQualityReports?: boolean | HealthOfficial$waterQualityReportsArgs<ExtArgs>
+    _count?: boolean | HealthOfficialCountOutputTypeDefaultArgs<ExtArgs>
   }
-  export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    location?: boolean | User$locationArgs<ExtArgs>
+  export type HealthOfficialIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+    hospitalLocation?: boolean | HealthOfficial$hospitalLocationArgs<ExtArgs>
   }
-  export type UserIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    location?: boolean | User$locationArgs<ExtArgs>
+  export type HealthOfficialIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+    hospitalLocation?: boolean | HealthOfficial$hospitalLocationArgs<ExtArgs>
   }
 
-  export type $UserPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "User"
+  export type $HealthOfficialPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "HealthOfficial"
     objects: {
-      reports: Prisma.$HealthReportPayload<ExtArgs>[]
-      waterReports: Prisma.$WaterQualityReportPayload<ExtArgs>[]
-      location: Prisma.$LocationPayload<ExtArgs> | null
-      alerts: Prisma.$AlertPayload<ExtArgs>[]
+      location: Prisma.$LocationPayload<ExtArgs>
+      hospitalLocation: Prisma.$LocationPayload<ExtArgs> | null
+      reports: Prisma.$HealthReportSelfPayload<ExtArgs>[]
+      tasks: Prisma.$TaskPayload<ExtArgs>[]
+      waterQualityReports: Prisma.$WaterQualityReportPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
-      userCognitoId: string
+      cognitoId: string
       name: string
       email: string
       role: $Enums.Role
       phone: string
       abhaId: string | null
-      age: number
+      age: number | null
       locationId: number
+      licenseNumber: string | null
+      hospitalName: string | null
+      hospitalLocationId: number | null
+      bedsAvailable: number | null
+      specialization: $Enums.Specialization[]
+      doctorsAvailable: number | null
+      emergencyContact: string | null
+      emergencyWardsAvailable: number | null
       createdAt: Date
       updatedAt: Date
-    }, ExtArgs["result"]["user"]>
+    }, ExtArgs["result"]["healthOfficial"]>
     composites: {}
   }
 
-  type UserGetPayload<S extends boolean | null | undefined | UserDefaultArgs> = $Result.GetResult<Prisma.$UserPayload, S>
+  type HealthOfficialGetPayload<S extends boolean | null | undefined | HealthOfficialDefaultArgs> = $Result.GetResult<Prisma.$HealthOfficialPayload, S>
 
-  type UserCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<UserFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: UserCountAggregateInputType | true
+  type HealthOfficialCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<HealthOfficialFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: HealthOfficialCountAggregateInputType | true
     }
 
-  export interface UserDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['User'], meta: { name: 'User' } }
+  export interface HealthOfficialDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['HealthOfficial'], meta: { name: 'HealthOfficial' } }
     /**
-     * Find zero or one User that matches the filter.
-     * @param {UserFindUniqueArgs} args - Arguments to find a User
+     * Find zero or one HealthOfficial that matches the filter.
+     * @param {HealthOfficialFindUniqueArgs} args - Arguments to find a HealthOfficial
      * @example
-     * // Get one User
-     * const user = await prisma.user.findUnique({
+     * // Get one HealthOfficial
+     * const healthOfficial = await prisma.healthOfficial.findUnique({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUnique<T extends UserFindUniqueArgs>(args: SelectSubset<T, UserFindUniqueArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findUnique<T extends HealthOfficialFindUniqueArgs>(args: SelectSubset<T, HealthOfficialFindUniqueArgs<ExtArgs>>): Prisma__HealthOfficialClient<$Result.GetResult<Prisma.$HealthOfficialPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one User that matches the filter or throw an error with `error.code='P2025'`
+     * Find one HealthOfficial that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
-     * @param {UserFindUniqueOrThrowArgs} args - Arguments to find a User
+     * @param {HealthOfficialFindUniqueOrThrowArgs} args - Arguments to find a HealthOfficial
      * @example
-     * // Get one User
-     * const user = await prisma.user.findUniqueOrThrow({
+     * // Get one HealthOfficial
+     * const healthOfficial = await prisma.healthOfficial.findUniqueOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUniqueOrThrow<T extends UserFindUniqueOrThrowArgs>(args: SelectSubset<T, UserFindUniqueOrThrowArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findUniqueOrThrow<T extends HealthOfficialFindUniqueOrThrowArgs>(args: SelectSubset<T, HealthOfficialFindUniqueOrThrowArgs<ExtArgs>>): Prisma__HealthOfficialClient<$Result.GetResult<Prisma.$HealthOfficialPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first User that matches the filter.
+     * Find the first HealthOfficial that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {UserFindFirstArgs} args - Arguments to find a User
+     * @param {HealthOfficialFindFirstArgs} args - Arguments to find a HealthOfficial
      * @example
-     * // Get one User
-     * const user = await prisma.user.findFirst({
+     * // Get one HealthOfficial
+     * const healthOfficial = await prisma.healthOfficial.findFirst({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirst<T extends UserFindFirstArgs>(args?: SelectSubset<T, UserFindFirstArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findFirst<T extends HealthOfficialFindFirstArgs>(args?: SelectSubset<T, HealthOfficialFindFirstArgs<ExtArgs>>): Prisma__HealthOfficialClient<$Result.GetResult<Prisma.$HealthOfficialPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first User that matches the filter or
+     * Find the first HealthOfficial that matches the filter or
      * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {UserFindFirstOrThrowArgs} args - Arguments to find a User
+     * @param {HealthOfficialFindFirstOrThrowArgs} args - Arguments to find a HealthOfficial
      * @example
-     * // Get one User
-     * const user = await prisma.user.findFirstOrThrow({
+     * // Get one HealthOfficial
+     * const healthOfficial = await prisma.healthOfficial.findFirstOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirstOrThrow<T extends UserFindFirstOrThrowArgs>(args?: SelectSubset<T, UserFindFirstOrThrowArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findFirstOrThrow<T extends HealthOfficialFindFirstOrThrowArgs>(args?: SelectSubset<T, HealthOfficialFindFirstOrThrowArgs<ExtArgs>>): Prisma__HealthOfficialClient<$Result.GetResult<Prisma.$HealthOfficialPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find zero or more Users that matches the filter.
+     * Find zero or more HealthOfficials that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {UserFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @param {HealthOfficialFindManyArgs} args - Arguments to filter and select certain fields only.
      * @example
-     * // Get all Users
-     * const users = await prisma.user.findMany()
+     * // Get all HealthOfficials
+     * const healthOfficials = await prisma.healthOfficial.findMany()
      * 
-     * // Get first 10 Users
-     * const users = await prisma.user.findMany({ take: 10 })
+     * // Get first 10 HealthOfficials
+     * const healthOfficials = await prisma.healthOfficial.findMany({ take: 10 })
      * 
      * // Only select the `id`
-     * const userWithIdOnly = await prisma.user.findMany({ select: { id: true } })
+     * const healthOfficialWithIdOnly = await prisma.healthOfficial.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends UserFindManyArgs>(args?: SelectSubset<T, UserFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+    findMany<T extends HealthOfficialFindManyArgs>(args?: SelectSubset<T, HealthOfficialFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HealthOfficialPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
-     * Create a User.
-     * @param {UserCreateArgs} args - Arguments to create a User.
+     * Create a HealthOfficial.
+     * @param {HealthOfficialCreateArgs} args - Arguments to create a HealthOfficial.
      * @example
-     * // Create one User
-     * const User = await prisma.user.create({
+     * // Create one HealthOfficial
+     * const HealthOfficial = await prisma.healthOfficial.create({
      *   data: {
-     *     // ... data to create a User
+     *     // ... data to create a HealthOfficial
      *   }
      * })
      * 
      */
-    create<T extends UserCreateArgs>(args: SelectSubset<T, UserCreateArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    create<T extends HealthOfficialCreateArgs>(args: SelectSubset<T, HealthOfficialCreateArgs<ExtArgs>>): Prisma__HealthOfficialClient<$Result.GetResult<Prisma.$HealthOfficialPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Create many Users.
-     * @param {UserCreateManyArgs} args - Arguments to create many Users.
+     * Create many HealthOfficials.
+     * @param {HealthOfficialCreateManyArgs} args - Arguments to create many HealthOfficials.
      * @example
-     * // Create many Users
-     * const user = await prisma.user.createMany({
+     * // Create many HealthOfficials
+     * const healthOfficial = await prisma.healthOfficial.createMany({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *     
      */
-    createMany<T extends UserCreateManyArgs>(args?: SelectSubset<T, UserCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    createMany<T extends HealthOfficialCreateManyArgs>(args?: SelectSubset<T, HealthOfficialCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many Users and returns the data saved in the database.
-     * @param {UserCreateManyAndReturnArgs} args - Arguments to create many Users.
+     * Create many HealthOfficials and returns the data saved in the database.
+     * @param {HealthOfficialCreateManyAndReturnArgs} args - Arguments to create many HealthOfficials.
      * @example
-     * // Create many Users
-     * const user = await prisma.user.createManyAndReturn({
+     * // Create many HealthOfficials
+     * const healthOfficial = await prisma.healthOfficial.createManyAndReturn({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      * 
-     * // Create many Users and only return the `id`
-     * const userWithIdOnly = await prisma.user.createManyAndReturn({
+     * // Create many HealthOfficials and only return the `id`
+     * const healthOfficialWithIdOnly = await prisma.healthOfficial.createManyAndReturn({
      *   select: { id: true },
      *   data: [
      *     // ... provide data here
@@ -1996,28 +2833,28 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    createManyAndReturn<T extends UserCreateManyAndReturnArgs>(args?: SelectSubset<T, UserCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+    createManyAndReturn<T extends HealthOfficialCreateManyAndReturnArgs>(args?: SelectSubset<T, HealthOfficialCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HealthOfficialPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Delete a User.
-     * @param {UserDeleteArgs} args - Arguments to delete one User.
+     * Delete a HealthOfficial.
+     * @param {HealthOfficialDeleteArgs} args - Arguments to delete one HealthOfficial.
      * @example
-     * // Delete one User
-     * const User = await prisma.user.delete({
+     * // Delete one HealthOfficial
+     * const HealthOfficial = await prisma.healthOfficial.delete({
      *   where: {
-     *     // ... filter to delete one User
+     *     // ... filter to delete one HealthOfficial
      *   }
      * })
      * 
      */
-    delete<T extends UserDeleteArgs>(args: SelectSubset<T, UserDeleteArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    delete<T extends HealthOfficialDeleteArgs>(args: SelectSubset<T, HealthOfficialDeleteArgs<ExtArgs>>): Prisma__HealthOfficialClient<$Result.GetResult<Prisma.$HealthOfficialPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Update one User.
-     * @param {UserUpdateArgs} args - Arguments to update one User.
+     * Update one HealthOfficial.
+     * @param {HealthOfficialUpdateArgs} args - Arguments to update one HealthOfficial.
      * @example
-     * // Update one User
-     * const user = await prisma.user.update({
+     * // Update one HealthOfficial
+     * const healthOfficial = await prisma.healthOfficial.update({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -2027,30 +2864,30 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends UserUpdateArgs>(args: SelectSubset<T, UserUpdateArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    update<T extends HealthOfficialUpdateArgs>(args: SelectSubset<T, HealthOfficialUpdateArgs<ExtArgs>>): Prisma__HealthOfficialClient<$Result.GetResult<Prisma.$HealthOfficialPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Delete zero or more Users.
-     * @param {UserDeleteManyArgs} args - Arguments to filter Users to delete.
+     * Delete zero or more HealthOfficials.
+     * @param {HealthOfficialDeleteManyArgs} args - Arguments to filter HealthOfficials to delete.
      * @example
-     * // Delete a few Users
-     * const { count } = await prisma.user.deleteMany({
+     * // Delete a few HealthOfficials
+     * const { count } = await prisma.healthOfficial.deleteMany({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      * 
      */
-    deleteMany<T extends UserDeleteManyArgs>(args?: SelectSubset<T, UserDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    deleteMany<T extends HealthOfficialDeleteManyArgs>(args?: SelectSubset<T, HealthOfficialDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more Users.
+     * Update zero or more HealthOfficials.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {UserUpdateManyArgs} args - Arguments to update one or more rows.
+     * @param {HealthOfficialUpdateManyArgs} args - Arguments to update one or more rows.
      * @example
-     * // Update many Users
-     * const user = await prisma.user.updateMany({
+     * // Update many HealthOfficials
+     * const healthOfficial = await prisma.healthOfficial.updateMany({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -2060,14 +2897,14 @@ export namespace Prisma {
      * })
      * 
      */
-    updateMany<T extends UserUpdateManyArgs>(args: SelectSubset<T, UserUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    updateMany<T extends HealthOfficialUpdateManyArgs>(args: SelectSubset<T, HealthOfficialUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more Users and returns the data updated in the database.
-     * @param {UserUpdateManyAndReturnArgs} args - Arguments to update many Users.
+     * Update zero or more HealthOfficials and returns the data updated in the database.
+     * @param {HealthOfficialUpdateManyAndReturnArgs} args - Arguments to update many HealthOfficials.
      * @example
-     * // Update many Users
-     * const user = await prisma.user.updateManyAndReturn({
+     * // Update many HealthOfficials
+     * const healthOfficial = await prisma.healthOfficial.updateManyAndReturn({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -2076,8 +2913,8 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more Users and only return the `id`
-     * const userWithIdOnly = await prisma.user.updateManyAndReturn({
+     * // Update zero or more HealthOfficials and only return the `id`
+     * const healthOfficialWithIdOnly = await prisma.healthOfficial.updateManyAndReturn({
      *   select: { id: true },
      *   where: {
      *     // ... provide filter here
@@ -2090,56 +2927,56 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    updateManyAndReturn<T extends UserUpdateManyAndReturnArgs>(args: SelectSubset<T, UserUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+    updateManyAndReturn<T extends HealthOfficialUpdateManyAndReturnArgs>(args: SelectSubset<T, HealthOfficialUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HealthOfficialPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Create or update one User.
-     * @param {UserUpsertArgs} args - Arguments to update or create a User.
+     * Create or update one HealthOfficial.
+     * @param {HealthOfficialUpsertArgs} args - Arguments to update or create a HealthOfficial.
      * @example
-     * // Update or create a User
-     * const user = await prisma.user.upsert({
+     * // Update or create a HealthOfficial
+     * const healthOfficial = await prisma.healthOfficial.upsert({
      *   create: {
-     *     // ... data to create a User
+     *     // ... data to create a HealthOfficial
      *   },
      *   update: {
      *     // ... in case it already exists, update
      *   },
      *   where: {
-     *     // ... the filter for the User we want to update
+     *     // ... the filter for the HealthOfficial we want to update
      *   }
      * })
      */
-    upsert<T extends UserUpsertArgs>(args: SelectSubset<T, UserUpsertArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    upsert<T extends HealthOfficialUpsertArgs>(args: SelectSubset<T, HealthOfficialUpsertArgs<ExtArgs>>): Prisma__HealthOfficialClient<$Result.GetResult<Prisma.$HealthOfficialPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
-     * Count the number of Users.
+     * Count the number of HealthOfficials.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {UserCountArgs} args - Arguments to filter Users to count.
+     * @param {HealthOfficialCountArgs} args - Arguments to filter HealthOfficials to count.
      * @example
-     * // Count the number of Users
-     * const count = await prisma.user.count({
+     * // Count the number of HealthOfficials
+     * const count = await prisma.healthOfficial.count({
      *   where: {
-     *     // ... the filter for the Users we want to count
+     *     // ... the filter for the HealthOfficials we want to count
      *   }
      * })
     **/
-    count<T extends UserCountArgs>(
-      args?: Subset<T, UserCountArgs>,
+    count<T extends HealthOfficialCountArgs>(
+      args?: Subset<T, HealthOfficialCountArgs>,
     ): Prisma.PrismaPromise<
       T extends $Utils.Record<'select', any>
         ? T['select'] extends true
           ? number
-          : GetScalarType<T['select'], UserCountAggregateOutputType>
+          : GetScalarType<T['select'], HealthOfficialCountAggregateOutputType>
         : number
     >
 
     /**
-     * Allows you to perform aggregations operations on a User.
+     * Allows you to perform aggregations operations on a HealthOfficial.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {UserAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @param {HealthOfficialAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
      * @example
      * // Ordered by age ascending
      * // Where email contains prisma.io
@@ -2159,13 +2996,13 @@ export namespace Prisma {
      *   take: 10,
      * })
     **/
-    aggregate<T extends UserAggregateArgs>(args: Subset<T, UserAggregateArgs>): Prisma.PrismaPromise<GetUserAggregateType<T>>
+    aggregate<T extends HealthOfficialAggregateArgs>(args: Subset<T, HealthOfficialAggregateArgs>): Prisma.PrismaPromise<GetHealthOfficialAggregateType<T>>
 
     /**
-     * Group by User.
+     * Group by HealthOfficial.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {UserGroupByArgs} args - Group by arguments.
+     * @param {HealthOfficialGroupByArgs} args - Group by arguments.
      * @example
      * // Group by city, order by createdAt, get count
      * const result = await prisma.user.groupBy({
@@ -2180,14 +3017,14 @@ export namespace Prisma {
      * 
     **/
     groupBy<
-      T extends UserGroupByArgs,
+      T extends HealthOfficialGroupByArgs,
       HasSelectOrTake extends Or<
         Extends<'skip', Keys<T>>,
         Extends<'take', Keys<T>>
       >,
       OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: UserGroupByArgs['orderBy'] }
-        : { orderBy?: UserGroupByArgs['orderBy'] },
+        ? { orderBy: HealthOfficialGroupByArgs['orderBy'] }
+        : { orderBy?: HealthOfficialGroupByArgs['orderBy'] },
       OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
       ByFields extends MaybeTupleToUnion<T['by']>,
       ByValid extends Has<ByFields, OrderFields>,
@@ -2236,25 +3073,26 @@ export namespace Prisma {
             ? never
             : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
         }[OrderFields]
-    >(args: SubsetIntersection<T, UserGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetUserGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+    >(args: SubsetIntersection<T, HealthOfficialGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetHealthOfficialGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
   /**
-   * Fields of the User model
+   * Fields of the HealthOfficial model
    */
-  readonly fields: UserFieldRefs;
+  readonly fields: HealthOfficialFieldRefs;
   }
 
   /**
-   * The delegate class that acts as a "Promise-like" for User.
+   * The delegate class that acts as a "Promise-like" for HealthOfficial.
    * Why is this prefixed with `Prisma__`?
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__UserClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__HealthOfficialClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    reports<T extends User$reportsArgs<ExtArgs> = {}>(args?: Subset<T, User$reportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HealthReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    waterReports<T extends User$waterReportsArgs<ExtArgs> = {}>(args?: Subset<T, User$waterReportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WaterQualityReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    location<T extends User$locationArgs<ExtArgs> = {}>(args?: Subset<T, User$locationArgs<ExtArgs>>): Prisma__LocationClient<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    alerts<T extends User$alertsArgs<ExtArgs> = {}>(args?: Subset<T, User$alertsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    location<T extends LocationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LocationDefaultArgs<ExtArgs>>): Prisma__LocationClient<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    hospitalLocation<T extends HealthOfficial$hospitalLocationArgs<ExtArgs> = {}>(args?: Subset<T, HealthOfficial$hospitalLocationArgs<ExtArgs>>): Prisma__LocationClient<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    reports<T extends HealthOfficial$reportsArgs<ExtArgs> = {}>(args?: Subset<T, HealthOfficial$reportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HealthReportSelfPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    tasks<T extends HealthOfficial$tasksArgs<ExtArgs> = {}>(args?: Subset<T, HealthOfficial$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    waterQualityReports<T extends HealthOfficial$waterQualityReportsArgs<ExtArgs> = {}>(args?: Subset<T, HealthOfficial$waterQualityReportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WaterQualityReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2281,443 +3119,494 @@ export namespace Prisma {
 
 
   /**
-   * Fields of the User model
+   * Fields of the HealthOfficial model
    */
-  interface UserFieldRefs {
-    readonly id: FieldRef<"User", 'Int'>
-    readonly userCognitoId: FieldRef<"User", 'String'>
-    readonly name: FieldRef<"User", 'String'>
-    readonly email: FieldRef<"User", 'String'>
-    readonly role: FieldRef<"User", 'Role'>
-    readonly phone: FieldRef<"User", 'String'>
-    readonly abhaId: FieldRef<"User", 'String'>
-    readonly age: FieldRef<"User", 'Int'>
-    readonly locationId: FieldRef<"User", 'Int'>
-    readonly createdAt: FieldRef<"User", 'DateTime'>
-    readonly updatedAt: FieldRef<"User", 'DateTime'>
+  interface HealthOfficialFieldRefs {
+    readonly id: FieldRef<"HealthOfficial", 'Int'>
+    readonly cognitoId: FieldRef<"HealthOfficial", 'String'>
+    readonly name: FieldRef<"HealthOfficial", 'String'>
+    readonly email: FieldRef<"HealthOfficial", 'String'>
+    readonly role: FieldRef<"HealthOfficial", 'Role'>
+    readonly phone: FieldRef<"HealthOfficial", 'String'>
+    readonly abhaId: FieldRef<"HealthOfficial", 'String'>
+    readonly age: FieldRef<"HealthOfficial", 'Int'>
+    readonly locationId: FieldRef<"HealthOfficial", 'Int'>
+    readonly licenseNumber: FieldRef<"HealthOfficial", 'String'>
+    readonly hospitalName: FieldRef<"HealthOfficial", 'String'>
+    readonly hospitalLocationId: FieldRef<"HealthOfficial", 'Int'>
+    readonly bedsAvailable: FieldRef<"HealthOfficial", 'Int'>
+    readonly specialization: FieldRef<"HealthOfficial", 'Specialization[]'>
+    readonly doctorsAvailable: FieldRef<"HealthOfficial", 'Int'>
+    readonly emergencyContact: FieldRef<"HealthOfficial", 'String'>
+    readonly emergencyWardsAvailable: FieldRef<"HealthOfficial", 'Int'>
+    readonly createdAt: FieldRef<"HealthOfficial", 'DateTime'>
+    readonly updatedAt: FieldRef<"HealthOfficial", 'DateTime'>
   }
     
 
   // Custom InputTypes
   /**
-   * User findUnique
+   * HealthOfficial findUnique
    */
-  export type UserFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type HealthOfficialFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the User
+     * Select specific fields to fetch from the HealthOfficial
      */
-    select?: UserSelect<ExtArgs> | null
+    select?: HealthOfficialSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the User
+     * Omit specific fields from the HealthOfficial
      */
-    omit?: UserOmit<ExtArgs> | null
+    omit?: HealthOfficialOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: UserInclude<ExtArgs> | null
+    include?: HealthOfficialInclude<ExtArgs> | null
     /**
-     * Filter, which User to fetch.
+     * Filter, which HealthOfficial to fetch.
      */
-    where: UserWhereUniqueInput
+    where: HealthOfficialWhereUniqueInput
   }
 
   /**
-   * User findUniqueOrThrow
+   * HealthOfficial findUniqueOrThrow
    */
-  export type UserFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type HealthOfficialFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the User
+     * Select specific fields to fetch from the HealthOfficial
      */
-    select?: UserSelect<ExtArgs> | null
+    select?: HealthOfficialSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the User
+     * Omit specific fields from the HealthOfficial
      */
-    omit?: UserOmit<ExtArgs> | null
+    omit?: HealthOfficialOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: UserInclude<ExtArgs> | null
+    include?: HealthOfficialInclude<ExtArgs> | null
     /**
-     * Filter, which User to fetch.
+     * Filter, which HealthOfficial to fetch.
      */
-    where: UserWhereUniqueInput
+    where: HealthOfficialWhereUniqueInput
   }
 
   /**
-   * User findFirst
+   * HealthOfficial findFirst
    */
-  export type UserFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type HealthOfficialFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the User
+     * Select specific fields to fetch from the HealthOfficial
      */
-    select?: UserSelect<ExtArgs> | null
+    select?: HealthOfficialSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the User
+     * Omit specific fields from the HealthOfficial
      */
-    omit?: UserOmit<ExtArgs> | null
+    omit?: HealthOfficialOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: UserInclude<ExtArgs> | null
+    include?: HealthOfficialInclude<ExtArgs> | null
     /**
-     * Filter, which User to fetch.
+     * Filter, which HealthOfficial to fetch.
      */
-    where?: UserWhereInput
+    where?: HealthOfficialWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Users to fetch.
+     * Determine the order of HealthOfficials to fetch.
      */
-    orderBy?: UserOrderByWithRelationInput | UserOrderByWithRelationInput[]
+    orderBy?: HealthOfficialOrderByWithRelationInput | HealthOfficialOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for Users.
+     * Sets the position for searching for HealthOfficials.
      */
-    cursor?: UserWhereUniqueInput
+    cursor?: HealthOfficialWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Users from the position of the cursor.
+     * Take `±n` HealthOfficials from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Users.
+     * Skip the first `n` HealthOfficials.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of Users.
+     * Filter by unique combinations of HealthOfficials.
      */
-    distinct?: UserScalarFieldEnum | UserScalarFieldEnum[]
+    distinct?: HealthOfficialScalarFieldEnum | HealthOfficialScalarFieldEnum[]
   }
 
   /**
-   * User findFirstOrThrow
+   * HealthOfficial findFirstOrThrow
    */
-  export type UserFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type HealthOfficialFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the User
+     * Select specific fields to fetch from the HealthOfficial
      */
-    select?: UserSelect<ExtArgs> | null
+    select?: HealthOfficialSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the User
+     * Omit specific fields from the HealthOfficial
      */
-    omit?: UserOmit<ExtArgs> | null
+    omit?: HealthOfficialOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: UserInclude<ExtArgs> | null
+    include?: HealthOfficialInclude<ExtArgs> | null
     /**
-     * Filter, which User to fetch.
+     * Filter, which HealthOfficial to fetch.
      */
-    where?: UserWhereInput
+    where?: HealthOfficialWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Users to fetch.
+     * Determine the order of HealthOfficials to fetch.
      */
-    orderBy?: UserOrderByWithRelationInput | UserOrderByWithRelationInput[]
+    orderBy?: HealthOfficialOrderByWithRelationInput | HealthOfficialOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for Users.
+     * Sets the position for searching for HealthOfficials.
      */
-    cursor?: UserWhereUniqueInput
+    cursor?: HealthOfficialWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Users from the position of the cursor.
+     * Take `±n` HealthOfficials from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Users.
+     * Skip the first `n` HealthOfficials.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of Users.
+     * Filter by unique combinations of HealthOfficials.
      */
-    distinct?: UserScalarFieldEnum | UserScalarFieldEnum[]
+    distinct?: HealthOfficialScalarFieldEnum | HealthOfficialScalarFieldEnum[]
   }
 
   /**
-   * User findMany
+   * HealthOfficial findMany
    */
-  export type UserFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type HealthOfficialFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the User
+     * Select specific fields to fetch from the HealthOfficial
      */
-    select?: UserSelect<ExtArgs> | null
+    select?: HealthOfficialSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the User
+     * Omit specific fields from the HealthOfficial
      */
-    omit?: UserOmit<ExtArgs> | null
+    omit?: HealthOfficialOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: UserInclude<ExtArgs> | null
+    include?: HealthOfficialInclude<ExtArgs> | null
     /**
-     * Filter, which Users to fetch.
+     * Filter, which HealthOfficials to fetch.
      */
-    where?: UserWhereInput
+    where?: HealthOfficialWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Users to fetch.
+     * Determine the order of HealthOfficials to fetch.
      */
-    orderBy?: UserOrderByWithRelationInput | UserOrderByWithRelationInput[]
+    orderBy?: HealthOfficialOrderByWithRelationInput | HealthOfficialOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for listing Users.
+     * Sets the position for listing HealthOfficials.
      */
-    cursor?: UserWhereUniqueInput
+    cursor?: HealthOfficialWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Users from the position of the cursor.
+     * Take `±n` HealthOfficials from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Users.
+     * Skip the first `n` HealthOfficials.
      */
     skip?: number
-    distinct?: UserScalarFieldEnum | UserScalarFieldEnum[]
+    distinct?: HealthOfficialScalarFieldEnum | HealthOfficialScalarFieldEnum[]
   }
 
   /**
-   * User create
+   * HealthOfficial create
    */
-  export type UserCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type HealthOfficialCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the User
+     * Select specific fields to fetch from the HealthOfficial
      */
-    select?: UserSelect<ExtArgs> | null
+    select?: HealthOfficialSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the User
+     * Omit specific fields from the HealthOfficial
      */
-    omit?: UserOmit<ExtArgs> | null
+    omit?: HealthOfficialOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: UserInclude<ExtArgs> | null
+    include?: HealthOfficialInclude<ExtArgs> | null
     /**
-     * The data needed to create a User.
+     * The data needed to create a HealthOfficial.
      */
-    data: XOR<UserCreateInput, UserUncheckedCreateInput>
+    data: XOR<HealthOfficialCreateInput, HealthOfficialUncheckedCreateInput>
   }
 
   /**
-   * User createMany
+   * HealthOfficial createMany
    */
-  export type UserCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type HealthOfficialCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to create many Users.
+     * The data used to create many HealthOfficials.
      */
-    data: UserCreateManyInput | UserCreateManyInput[]
+    data: HealthOfficialCreateManyInput | HealthOfficialCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * User createManyAndReturn
+   * HealthOfficial createManyAndReturn
    */
-  export type UserCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type HealthOfficialCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the User
+     * Select specific fields to fetch from the HealthOfficial
      */
-    select?: UserSelectCreateManyAndReturn<ExtArgs> | null
+    select?: HealthOfficialSelectCreateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the User
+     * Omit specific fields from the HealthOfficial
      */
-    omit?: UserOmit<ExtArgs> | null
+    omit?: HealthOfficialOmit<ExtArgs> | null
     /**
-     * The data used to create many Users.
+     * The data used to create many HealthOfficials.
      */
-    data: UserCreateManyInput | UserCreateManyInput[]
+    data: HealthOfficialCreateManyInput | HealthOfficialCreateManyInput[]
     skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: UserIncludeCreateManyAndReturn<ExtArgs> | null
+    include?: HealthOfficialIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
-   * User update
+   * HealthOfficial update
    */
-  export type UserUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type HealthOfficialUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the User
+     * Select specific fields to fetch from the HealthOfficial
      */
-    select?: UserSelect<ExtArgs> | null
+    select?: HealthOfficialSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the User
+     * Omit specific fields from the HealthOfficial
      */
-    omit?: UserOmit<ExtArgs> | null
+    omit?: HealthOfficialOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: UserInclude<ExtArgs> | null
+    include?: HealthOfficialInclude<ExtArgs> | null
     /**
-     * The data needed to update a User.
+     * The data needed to update a HealthOfficial.
      */
-    data: XOR<UserUpdateInput, UserUncheckedUpdateInput>
+    data: XOR<HealthOfficialUpdateInput, HealthOfficialUncheckedUpdateInput>
     /**
-     * Choose, which User to update.
+     * Choose, which HealthOfficial to update.
      */
-    where: UserWhereUniqueInput
+    where: HealthOfficialWhereUniqueInput
   }
 
   /**
-   * User updateMany
+   * HealthOfficial updateMany
    */
-  export type UserUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type HealthOfficialUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to update Users.
+     * The data used to update HealthOfficials.
      */
-    data: XOR<UserUpdateManyMutationInput, UserUncheckedUpdateManyInput>
+    data: XOR<HealthOfficialUpdateManyMutationInput, HealthOfficialUncheckedUpdateManyInput>
     /**
-     * Filter which Users to update
+     * Filter which HealthOfficials to update
      */
-    where?: UserWhereInput
+    where?: HealthOfficialWhereInput
     /**
-     * Limit how many Users to update.
+     * Limit how many HealthOfficials to update.
      */
     limit?: number
   }
 
   /**
-   * User updateManyAndReturn
+   * HealthOfficial updateManyAndReturn
    */
-  export type UserUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type HealthOfficialUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the User
+     * Select specific fields to fetch from the HealthOfficial
      */
-    select?: UserSelectUpdateManyAndReturn<ExtArgs> | null
+    select?: HealthOfficialSelectUpdateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the User
+     * Omit specific fields from the HealthOfficial
      */
-    omit?: UserOmit<ExtArgs> | null
+    omit?: HealthOfficialOmit<ExtArgs> | null
     /**
-     * The data used to update Users.
+     * The data used to update HealthOfficials.
      */
-    data: XOR<UserUpdateManyMutationInput, UserUncheckedUpdateManyInput>
+    data: XOR<HealthOfficialUpdateManyMutationInput, HealthOfficialUncheckedUpdateManyInput>
     /**
-     * Filter which Users to update
+     * Filter which HealthOfficials to update
      */
-    where?: UserWhereInput
+    where?: HealthOfficialWhereInput
     /**
-     * Limit how many Users to update.
+     * Limit how many HealthOfficials to update.
      */
     limit?: number
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: UserIncludeUpdateManyAndReturn<ExtArgs> | null
+    include?: HealthOfficialIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
-   * User upsert
+   * HealthOfficial upsert
    */
-  export type UserUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type HealthOfficialUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the User
+     * Select specific fields to fetch from the HealthOfficial
      */
-    select?: UserSelect<ExtArgs> | null
+    select?: HealthOfficialSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the User
+     * Omit specific fields from the HealthOfficial
      */
-    omit?: UserOmit<ExtArgs> | null
+    omit?: HealthOfficialOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: UserInclude<ExtArgs> | null
+    include?: HealthOfficialInclude<ExtArgs> | null
     /**
-     * The filter to search for the User to update in case it exists.
+     * The filter to search for the HealthOfficial to update in case it exists.
      */
-    where: UserWhereUniqueInput
+    where: HealthOfficialWhereUniqueInput
     /**
-     * In case the User found by the `where` argument doesn't exist, create a new User with this data.
+     * In case the HealthOfficial found by the `where` argument doesn't exist, create a new HealthOfficial with this data.
      */
-    create: XOR<UserCreateInput, UserUncheckedCreateInput>
+    create: XOR<HealthOfficialCreateInput, HealthOfficialUncheckedCreateInput>
     /**
-     * In case the User was found with the provided `where` argument, update it with this data.
+     * In case the HealthOfficial was found with the provided `where` argument, update it with this data.
      */
-    update: XOR<UserUpdateInput, UserUncheckedUpdateInput>
+    update: XOR<HealthOfficialUpdateInput, HealthOfficialUncheckedUpdateInput>
   }
 
   /**
-   * User delete
+   * HealthOfficial delete
    */
-  export type UserDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type HealthOfficialDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the User
+     * Select specific fields to fetch from the HealthOfficial
      */
-    select?: UserSelect<ExtArgs> | null
+    select?: HealthOfficialSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the User
+     * Omit specific fields from the HealthOfficial
      */
-    omit?: UserOmit<ExtArgs> | null
+    omit?: HealthOfficialOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: UserInclude<ExtArgs> | null
+    include?: HealthOfficialInclude<ExtArgs> | null
     /**
-     * Filter which User to delete.
+     * Filter which HealthOfficial to delete.
      */
-    where: UserWhereUniqueInput
+    where: HealthOfficialWhereUniqueInput
   }
 
   /**
-   * User deleteMany
+   * HealthOfficial deleteMany
    */
-  export type UserDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type HealthOfficialDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which Users to delete
+     * Filter which HealthOfficials to delete
      */
-    where?: UserWhereInput
+    where?: HealthOfficialWhereInput
     /**
-     * Limit how many Users to delete.
+     * Limit how many HealthOfficials to delete.
      */
     limit?: number
   }
 
   /**
-   * User.reports
+   * HealthOfficial.hospitalLocation
    */
-  export type User$reportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type HealthOfficial$hospitalLocationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the HealthReport
+     * Select specific fields to fetch from the Location
      */
-    select?: HealthReportSelect<ExtArgs> | null
+    select?: LocationSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the HealthReport
+     * Omit specific fields from the Location
      */
-    omit?: HealthReportOmit<ExtArgs> | null
+    omit?: LocationOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: HealthReportInclude<ExtArgs> | null
-    where?: HealthReportWhereInput
-    orderBy?: HealthReportOrderByWithRelationInput | HealthReportOrderByWithRelationInput[]
-    cursor?: HealthReportWhereUniqueInput
+    include?: LocationInclude<ExtArgs> | null
+    where?: LocationWhereInput
+  }
+
+  /**
+   * HealthOfficial.reports
+   */
+  export type HealthOfficial$reportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthReportSelf
+     */
+    select?: HealthReportSelfSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthReportSelf
+     */
+    omit?: HealthReportSelfOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthReportSelfInclude<ExtArgs> | null
+    where?: HealthReportSelfWhereInput
+    orderBy?: HealthReportSelfOrderByWithRelationInput | HealthReportSelfOrderByWithRelationInput[]
+    cursor?: HealthReportSelfWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: HealthReportScalarFieldEnum | HealthReportScalarFieldEnum[]
+    distinct?: HealthReportSelfScalarFieldEnum | HealthReportSelfScalarFieldEnum[]
   }
 
   /**
-   * User.waterReports
+   * HealthOfficial.tasks
    */
-  export type User$waterReportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type HealthOfficial$tasksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskInclude<ExtArgs> | null
+    where?: TaskWhereInput
+    orderBy?: TaskOrderByWithRelationInput | TaskOrderByWithRelationInput[]
+    cursor?: TaskWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TaskScalarFieldEnum | TaskScalarFieldEnum[]
+  }
+
+  /**
+   * HealthOfficial.waterQualityReports
+   */
+  export type HealthOfficial$waterQualityReportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the WaterQualityReport
      */
@@ -2739,64 +3628,7420 @@ export namespace Prisma {
   }
 
   /**
-   * User.location
+   * HealthOfficial without action
    */
-  export type User$locationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type HealthOfficialDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Location
+     * Select specific fields to fetch from the HealthOfficial
      */
-    select?: LocationSelect<ExtArgs> | null
+    select?: HealthOfficialSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Location
+     * Omit specific fields from the HealthOfficial
      */
-    omit?: LocationOmit<ExtArgs> | null
+    omit?: HealthOfficialOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: LocationInclude<ExtArgs> | null
-    where?: LocationWhereInput
+    include?: HealthOfficialInclude<ExtArgs> | null
   }
 
+
   /**
-   * User.alerts
+   * Model Volunteer
    */
-  export type User$alertsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+
+  export type AggregateVolunteer = {
+    _count: VolunteerCountAggregateOutputType | null
+    _avg: VolunteerAvgAggregateOutputType | null
+    _sum: VolunteerSumAggregateOutputType | null
+    _min: VolunteerMinAggregateOutputType | null
+    _max: VolunteerMaxAggregateOutputType | null
+  }
+
+  export type VolunteerAvgAggregateOutputType = {
+    id: number | null
+    age: number | null
+    locationId: number | null
+    activeAssignments: number | null
+    tasksCompleted: number | null
+    peopleHelped: number | null
+  }
+
+  export type VolunteerSumAggregateOutputType = {
+    id: number | null
+    age: number | null
+    locationId: number | null
+    activeAssignments: number | null
+    tasksCompleted: number | null
+    peopleHelped: number | null
+  }
+
+  export type VolunteerMinAggregateOutputType = {
+    id: number | null
+    cognitoId: string | null
+    name: string | null
+    email: string | null
+    role: $Enums.Role | null
+    phone: string | null
+    age: number | null
+    locationId: number | null
+    activeAssignments: number | null
+    tasksCompleted: number | null
+    peopleHelped: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type VolunteerMaxAggregateOutputType = {
+    id: number | null
+    cognitoId: string | null
+    name: string | null
+    email: string | null
+    role: $Enums.Role | null
+    phone: string | null
+    age: number | null
+    locationId: number | null
+    activeAssignments: number | null
+    tasksCompleted: number | null
+    peopleHelped: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type VolunteerCountAggregateOutputType = {
+    id: number
+    cognitoId: number
+    name: number
+    email: number
+    role: number
+    phone: number
+    age: number
+    locationId: number
+    activeAssignments: number
+    tasksCompleted: number
+    peopleHelped: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type VolunteerAvgAggregateInputType = {
+    id?: true
+    age?: true
+    locationId?: true
+    activeAssignments?: true
+    tasksCompleted?: true
+    peopleHelped?: true
+  }
+
+  export type VolunteerSumAggregateInputType = {
+    id?: true
+    age?: true
+    locationId?: true
+    activeAssignments?: true
+    tasksCompleted?: true
+    peopleHelped?: true
+  }
+
+  export type VolunteerMinAggregateInputType = {
+    id?: true
+    cognitoId?: true
+    name?: true
+    email?: true
+    role?: true
+    phone?: true
+    age?: true
+    locationId?: true
+    activeAssignments?: true
+    tasksCompleted?: true
+    peopleHelped?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type VolunteerMaxAggregateInputType = {
+    id?: true
+    cognitoId?: true
+    name?: true
+    email?: true
+    role?: true
+    phone?: true
+    age?: true
+    locationId?: true
+    activeAssignments?: true
+    tasksCompleted?: true
+    peopleHelped?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type VolunteerCountAggregateInputType = {
+    id?: true
+    cognitoId?: true
+    name?: true
+    email?: true
+    role?: true
+    phone?: true
+    age?: true
+    locationId?: true
+    activeAssignments?: true
+    tasksCompleted?: true
+    peopleHelped?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type VolunteerAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Alert
+     * Filter which Volunteer to aggregate.
      */
-    select?: AlertSelect<ExtArgs> | null
+    where?: VolunteerWhereInput
     /**
-     * Omit specific fields from the Alert
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Volunteers to fetch.
      */
-    omit?: AlertOmit<ExtArgs> | null
+    orderBy?: VolunteerOrderByWithRelationInput | VolunteerOrderByWithRelationInput[]
     /**
-     * Choose, which related nodes to fetch as well
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
      */
-    include?: AlertInclude<ExtArgs> | null
-    where?: AlertWhereInput
-    orderBy?: AlertOrderByWithRelationInput | AlertOrderByWithRelationInput[]
-    cursor?: AlertWhereUniqueInput
+    cursor?: VolunteerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Volunteers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Volunteers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Volunteers
+    **/
+    _count?: true | VolunteerCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: VolunteerAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: VolunteerSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: VolunteerMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: VolunteerMaxAggregateInputType
+  }
+
+  export type GetVolunteerAggregateType<T extends VolunteerAggregateArgs> = {
+        [P in keyof T & keyof AggregateVolunteer]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateVolunteer[P]>
+      : GetScalarType<T[P], AggregateVolunteer[P]>
+  }
+
+
+
+
+  export type VolunteerGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: VolunteerWhereInput
+    orderBy?: VolunteerOrderByWithAggregationInput | VolunteerOrderByWithAggregationInput[]
+    by: VolunteerScalarFieldEnum[] | VolunteerScalarFieldEnum
+    having?: VolunteerScalarWhereWithAggregatesInput
     take?: number
     skip?: number
-    distinct?: AlertScalarFieldEnum | AlertScalarFieldEnum[]
+    _count?: VolunteerCountAggregateInputType | true
+    _avg?: VolunteerAvgAggregateInputType
+    _sum?: VolunteerSumAggregateInputType
+    _min?: VolunteerMinAggregateInputType
+    _max?: VolunteerMaxAggregateInputType
+  }
+
+  export type VolunteerGroupByOutputType = {
+    id: number
+    cognitoId: string
+    name: string
+    email: string
+    role: $Enums.Role
+    phone: string
+    age: number | null
+    locationId: number
+    activeAssignments: number
+    tasksCompleted: number
+    peopleHelped: number
+    createdAt: Date
+    updatedAt: Date
+    _count: VolunteerCountAggregateOutputType | null
+    _avg: VolunteerAvgAggregateOutputType | null
+    _sum: VolunteerSumAggregateOutputType | null
+    _min: VolunteerMinAggregateOutputType | null
+    _max: VolunteerMaxAggregateOutputType | null
+  }
+
+  type GetVolunteerGroupByPayload<T extends VolunteerGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<VolunteerGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof VolunteerGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], VolunteerGroupByOutputType[P]>
+            : GetScalarType<T[P], VolunteerGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type VolunteerSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    cognitoId?: boolean
+    name?: boolean
+    email?: boolean
+    role?: boolean
+    phone?: boolean
+    age?: boolean
+    locationId?: boolean
+    activeAssignments?: boolean
+    tasksCompleted?: boolean
+    peopleHelped?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+    tasks?: boolean | Volunteer$tasksArgs<ExtArgs>
+    reports?: boolean | Volunteer$reportsArgs<ExtArgs>
+    healthReportOthers?: boolean | Volunteer$healthReportOthersArgs<ExtArgs>
+    waterQualityReports?: boolean | Volunteer$waterQualityReportsArgs<ExtArgs>
+    _count?: boolean | VolunteerCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["volunteer"]>
+
+  export type VolunteerSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    cognitoId?: boolean
+    name?: boolean
+    email?: boolean
+    role?: boolean
+    phone?: boolean
+    age?: boolean
+    locationId?: boolean
+    activeAssignments?: boolean
+    tasksCompleted?: boolean
+    peopleHelped?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["volunteer"]>
+
+  export type VolunteerSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    cognitoId?: boolean
+    name?: boolean
+    email?: boolean
+    role?: boolean
+    phone?: boolean
+    age?: boolean
+    locationId?: boolean
+    activeAssignments?: boolean
+    tasksCompleted?: boolean
+    peopleHelped?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["volunteer"]>
+
+  export type VolunteerSelectScalar = {
+    id?: boolean
+    cognitoId?: boolean
+    name?: boolean
+    email?: boolean
+    role?: boolean
+    phone?: boolean
+    age?: boolean
+    locationId?: boolean
+    activeAssignments?: boolean
+    tasksCompleted?: boolean
+    peopleHelped?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type VolunteerOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "cognitoId" | "name" | "email" | "role" | "phone" | "age" | "locationId" | "activeAssignments" | "tasksCompleted" | "peopleHelped" | "createdAt" | "updatedAt", ExtArgs["result"]["volunteer"]>
+  export type VolunteerInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+    tasks?: boolean | Volunteer$tasksArgs<ExtArgs>
+    reports?: boolean | Volunteer$reportsArgs<ExtArgs>
+    healthReportOthers?: boolean | Volunteer$healthReportOthersArgs<ExtArgs>
+    waterQualityReports?: boolean | Volunteer$waterQualityReportsArgs<ExtArgs>
+    _count?: boolean | VolunteerCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type VolunteerIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+  }
+  export type VolunteerIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+  }
+
+  export type $VolunteerPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Volunteer"
+    objects: {
+      location: Prisma.$LocationPayload<ExtArgs>
+      tasks: Prisma.$TaskPayload<ExtArgs>[]
+      reports: Prisma.$HealthReportSelfPayload<ExtArgs>[]
+      healthReportOthers: Prisma.$HealthReportOthersPayload<ExtArgs>[]
+      waterQualityReports: Prisma.$WaterQualityReportPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      cognitoId: string
+      name: string
+      email: string
+      role: $Enums.Role
+      phone: string
+      age: number | null
+      locationId: number
+      activeAssignments: number
+      tasksCompleted: number
+      peopleHelped: number
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["volunteer"]>
+    composites: {}
+  }
+
+  type VolunteerGetPayload<S extends boolean | null | undefined | VolunteerDefaultArgs> = $Result.GetResult<Prisma.$VolunteerPayload, S>
+
+  type VolunteerCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<VolunteerFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: VolunteerCountAggregateInputType | true
+    }
+
+  export interface VolunteerDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Volunteer'], meta: { name: 'Volunteer' } }
+    /**
+     * Find zero or one Volunteer that matches the filter.
+     * @param {VolunteerFindUniqueArgs} args - Arguments to find a Volunteer
+     * @example
+     * // Get one Volunteer
+     * const volunteer = await prisma.volunteer.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends VolunteerFindUniqueArgs>(args: SelectSubset<T, VolunteerFindUniqueArgs<ExtArgs>>): Prisma__VolunteerClient<$Result.GetResult<Prisma.$VolunteerPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Volunteer that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {VolunteerFindUniqueOrThrowArgs} args - Arguments to find a Volunteer
+     * @example
+     * // Get one Volunteer
+     * const volunteer = await prisma.volunteer.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends VolunteerFindUniqueOrThrowArgs>(args: SelectSubset<T, VolunteerFindUniqueOrThrowArgs<ExtArgs>>): Prisma__VolunteerClient<$Result.GetResult<Prisma.$VolunteerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Volunteer that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VolunteerFindFirstArgs} args - Arguments to find a Volunteer
+     * @example
+     * // Get one Volunteer
+     * const volunteer = await prisma.volunteer.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends VolunteerFindFirstArgs>(args?: SelectSubset<T, VolunteerFindFirstArgs<ExtArgs>>): Prisma__VolunteerClient<$Result.GetResult<Prisma.$VolunteerPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Volunteer that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VolunteerFindFirstOrThrowArgs} args - Arguments to find a Volunteer
+     * @example
+     * // Get one Volunteer
+     * const volunteer = await prisma.volunteer.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends VolunteerFindFirstOrThrowArgs>(args?: SelectSubset<T, VolunteerFindFirstOrThrowArgs<ExtArgs>>): Prisma__VolunteerClient<$Result.GetResult<Prisma.$VolunteerPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Volunteers that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VolunteerFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Volunteers
+     * const volunteers = await prisma.volunteer.findMany()
+     * 
+     * // Get first 10 Volunteers
+     * const volunteers = await prisma.volunteer.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const volunteerWithIdOnly = await prisma.volunteer.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends VolunteerFindManyArgs>(args?: SelectSubset<T, VolunteerFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VolunteerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Volunteer.
+     * @param {VolunteerCreateArgs} args - Arguments to create a Volunteer.
+     * @example
+     * // Create one Volunteer
+     * const Volunteer = await prisma.volunteer.create({
+     *   data: {
+     *     // ... data to create a Volunteer
+     *   }
+     * })
+     * 
+     */
+    create<T extends VolunteerCreateArgs>(args: SelectSubset<T, VolunteerCreateArgs<ExtArgs>>): Prisma__VolunteerClient<$Result.GetResult<Prisma.$VolunteerPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Volunteers.
+     * @param {VolunteerCreateManyArgs} args - Arguments to create many Volunteers.
+     * @example
+     * // Create many Volunteers
+     * const volunteer = await prisma.volunteer.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends VolunteerCreateManyArgs>(args?: SelectSubset<T, VolunteerCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Volunteers and returns the data saved in the database.
+     * @param {VolunteerCreateManyAndReturnArgs} args - Arguments to create many Volunteers.
+     * @example
+     * // Create many Volunteers
+     * const volunteer = await prisma.volunteer.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Volunteers and only return the `id`
+     * const volunteerWithIdOnly = await prisma.volunteer.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends VolunteerCreateManyAndReturnArgs>(args?: SelectSubset<T, VolunteerCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VolunteerPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Volunteer.
+     * @param {VolunteerDeleteArgs} args - Arguments to delete one Volunteer.
+     * @example
+     * // Delete one Volunteer
+     * const Volunteer = await prisma.volunteer.delete({
+     *   where: {
+     *     // ... filter to delete one Volunteer
+     *   }
+     * })
+     * 
+     */
+    delete<T extends VolunteerDeleteArgs>(args: SelectSubset<T, VolunteerDeleteArgs<ExtArgs>>): Prisma__VolunteerClient<$Result.GetResult<Prisma.$VolunteerPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Volunteer.
+     * @param {VolunteerUpdateArgs} args - Arguments to update one Volunteer.
+     * @example
+     * // Update one Volunteer
+     * const volunteer = await prisma.volunteer.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends VolunteerUpdateArgs>(args: SelectSubset<T, VolunteerUpdateArgs<ExtArgs>>): Prisma__VolunteerClient<$Result.GetResult<Prisma.$VolunteerPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Volunteers.
+     * @param {VolunteerDeleteManyArgs} args - Arguments to filter Volunteers to delete.
+     * @example
+     * // Delete a few Volunteers
+     * const { count } = await prisma.volunteer.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends VolunteerDeleteManyArgs>(args?: SelectSubset<T, VolunteerDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Volunteers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VolunteerUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Volunteers
+     * const volunteer = await prisma.volunteer.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends VolunteerUpdateManyArgs>(args: SelectSubset<T, VolunteerUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Volunteers and returns the data updated in the database.
+     * @param {VolunteerUpdateManyAndReturnArgs} args - Arguments to update many Volunteers.
+     * @example
+     * // Update many Volunteers
+     * const volunteer = await prisma.volunteer.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Volunteers and only return the `id`
+     * const volunteerWithIdOnly = await prisma.volunteer.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends VolunteerUpdateManyAndReturnArgs>(args: SelectSubset<T, VolunteerUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VolunteerPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Volunteer.
+     * @param {VolunteerUpsertArgs} args - Arguments to update or create a Volunteer.
+     * @example
+     * // Update or create a Volunteer
+     * const volunteer = await prisma.volunteer.upsert({
+     *   create: {
+     *     // ... data to create a Volunteer
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Volunteer we want to update
+     *   }
+     * })
+     */
+    upsert<T extends VolunteerUpsertArgs>(args: SelectSubset<T, VolunteerUpsertArgs<ExtArgs>>): Prisma__VolunteerClient<$Result.GetResult<Prisma.$VolunteerPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Volunteers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VolunteerCountArgs} args - Arguments to filter Volunteers to count.
+     * @example
+     * // Count the number of Volunteers
+     * const count = await prisma.volunteer.count({
+     *   where: {
+     *     // ... the filter for the Volunteers we want to count
+     *   }
+     * })
+    **/
+    count<T extends VolunteerCountArgs>(
+      args?: Subset<T, VolunteerCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], VolunteerCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Volunteer.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VolunteerAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends VolunteerAggregateArgs>(args: Subset<T, VolunteerAggregateArgs>): Prisma.PrismaPromise<GetVolunteerAggregateType<T>>
+
+    /**
+     * Group by Volunteer.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VolunteerGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends VolunteerGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: VolunteerGroupByArgs['orderBy'] }
+        : { orderBy?: VolunteerGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, VolunteerGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetVolunteerGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Volunteer model
+   */
+  readonly fields: VolunteerFieldRefs;
   }
 
   /**
-   * User without action
+   * The delegate class that acts as a "Promise-like" for Volunteer.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export type UserDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export interface Prisma__VolunteerClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    location<T extends LocationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LocationDefaultArgs<ExtArgs>>): Prisma__LocationClient<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    tasks<T extends Volunteer$tasksArgs<ExtArgs> = {}>(args?: Subset<T, Volunteer$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    reports<T extends Volunteer$reportsArgs<ExtArgs> = {}>(args?: Subset<T, Volunteer$reportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HealthReportSelfPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    healthReportOthers<T extends Volunteer$healthReportOthersArgs<ExtArgs> = {}>(args?: Subset<T, Volunteer$healthReportOthersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HealthReportOthersPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    waterQualityReports<T extends Volunteer$waterQualityReportsArgs<ExtArgs> = {}>(args?: Subset<T, Volunteer$waterQualityReportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WaterQualityReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
-     * Select specific fields to fetch from the User
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
      */
-    select?: UserSelect<ExtArgs> | null
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
     /**
-     * Omit specific fields from the User
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
      */
-    omit?: UserOmit<ExtArgs> | null
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Volunteer model
+   */
+  interface VolunteerFieldRefs {
+    readonly id: FieldRef<"Volunteer", 'Int'>
+    readonly cognitoId: FieldRef<"Volunteer", 'String'>
+    readonly name: FieldRef<"Volunteer", 'String'>
+    readonly email: FieldRef<"Volunteer", 'String'>
+    readonly role: FieldRef<"Volunteer", 'Role'>
+    readonly phone: FieldRef<"Volunteer", 'String'>
+    readonly age: FieldRef<"Volunteer", 'Int'>
+    readonly locationId: FieldRef<"Volunteer", 'Int'>
+    readonly activeAssignments: FieldRef<"Volunteer", 'Int'>
+    readonly tasksCompleted: FieldRef<"Volunteer", 'Int'>
+    readonly peopleHelped: FieldRef<"Volunteer", 'Int'>
+    readonly createdAt: FieldRef<"Volunteer", 'DateTime'>
+    readonly updatedAt: FieldRef<"Volunteer", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Volunteer findUnique
+   */
+  export type VolunteerFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Volunteer
+     */
+    select?: VolunteerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Volunteer
+     */
+    omit?: VolunteerOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: UserInclude<ExtArgs> | null
+    include?: VolunteerInclude<ExtArgs> | null
+    /**
+     * Filter, which Volunteer to fetch.
+     */
+    where: VolunteerWhereUniqueInput
+  }
+
+  /**
+   * Volunteer findUniqueOrThrow
+   */
+  export type VolunteerFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Volunteer
+     */
+    select?: VolunteerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Volunteer
+     */
+    omit?: VolunteerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VolunteerInclude<ExtArgs> | null
+    /**
+     * Filter, which Volunteer to fetch.
+     */
+    where: VolunteerWhereUniqueInput
+  }
+
+  /**
+   * Volunteer findFirst
+   */
+  export type VolunteerFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Volunteer
+     */
+    select?: VolunteerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Volunteer
+     */
+    omit?: VolunteerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VolunteerInclude<ExtArgs> | null
+    /**
+     * Filter, which Volunteer to fetch.
+     */
+    where?: VolunteerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Volunteers to fetch.
+     */
+    orderBy?: VolunteerOrderByWithRelationInput | VolunteerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Volunteers.
+     */
+    cursor?: VolunteerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Volunteers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Volunteers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Volunteers.
+     */
+    distinct?: VolunteerScalarFieldEnum | VolunteerScalarFieldEnum[]
+  }
+
+  /**
+   * Volunteer findFirstOrThrow
+   */
+  export type VolunteerFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Volunteer
+     */
+    select?: VolunteerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Volunteer
+     */
+    omit?: VolunteerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VolunteerInclude<ExtArgs> | null
+    /**
+     * Filter, which Volunteer to fetch.
+     */
+    where?: VolunteerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Volunteers to fetch.
+     */
+    orderBy?: VolunteerOrderByWithRelationInput | VolunteerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Volunteers.
+     */
+    cursor?: VolunteerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Volunteers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Volunteers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Volunteers.
+     */
+    distinct?: VolunteerScalarFieldEnum | VolunteerScalarFieldEnum[]
+  }
+
+  /**
+   * Volunteer findMany
+   */
+  export type VolunteerFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Volunteer
+     */
+    select?: VolunteerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Volunteer
+     */
+    omit?: VolunteerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VolunteerInclude<ExtArgs> | null
+    /**
+     * Filter, which Volunteers to fetch.
+     */
+    where?: VolunteerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Volunteers to fetch.
+     */
+    orderBy?: VolunteerOrderByWithRelationInput | VolunteerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Volunteers.
+     */
+    cursor?: VolunteerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Volunteers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Volunteers.
+     */
+    skip?: number
+    distinct?: VolunteerScalarFieldEnum | VolunteerScalarFieldEnum[]
+  }
+
+  /**
+   * Volunteer create
+   */
+  export type VolunteerCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Volunteer
+     */
+    select?: VolunteerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Volunteer
+     */
+    omit?: VolunteerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VolunteerInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Volunteer.
+     */
+    data: XOR<VolunteerCreateInput, VolunteerUncheckedCreateInput>
+  }
+
+  /**
+   * Volunteer createMany
+   */
+  export type VolunteerCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Volunteers.
+     */
+    data: VolunteerCreateManyInput | VolunteerCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Volunteer createManyAndReturn
+   */
+  export type VolunteerCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Volunteer
+     */
+    select?: VolunteerSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Volunteer
+     */
+    omit?: VolunteerOmit<ExtArgs> | null
+    /**
+     * The data used to create many Volunteers.
+     */
+    data: VolunteerCreateManyInput | VolunteerCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VolunteerIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Volunteer update
+   */
+  export type VolunteerUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Volunteer
+     */
+    select?: VolunteerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Volunteer
+     */
+    omit?: VolunteerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VolunteerInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Volunteer.
+     */
+    data: XOR<VolunteerUpdateInput, VolunteerUncheckedUpdateInput>
+    /**
+     * Choose, which Volunteer to update.
+     */
+    where: VolunteerWhereUniqueInput
+  }
+
+  /**
+   * Volunteer updateMany
+   */
+  export type VolunteerUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Volunteers.
+     */
+    data: XOR<VolunteerUpdateManyMutationInput, VolunteerUncheckedUpdateManyInput>
+    /**
+     * Filter which Volunteers to update
+     */
+    where?: VolunteerWhereInput
+    /**
+     * Limit how many Volunteers to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Volunteer updateManyAndReturn
+   */
+  export type VolunteerUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Volunteer
+     */
+    select?: VolunteerSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Volunteer
+     */
+    omit?: VolunteerOmit<ExtArgs> | null
+    /**
+     * The data used to update Volunteers.
+     */
+    data: XOR<VolunteerUpdateManyMutationInput, VolunteerUncheckedUpdateManyInput>
+    /**
+     * Filter which Volunteers to update
+     */
+    where?: VolunteerWhereInput
+    /**
+     * Limit how many Volunteers to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VolunteerIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Volunteer upsert
+   */
+  export type VolunteerUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Volunteer
+     */
+    select?: VolunteerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Volunteer
+     */
+    omit?: VolunteerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VolunteerInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Volunteer to update in case it exists.
+     */
+    where: VolunteerWhereUniqueInput
+    /**
+     * In case the Volunteer found by the `where` argument doesn't exist, create a new Volunteer with this data.
+     */
+    create: XOR<VolunteerCreateInput, VolunteerUncheckedCreateInput>
+    /**
+     * In case the Volunteer was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<VolunteerUpdateInput, VolunteerUncheckedUpdateInput>
+  }
+
+  /**
+   * Volunteer delete
+   */
+  export type VolunteerDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Volunteer
+     */
+    select?: VolunteerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Volunteer
+     */
+    omit?: VolunteerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VolunteerInclude<ExtArgs> | null
+    /**
+     * Filter which Volunteer to delete.
+     */
+    where: VolunteerWhereUniqueInput
+  }
+
+  /**
+   * Volunteer deleteMany
+   */
+  export type VolunteerDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Volunteers to delete
+     */
+    where?: VolunteerWhereInput
+    /**
+     * Limit how many Volunteers to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Volunteer.tasks
+   */
+  export type Volunteer$tasksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskInclude<ExtArgs> | null
+    where?: TaskWhereInput
+    orderBy?: TaskOrderByWithRelationInput | TaskOrderByWithRelationInput[]
+    cursor?: TaskWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TaskScalarFieldEnum | TaskScalarFieldEnum[]
+  }
+
+  /**
+   * Volunteer.reports
+   */
+  export type Volunteer$reportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthReportSelf
+     */
+    select?: HealthReportSelfSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthReportSelf
+     */
+    omit?: HealthReportSelfOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthReportSelfInclude<ExtArgs> | null
+    where?: HealthReportSelfWhereInput
+    orderBy?: HealthReportSelfOrderByWithRelationInput | HealthReportSelfOrderByWithRelationInput[]
+    cursor?: HealthReportSelfWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: HealthReportSelfScalarFieldEnum | HealthReportSelfScalarFieldEnum[]
+  }
+
+  /**
+   * Volunteer.healthReportOthers
+   */
+  export type Volunteer$healthReportOthersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthReportOthers
+     */
+    select?: HealthReportOthersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthReportOthers
+     */
+    omit?: HealthReportOthersOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthReportOthersInclude<ExtArgs> | null
+    where?: HealthReportOthersWhereInput
+    orderBy?: HealthReportOthersOrderByWithRelationInput | HealthReportOthersOrderByWithRelationInput[]
+    cursor?: HealthReportOthersWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: HealthReportOthersScalarFieldEnum | HealthReportOthersScalarFieldEnum[]
+  }
+
+  /**
+   * Volunteer.waterQualityReports
+   */
+  export type Volunteer$waterQualityReportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WaterQualityReport
+     */
+    select?: WaterQualityReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WaterQualityReport
+     */
+    omit?: WaterQualityReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WaterQualityReportInclude<ExtArgs> | null
+    where?: WaterQualityReportWhereInput
+    orderBy?: WaterQualityReportOrderByWithRelationInput | WaterQualityReportOrderByWithRelationInput[]
+    cursor?: WaterQualityReportWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: WaterQualityReportScalarFieldEnum | WaterQualityReportScalarFieldEnum[]
+  }
+
+  /**
+   * Volunteer without action
+   */
+  export type VolunteerDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Volunteer
+     */
+    select?: VolunteerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Volunteer
+     */
+    omit?: VolunteerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VolunteerInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CommunityUser
+   */
+
+  export type AggregateCommunityUser = {
+    _count: CommunityUserCountAggregateOutputType | null
+    _avg: CommunityUserAvgAggregateOutputType | null
+    _sum: CommunityUserSumAggregateOutputType | null
+    _min: CommunityUserMinAggregateOutputType | null
+    _max: CommunityUserMaxAggregateOutputType | null
+  }
+
+  export type CommunityUserAvgAggregateOutputType = {
+    id: number | null
+    age: number | null
+    locationId: number | null
+  }
+
+  export type CommunityUserSumAggregateOutputType = {
+    id: number | null
+    age: number | null
+    locationId: number | null
+  }
+
+  export type CommunityUserMinAggregateOutputType = {
+    id: number | null
+    cognitoId: string | null
+    name: string | null
+    email: string | null
+    role: $Enums.Role | null
+    phone: string | null
+    age: number | null
+    locationId: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type CommunityUserMaxAggregateOutputType = {
+    id: number | null
+    cognitoId: string | null
+    name: string | null
+    email: string | null
+    role: $Enums.Role | null
+    phone: string | null
+    age: number | null
+    locationId: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type CommunityUserCountAggregateOutputType = {
+    id: number
+    cognitoId: number
+    name: number
+    email: number
+    role: number
+    phone: number
+    age: number
+    locationId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type CommunityUserAvgAggregateInputType = {
+    id?: true
+    age?: true
+    locationId?: true
+  }
+
+  export type CommunityUserSumAggregateInputType = {
+    id?: true
+    age?: true
+    locationId?: true
+  }
+
+  export type CommunityUserMinAggregateInputType = {
+    id?: true
+    cognitoId?: true
+    name?: true
+    email?: true
+    role?: true
+    phone?: true
+    age?: true
+    locationId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type CommunityUserMaxAggregateInputType = {
+    id?: true
+    cognitoId?: true
+    name?: true
+    email?: true
+    role?: true
+    phone?: true
+    age?: true
+    locationId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type CommunityUserCountAggregateInputType = {
+    id?: true
+    cognitoId?: true
+    name?: true
+    email?: true
+    role?: true
+    phone?: true
+    age?: true
+    locationId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type CommunityUserAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CommunityUser to aggregate.
+     */
+    where?: CommunityUserWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityUsers to fetch.
+     */
+    orderBy?: CommunityUserOrderByWithRelationInput | CommunityUserOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CommunityUserWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityUsers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityUsers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CommunityUsers
+    **/
+    _count?: true | CommunityUserCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CommunityUserAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CommunityUserSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CommunityUserMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CommunityUserMaxAggregateInputType
+  }
+
+  export type GetCommunityUserAggregateType<T extends CommunityUserAggregateArgs> = {
+        [P in keyof T & keyof AggregateCommunityUser]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCommunityUser[P]>
+      : GetScalarType<T[P], AggregateCommunityUser[P]>
+  }
+
+
+
+
+  export type CommunityUserGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommunityUserWhereInput
+    orderBy?: CommunityUserOrderByWithAggregationInput | CommunityUserOrderByWithAggregationInput[]
+    by: CommunityUserScalarFieldEnum[] | CommunityUserScalarFieldEnum
+    having?: CommunityUserScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CommunityUserCountAggregateInputType | true
+    _avg?: CommunityUserAvgAggregateInputType
+    _sum?: CommunityUserSumAggregateInputType
+    _min?: CommunityUserMinAggregateInputType
+    _max?: CommunityUserMaxAggregateInputType
+  }
+
+  export type CommunityUserGroupByOutputType = {
+    id: number
+    cognitoId: string
+    name: string
+    email: string
+    role: $Enums.Role
+    phone: string
+    age: number | null
+    locationId: number
+    createdAt: Date
+    updatedAt: Date
+    _count: CommunityUserCountAggregateOutputType | null
+    _avg: CommunityUserAvgAggregateOutputType | null
+    _sum: CommunityUserSumAggregateOutputType | null
+    _min: CommunityUserMinAggregateOutputType | null
+    _max: CommunityUserMaxAggregateOutputType | null
+  }
+
+  type GetCommunityUserGroupByPayload<T extends CommunityUserGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CommunityUserGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CommunityUserGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CommunityUserGroupByOutputType[P]>
+            : GetScalarType<T[P], CommunityUserGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CommunityUserSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    cognitoId?: boolean
+    name?: boolean
+    email?: boolean
+    role?: boolean
+    phone?: boolean
+    age?: boolean
+    locationId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+    reports?: boolean | CommunityUser$reportsArgs<ExtArgs>
+    waterQualityReports?: boolean | CommunityUser$waterQualityReportsArgs<ExtArgs>
+    _count?: boolean | CommunityUserCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["communityUser"]>
+
+  export type CommunityUserSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    cognitoId?: boolean
+    name?: boolean
+    email?: boolean
+    role?: boolean
+    phone?: boolean
+    age?: boolean
+    locationId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["communityUser"]>
+
+  export type CommunityUserSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    cognitoId?: boolean
+    name?: boolean
+    email?: boolean
+    role?: boolean
+    phone?: boolean
+    age?: boolean
+    locationId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["communityUser"]>
+
+  export type CommunityUserSelectScalar = {
+    id?: boolean
+    cognitoId?: boolean
+    name?: boolean
+    email?: boolean
+    role?: boolean
+    phone?: boolean
+    age?: boolean
+    locationId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type CommunityUserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "cognitoId" | "name" | "email" | "role" | "phone" | "age" | "locationId" | "createdAt" | "updatedAt", ExtArgs["result"]["communityUser"]>
+  export type CommunityUserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+    reports?: boolean | CommunityUser$reportsArgs<ExtArgs>
+    waterQualityReports?: boolean | CommunityUser$waterQualityReportsArgs<ExtArgs>
+    _count?: boolean | CommunityUserCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type CommunityUserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+  }
+  export type CommunityUserIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+  }
+
+  export type $CommunityUserPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CommunityUser"
+    objects: {
+      location: Prisma.$LocationPayload<ExtArgs>
+      reports: Prisma.$HealthReportSelfPayload<ExtArgs>[]
+      waterQualityReports: Prisma.$WaterQualityReportPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      cognitoId: string
+      name: string
+      email: string
+      role: $Enums.Role
+      phone: string
+      age: number | null
+      locationId: number
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["communityUser"]>
+    composites: {}
+  }
+
+  type CommunityUserGetPayload<S extends boolean | null | undefined | CommunityUserDefaultArgs> = $Result.GetResult<Prisma.$CommunityUserPayload, S>
+
+  type CommunityUserCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CommunityUserFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CommunityUserCountAggregateInputType | true
+    }
+
+  export interface CommunityUserDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CommunityUser'], meta: { name: 'CommunityUser' } }
+    /**
+     * Find zero or one CommunityUser that matches the filter.
+     * @param {CommunityUserFindUniqueArgs} args - Arguments to find a CommunityUser
+     * @example
+     * // Get one CommunityUser
+     * const communityUser = await prisma.communityUser.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CommunityUserFindUniqueArgs>(args: SelectSubset<T, CommunityUserFindUniqueArgs<ExtArgs>>): Prisma__CommunityUserClient<$Result.GetResult<Prisma.$CommunityUserPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one CommunityUser that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CommunityUserFindUniqueOrThrowArgs} args - Arguments to find a CommunityUser
+     * @example
+     * // Get one CommunityUser
+     * const communityUser = await prisma.communityUser.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CommunityUserFindUniqueOrThrowArgs>(args: SelectSubset<T, CommunityUserFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CommunityUserClient<$Result.GetResult<Prisma.$CommunityUserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CommunityUser that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityUserFindFirstArgs} args - Arguments to find a CommunityUser
+     * @example
+     * // Get one CommunityUser
+     * const communityUser = await prisma.communityUser.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CommunityUserFindFirstArgs>(args?: SelectSubset<T, CommunityUserFindFirstArgs<ExtArgs>>): Prisma__CommunityUserClient<$Result.GetResult<Prisma.$CommunityUserPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CommunityUser that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityUserFindFirstOrThrowArgs} args - Arguments to find a CommunityUser
+     * @example
+     * // Get one CommunityUser
+     * const communityUser = await prisma.communityUser.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CommunityUserFindFirstOrThrowArgs>(args?: SelectSubset<T, CommunityUserFindFirstOrThrowArgs<ExtArgs>>): Prisma__CommunityUserClient<$Result.GetResult<Prisma.$CommunityUserPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more CommunityUsers that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityUserFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CommunityUsers
+     * const communityUsers = await prisma.communityUser.findMany()
+     * 
+     * // Get first 10 CommunityUsers
+     * const communityUsers = await prisma.communityUser.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const communityUserWithIdOnly = await prisma.communityUser.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CommunityUserFindManyArgs>(args?: SelectSubset<T, CommunityUserFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityUserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a CommunityUser.
+     * @param {CommunityUserCreateArgs} args - Arguments to create a CommunityUser.
+     * @example
+     * // Create one CommunityUser
+     * const CommunityUser = await prisma.communityUser.create({
+     *   data: {
+     *     // ... data to create a CommunityUser
+     *   }
+     * })
+     * 
+     */
+    create<T extends CommunityUserCreateArgs>(args: SelectSubset<T, CommunityUserCreateArgs<ExtArgs>>): Prisma__CommunityUserClient<$Result.GetResult<Prisma.$CommunityUserPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many CommunityUsers.
+     * @param {CommunityUserCreateManyArgs} args - Arguments to create many CommunityUsers.
+     * @example
+     * // Create many CommunityUsers
+     * const communityUser = await prisma.communityUser.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CommunityUserCreateManyArgs>(args?: SelectSubset<T, CommunityUserCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CommunityUsers and returns the data saved in the database.
+     * @param {CommunityUserCreateManyAndReturnArgs} args - Arguments to create many CommunityUsers.
+     * @example
+     * // Create many CommunityUsers
+     * const communityUser = await prisma.communityUser.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CommunityUsers and only return the `id`
+     * const communityUserWithIdOnly = await prisma.communityUser.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CommunityUserCreateManyAndReturnArgs>(args?: SelectSubset<T, CommunityUserCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityUserPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a CommunityUser.
+     * @param {CommunityUserDeleteArgs} args - Arguments to delete one CommunityUser.
+     * @example
+     * // Delete one CommunityUser
+     * const CommunityUser = await prisma.communityUser.delete({
+     *   where: {
+     *     // ... filter to delete one CommunityUser
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CommunityUserDeleteArgs>(args: SelectSubset<T, CommunityUserDeleteArgs<ExtArgs>>): Prisma__CommunityUserClient<$Result.GetResult<Prisma.$CommunityUserPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one CommunityUser.
+     * @param {CommunityUserUpdateArgs} args - Arguments to update one CommunityUser.
+     * @example
+     * // Update one CommunityUser
+     * const communityUser = await prisma.communityUser.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CommunityUserUpdateArgs>(args: SelectSubset<T, CommunityUserUpdateArgs<ExtArgs>>): Prisma__CommunityUserClient<$Result.GetResult<Prisma.$CommunityUserPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more CommunityUsers.
+     * @param {CommunityUserDeleteManyArgs} args - Arguments to filter CommunityUsers to delete.
+     * @example
+     * // Delete a few CommunityUsers
+     * const { count } = await prisma.communityUser.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CommunityUserDeleteManyArgs>(args?: SelectSubset<T, CommunityUserDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CommunityUsers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityUserUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CommunityUsers
+     * const communityUser = await prisma.communityUser.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CommunityUserUpdateManyArgs>(args: SelectSubset<T, CommunityUserUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CommunityUsers and returns the data updated in the database.
+     * @param {CommunityUserUpdateManyAndReturnArgs} args - Arguments to update many CommunityUsers.
+     * @example
+     * // Update many CommunityUsers
+     * const communityUser = await prisma.communityUser.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more CommunityUsers and only return the `id`
+     * const communityUserWithIdOnly = await prisma.communityUser.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CommunityUserUpdateManyAndReturnArgs>(args: SelectSubset<T, CommunityUserUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityUserPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one CommunityUser.
+     * @param {CommunityUserUpsertArgs} args - Arguments to update or create a CommunityUser.
+     * @example
+     * // Update or create a CommunityUser
+     * const communityUser = await prisma.communityUser.upsert({
+     *   create: {
+     *     // ... data to create a CommunityUser
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CommunityUser we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CommunityUserUpsertArgs>(args: SelectSubset<T, CommunityUserUpsertArgs<ExtArgs>>): Prisma__CommunityUserClient<$Result.GetResult<Prisma.$CommunityUserPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of CommunityUsers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityUserCountArgs} args - Arguments to filter CommunityUsers to count.
+     * @example
+     * // Count the number of CommunityUsers
+     * const count = await prisma.communityUser.count({
+     *   where: {
+     *     // ... the filter for the CommunityUsers we want to count
+     *   }
+     * })
+    **/
+    count<T extends CommunityUserCountArgs>(
+      args?: Subset<T, CommunityUserCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CommunityUserCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CommunityUser.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityUserAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CommunityUserAggregateArgs>(args: Subset<T, CommunityUserAggregateArgs>): Prisma.PrismaPromise<GetCommunityUserAggregateType<T>>
+
+    /**
+     * Group by CommunityUser.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityUserGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CommunityUserGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CommunityUserGroupByArgs['orderBy'] }
+        : { orderBy?: CommunityUserGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CommunityUserGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCommunityUserGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CommunityUser model
+   */
+  readonly fields: CommunityUserFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CommunityUser.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CommunityUserClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    location<T extends LocationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LocationDefaultArgs<ExtArgs>>): Prisma__LocationClient<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    reports<T extends CommunityUser$reportsArgs<ExtArgs> = {}>(args?: Subset<T, CommunityUser$reportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HealthReportSelfPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    waterQualityReports<T extends CommunityUser$waterQualityReportsArgs<ExtArgs> = {}>(args?: Subset<T, CommunityUser$waterQualityReportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WaterQualityReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CommunityUser model
+   */
+  interface CommunityUserFieldRefs {
+    readonly id: FieldRef<"CommunityUser", 'Int'>
+    readonly cognitoId: FieldRef<"CommunityUser", 'String'>
+    readonly name: FieldRef<"CommunityUser", 'String'>
+    readonly email: FieldRef<"CommunityUser", 'String'>
+    readonly role: FieldRef<"CommunityUser", 'Role'>
+    readonly phone: FieldRef<"CommunityUser", 'String'>
+    readonly age: FieldRef<"CommunityUser", 'Int'>
+    readonly locationId: FieldRef<"CommunityUser", 'Int'>
+    readonly createdAt: FieldRef<"CommunityUser", 'DateTime'>
+    readonly updatedAt: FieldRef<"CommunityUser", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CommunityUser findUnique
+   */
+  export type CommunityUserFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityUser
+     */
+    select?: CommunityUserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityUser
+     */
+    omit?: CommunityUserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityUserInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityUser to fetch.
+     */
+    where: CommunityUserWhereUniqueInput
+  }
+
+  /**
+   * CommunityUser findUniqueOrThrow
+   */
+  export type CommunityUserFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityUser
+     */
+    select?: CommunityUserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityUser
+     */
+    omit?: CommunityUserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityUserInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityUser to fetch.
+     */
+    where: CommunityUserWhereUniqueInput
+  }
+
+  /**
+   * CommunityUser findFirst
+   */
+  export type CommunityUserFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityUser
+     */
+    select?: CommunityUserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityUser
+     */
+    omit?: CommunityUserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityUserInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityUser to fetch.
+     */
+    where?: CommunityUserWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityUsers to fetch.
+     */
+    orderBy?: CommunityUserOrderByWithRelationInput | CommunityUserOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CommunityUsers.
+     */
+    cursor?: CommunityUserWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityUsers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityUsers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CommunityUsers.
+     */
+    distinct?: CommunityUserScalarFieldEnum | CommunityUserScalarFieldEnum[]
+  }
+
+  /**
+   * CommunityUser findFirstOrThrow
+   */
+  export type CommunityUserFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityUser
+     */
+    select?: CommunityUserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityUser
+     */
+    omit?: CommunityUserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityUserInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityUser to fetch.
+     */
+    where?: CommunityUserWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityUsers to fetch.
+     */
+    orderBy?: CommunityUserOrderByWithRelationInput | CommunityUserOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CommunityUsers.
+     */
+    cursor?: CommunityUserWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityUsers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityUsers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CommunityUsers.
+     */
+    distinct?: CommunityUserScalarFieldEnum | CommunityUserScalarFieldEnum[]
+  }
+
+  /**
+   * CommunityUser findMany
+   */
+  export type CommunityUserFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityUser
+     */
+    select?: CommunityUserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityUser
+     */
+    omit?: CommunityUserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityUserInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityUsers to fetch.
+     */
+    where?: CommunityUserWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityUsers to fetch.
+     */
+    orderBy?: CommunityUserOrderByWithRelationInput | CommunityUserOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CommunityUsers.
+     */
+    cursor?: CommunityUserWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityUsers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityUsers.
+     */
+    skip?: number
+    distinct?: CommunityUserScalarFieldEnum | CommunityUserScalarFieldEnum[]
+  }
+
+  /**
+   * CommunityUser create
+   */
+  export type CommunityUserCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityUser
+     */
+    select?: CommunityUserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityUser
+     */
+    omit?: CommunityUserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityUserInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CommunityUser.
+     */
+    data: XOR<CommunityUserCreateInput, CommunityUserUncheckedCreateInput>
+  }
+
+  /**
+   * CommunityUser createMany
+   */
+  export type CommunityUserCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CommunityUsers.
+     */
+    data: CommunityUserCreateManyInput | CommunityUserCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CommunityUser createManyAndReturn
+   */
+  export type CommunityUserCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityUser
+     */
+    select?: CommunityUserSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityUser
+     */
+    omit?: CommunityUserOmit<ExtArgs> | null
+    /**
+     * The data used to create many CommunityUsers.
+     */
+    data: CommunityUserCreateManyInput | CommunityUserCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityUserIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CommunityUser update
+   */
+  export type CommunityUserUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityUser
+     */
+    select?: CommunityUserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityUser
+     */
+    omit?: CommunityUserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityUserInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CommunityUser.
+     */
+    data: XOR<CommunityUserUpdateInput, CommunityUserUncheckedUpdateInput>
+    /**
+     * Choose, which CommunityUser to update.
+     */
+    where: CommunityUserWhereUniqueInput
+  }
+
+  /**
+   * CommunityUser updateMany
+   */
+  export type CommunityUserUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CommunityUsers.
+     */
+    data: XOR<CommunityUserUpdateManyMutationInput, CommunityUserUncheckedUpdateManyInput>
+    /**
+     * Filter which CommunityUsers to update
+     */
+    where?: CommunityUserWhereInput
+    /**
+     * Limit how many CommunityUsers to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CommunityUser updateManyAndReturn
+   */
+  export type CommunityUserUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityUser
+     */
+    select?: CommunityUserSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityUser
+     */
+    omit?: CommunityUserOmit<ExtArgs> | null
+    /**
+     * The data used to update CommunityUsers.
+     */
+    data: XOR<CommunityUserUpdateManyMutationInput, CommunityUserUncheckedUpdateManyInput>
+    /**
+     * Filter which CommunityUsers to update
+     */
+    where?: CommunityUserWhereInput
+    /**
+     * Limit how many CommunityUsers to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityUserIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CommunityUser upsert
+   */
+  export type CommunityUserUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityUser
+     */
+    select?: CommunityUserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityUser
+     */
+    omit?: CommunityUserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityUserInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CommunityUser to update in case it exists.
+     */
+    where: CommunityUserWhereUniqueInput
+    /**
+     * In case the CommunityUser found by the `where` argument doesn't exist, create a new CommunityUser with this data.
+     */
+    create: XOR<CommunityUserCreateInput, CommunityUserUncheckedCreateInput>
+    /**
+     * In case the CommunityUser was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CommunityUserUpdateInput, CommunityUserUncheckedUpdateInput>
+  }
+
+  /**
+   * CommunityUser delete
+   */
+  export type CommunityUserDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityUser
+     */
+    select?: CommunityUserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityUser
+     */
+    omit?: CommunityUserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityUserInclude<ExtArgs> | null
+    /**
+     * Filter which CommunityUser to delete.
+     */
+    where: CommunityUserWhereUniqueInput
+  }
+
+  /**
+   * CommunityUser deleteMany
+   */
+  export type CommunityUserDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CommunityUsers to delete
+     */
+    where?: CommunityUserWhereInput
+    /**
+     * Limit how many CommunityUsers to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * CommunityUser.reports
+   */
+  export type CommunityUser$reportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthReportSelf
+     */
+    select?: HealthReportSelfSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthReportSelf
+     */
+    omit?: HealthReportSelfOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthReportSelfInclude<ExtArgs> | null
+    where?: HealthReportSelfWhereInput
+    orderBy?: HealthReportSelfOrderByWithRelationInput | HealthReportSelfOrderByWithRelationInput[]
+    cursor?: HealthReportSelfWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: HealthReportSelfScalarFieldEnum | HealthReportSelfScalarFieldEnum[]
+  }
+
+  /**
+   * CommunityUser.waterQualityReports
+   */
+  export type CommunityUser$waterQualityReportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WaterQualityReport
+     */
+    select?: WaterQualityReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WaterQualityReport
+     */
+    omit?: WaterQualityReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WaterQualityReportInclude<ExtArgs> | null
+    where?: WaterQualityReportWhereInput
+    orderBy?: WaterQualityReportOrderByWithRelationInput | WaterQualityReportOrderByWithRelationInput[]
+    cursor?: WaterQualityReportWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: WaterQualityReportScalarFieldEnum | WaterQualityReportScalarFieldEnum[]
+  }
+
+  /**
+   * CommunityUser without action
+   */
+  export type CommunityUserDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityUser
+     */
+    select?: CommunityUserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityUser
+     */
+    omit?: CommunityUserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityUserInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Admin
+   */
+
+  export type AggregateAdmin = {
+    _count: AdminCountAggregateOutputType | null
+    _avg: AdminAvgAggregateOutputType | null
+    _sum: AdminSumAggregateOutputType | null
+    _min: AdminMinAggregateOutputType | null
+    _max: AdminMaxAggregateOutputType | null
+  }
+
+  export type AdminAvgAggregateOutputType = {
+    id: number | null
+    age: number | null
+    locationId: number | null
+  }
+
+  export type AdminSumAggregateOutputType = {
+    id: number | null
+    age: number | null
+    locationId: number | null
+  }
+
+  export type AdminMinAggregateOutputType = {
+    id: number | null
+    cognitoId: string | null
+    name: string | null
+    email: string | null
+    role: $Enums.Role | null
+    phone: string | null
+    age: number | null
+    locationId: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AdminMaxAggregateOutputType = {
+    id: number | null
+    cognitoId: string | null
+    name: string | null
+    email: string | null
+    role: $Enums.Role | null
+    phone: string | null
+    age: number | null
+    locationId: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AdminCountAggregateOutputType = {
+    id: number
+    cognitoId: number
+    name: number
+    email: number
+    role: number
+    phone: number
+    age: number
+    locationId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type AdminAvgAggregateInputType = {
+    id?: true
+    age?: true
+    locationId?: true
+  }
+
+  export type AdminSumAggregateInputType = {
+    id?: true
+    age?: true
+    locationId?: true
+  }
+
+  export type AdminMinAggregateInputType = {
+    id?: true
+    cognitoId?: true
+    name?: true
+    email?: true
+    role?: true
+    phone?: true
+    age?: true
+    locationId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AdminMaxAggregateInputType = {
+    id?: true
+    cognitoId?: true
+    name?: true
+    email?: true
+    role?: true
+    phone?: true
+    age?: true
+    locationId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AdminCountAggregateInputType = {
+    id?: true
+    cognitoId?: true
+    name?: true
+    email?: true
+    role?: true
+    phone?: true
+    age?: true
+    locationId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type AdminAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Admin to aggregate.
+     */
+    where?: AdminWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Admins to fetch.
+     */
+    orderBy?: AdminOrderByWithRelationInput | AdminOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AdminWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Admins from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Admins.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Admins
+    **/
+    _count?: true | AdminCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AdminAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AdminSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AdminMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AdminMaxAggregateInputType
+  }
+
+  export type GetAdminAggregateType<T extends AdminAggregateArgs> = {
+        [P in keyof T & keyof AggregateAdmin]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAdmin[P]>
+      : GetScalarType<T[P], AggregateAdmin[P]>
+  }
+
+
+
+
+  export type AdminGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AdminWhereInput
+    orderBy?: AdminOrderByWithAggregationInput | AdminOrderByWithAggregationInput[]
+    by: AdminScalarFieldEnum[] | AdminScalarFieldEnum
+    having?: AdminScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AdminCountAggregateInputType | true
+    _avg?: AdminAvgAggregateInputType
+    _sum?: AdminSumAggregateInputType
+    _min?: AdminMinAggregateInputType
+    _max?: AdminMaxAggregateInputType
+  }
+
+  export type AdminGroupByOutputType = {
+    id: number
+    cognitoId: string
+    name: string
+    email: string
+    role: $Enums.Role
+    phone: string
+    age: number | null
+    locationId: number
+    createdAt: Date
+    updatedAt: Date
+    _count: AdminCountAggregateOutputType | null
+    _avg: AdminAvgAggregateOutputType | null
+    _sum: AdminSumAggregateOutputType | null
+    _min: AdminMinAggregateOutputType | null
+    _max: AdminMaxAggregateOutputType | null
+  }
+
+  type GetAdminGroupByPayload<T extends AdminGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AdminGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AdminGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AdminGroupByOutputType[P]>
+            : GetScalarType<T[P], AdminGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AdminSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    cognitoId?: boolean
+    name?: boolean
+    email?: boolean
+    role?: boolean
+    phone?: boolean
+    age?: boolean
+    locationId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["admin"]>
+
+  export type AdminSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    cognitoId?: boolean
+    name?: boolean
+    email?: boolean
+    role?: boolean
+    phone?: boolean
+    age?: boolean
+    locationId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["admin"]>
+
+  export type AdminSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    cognitoId?: boolean
+    name?: boolean
+    email?: boolean
+    role?: boolean
+    phone?: boolean
+    age?: boolean
+    locationId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["admin"]>
+
+  export type AdminSelectScalar = {
+    id?: boolean
+    cognitoId?: boolean
+    name?: boolean
+    email?: boolean
+    role?: boolean
+    phone?: boolean
+    age?: boolean
+    locationId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type AdminOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "cognitoId" | "name" | "email" | "role" | "phone" | "age" | "locationId" | "createdAt" | "updatedAt", ExtArgs["result"]["admin"]>
+  export type AdminInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+  }
+  export type AdminIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+  }
+  export type AdminIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+  }
+
+  export type $AdminPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Admin"
+    objects: {
+      location: Prisma.$LocationPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      cognitoId: string
+      name: string
+      email: string
+      role: $Enums.Role
+      phone: string
+      age: number | null
+      locationId: number
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["admin"]>
+    composites: {}
+  }
+
+  type AdminGetPayload<S extends boolean | null | undefined | AdminDefaultArgs> = $Result.GetResult<Prisma.$AdminPayload, S>
+
+  type AdminCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AdminFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AdminCountAggregateInputType | true
+    }
+
+  export interface AdminDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Admin'], meta: { name: 'Admin' } }
+    /**
+     * Find zero or one Admin that matches the filter.
+     * @param {AdminFindUniqueArgs} args - Arguments to find a Admin
+     * @example
+     * // Get one Admin
+     * const admin = await prisma.admin.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AdminFindUniqueArgs>(args: SelectSubset<T, AdminFindUniqueArgs<ExtArgs>>): Prisma__AdminClient<$Result.GetResult<Prisma.$AdminPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Admin that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AdminFindUniqueOrThrowArgs} args - Arguments to find a Admin
+     * @example
+     * // Get one Admin
+     * const admin = await prisma.admin.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AdminFindUniqueOrThrowArgs>(args: SelectSubset<T, AdminFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AdminClient<$Result.GetResult<Prisma.$AdminPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Admin that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AdminFindFirstArgs} args - Arguments to find a Admin
+     * @example
+     * // Get one Admin
+     * const admin = await prisma.admin.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AdminFindFirstArgs>(args?: SelectSubset<T, AdminFindFirstArgs<ExtArgs>>): Prisma__AdminClient<$Result.GetResult<Prisma.$AdminPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Admin that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AdminFindFirstOrThrowArgs} args - Arguments to find a Admin
+     * @example
+     * // Get one Admin
+     * const admin = await prisma.admin.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AdminFindFirstOrThrowArgs>(args?: SelectSubset<T, AdminFindFirstOrThrowArgs<ExtArgs>>): Prisma__AdminClient<$Result.GetResult<Prisma.$AdminPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Admins that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AdminFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Admins
+     * const admins = await prisma.admin.findMany()
+     * 
+     * // Get first 10 Admins
+     * const admins = await prisma.admin.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const adminWithIdOnly = await prisma.admin.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AdminFindManyArgs>(args?: SelectSubset<T, AdminFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AdminPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Admin.
+     * @param {AdminCreateArgs} args - Arguments to create a Admin.
+     * @example
+     * // Create one Admin
+     * const Admin = await prisma.admin.create({
+     *   data: {
+     *     // ... data to create a Admin
+     *   }
+     * })
+     * 
+     */
+    create<T extends AdminCreateArgs>(args: SelectSubset<T, AdminCreateArgs<ExtArgs>>): Prisma__AdminClient<$Result.GetResult<Prisma.$AdminPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Admins.
+     * @param {AdminCreateManyArgs} args - Arguments to create many Admins.
+     * @example
+     * // Create many Admins
+     * const admin = await prisma.admin.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AdminCreateManyArgs>(args?: SelectSubset<T, AdminCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Admins and returns the data saved in the database.
+     * @param {AdminCreateManyAndReturnArgs} args - Arguments to create many Admins.
+     * @example
+     * // Create many Admins
+     * const admin = await prisma.admin.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Admins and only return the `id`
+     * const adminWithIdOnly = await prisma.admin.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AdminCreateManyAndReturnArgs>(args?: SelectSubset<T, AdminCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AdminPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Admin.
+     * @param {AdminDeleteArgs} args - Arguments to delete one Admin.
+     * @example
+     * // Delete one Admin
+     * const Admin = await prisma.admin.delete({
+     *   where: {
+     *     // ... filter to delete one Admin
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AdminDeleteArgs>(args: SelectSubset<T, AdminDeleteArgs<ExtArgs>>): Prisma__AdminClient<$Result.GetResult<Prisma.$AdminPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Admin.
+     * @param {AdminUpdateArgs} args - Arguments to update one Admin.
+     * @example
+     * // Update one Admin
+     * const admin = await prisma.admin.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AdminUpdateArgs>(args: SelectSubset<T, AdminUpdateArgs<ExtArgs>>): Prisma__AdminClient<$Result.GetResult<Prisma.$AdminPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Admins.
+     * @param {AdminDeleteManyArgs} args - Arguments to filter Admins to delete.
+     * @example
+     * // Delete a few Admins
+     * const { count } = await prisma.admin.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AdminDeleteManyArgs>(args?: SelectSubset<T, AdminDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Admins.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AdminUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Admins
+     * const admin = await prisma.admin.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AdminUpdateManyArgs>(args: SelectSubset<T, AdminUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Admins and returns the data updated in the database.
+     * @param {AdminUpdateManyAndReturnArgs} args - Arguments to update many Admins.
+     * @example
+     * // Update many Admins
+     * const admin = await prisma.admin.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Admins and only return the `id`
+     * const adminWithIdOnly = await prisma.admin.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AdminUpdateManyAndReturnArgs>(args: SelectSubset<T, AdminUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AdminPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Admin.
+     * @param {AdminUpsertArgs} args - Arguments to update or create a Admin.
+     * @example
+     * // Update or create a Admin
+     * const admin = await prisma.admin.upsert({
+     *   create: {
+     *     // ... data to create a Admin
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Admin we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AdminUpsertArgs>(args: SelectSubset<T, AdminUpsertArgs<ExtArgs>>): Prisma__AdminClient<$Result.GetResult<Prisma.$AdminPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Admins.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AdminCountArgs} args - Arguments to filter Admins to count.
+     * @example
+     * // Count the number of Admins
+     * const count = await prisma.admin.count({
+     *   where: {
+     *     // ... the filter for the Admins we want to count
+     *   }
+     * })
+    **/
+    count<T extends AdminCountArgs>(
+      args?: Subset<T, AdminCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AdminCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Admin.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AdminAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AdminAggregateArgs>(args: Subset<T, AdminAggregateArgs>): Prisma.PrismaPromise<GetAdminAggregateType<T>>
+
+    /**
+     * Group by Admin.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AdminGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AdminGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AdminGroupByArgs['orderBy'] }
+        : { orderBy?: AdminGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AdminGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAdminGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Admin model
+   */
+  readonly fields: AdminFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Admin.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AdminClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    location<T extends LocationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LocationDefaultArgs<ExtArgs>>): Prisma__LocationClient<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Admin model
+   */
+  interface AdminFieldRefs {
+    readonly id: FieldRef<"Admin", 'Int'>
+    readonly cognitoId: FieldRef<"Admin", 'String'>
+    readonly name: FieldRef<"Admin", 'String'>
+    readonly email: FieldRef<"Admin", 'String'>
+    readonly role: FieldRef<"Admin", 'Role'>
+    readonly phone: FieldRef<"Admin", 'String'>
+    readonly age: FieldRef<"Admin", 'Int'>
+    readonly locationId: FieldRef<"Admin", 'Int'>
+    readonly createdAt: FieldRef<"Admin", 'DateTime'>
+    readonly updatedAt: FieldRef<"Admin", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Admin findUnique
+   */
+  export type AdminFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Admin
+     */
+    select?: AdminSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Admin
+     */
+    omit?: AdminOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminInclude<ExtArgs> | null
+    /**
+     * Filter, which Admin to fetch.
+     */
+    where: AdminWhereUniqueInput
+  }
+
+  /**
+   * Admin findUniqueOrThrow
+   */
+  export type AdminFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Admin
+     */
+    select?: AdminSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Admin
+     */
+    omit?: AdminOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminInclude<ExtArgs> | null
+    /**
+     * Filter, which Admin to fetch.
+     */
+    where: AdminWhereUniqueInput
+  }
+
+  /**
+   * Admin findFirst
+   */
+  export type AdminFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Admin
+     */
+    select?: AdminSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Admin
+     */
+    omit?: AdminOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminInclude<ExtArgs> | null
+    /**
+     * Filter, which Admin to fetch.
+     */
+    where?: AdminWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Admins to fetch.
+     */
+    orderBy?: AdminOrderByWithRelationInput | AdminOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Admins.
+     */
+    cursor?: AdminWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Admins from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Admins.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Admins.
+     */
+    distinct?: AdminScalarFieldEnum | AdminScalarFieldEnum[]
+  }
+
+  /**
+   * Admin findFirstOrThrow
+   */
+  export type AdminFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Admin
+     */
+    select?: AdminSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Admin
+     */
+    omit?: AdminOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminInclude<ExtArgs> | null
+    /**
+     * Filter, which Admin to fetch.
+     */
+    where?: AdminWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Admins to fetch.
+     */
+    orderBy?: AdminOrderByWithRelationInput | AdminOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Admins.
+     */
+    cursor?: AdminWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Admins from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Admins.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Admins.
+     */
+    distinct?: AdminScalarFieldEnum | AdminScalarFieldEnum[]
+  }
+
+  /**
+   * Admin findMany
+   */
+  export type AdminFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Admin
+     */
+    select?: AdminSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Admin
+     */
+    omit?: AdminOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminInclude<ExtArgs> | null
+    /**
+     * Filter, which Admins to fetch.
+     */
+    where?: AdminWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Admins to fetch.
+     */
+    orderBy?: AdminOrderByWithRelationInput | AdminOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Admins.
+     */
+    cursor?: AdminWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Admins from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Admins.
+     */
+    skip?: number
+    distinct?: AdminScalarFieldEnum | AdminScalarFieldEnum[]
+  }
+
+  /**
+   * Admin create
+   */
+  export type AdminCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Admin
+     */
+    select?: AdminSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Admin
+     */
+    omit?: AdminOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Admin.
+     */
+    data: XOR<AdminCreateInput, AdminUncheckedCreateInput>
+  }
+
+  /**
+   * Admin createMany
+   */
+  export type AdminCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Admins.
+     */
+    data: AdminCreateManyInput | AdminCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Admin createManyAndReturn
+   */
+  export type AdminCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Admin
+     */
+    select?: AdminSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Admin
+     */
+    omit?: AdminOmit<ExtArgs> | null
+    /**
+     * The data used to create many Admins.
+     */
+    data: AdminCreateManyInput | AdminCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Admin update
+   */
+  export type AdminUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Admin
+     */
+    select?: AdminSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Admin
+     */
+    omit?: AdminOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Admin.
+     */
+    data: XOR<AdminUpdateInput, AdminUncheckedUpdateInput>
+    /**
+     * Choose, which Admin to update.
+     */
+    where: AdminWhereUniqueInput
+  }
+
+  /**
+   * Admin updateMany
+   */
+  export type AdminUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Admins.
+     */
+    data: XOR<AdminUpdateManyMutationInput, AdminUncheckedUpdateManyInput>
+    /**
+     * Filter which Admins to update
+     */
+    where?: AdminWhereInput
+    /**
+     * Limit how many Admins to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Admin updateManyAndReturn
+   */
+  export type AdminUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Admin
+     */
+    select?: AdminSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Admin
+     */
+    omit?: AdminOmit<ExtArgs> | null
+    /**
+     * The data used to update Admins.
+     */
+    data: XOR<AdminUpdateManyMutationInput, AdminUncheckedUpdateManyInput>
+    /**
+     * Filter which Admins to update
+     */
+    where?: AdminWhereInput
+    /**
+     * Limit how many Admins to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Admin upsert
+   */
+  export type AdminUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Admin
+     */
+    select?: AdminSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Admin
+     */
+    omit?: AdminOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Admin to update in case it exists.
+     */
+    where: AdminWhereUniqueInput
+    /**
+     * In case the Admin found by the `where` argument doesn't exist, create a new Admin with this data.
+     */
+    create: XOR<AdminCreateInput, AdminUncheckedCreateInput>
+    /**
+     * In case the Admin was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AdminUpdateInput, AdminUncheckedUpdateInput>
+  }
+
+  /**
+   * Admin delete
+   */
+  export type AdminDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Admin
+     */
+    select?: AdminSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Admin
+     */
+    omit?: AdminOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminInclude<ExtArgs> | null
+    /**
+     * Filter which Admin to delete.
+     */
+    where: AdminWhereUniqueInput
+  }
+
+  /**
+   * Admin deleteMany
+   */
+  export type AdminDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Admins to delete
+     */
+    where?: AdminWhereInput
+    /**
+     * Limit how many Admins to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Admin without action
+   */
+  export type AdminDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Admin
+     */
+    select?: AdminSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Admin
+     */
+    omit?: AdminOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model HealthReportSelf
+   */
+
+  export type AggregateHealthReportSelf = {
+    _count: HealthReportSelfCountAggregateOutputType | null
+    _avg: HealthReportSelfAvgAggregateOutputType | null
+    _sum: HealthReportSelfSumAggregateOutputType | null
+    _min: HealthReportSelfMinAggregateOutputType | null
+    _max: HealthReportSelfMaxAggregateOutputType | null
+  }
+
+  export type HealthReportSelfAvgAggregateOutputType = {
+    id: number | null
+    severity: number | null
+  }
+
+  export type HealthReportSelfSumAggregateOutputType = {
+    id: number | null
+    severity: number | null
+  }
+
+  export type HealthReportSelfMinAggregateOutputType = {
+    id: number | null
+    communityUserId: string | null
+    healthOfficialId: string | null
+    volunteerId: string | null
+    userType: $Enums.Role | null
+    diseasePredicted: $Enums.Disease | null
+    severity: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type HealthReportSelfMaxAggregateOutputType = {
+    id: number | null
+    communityUserId: string | null
+    healthOfficialId: string | null
+    volunteerId: string | null
+    userType: $Enums.Role | null
+    diseasePredicted: $Enums.Disease | null
+    severity: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type HealthReportSelfCountAggregateOutputType = {
+    id: number
+    communityUserId: number
+    healthOfficialId: number
+    volunteerId: number
+    userType: number
+    symptoms: number
+    diseasePredicted: number
+    severity: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type HealthReportSelfAvgAggregateInputType = {
+    id?: true
+    severity?: true
+  }
+
+  export type HealthReportSelfSumAggregateInputType = {
+    id?: true
+    severity?: true
+  }
+
+  export type HealthReportSelfMinAggregateInputType = {
+    id?: true
+    communityUserId?: true
+    healthOfficialId?: true
+    volunteerId?: true
+    userType?: true
+    diseasePredicted?: true
+    severity?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type HealthReportSelfMaxAggregateInputType = {
+    id?: true
+    communityUserId?: true
+    healthOfficialId?: true
+    volunteerId?: true
+    userType?: true
+    diseasePredicted?: true
+    severity?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type HealthReportSelfCountAggregateInputType = {
+    id?: true
+    communityUserId?: true
+    healthOfficialId?: true
+    volunteerId?: true
+    userType?: true
+    symptoms?: true
+    diseasePredicted?: true
+    severity?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type HealthReportSelfAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which HealthReportSelf to aggregate.
+     */
+    where?: HealthReportSelfWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HealthReportSelves to fetch.
+     */
+    orderBy?: HealthReportSelfOrderByWithRelationInput | HealthReportSelfOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: HealthReportSelfWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HealthReportSelves from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HealthReportSelves.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned HealthReportSelves
+    **/
+    _count?: true | HealthReportSelfCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: HealthReportSelfAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: HealthReportSelfSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: HealthReportSelfMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: HealthReportSelfMaxAggregateInputType
+  }
+
+  export type GetHealthReportSelfAggregateType<T extends HealthReportSelfAggregateArgs> = {
+        [P in keyof T & keyof AggregateHealthReportSelf]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateHealthReportSelf[P]>
+      : GetScalarType<T[P], AggregateHealthReportSelf[P]>
+  }
+
+
+
+
+  export type HealthReportSelfGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: HealthReportSelfWhereInput
+    orderBy?: HealthReportSelfOrderByWithAggregationInput | HealthReportSelfOrderByWithAggregationInput[]
+    by: HealthReportSelfScalarFieldEnum[] | HealthReportSelfScalarFieldEnum
+    having?: HealthReportSelfScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: HealthReportSelfCountAggregateInputType | true
+    _avg?: HealthReportSelfAvgAggregateInputType
+    _sum?: HealthReportSelfSumAggregateInputType
+    _min?: HealthReportSelfMinAggregateInputType
+    _max?: HealthReportSelfMaxAggregateInputType
+  }
+
+  export type HealthReportSelfGroupByOutputType = {
+    id: number
+    communityUserId: string | null
+    healthOfficialId: string | null
+    volunteerId: string | null
+    userType: $Enums.Role
+    symptoms: string[]
+    diseasePredicted: $Enums.Disease
+    severity: number
+    createdAt: Date
+    updatedAt: Date
+    _count: HealthReportSelfCountAggregateOutputType | null
+    _avg: HealthReportSelfAvgAggregateOutputType | null
+    _sum: HealthReportSelfSumAggregateOutputType | null
+    _min: HealthReportSelfMinAggregateOutputType | null
+    _max: HealthReportSelfMaxAggregateOutputType | null
+  }
+
+  type GetHealthReportSelfGroupByPayload<T extends HealthReportSelfGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<HealthReportSelfGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof HealthReportSelfGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], HealthReportSelfGroupByOutputType[P]>
+            : GetScalarType<T[P], HealthReportSelfGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type HealthReportSelfSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    communityUserId?: boolean
+    healthOfficialId?: boolean
+    volunteerId?: boolean
+    userType?: boolean
+    symptoms?: boolean
+    diseasePredicted?: boolean
+    severity?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    healthOfficial?: boolean | HealthReportSelf$healthOfficialArgs<ExtArgs>
+    volunteer?: boolean | HealthReportSelf$volunteerArgs<ExtArgs>
+    communityUser?: boolean | HealthReportSelf$communityUserArgs<ExtArgs>
+  }, ExtArgs["result"]["healthReportSelf"]>
+
+  export type HealthReportSelfSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    communityUserId?: boolean
+    healthOfficialId?: boolean
+    volunteerId?: boolean
+    userType?: boolean
+    symptoms?: boolean
+    diseasePredicted?: boolean
+    severity?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    healthOfficial?: boolean | HealthReportSelf$healthOfficialArgs<ExtArgs>
+    volunteer?: boolean | HealthReportSelf$volunteerArgs<ExtArgs>
+    communityUser?: boolean | HealthReportSelf$communityUserArgs<ExtArgs>
+  }, ExtArgs["result"]["healthReportSelf"]>
+
+  export type HealthReportSelfSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    communityUserId?: boolean
+    healthOfficialId?: boolean
+    volunteerId?: boolean
+    userType?: boolean
+    symptoms?: boolean
+    diseasePredicted?: boolean
+    severity?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    healthOfficial?: boolean | HealthReportSelf$healthOfficialArgs<ExtArgs>
+    volunteer?: boolean | HealthReportSelf$volunteerArgs<ExtArgs>
+    communityUser?: boolean | HealthReportSelf$communityUserArgs<ExtArgs>
+  }, ExtArgs["result"]["healthReportSelf"]>
+
+  export type HealthReportSelfSelectScalar = {
+    id?: boolean
+    communityUserId?: boolean
+    healthOfficialId?: boolean
+    volunteerId?: boolean
+    userType?: boolean
+    symptoms?: boolean
+    diseasePredicted?: boolean
+    severity?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type HealthReportSelfOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "communityUserId" | "healthOfficialId" | "volunteerId" | "userType" | "symptoms" | "diseasePredicted" | "severity" | "createdAt" | "updatedAt", ExtArgs["result"]["healthReportSelf"]>
+  export type HealthReportSelfInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    healthOfficial?: boolean | HealthReportSelf$healthOfficialArgs<ExtArgs>
+    volunteer?: boolean | HealthReportSelf$volunteerArgs<ExtArgs>
+    communityUser?: boolean | HealthReportSelf$communityUserArgs<ExtArgs>
+  }
+  export type HealthReportSelfIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    healthOfficial?: boolean | HealthReportSelf$healthOfficialArgs<ExtArgs>
+    volunteer?: boolean | HealthReportSelf$volunteerArgs<ExtArgs>
+    communityUser?: boolean | HealthReportSelf$communityUserArgs<ExtArgs>
+  }
+  export type HealthReportSelfIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    healthOfficial?: boolean | HealthReportSelf$healthOfficialArgs<ExtArgs>
+    volunteer?: boolean | HealthReportSelf$volunteerArgs<ExtArgs>
+    communityUser?: boolean | HealthReportSelf$communityUserArgs<ExtArgs>
+  }
+
+  export type $HealthReportSelfPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "HealthReportSelf"
+    objects: {
+      healthOfficial: Prisma.$HealthOfficialPayload<ExtArgs> | null
+      volunteer: Prisma.$VolunteerPayload<ExtArgs> | null
+      communityUser: Prisma.$CommunityUserPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      communityUserId: string | null
+      healthOfficialId: string | null
+      volunteerId: string | null
+      userType: $Enums.Role
+      symptoms: string[]
+      diseasePredicted: $Enums.Disease
+      severity: number
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["healthReportSelf"]>
+    composites: {}
+  }
+
+  type HealthReportSelfGetPayload<S extends boolean | null | undefined | HealthReportSelfDefaultArgs> = $Result.GetResult<Prisma.$HealthReportSelfPayload, S>
+
+  type HealthReportSelfCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<HealthReportSelfFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: HealthReportSelfCountAggregateInputType | true
+    }
+
+  export interface HealthReportSelfDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['HealthReportSelf'], meta: { name: 'HealthReportSelf' } }
+    /**
+     * Find zero or one HealthReportSelf that matches the filter.
+     * @param {HealthReportSelfFindUniqueArgs} args - Arguments to find a HealthReportSelf
+     * @example
+     * // Get one HealthReportSelf
+     * const healthReportSelf = await prisma.healthReportSelf.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends HealthReportSelfFindUniqueArgs>(args: SelectSubset<T, HealthReportSelfFindUniqueArgs<ExtArgs>>): Prisma__HealthReportSelfClient<$Result.GetResult<Prisma.$HealthReportSelfPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one HealthReportSelf that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {HealthReportSelfFindUniqueOrThrowArgs} args - Arguments to find a HealthReportSelf
+     * @example
+     * // Get one HealthReportSelf
+     * const healthReportSelf = await prisma.healthReportSelf.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends HealthReportSelfFindUniqueOrThrowArgs>(args: SelectSubset<T, HealthReportSelfFindUniqueOrThrowArgs<ExtArgs>>): Prisma__HealthReportSelfClient<$Result.GetResult<Prisma.$HealthReportSelfPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first HealthReportSelf that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HealthReportSelfFindFirstArgs} args - Arguments to find a HealthReportSelf
+     * @example
+     * // Get one HealthReportSelf
+     * const healthReportSelf = await prisma.healthReportSelf.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends HealthReportSelfFindFirstArgs>(args?: SelectSubset<T, HealthReportSelfFindFirstArgs<ExtArgs>>): Prisma__HealthReportSelfClient<$Result.GetResult<Prisma.$HealthReportSelfPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first HealthReportSelf that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HealthReportSelfFindFirstOrThrowArgs} args - Arguments to find a HealthReportSelf
+     * @example
+     * // Get one HealthReportSelf
+     * const healthReportSelf = await prisma.healthReportSelf.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends HealthReportSelfFindFirstOrThrowArgs>(args?: SelectSubset<T, HealthReportSelfFindFirstOrThrowArgs<ExtArgs>>): Prisma__HealthReportSelfClient<$Result.GetResult<Prisma.$HealthReportSelfPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more HealthReportSelves that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HealthReportSelfFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all HealthReportSelves
+     * const healthReportSelves = await prisma.healthReportSelf.findMany()
+     * 
+     * // Get first 10 HealthReportSelves
+     * const healthReportSelves = await prisma.healthReportSelf.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const healthReportSelfWithIdOnly = await prisma.healthReportSelf.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends HealthReportSelfFindManyArgs>(args?: SelectSubset<T, HealthReportSelfFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HealthReportSelfPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a HealthReportSelf.
+     * @param {HealthReportSelfCreateArgs} args - Arguments to create a HealthReportSelf.
+     * @example
+     * // Create one HealthReportSelf
+     * const HealthReportSelf = await prisma.healthReportSelf.create({
+     *   data: {
+     *     // ... data to create a HealthReportSelf
+     *   }
+     * })
+     * 
+     */
+    create<T extends HealthReportSelfCreateArgs>(args: SelectSubset<T, HealthReportSelfCreateArgs<ExtArgs>>): Prisma__HealthReportSelfClient<$Result.GetResult<Prisma.$HealthReportSelfPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many HealthReportSelves.
+     * @param {HealthReportSelfCreateManyArgs} args - Arguments to create many HealthReportSelves.
+     * @example
+     * // Create many HealthReportSelves
+     * const healthReportSelf = await prisma.healthReportSelf.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends HealthReportSelfCreateManyArgs>(args?: SelectSubset<T, HealthReportSelfCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many HealthReportSelves and returns the data saved in the database.
+     * @param {HealthReportSelfCreateManyAndReturnArgs} args - Arguments to create many HealthReportSelves.
+     * @example
+     * // Create many HealthReportSelves
+     * const healthReportSelf = await prisma.healthReportSelf.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many HealthReportSelves and only return the `id`
+     * const healthReportSelfWithIdOnly = await prisma.healthReportSelf.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends HealthReportSelfCreateManyAndReturnArgs>(args?: SelectSubset<T, HealthReportSelfCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HealthReportSelfPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a HealthReportSelf.
+     * @param {HealthReportSelfDeleteArgs} args - Arguments to delete one HealthReportSelf.
+     * @example
+     * // Delete one HealthReportSelf
+     * const HealthReportSelf = await prisma.healthReportSelf.delete({
+     *   where: {
+     *     // ... filter to delete one HealthReportSelf
+     *   }
+     * })
+     * 
+     */
+    delete<T extends HealthReportSelfDeleteArgs>(args: SelectSubset<T, HealthReportSelfDeleteArgs<ExtArgs>>): Prisma__HealthReportSelfClient<$Result.GetResult<Prisma.$HealthReportSelfPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one HealthReportSelf.
+     * @param {HealthReportSelfUpdateArgs} args - Arguments to update one HealthReportSelf.
+     * @example
+     * // Update one HealthReportSelf
+     * const healthReportSelf = await prisma.healthReportSelf.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends HealthReportSelfUpdateArgs>(args: SelectSubset<T, HealthReportSelfUpdateArgs<ExtArgs>>): Prisma__HealthReportSelfClient<$Result.GetResult<Prisma.$HealthReportSelfPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more HealthReportSelves.
+     * @param {HealthReportSelfDeleteManyArgs} args - Arguments to filter HealthReportSelves to delete.
+     * @example
+     * // Delete a few HealthReportSelves
+     * const { count } = await prisma.healthReportSelf.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends HealthReportSelfDeleteManyArgs>(args?: SelectSubset<T, HealthReportSelfDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more HealthReportSelves.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HealthReportSelfUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many HealthReportSelves
+     * const healthReportSelf = await prisma.healthReportSelf.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends HealthReportSelfUpdateManyArgs>(args: SelectSubset<T, HealthReportSelfUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more HealthReportSelves and returns the data updated in the database.
+     * @param {HealthReportSelfUpdateManyAndReturnArgs} args - Arguments to update many HealthReportSelves.
+     * @example
+     * // Update many HealthReportSelves
+     * const healthReportSelf = await prisma.healthReportSelf.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more HealthReportSelves and only return the `id`
+     * const healthReportSelfWithIdOnly = await prisma.healthReportSelf.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends HealthReportSelfUpdateManyAndReturnArgs>(args: SelectSubset<T, HealthReportSelfUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HealthReportSelfPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one HealthReportSelf.
+     * @param {HealthReportSelfUpsertArgs} args - Arguments to update or create a HealthReportSelf.
+     * @example
+     * // Update or create a HealthReportSelf
+     * const healthReportSelf = await prisma.healthReportSelf.upsert({
+     *   create: {
+     *     // ... data to create a HealthReportSelf
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the HealthReportSelf we want to update
+     *   }
+     * })
+     */
+    upsert<T extends HealthReportSelfUpsertArgs>(args: SelectSubset<T, HealthReportSelfUpsertArgs<ExtArgs>>): Prisma__HealthReportSelfClient<$Result.GetResult<Prisma.$HealthReportSelfPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of HealthReportSelves.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HealthReportSelfCountArgs} args - Arguments to filter HealthReportSelves to count.
+     * @example
+     * // Count the number of HealthReportSelves
+     * const count = await prisma.healthReportSelf.count({
+     *   where: {
+     *     // ... the filter for the HealthReportSelves we want to count
+     *   }
+     * })
+    **/
+    count<T extends HealthReportSelfCountArgs>(
+      args?: Subset<T, HealthReportSelfCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], HealthReportSelfCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a HealthReportSelf.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HealthReportSelfAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends HealthReportSelfAggregateArgs>(args: Subset<T, HealthReportSelfAggregateArgs>): Prisma.PrismaPromise<GetHealthReportSelfAggregateType<T>>
+
+    /**
+     * Group by HealthReportSelf.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HealthReportSelfGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends HealthReportSelfGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: HealthReportSelfGroupByArgs['orderBy'] }
+        : { orderBy?: HealthReportSelfGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, HealthReportSelfGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetHealthReportSelfGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the HealthReportSelf model
+   */
+  readonly fields: HealthReportSelfFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for HealthReportSelf.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__HealthReportSelfClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    healthOfficial<T extends HealthReportSelf$healthOfficialArgs<ExtArgs> = {}>(args?: Subset<T, HealthReportSelf$healthOfficialArgs<ExtArgs>>): Prisma__HealthOfficialClient<$Result.GetResult<Prisma.$HealthOfficialPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    volunteer<T extends HealthReportSelf$volunteerArgs<ExtArgs> = {}>(args?: Subset<T, HealthReportSelf$volunteerArgs<ExtArgs>>): Prisma__VolunteerClient<$Result.GetResult<Prisma.$VolunteerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    communityUser<T extends HealthReportSelf$communityUserArgs<ExtArgs> = {}>(args?: Subset<T, HealthReportSelf$communityUserArgs<ExtArgs>>): Prisma__CommunityUserClient<$Result.GetResult<Prisma.$CommunityUserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the HealthReportSelf model
+   */
+  interface HealthReportSelfFieldRefs {
+    readonly id: FieldRef<"HealthReportSelf", 'Int'>
+    readonly communityUserId: FieldRef<"HealthReportSelf", 'String'>
+    readonly healthOfficialId: FieldRef<"HealthReportSelf", 'String'>
+    readonly volunteerId: FieldRef<"HealthReportSelf", 'String'>
+    readonly userType: FieldRef<"HealthReportSelf", 'Role'>
+    readonly symptoms: FieldRef<"HealthReportSelf", 'String[]'>
+    readonly diseasePredicted: FieldRef<"HealthReportSelf", 'Disease'>
+    readonly severity: FieldRef<"HealthReportSelf", 'Float'>
+    readonly createdAt: FieldRef<"HealthReportSelf", 'DateTime'>
+    readonly updatedAt: FieldRef<"HealthReportSelf", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * HealthReportSelf findUnique
+   */
+  export type HealthReportSelfFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthReportSelf
+     */
+    select?: HealthReportSelfSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthReportSelf
+     */
+    omit?: HealthReportSelfOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthReportSelfInclude<ExtArgs> | null
+    /**
+     * Filter, which HealthReportSelf to fetch.
+     */
+    where: HealthReportSelfWhereUniqueInput
+  }
+
+  /**
+   * HealthReportSelf findUniqueOrThrow
+   */
+  export type HealthReportSelfFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthReportSelf
+     */
+    select?: HealthReportSelfSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthReportSelf
+     */
+    omit?: HealthReportSelfOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthReportSelfInclude<ExtArgs> | null
+    /**
+     * Filter, which HealthReportSelf to fetch.
+     */
+    where: HealthReportSelfWhereUniqueInput
+  }
+
+  /**
+   * HealthReportSelf findFirst
+   */
+  export type HealthReportSelfFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthReportSelf
+     */
+    select?: HealthReportSelfSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthReportSelf
+     */
+    omit?: HealthReportSelfOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthReportSelfInclude<ExtArgs> | null
+    /**
+     * Filter, which HealthReportSelf to fetch.
+     */
+    where?: HealthReportSelfWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HealthReportSelves to fetch.
+     */
+    orderBy?: HealthReportSelfOrderByWithRelationInput | HealthReportSelfOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for HealthReportSelves.
+     */
+    cursor?: HealthReportSelfWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HealthReportSelves from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HealthReportSelves.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of HealthReportSelves.
+     */
+    distinct?: HealthReportSelfScalarFieldEnum | HealthReportSelfScalarFieldEnum[]
+  }
+
+  /**
+   * HealthReportSelf findFirstOrThrow
+   */
+  export type HealthReportSelfFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthReportSelf
+     */
+    select?: HealthReportSelfSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthReportSelf
+     */
+    omit?: HealthReportSelfOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthReportSelfInclude<ExtArgs> | null
+    /**
+     * Filter, which HealthReportSelf to fetch.
+     */
+    where?: HealthReportSelfWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HealthReportSelves to fetch.
+     */
+    orderBy?: HealthReportSelfOrderByWithRelationInput | HealthReportSelfOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for HealthReportSelves.
+     */
+    cursor?: HealthReportSelfWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HealthReportSelves from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HealthReportSelves.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of HealthReportSelves.
+     */
+    distinct?: HealthReportSelfScalarFieldEnum | HealthReportSelfScalarFieldEnum[]
+  }
+
+  /**
+   * HealthReportSelf findMany
+   */
+  export type HealthReportSelfFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthReportSelf
+     */
+    select?: HealthReportSelfSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthReportSelf
+     */
+    omit?: HealthReportSelfOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthReportSelfInclude<ExtArgs> | null
+    /**
+     * Filter, which HealthReportSelves to fetch.
+     */
+    where?: HealthReportSelfWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HealthReportSelves to fetch.
+     */
+    orderBy?: HealthReportSelfOrderByWithRelationInput | HealthReportSelfOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing HealthReportSelves.
+     */
+    cursor?: HealthReportSelfWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HealthReportSelves from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HealthReportSelves.
+     */
+    skip?: number
+    distinct?: HealthReportSelfScalarFieldEnum | HealthReportSelfScalarFieldEnum[]
+  }
+
+  /**
+   * HealthReportSelf create
+   */
+  export type HealthReportSelfCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthReportSelf
+     */
+    select?: HealthReportSelfSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthReportSelf
+     */
+    omit?: HealthReportSelfOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthReportSelfInclude<ExtArgs> | null
+    /**
+     * The data needed to create a HealthReportSelf.
+     */
+    data: XOR<HealthReportSelfCreateInput, HealthReportSelfUncheckedCreateInput>
+  }
+
+  /**
+   * HealthReportSelf createMany
+   */
+  export type HealthReportSelfCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many HealthReportSelves.
+     */
+    data: HealthReportSelfCreateManyInput | HealthReportSelfCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * HealthReportSelf createManyAndReturn
+   */
+  export type HealthReportSelfCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthReportSelf
+     */
+    select?: HealthReportSelfSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthReportSelf
+     */
+    omit?: HealthReportSelfOmit<ExtArgs> | null
+    /**
+     * The data used to create many HealthReportSelves.
+     */
+    data: HealthReportSelfCreateManyInput | HealthReportSelfCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthReportSelfIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * HealthReportSelf update
+   */
+  export type HealthReportSelfUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthReportSelf
+     */
+    select?: HealthReportSelfSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthReportSelf
+     */
+    omit?: HealthReportSelfOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthReportSelfInclude<ExtArgs> | null
+    /**
+     * The data needed to update a HealthReportSelf.
+     */
+    data: XOR<HealthReportSelfUpdateInput, HealthReportSelfUncheckedUpdateInput>
+    /**
+     * Choose, which HealthReportSelf to update.
+     */
+    where: HealthReportSelfWhereUniqueInput
+  }
+
+  /**
+   * HealthReportSelf updateMany
+   */
+  export type HealthReportSelfUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update HealthReportSelves.
+     */
+    data: XOR<HealthReportSelfUpdateManyMutationInput, HealthReportSelfUncheckedUpdateManyInput>
+    /**
+     * Filter which HealthReportSelves to update
+     */
+    where?: HealthReportSelfWhereInput
+    /**
+     * Limit how many HealthReportSelves to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * HealthReportSelf updateManyAndReturn
+   */
+  export type HealthReportSelfUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthReportSelf
+     */
+    select?: HealthReportSelfSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthReportSelf
+     */
+    omit?: HealthReportSelfOmit<ExtArgs> | null
+    /**
+     * The data used to update HealthReportSelves.
+     */
+    data: XOR<HealthReportSelfUpdateManyMutationInput, HealthReportSelfUncheckedUpdateManyInput>
+    /**
+     * Filter which HealthReportSelves to update
+     */
+    where?: HealthReportSelfWhereInput
+    /**
+     * Limit how many HealthReportSelves to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthReportSelfIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * HealthReportSelf upsert
+   */
+  export type HealthReportSelfUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthReportSelf
+     */
+    select?: HealthReportSelfSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthReportSelf
+     */
+    omit?: HealthReportSelfOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthReportSelfInclude<ExtArgs> | null
+    /**
+     * The filter to search for the HealthReportSelf to update in case it exists.
+     */
+    where: HealthReportSelfWhereUniqueInput
+    /**
+     * In case the HealthReportSelf found by the `where` argument doesn't exist, create a new HealthReportSelf with this data.
+     */
+    create: XOR<HealthReportSelfCreateInput, HealthReportSelfUncheckedCreateInput>
+    /**
+     * In case the HealthReportSelf was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<HealthReportSelfUpdateInput, HealthReportSelfUncheckedUpdateInput>
+  }
+
+  /**
+   * HealthReportSelf delete
+   */
+  export type HealthReportSelfDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthReportSelf
+     */
+    select?: HealthReportSelfSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthReportSelf
+     */
+    omit?: HealthReportSelfOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthReportSelfInclude<ExtArgs> | null
+    /**
+     * Filter which HealthReportSelf to delete.
+     */
+    where: HealthReportSelfWhereUniqueInput
+  }
+
+  /**
+   * HealthReportSelf deleteMany
+   */
+  export type HealthReportSelfDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which HealthReportSelves to delete
+     */
+    where?: HealthReportSelfWhereInput
+    /**
+     * Limit how many HealthReportSelves to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * HealthReportSelf.healthOfficial
+   */
+  export type HealthReportSelf$healthOfficialArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthOfficial
+     */
+    select?: HealthOfficialSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthOfficial
+     */
+    omit?: HealthOfficialOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthOfficialInclude<ExtArgs> | null
+    where?: HealthOfficialWhereInput
+  }
+
+  /**
+   * HealthReportSelf.volunteer
+   */
+  export type HealthReportSelf$volunteerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Volunteer
+     */
+    select?: VolunteerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Volunteer
+     */
+    omit?: VolunteerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VolunteerInclude<ExtArgs> | null
+    where?: VolunteerWhereInput
+  }
+
+  /**
+   * HealthReportSelf.communityUser
+   */
+  export type HealthReportSelf$communityUserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityUser
+     */
+    select?: CommunityUserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityUser
+     */
+    omit?: CommunityUserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityUserInclude<ExtArgs> | null
+    where?: CommunityUserWhereInput
+  }
+
+  /**
+   * HealthReportSelf without action
+   */
+  export type HealthReportSelfDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthReportSelf
+     */
+    select?: HealthReportSelfSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthReportSelf
+     */
+    omit?: HealthReportSelfOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthReportSelfInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model HealthReportOthers
+   */
+
+  export type AggregateHealthReportOthers = {
+    _count: HealthReportOthersCountAggregateOutputType | null
+    _avg: HealthReportOthersAvgAggregateOutputType | null
+    _sum: HealthReportOthersSumAggregateOutputType | null
+    _min: HealthReportOthersMinAggregateOutputType | null
+    _max: HealthReportOthersMaxAggregateOutputType | null
+  }
+
+  export type HealthReportOthersAvgAggregateOutputType = {
+    id: number | null
+    patientAge: number | null
+    patientLocationId: number | null
+    severity: number | null
+  }
+
+  export type HealthReportOthersSumAggregateOutputType = {
+    id: number | null
+    patientAge: number | null
+    patientLocationId: number | null
+    severity: number | null
+  }
+
+  export type HealthReportOthersMinAggregateOutputType = {
+    id: number | null
+    reporterId: string | null
+    patientName: string | null
+    patientAge: number | null
+    patientGender: $Enums.Gender | null
+    patientPhone: string | null
+    patientLocationId: number | null
+    diseasePredicted: $Enums.Disease | null
+    severity: number | null
+    status: $Enums.ReportStatus | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type HealthReportOthersMaxAggregateOutputType = {
+    id: number | null
+    reporterId: string | null
+    patientName: string | null
+    patientAge: number | null
+    patientGender: $Enums.Gender | null
+    patientPhone: string | null
+    patientLocationId: number | null
+    diseasePredicted: $Enums.Disease | null
+    severity: number | null
+    status: $Enums.ReportStatus | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type HealthReportOthersCountAggregateOutputType = {
+    id: number
+    reporterId: number
+    patientName: number
+    patientAge: number
+    patientGender: number
+    patientPhone: number
+    patientLocationId: number
+    symptoms: number
+    diseasePredicted: number
+    severity: number
+    status: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type HealthReportOthersAvgAggregateInputType = {
+    id?: true
+    patientAge?: true
+    patientLocationId?: true
+    severity?: true
+  }
+
+  export type HealthReportOthersSumAggregateInputType = {
+    id?: true
+    patientAge?: true
+    patientLocationId?: true
+    severity?: true
+  }
+
+  export type HealthReportOthersMinAggregateInputType = {
+    id?: true
+    reporterId?: true
+    patientName?: true
+    patientAge?: true
+    patientGender?: true
+    patientPhone?: true
+    patientLocationId?: true
+    diseasePredicted?: true
+    severity?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type HealthReportOthersMaxAggregateInputType = {
+    id?: true
+    reporterId?: true
+    patientName?: true
+    patientAge?: true
+    patientGender?: true
+    patientPhone?: true
+    patientLocationId?: true
+    diseasePredicted?: true
+    severity?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type HealthReportOthersCountAggregateInputType = {
+    id?: true
+    reporterId?: true
+    patientName?: true
+    patientAge?: true
+    patientGender?: true
+    patientPhone?: true
+    patientLocationId?: true
+    symptoms?: true
+    diseasePredicted?: true
+    severity?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type HealthReportOthersAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which HealthReportOthers to aggregate.
+     */
+    where?: HealthReportOthersWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HealthReportOthers to fetch.
+     */
+    orderBy?: HealthReportOthersOrderByWithRelationInput | HealthReportOthersOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: HealthReportOthersWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HealthReportOthers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HealthReportOthers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned HealthReportOthers
+    **/
+    _count?: true | HealthReportOthersCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: HealthReportOthersAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: HealthReportOthersSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: HealthReportOthersMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: HealthReportOthersMaxAggregateInputType
+  }
+
+  export type GetHealthReportOthersAggregateType<T extends HealthReportOthersAggregateArgs> = {
+        [P in keyof T & keyof AggregateHealthReportOthers]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateHealthReportOthers[P]>
+      : GetScalarType<T[P], AggregateHealthReportOthers[P]>
+  }
+
+
+
+
+  export type HealthReportOthersGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: HealthReportOthersWhereInput
+    orderBy?: HealthReportOthersOrderByWithAggregationInput | HealthReportOthersOrderByWithAggregationInput[]
+    by: HealthReportOthersScalarFieldEnum[] | HealthReportOthersScalarFieldEnum
+    having?: HealthReportOthersScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: HealthReportOthersCountAggregateInputType | true
+    _avg?: HealthReportOthersAvgAggregateInputType
+    _sum?: HealthReportOthersSumAggregateInputType
+    _min?: HealthReportOthersMinAggregateInputType
+    _max?: HealthReportOthersMaxAggregateInputType
+  }
+
+  export type HealthReportOthersGroupByOutputType = {
+    id: number
+    reporterId: string
+    patientName: string
+    patientAge: number
+    patientGender: $Enums.Gender
+    patientPhone: string
+    patientLocationId: number
+    symptoms: string[]
+    diseasePredicted: $Enums.Disease
+    severity: number
+    status: $Enums.ReportStatus
+    createdAt: Date
+    updatedAt: Date
+    _count: HealthReportOthersCountAggregateOutputType | null
+    _avg: HealthReportOthersAvgAggregateOutputType | null
+    _sum: HealthReportOthersSumAggregateOutputType | null
+    _min: HealthReportOthersMinAggregateOutputType | null
+    _max: HealthReportOthersMaxAggregateOutputType | null
+  }
+
+  type GetHealthReportOthersGroupByPayload<T extends HealthReportOthersGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<HealthReportOthersGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof HealthReportOthersGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], HealthReportOthersGroupByOutputType[P]>
+            : GetScalarType<T[P], HealthReportOthersGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type HealthReportOthersSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    reporterId?: boolean
+    patientName?: boolean
+    patientAge?: boolean
+    patientGender?: boolean
+    patientPhone?: boolean
+    patientLocationId?: boolean
+    symptoms?: boolean
+    diseasePredicted?: boolean
+    severity?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    reporter?: boolean | VolunteerDefaultArgs<ExtArgs>
+    patientLocation?: boolean | LocationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["healthReportOthers"]>
+
+  export type HealthReportOthersSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    reporterId?: boolean
+    patientName?: boolean
+    patientAge?: boolean
+    patientGender?: boolean
+    patientPhone?: boolean
+    patientLocationId?: boolean
+    symptoms?: boolean
+    diseasePredicted?: boolean
+    severity?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    reporter?: boolean | VolunteerDefaultArgs<ExtArgs>
+    patientLocation?: boolean | LocationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["healthReportOthers"]>
+
+  export type HealthReportOthersSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    reporterId?: boolean
+    patientName?: boolean
+    patientAge?: boolean
+    patientGender?: boolean
+    patientPhone?: boolean
+    patientLocationId?: boolean
+    symptoms?: boolean
+    diseasePredicted?: boolean
+    severity?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    reporter?: boolean | VolunteerDefaultArgs<ExtArgs>
+    patientLocation?: boolean | LocationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["healthReportOthers"]>
+
+  export type HealthReportOthersSelectScalar = {
+    id?: boolean
+    reporterId?: boolean
+    patientName?: boolean
+    patientAge?: boolean
+    patientGender?: boolean
+    patientPhone?: boolean
+    patientLocationId?: boolean
+    symptoms?: boolean
+    diseasePredicted?: boolean
+    severity?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type HealthReportOthersOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "reporterId" | "patientName" | "patientAge" | "patientGender" | "patientPhone" | "patientLocationId" | "symptoms" | "diseasePredicted" | "severity" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["healthReportOthers"]>
+  export type HealthReportOthersInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    reporter?: boolean | VolunteerDefaultArgs<ExtArgs>
+    patientLocation?: boolean | LocationDefaultArgs<ExtArgs>
+  }
+  export type HealthReportOthersIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    reporter?: boolean | VolunteerDefaultArgs<ExtArgs>
+    patientLocation?: boolean | LocationDefaultArgs<ExtArgs>
+  }
+  export type HealthReportOthersIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    reporter?: boolean | VolunteerDefaultArgs<ExtArgs>
+    patientLocation?: boolean | LocationDefaultArgs<ExtArgs>
+  }
+
+  export type $HealthReportOthersPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "HealthReportOthers"
+    objects: {
+      reporter: Prisma.$VolunteerPayload<ExtArgs>
+      patientLocation: Prisma.$LocationPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      reporterId: string
+      patientName: string
+      patientAge: number
+      patientGender: $Enums.Gender
+      patientPhone: string
+      patientLocationId: number
+      symptoms: string[]
+      diseasePredicted: $Enums.Disease
+      severity: number
+      status: $Enums.ReportStatus
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["healthReportOthers"]>
+    composites: {}
+  }
+
+  type HealthReportOthersGetPayload<S extends boolean | null | undefined | HealthReportOthersDefaultArgs> = $Result.GetResult<Prisma.$HealthReportOthersPayload, S>
+
+  type HealthReportOthersCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<HealthReportOthersFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: HealthReportOthersCountAggregateInputType | true
+    }
+
+  export interface HealthReportOthersDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['HealthReportOthers'], meta: { name: 'HealthReportOthers' } }
+    /**
+     * Find zero or one HealthReportOthers that matches the filter.
+     * @param {HealthReportOthersFindUniqueArgs} args - Arguments to find a HealthReportOthers
+     * @example
+     * // Get one HealthReportOthers
+     * const healthReportOthers = await prisma.healthReportOthers.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends HealthReportOthersFindUniqueArgs>(args: SelectSubset<T, HealthReportOthersFindUniqueArgs<ExtArgs>>): Prisma__HealthReportOthersClient<$Result.GetResult<Prisma.$HealthReportOthersPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one HealthReportOthers that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {HealthReportOthersFindUniqueOrThrowArgs} args - Arguments to find a HealthReportOthers
+     * @example
+     * // Get one HealthReportOthers
+     * const healthReportOthers = await prisma.healthReportOthers.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends HealthReportOthersFindUniqueOrThrowArgs>(args: SelectSubset<T, HealthReportOthersFindUniqueOrThrowArgs<ExtArgs>>): Prisma__HealthReportOthersClient<$Result.GetResult<Prisma.$HealthReportOthersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first HealthReportOthers that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HealthReportOthersFindFirstArgs} args - Arguments to find a HealthReportOthers
+     * @example
+     * // Get one HealthReportOthers
+     * const healthReportOthers = await prisma.healthReportOthers.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends HealthReportOthersFindFirstArgs>(args?: SelectSubset<T, HealthReportOthersFindFirstArgs<ExtArgs>>): Prisma__HealthReportOthersClient<$Result.GetResult<Prisma.$HealthReportOthersPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first HealthReportOthers that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HealthReportOthersFindFirstOrThrowArgs} args - Arguments to find a HealthReportOthers
+     * @example
+     * // Get one HealthReportOthers
+     * const healthReportOthers = await prisma.healthReportOthers.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends HealthReportOthersFindFirstOrThrowArgs>(args?: SelectSubset<T, HealthReportOthersFindFirstOrThrowArgs<ExtArgs>>): Prisma__HealthReportOthersClient<$Result.GetResult<Prisma.$HealthReportOthersPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more HealthReportOthers that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HealthReportOthersFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all HealthReportOthers
+     * const healthReportOthers = await prisma.healthReportOthers.findMany()
+     * 
+     * // Get first 10 HealthReportOthers
+     * const healthReportOthers = await prisma.healthReportOthers.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const healthReportOthersWithIdOnly = await prisma.healthReportOthers.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends HealthReportOthersFindManyArgs>(args?: SelectSubset<T, HealthReportOthersFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HealthReportOthersPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a HealthReportOthers.
+     * @param {HealthReportOthersCreateArgs} args - Arguments to create a HealthReportOthers.
+     * @example
+     * // Create one HealthReportOthers
+     * const HealthReportOthers = await prisma.healthReportOthers.create({
+     *   data: {
+     *     // ... data to create a HealthReportOthers
+     *   }
+     * })
+     * 
+     */
+    create<T extends HealthReportOthersCreateArgs>(args: SelectSubset<T, HealthReportOthersCreateArgs<ExtArgs>>): Prisma__HealthReportOthersClient<$Result.GetResult<Prisma.$HealthReportOthersPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many HealthReportOthers.
+     * @param {HealthReportOthersCreateManyArgs} args - Arguments to create many HealthReportOthers.
+     * @example
+     * // Create many HealthReportOthers
+     * const healthReportOthers = await prisma.healthReportOthers.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends HealthReportOthersCreateManyArgs>(args?: SelectSubset<T, HealthReportOthersCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many HealthReportOthers and returns the data saved in the database.
+     * @param {HealthReportOthersCreateManyAndReturnArgs} args - Arguments to create many HealthReportOthers.
+     * @example
+     * // Create many HealthReportOthers
+     * const healthReportOthers = await prisma.healthReportOthers.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many HealthReportOthers and only return the `id`
+     * const healthReportOthersWithIdOnly = await prisma.healthReportOthers.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends HealthReportOthersCreateManyAndReturnArgs>(args?: SelectSubset<T, HealthReportOthersCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HealthReportOthersPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a HealthReportOthers.
+     * @param {HealthReportOthersDeleteArgs} args - Arguments to delete one HealthReportOthers.
+     * @example
+     * // Delete one HealthReportOthers
+     * const HealthReportOthers = await prisma.healthReportOthers.delete({
+     *   where: {
+     *     // ... filter to delete one HealthReportOthers
+     *   }
+     * })
+     * 
+     */
+    delete<T extends HealthReportOthersDeleteArgs>(args: SelectSubset<T, HealthReportOthersDeleteArgs<ExtArgs>>): Prisma__HealthReportOthersClient<$Result.GetResult<Prisma.$HealthReportOthersPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one HealthReportOthers.
+     * @param {HealthReportOthersUpdateArgs} args - Arguments to update one HealthReportOthers.
+     * @example
+     * // Update one HealthReportOthers
+     * const healthReportOthers = await prisma.healthReportOthers.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends HealthReportOthersUpdateArgs>(args: SelectSubset<T, HealthReportOthersUpdateArgs<ExtArgs>>): Prisma__HealthReportOthersClient<$Result.GetResult<Prisma.$HealthReportOthersPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more HealthReportOthers.
+     * @param {HealthReportOthersDeleteManyArgs} args - Arguments to filter HealthReportOthers to delete.
+     * @example
+     * // Delete a few HealthReportOthers
+     * const { count } = await prisma.healthReportOthers.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends HealthReportOthersDeleteManyArgs>(args?: SelectSubset<T, HealthReportOthersDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more HealthReportOthers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HealthReportOthersUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many HealthReportOthers
+     * const healthReportOthers = await prisma.healthReportOthers.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends HealthReportOthersUpdateManyArgs>(args: SelectSubset<T, HealthReportOthersUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more HealthReportOthers and returns the data updated in the database.
+     * @param {HealthReportOthersUpdateManyAndReturnArgs} args - Arguments to update many HealthReportOthers.
+     * @example
+     * // Update many HealthReportOthers
+     * const healthReportOthers = await prisma.healthReportOthers.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more HealthReportOthers and only return the `id`
+     * const healthReportOthersWithIdOnly = await prisma.healthReportOthers.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends HealthReportOthersUpdateManyAndReturnArgs>(args: SelectSubset<T, HealthReportOthersUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HealthReportOthersPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one HealthReportOthers.
+     * @param {HealthReportOthersUpsertArgs} args - Arguments to update or create a HealthReportOthers.
+     * @example
+     * // Update or create a HealthReportOthers
+     * const healthReportOthers = await prisma.healthReportOthers.upsert({
+     *   create: {
+     *     // ... data to create a HealthReportOthers
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the HealthReportOthers we want to update
+     *   }
+     * })
+     */
+    upsert<T extends HealthReportOthersUpsertArgs>(args: SelectSubset<T, HealthReportOthersUpsertArgs<ExtArgs>>): Prisma__HealthReportOthersClient<$Result.GetResult<Prisma.$HealthReportOthersPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of HealthReportOthers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HealthReportOthersCountArgs} args - Arguments to filter HealthReportOthers to count.
+     * @example
+     * // Count the number of HealthReportOthers
+     * const count = await prisma.healthReportOthers.count({
+     *   where: {
+     *     // ... the filter for the HealthReportOthers we want to count
+     *   }
+     * })
+    **/
+    count<T extends HealthReportOthersCountArgs>(
+      args?: Subset<T, HealthReportOthersCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], HealthReportOthersCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a HealthReportOthers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HealthReportOthersAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends HealthReportOthersAggregateArgs>(args: Subset<T, HealthReportOthersAggregateArgs>): Prisma.PrismaPromise<GetHealthReportOthersAggregateType<T>>
+
+    /**
+     * Group by HealthReportOthers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HealthReportOthersGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends HealthReportOthersGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: HealthReportOthersGroupByArgs['orderBy'] }
+        : { orderBy?: HealthReportOthersGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, HealthReportOthersGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetHealthReportOthersGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the HealthReportOthers model
+   */
+  readonly fields: HealthReportOthersFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for HealthReportOthers.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__HealthReportOthersClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    reporter<T extends VolunteerDefaultArgs<ExtArgs> = {}>(args?: Subset<T, VolunteerDefaultArgs<ExtArgs>>): Prisma__VolunteerClient<$Result.GetResult<Prisma.$VolunteerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    patientLocation<T extends LocationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LocationDefaultArgs<ExtArgs>>): Prisma__LocationClient<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the HealthReportOthers model
+   */
+  interface HealthReportOthersFieldRefs {
+    readonly id: FieldRef<"HealthReportOthers", 'Int'>
+    readonly reporterId: FieldRef<"HealthReportOthers", 'String'>
+    readonly patientName: FieldRef<"HealthReportOthers", 'String'>
+    readonly patientAge: FieldRef<"HealthReportOthers", 'Int'>
+    readonly patientGender: FieldRef<"HealthReportOthers", 'Gender'>
+    readonly patientPhone: FieldRef<"HealthReportOthers", 'String'>
+    readonly patientLocationId: FieldRef<"HealthReportOthers", 'Int'>
+    readonly symptoms: FieldRef<"HealthReportOthers", 'String[]'>
+    readonly diseasePredicted: FieldRef<"HealthReportOthers", 'Disease'>
+    readonly severity: FieldRef<"HealthReportOthers", 'Float'>
+    readonly status: FieldRef<"HealthReportOthers", 'ReportStatus'>
+    readonly createdAt: FieldRef<"HealthReportOthers", 'DateTime'>
+    readonly updatedAt: FieldRef<"HealthReportOthers", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * HealthReportOthers findUnique
+   */
+  export type HealthReportOthersFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthReportOthers
+     */
+    select?: HealthReportOthersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthReportOthers
+     */
+    omit?: HealthReportOthersOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthReportOthersInclude<ExtArgs> | null
+    /**
+     * Filter, which HealthReportOthers to fetch.
+     */
+    where: HealthReportOthersWhereUniqueInput
+  }
+
+  /**
+   * HealthReportOthers findUniqueOrThrow
+   */
+  export type HealthReportOthersFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthReportOthers
+     */
+    select?: HealthReportOthersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthReportOthers
+     */
+    omit?: HealthReportOthersOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthReportOthersInclude<ExtArgs> | null
+    /**
+     * Filter, which HealthReportOthers to fetch.
+     */
+    where: HealthReportOthersWhereUniqueInput
+  }
+
+  /**
+   * HealthReportOthers findFirst
+   */
+  export type HealthReportOthersFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthReportOthers
+     */
+    select?: HealthReportOthersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthReportOthers
+     */
+    omit?: HealthReportOthersOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthReportOthersInclude<ExtArgs> | null
+    /**
+     * Filter, which HealthReportOthers to fetch.
+     */
+    where?: HealthReportOthersWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HealthReportOthers to fetch.
+     */
+    orderBy?: HealthReportOthersOrderByWithRelationInput | HealthReportOthersOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for HealthReportOthers.
+     */
+    cursor?: HealthReportOthersWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HealthReportOthers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HealthReportOthers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of HealthReportOthers.
+     */
+    distinct?: HealthReportOthersScalarFieldEnum | HealthReportOthersScalarFieldEnum[]
+  }
+
+  /**
+   * HealthReportOthers findFirstOrThrow
+   */
+  export type HealthReportOthersFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthReportOthers
+     */
+    select?: HealthReportOthersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthReportOthers
+     */
+    omit?: HealthReportOthersOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthReportOthersInclude<ExtArgs> | null
+    /**
+     * Filter, which HealthReportOthers to fetch.
+     */
+    where?: HealthReportOthersWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HealthReportOthers to fetch.
+     */
+    orderBy?: HealthReportOthersOrderByWithRelationInput | HealthReportOthersOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for HealthReportOthers.
+     */
+    cursor?: HealthReportOthersWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HealthReportOthers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HealthReportOthers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of HealthReportOthers.
+     */
+    distinct?: HealthReportOthersScalarFieldEnum | HealthReportOthersScalarFieldEnum[]
+  }
+
+  /**
+   * HealthReportOthers findMany
+   */
+  export type HealthReportOthersFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthReportOthers
+     */
+    select?: HealthReportOthersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthReportOthers
+     */
+    omit?: HealthReportOthersOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthReportOthersInclude<ExtArgs> | null
+    /**
+     * Filter, which HealthReportOthers to fetch.
+     */
+    where?: HealthReportOthersWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HealthReportOthers to fetch.
+     */
+    orderBy?: HealthReportOthersOrderByWithRelationInput | HealthReportOthersOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing HealthReportOthers.
+     */
+    cursor?: HealthReportOthersWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HealthReportOthers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HealthReportOthers.
+     */
+    skip?: number
+    distinct?: HealthReportOthersScalarFieldEnum | HealthReportOthersScalarFieldEnum[]
+  }
+
+  /**
+   * HealthReportOthers create
+   */
+  export type HealthReportOthersCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthReportOthers
+     */
+    select?: HealthReportOthersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthReportOthers
+     */
+    omit?: HealthReportOthersOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthReportOthersInclude<ExtArgs> | null
+    /**
+     * The data needed to create a HealthReportOthers.
+     */
+    data: XOR<HealthReportOthersCreateInput, HealthReportOthersUncheckedCreateInput>
+  }
+
+  /**
+   * HealthReportOthers createMany
+   */
+  export type HealthReportOthersCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many HealthReportOthers.
+     */
+    data: HealthReportOthersCreateManyInput | HealthReportOthersCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * HealthReportOthers createManyAndReturn
+   */
+  export type HealthReportOthersCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthReportOthers
+     */
+    select?: HealthReportOthersSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthReportOthers
+     */
+    omit?: HealthReportOthersOmit<ExtArgs> | null
+    /**
+     * The data used to create many HealthReportOthers.
+     */
+    data: HealthReportOthersCreateManyInput | HealthReportOthersCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthReportOthersIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * HealthReportOthers update
+   */
+  export type HealthReportOthersUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthReportOthers
+     */
+    select?: HealthReportOthersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthReportOthers
+     */
+    omit?: HealthReportOthersOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthReportOthersInclude<ExtArgs> | null
+    /**
+     * The data needed to update a HealthReportOthers.
+     */
+    data: XOR<HealthReportOthersUpdateInput, HealthReportOthersUncheckedUpdateInput>
+    /**
+     * Choose, which HealthReportOthers to update.
+     */
+    where: HealthReportOthersWhereUniqueInput
+  }
+
+  /**
+   * HealthReportOthers updateMany
+   */
+  export type HealthReportOthersUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update HealthReportOthers.
+     */
+    data: XOR<HealthReportOthersUpdateManyMutationInput, HealthReportOthersUncheckedUpdateManyInput>
+    /**
+     * Filter which HealthReportOthers to update
+     */
+    where?: HealthReportOthersWhereInput
+    /**
+     * Limit how many HealthReportOthers to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * HealthReportOthers updateManyAndReturn
+   */
+  export type HealthReportOthersUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthReportOthers
+     */
+    select?: HealthReportOthersSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthReportOthers
+     */
+    omit?: HealthReportOthersOmit<ExtArgs> | null
+    /**
+     * The data used to update HealthReportOthers.
+     */
+    data: XOR<HealthReportOthersUpdateManyMutationInput, HealthReportOthersUncheckedUpdateManyInput>
+    /**
+     * Filter which HealthReportOthers to update
+     */
+    where?: HealthReportOthersWhereInput
+    /**
+     * Limit how many HealthReportOthers to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthReportOthersIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * HealthReportOthers upsert
+   */
+  export type HealthReportOthersUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthReportOthers
+     */
+    select?: HealthReportOthersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthReportOthers
+     */
+    omit?: HealthReportOthersOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthReportOthersInclude<ExtArgs> | null
+    /**
+     * The filter to search for the HealthReportOthers to update in case it exists.
+     */
+    where: HealthReportOthersWhereUniqueInput
+    /**
+     * In case the HealthReportOthers found by the `where` argument doesn't exist, create a new HealthReportOthers with this data.
+     */
+    create: XOR<HealthReportOthersCreateInput, HealthReportOthersUncheckedCreateInput>
+    /**
+     * In case the HealthReportOthers was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<HealthReportOthersUpdateInput, HealthReportOthersUncheckedUpdateInput>
+  }
+
+  /**
+   * HealthReportOthers delete
+   */
+  export type HealthReportOthersDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthReportOthers
+     */
+    select?: HealthReportOthersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthReportOthers
+     */
+    omit?: HealthReportOthersOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthReportOthersInclude<ExtArgs> | null
+    /**
+     * Filter which HealthReportOthers to delete.
+     */
+    where: HealthReportOthersWhereUniqueInput
+  }
+
+  /**
+   * HealthReportOthers deleteMany
+   */
+  export type HealthReportOthersDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which HealthReportOthers to delete
+     */
+    where?: HealthReportOthersWhereInput
+    /**
+     * Limit how many HealthReportOthers to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * HealthReportOthers without action
+   */
+  export type HealthReportOthersDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthReportOthers
+     */
+    select?: HealthReportOthersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthReportOthers
+     */
+    omit?: HealthReportOthersOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthReportOthersInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Task
+   */
+
+  export type AggregateTask = {
+    _count: TaskCountAggregateOutputType | null
+    _avg: TaskAvgAggregateOutputType | null
+    _sum: TaskSumAggregateOutputType | null
+    _min: TaskMinAggregateOutputType | null
+    _max: TaskMaxAggregateOutputType | null
+  }
+
+  export type TaskAvgAggregateOutputType = {
+    id: number | null
+    locationId: number | null
+    volunteerRequired: number | null
+  }
+
+  export type TaskSumAggregateOutputType = {
+    id: number | null
+    locationId: number | null
+    volunteerRequired: number | null
+  }
+
+  export type TaskMinAggregateOutputType = {
+    id: number | null
+    name: string | null
+    description: string | null
+    type: $Enums.TaskType | null
+    priority: $Enums.TaskPriority | null
+    dateCompleted: Date | null
+    status: $Enums.TaskStatus | null
+    locationId: number | null
+    volunteerId: string | null
+    healthOfficialId: string | null
+    volunteerRequired: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TaskMaxAggregateOutputType = {
+    id: number | null
+    name: string | null
+    description: string | null
+    type: $Enums.TaskType | null
+    priority: $Enums.TaskPriority | null
+    dateCompleted: Date | null
+    status: $Enums.TaskStatus | null
+    locationId: number | null
+    volunteerId: string | null
+    healthOfficialId: string | null
+    volunteerRequired: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TaskCountAggregateOutputType = {
+    id: number
+    name: number
+    description: number
+    type: number
+    priority: number
+    dateCompleted: number
+    status: number
+    locationId: number
+    volunteerId: number
+    healthOfficialId: number
+    volunteerRequired: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type TaskAvgAggregateInputType = {
+    id?: true
+    locationId?: true
+    volunteerRequired?: true
+  }
+
+  export type TaskSumAggregateInputType = {
+    id?: true
+    locationId?: true
+    volunteerRequired?: true
+  }
+
+  export type TaskMinAggregateInputType = {
+    id?: true
+    name?: true
+    description?: true
+    type?: true
+    priority?: true
+    dateCompleted?: true
+    status?: true
+    locationId?: true
+    volunteerId?: true
+    healthOfficialId?: true
+    volunteerRequired?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TaskMaxAggregateInputType = {
+    id?: true
+    name?: true
+    description?: true
+    type?: true
+    priority?: true
+    dateCompleted?: true
+    status?: true
+    locationId?: true
+    volunteerId?: true
+    healthOfficialId?: true
+    volunteerRequired?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TaskCountAggregateInputType = {
+    id?: true
+    name?: true
+    description?: true
+    type?: true
+    priority?: true
+    dateCompleted?: true
+    status?: true
+    locationId?: true
+    volunteerId?: true
+    healthOfficialId?: true
+    volunteerRequired?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type TaskAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Task to aggregate.
+     */
+    where?: TaskWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Tasks to fetch.
+     */
+    orderBy?: TaskOrderByWithRelationInput | TaskOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TaskWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Tasks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Tasks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Tasks
+    **/
+    _count?: true | TaskCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: TaskAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: TaskSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TaskMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TaskMaxAggregateInputType
+  }
+
+  export type GetTaskAggregateType<T extends TaskAggregateArgs> = {
+        [P in keyof T & keyof AggregateTask]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTask[P]>
+      : GetScalarType<T[P], AggregateTask[P]>
+  }
+
+
+
+
+  export type TaskGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TaskWhereInput
+    orderBy?: TaskOrderByWithAggregationInput | TaskOrderByWithAggregationInput[]
+    by: TaskScalarFieldEnum[] | TaskScalarFieldEnum
+    having?: TaskScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TaskCountAggregateInputType | true
+    _avg?: TaskAvgAggregateInputType
+    _sum?: TaskSumAggregateInputType
+    _min?: TaskMinAggregateInputType
+    _max?: TaskMaxAggregateInputType
+  }
+
+  export type TaskGroupByOutputType = {
+    id: number
+    name: string | null
+    description: string | null
+    type: $Enums.TaskType
+    priority: $Enums.TaskPriority
+    dateCompleted: Date | null
+    status: $Enums.TaskStatus
+    locationId: number
+    volunteerId: string | null
+    healthOfficialId: string
+    volunteerRequired: number
+    createdAt: Date
+    updatedAt: Date
+    _count: TaskCountAggregateOutputType | null
+    _avg: TaskAvgAggregateOutputType | null
+    _sum: TaskSumAggregateOutputType | null
+    _min: TaskMinAggregateOutputType | null
+    _max: TaskMaxAggregateOutputType | null
+  }
+
+  type GetTaskGroupByPayload<T extends TaskGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TaskGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TaskGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TaskGroupByOutputType[P]>
+            : GetScalarType<T[P], TaskGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TaskSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    type?: boolean
+    priority?: boolean
+    dateCompleted?: boolean
+    status?: boolean
+    locationId?: boolean
+    volunteerId?: boolean
+    healthOfficialId?: boolean
+    volunteerRequired?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+    volunteer?: boolean | Task$volunteerArgs<ExtArgs>
+    healthOfficial?: boolean | HealthOfficialDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["task"]>
+
+  export type TaskSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    type?: boolean
+    priority?: boolean
+    dateCompleted?: boolean
+    status?: boolean
+    locationId?: boolean
+    volunteerId?: boolean
+    healthOfficialId?: boolean
+    volunteerRequired?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+    volunteer?: boolean | Task$volunteerArgs<ExtArgs>
+    healthOfficial?: boolean | HealthOfficialDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["task"]>
+
+  export type TaskSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    type?: boolean
+    priority?: boolean
+    dateCompleted?: boolean
+    status?: boolean
+    locationId?: boolean
+    volunteerId?: boolean
+    healthOfficialId?: boolean
+    volunteerRequired?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+    volunteer?: boolean | Task$volunteerArgs<ExtArgs>
+    healthOfficial?: boolean | HealthOfficialDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["task"]>
+
+  export type TaskSelectScalar = {
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    type?: boolean
+    priority?: boolean
+    dateCompleted?: boolean
+    status?: boolean
+    locationId?: boolean
+    volunteerId?: boolean
+    healthOfficialId?: boolean
+    volunteerRequired?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type TaskOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "type" | "priority" | "dateCompleted" | "status" | "locationId" | "volunteerId" | "healthOfficialId" | "volunteerRequired" | "createdAt" | "updatedAt", ExtArgs["result"]["task"]>
+  export type TaskInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+    volunteer?: boolean | Task$volunteerArgs<ExtArgs>
+    healthOfficial?: boolean | HealthOfficialDefaultArgs<ExtArgs>
+  }
+  export type TaskIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+    volunteer?: boolean | Task$volunteerArgs<ExtArgs>
+    healthOfficial?: boolean | HealthOfficialDefaultArgs<ExtArgs>
+  }
+  export type TaskIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    location?: boolean | LocationDefaultArgs<ExtArgs>
+    volunteer?: boolean | Task$volunteerArgs<ExtArgs>
+    healthOfficial?: boolean | HealthOfficialDefaultArgs<ExtArgs>
+  }
+
+  export type $TaskPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Task"
+    objects: {
+      location: Prisma.$LocationPayload<ExtArgs>
+      volunteer: Prisma.$VolunteerPayload<ExtArgs> | null
+      healthOfficial: Prisma.$HealthOfficialPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      name: string | null
+      description: string | null
+      type: $Enums.TaskType
+      priority: $Enums.TaskPriority
+      dateCompleted: Date | null
+      status: $Enums.TaskStatus
+      locationId: number
+      volunteerId: string | null
+      healthOfficialId: string
+      volunteerRequired: number
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["task"]>
+    composites: {}
+  }
+
+  type TaskGetPayload<S extends boolean | null | undefined | TaskDefaultArgs> = $Result.GetResult<Prisma.$TaskPayload, S>
+
+  type TaskCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TaskFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: TaskCountAggregateInputType | true
+    }
+
+  export interface TaskDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Task'], meta: { name: 'Task' } }
+    /**
+     * Find zero or one Task that matches the filter.
+     * @param {TaskFindUniqueArgs} args - Arguments to find a Task
+     * @example
+     * // Get one Task
+     * const task = await prisma.task.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TaskFindUniqueArgs>(args: SelectSubset<T, TaskFindUniqueArgs<ExtArgs>>): Prisma__TaskClient<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Task that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {TaskFindUniqueOrThrowArgs} args - Arguments to find a Task
+     * @example
+     * // Get one Task
+     * const task = await prisma.task.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TaskFindUniqueOrThrowArgs>(args: SelectSubset<T, TaskFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TaskClient<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Task that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskFindFirstArgs} args - Arguments to find a Task
+     * @example
+     * // Get one Task
+     * const task = await prisma.task.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TaskFindFirstArgs>(args?: SelectSubset<T, TaskFindFirstArgs<ExtArgs>>): Prisma__TaskClient<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Task that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskFindFirstOrThrowArgs} args - Arguments to find a Task
+     * @example
+     * // Get one Task
+     * const task = await prisma.task.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TaskFindFirstOrThrowArgs>(args?: SelectSubset<T, TaskFindFirstOrThrowArgs<ExtArgs>>): Prisma__TaskClient<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Tasks that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Tasks
+     * const tasks = await prisma.task.findMany()
+     * 
+     * // Get first 10 Tasks
+     * const tasks = await prisma.task.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const taskWithIdOnly = await prisma.task.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TaskFindManyArgs>(args?: SelectSubset<T, TaskFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Task.
+     * @param {TaskCreateArgs} args - Arguments to create a Task.
+     * @example
+     * // Create one Task
+     * const Task = await prisma.task.create({
+     *   data: {
+     *     // ... data to create a Task
+     *   }
+     * })
+     * 
+     */
+    create<T extends TaskCreateArgs>(args: SelectSubset<T, TaskCreateArgs<ExtArgs>>): Prisma__TaskClient<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Tasks.
+     * @param {TaskCreateManyArgs} args - Arguments to create many Tasks.
+     * @example
+     * // Create many Tasks
+     * const task = await prisma.task.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TaskCreateManyArgs>(args?: SelectSubset<T, TaskCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Tasks and returns the data saved in the database.
+     * @param {TaskCreateManyAndReturnArgs} args - Arguments to create many Tasks.
+     * @example
+     * // Create many Tasks
+     * const task = await prisma.task.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Tasks and only return the `id`
+     * const taskWithIdOnly = await prisma.task.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TaskCreateManyAndReturnArgs>(args?: SelectSubset<T, TaskCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Task.
+     * @param {TaskDeleteArgs} args - Arguments to delete one Task.
+     * @example
+     * // Delete one Task
+     * const Task = await prisma.task.delete({
+     *   where: {
+     *     // ... filter to delete one Task
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TaskDeleteArgs>(args: SelectSubset<T, TaskDeleteArgs<ExtArgs>>): Prisma__TaskClient<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Task.
+     * @param {TaskUpdateArgs} args - Arguments to update one Task.
+     * @example
+     * // Update one Task
+     * const task = await prisma.task.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TaskUpdateArgs>(args: SelectSubset<T, TaskUpdateArgs<ExtArgs>>): Prisma__TaskClient<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Tasks.
+     * @param {TaskDeleteManyArgs} args - Arguments to filter Tasks to delete.
+     * @example
+     * // Delete a few Tasks
+     * const { count } = await prisma.task.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TaskDeleteManyArgs>(args?: SelectSubset<T, TaskDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Tasks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Tasks
+     * const task = await prisma.task.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TaskUpdateManyArgs>(args: SelectSubset<T, TaskUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Tasks and returns the data updated in the database.
+     * @param {TaskUpdateManyAndReturnArgs} args - Arguments to update many Tasks.
+     * @example
+     * // Update many Tasks
+     * const task = await prisma.task.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Tasks and only return the `id`
+     * const taskWithIdOnly = await prisma.task.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends TaskUpdateManyAndReturnArgs>(args: SelectSubset<T, TaskUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Task.
+     * @param {TaskUpsertArgs} args - Arguments to update or create a Task.
+     * @example
+     * // Update or create a Task
+     * const task = await prisma.task.upsert({
+     *   create: {
+     *     // ... data to create a Task
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Task we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TaskUpsertArgs>(args: SelectSubset<T, TaskUpsertArgs<ExtArgs>>): Prisma__TaskClient<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Tasks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskCountArgs} args - Arguments to filter Tasks to count.
+     * @example
+     * // Count the number of Tasks
+     * const count = await prisma.task.count({
+     *   where: {
+     *     // ... the filter for the Tasks we want to count
+     *   }
+     * })
+    **/
+    count<T extends TaskCountArgs>(
+      args?: Subset<T, TaskCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TaskCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Task.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TaskAggregateArgs>(args: Subset<T, TaskAggregateArgs>): Prisma.PrismaPromise<GetTaskAggregateType<T>>
+
+    /**
+     * Group by Task.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TaskGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TaskGroupByArgs['orderBy'] }
+        : { orderBy?: TaskGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TaskGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTaskGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Task model
+   */
+  readonly fields: TaskFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Task.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TaskClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    location<T extends LocationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LocationDefaultArgs<ExtArgs>>): Prisma__LocationClient<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    volunteer<T extends Task$volunteerArgs<ExtArgs> = {}>(args?: Subset<T, Task$volunteerArgs<ExtArgs>>): Prisma__VolunteerClient<$Result.GetResult<Prisma.$VolunteerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    healthOfficial<T extends HealthOfficialDefaultArgs<ExtArgs> = {}>(args?: Subset<T, HealthOfficialDefaultArgs<ExtArgs>>): Prisma__HealthOfficialClient<$Result.GetResult<Prisma.$HealthOfficialPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Task model
+   */
+  interface TaskFieldRefs {
+    readonly id: FieldRef<"Task", 'Int'>
+    readonly name: FieldRef<"Task", 'String'>
+    readonly description: FieldRef<"Task", 'String'>
+    readonly type: FieldRef<"Task", 'TaskType'>
+    readonly priority: FieldRef<"Task", 'TaskPriority'>
+    readonly dateCompleted: FieldRef<"Task", 'DateTime'>
+    readonly status: FieldRef<"Task", 'TaskStatus'>
+    readonly locationId: FieldRef<"Task", 'Int'>
+    readonly volunteerId: FieldRef<"Task", 'String'>
+    readonly healthOfficialId: FieldRef<"Task", 'String'>
+    readonly volunteerRequired: FieldRef<"Task", 'Int'>
+    readonly createdAt: FieldRef<"Task", 'DateTime'>
+    readonly updatedAt: FieldRef<"Task", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Task findUnique
+   */
+  export type TaskFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskInclude<ExtArgs> | null
+    /**
+     * Filter, which Task to fetch.
+     */
+    where: TaskWhereUniqueInput
+  }
+
+  /**
+   * Task findUniqueOrThrow
+   */
+  export type TaskFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskInclude<ExtArgs> | null
+    /**
+     * Filter, which Task to fetch.
+     */
+    where: TaskWhereUniqueInput
+  }
+
+  /**
+   * Task findFirst
+   */
+  export type TaskFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskInclude<ExtArgs> | null
+    /**
+     * Filter, which Task to fetch.
+     */
+    where?: TaskWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Tasks to fetch.
+     */
+    orderBy?: TaskOrderByWithRelationInput | TaskOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Tasks.
+     */
+    cursor?: TaskWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Tasks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Tasks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Tasks.
+     */
+    distinct?: TaskScalarFieldEnum | TaskScalarFieldEnum[]
+  }
+
+  /**
+   * Task findFirstOrThrow
+   */
+  export type TaskFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskInclude<ExtArgs> | null
+    /**
+     * Filter, which Task to fetch.
+     */
+    where?: TaskWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Tasks to fetch.
+     */
+    orderBy?: TaskOrderByWithRelationInput | TaskOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Tasks.
+     */
+    cursor?: TaskWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Tasks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Tasks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Tasks.
+     */
+    distinct?: TaskScalarFieldEnum | TaskScalarFieldEnum[]
+  }
+
+  /**
+   * Task findMany
+   */
+  export type TaskFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskInclude<ExtArgs> | null
+    /**
+     * Filter, which Tasks to fetch.
+     */
+    where?: TaskWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Tasks to fetch.
+     */
+    orderBy?: TaskOrderByWithRelationInput | TaskOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Tasks.
+     */
+    cursor?: TaskWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Tasks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Tasks.
+     */
+    skip?: number
+    distinct?: TaskScalarFieldEnum | TaskScalarFieldEnum[]
+  }
+
+  /**
+   * Task create
+   */
+  export type TaskCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Task.
+     */
+    data: XOR<TaskCreateInput, TaskUncheckedCreateInput>
+  }
+
+  /**
+   * Task createMany
+   */
+  export type TaskCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Tasks.
+     */
+    data: TaskCreateManyInput | TaskCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Task createManyAndReturn
+   */
+  export type TaskCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * The data used to create many Tasks.
+     */
+    data: TaskCreateManyInput | TaskCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Task update
+   */
+  export type TaskUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Task.
+     */
+    data: XOR<TaskUpdateInput, TaskUncheckedUpdateInput>
+    /**
+     * Choose, which Task to update.
+     */
+    where: TaskWhereUniqueInput
+  }
+
+  /**
+   * Task updateMany
+   */
+  export type TaskUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Tasks.
+     */
+    data: XOR<TaskUpdateManyMutationInput, TaskUncheckedUpdateManyInput>
+    /**
+     * Filter which Tasks to update
+     */
+    where?: TaskWhereInput
+    /**
+     * Limit how many Tasks to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Task updateManyAndReturn
+   */
+  export type TaskUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * The data used to update Tasks.
+     */
+    data: XOR<TaskUpdateManyMutationInput, TaskUncheckedUpdateManyInput>
+    /**
+     * Filter which Tasks to update
+     */
+    where?: TaskWhereInput
+    /**
+     * Limit how many Tasks to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Task upsert
+   */
+  export type TaskUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Task to update in case it exists.
+     */
+    where: TaskWhereUniqueInput
+    /**
+     * In case the Task found by the `where` argument doesn't exist, create a new Task with this data.
+     */
+    create: XOR<TaskCreateInput, TaskUncheckedCreateInput>
+    /**
+     * In case the Task was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TaskUpdateInput, TaskUncheckedUpdateInput>
+  }
+
+  /**
+   * Task delete
+   */
+  export type TaskDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskInclude<ExtArgs> | null
+    /**
+     * Filter which Task to delete.
+     */
+    where: TaskWhereUniqueInput
+  }
+
+  /**
+   * Task deleteMany
+   */
+  export type TaskDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Tasks to delete
+     */
+    where?: TaskWhereInput
+    /**
+     * Limit how many Tasks to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Task.volunteer
+   */
+  export type Task$volunteerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Volunteer
+     */
+    select?: VolunteerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Volunteer
+     */
+    omit?: VolunteerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VolunteerInclude<ExtArgs> | null
+    where?: VolunteerWhereInput
+  }
+
+  /**
+   * Task without action
+   */
+  export type TaskDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskInclude<ExtArgs> | null
   }
 
 
@@ -2828,7 +11073,10 @@ export namespace Prisma {
     city: string | null
     state: string | null
     country: string | null
+    postalCode: string | null
     clusterId: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
   }
 
   export type LocationMaxAggregateOutputType = {
@@ -2837,7 +11085,10 @@ export namespace Prisma {
     city: string | null
     state: string | null
     country: string | null
+    postalCode: string | null
     clusterId: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
   }
 
   export type LocationCountAggregateOutputType = {
@@ -2846,7 +11097,10 @@ export namespace Prisma {
     city: number
     state: number
     country: number
+    postalCode: number
     clusterId: number
+    createdAt: number
+    updatedAt: number
     _all: number
   }
 
@@ -2867,7 +11121,10 @@ export namespace Prisma {
     city?: true
     state?: true
     country?: true
+    postalCode?: true
     clusterId?: true
+    createdAt?: true
+    updatedAt?: true
   }
 
   export type LocationMaxAggregateInputType = {
@@ -2876,7 +11133,10 @@ export namespace Prisma {
     city?: true
     state?: true
     country?: true
+    postalCode?: true
     clusterId?: true
+    createdAt?: true
+    updatedAt?: true
   }
 
   export type LocationCountAggregateInputType = {
@@ -2885,7 +11145,10 @@ export namespace Prisma {
     city?: true
     state?: true
     country?: true
+    postalCode?: true
     clusterId?: true
+    createdAt?: true
+    updatedAt?: true
     _all?: true
   }
 
@@ -2981,7 +11244,10 @@ export namespace Prisma {
     city: string
     state: string
     country: string
+    postalCode: string
     clusterId: number | null
+    createdAt: Date
+    updatedAt: Date
     _count: LocationCountAggregateOutputType | null
     _avg: LocationAvgAggregateOutputType | null
     _sum: LocationSumAggregateOutputType | null
@@ -3009,11 +11275,19 @@ export namespace Prisma {
     city?: boolean
     state?: boolean
     country?: boolean
+    postalCode?: boolean
     clusterId?: boolean
-    HealthReport?: boolean | Location$HealthReportArgs<ExtArgs>
-    User?: boolean | Location$UserArgs<ExtArgs>
+    createdAt?: boolean
+    updatedAt?: boolean
     WaterQualityReport?: boolean | Location$WaterQualityReportArgs<ExtArgs>
     cluster?: boolean | Location$clusterArgs<ExtArgs>
+    healthOfficials?: boolean | Location$healthOfficialsArgs<ExtArgs>
+    hospitalHealthOfficials?: boolean | Location$hospitalHealthOfficialsArgs<ExtArgs>
+    volunteers?: boolean | Location$volunteersArgs<ExtArgs>
+    communityUsers?: boolean | Location$communityUsersArgs<ExtArgs>
+    admins?: boolean | Location$adminsArgs<ExtArgs>
+    tasks?: boolean | Location$tasksArgs<ExtArgs>
+    healthReportOthers?: boolean | Location$healthReportOthersArgs<ExtArgs>
     _count?: boolean | LocationCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["location"]>
 
@@ -3024,7 +11298,10 @@ export namespace Prisma {
     city?: boolean
     state?: boolean
     country?: boolean
+    postalCode?: boolean
     clusterId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
     cluster?: boolean | Location$clusterArgs<ExtArgs>
   }, ExtArgs["result"]["location"]>
 
@@ -3034,15 +11311,23 @@ export namespace Prisma {
     city?: boolean
     state?: boolean
     country?: boolean
+    postalCode?: boolean
     clusterId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
   }
 
-  export type LocationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "address" | "city" | "state" | "country" | "clusterId", ExtArgs["result"]["location"]>
+  export type LocationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "address" | "city" | "state" | "country" | "postalCode" | "clusterId" | "createdAt" | "updatedAt", ExtArgs["result"]["location"]>
   export type LocationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    HealthReport?: boolean | Location$HealthReportArgs<ExtArgs>
-    User?: boolean | Location$UserArgs<ExtArgs>
     WaterQualityReport?: boolean | Location$WaterQualityReportArgs<ExtArgs>
     cluster?: boolean | Location$clusterArgs<ExtArgs>
+    healthOfficials?: boolean | Location$healthOfficialsArgs<ExtArgs>
+    hospitalHealthOfficials?: boolean | Location$hospitalHealthOfficialsArgs<ExtArgs>
+    volunteers?: boolean | Location$volunteersArgs<ExtArgs>
+    communityUsers?: boolean | Location$communityUsersArgs<ExtArgs>
+    admins?: boolean | Location$adminsArgs<ExtArgs>
+    tasks?: boolean | Location$tasksArgs<ExtArgs>
+    healthReportOthers?: boolean | Location$healthReportOthersArgs<ExtArgs>
     _count?: boolean | LocationCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type LocationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3052,10 +11337,15 @@ export namespace Prisma {
   export type $LocationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Location"
     objects: {
-      HealthReport: Prisma.$HealthReportPayload<ExtArgs>[]
-      User: Prisma.$UserPayload<ExtArgs>[]
       WaterQualityReport: Prisma.$WaterQualityReportPayload<ExtArgs>[]
       cluster: Prisma.$LocationClusterPayload<ExtArgs> | null
+      healthOfficials: Prisma.$HealthOfficialPayload<ExtArgs>[]
+      hospitalHealthOfficials: Prisma.$HealthOfficialPayload<ExtArgs>[]
+      volunteers: Prisma.$VolunteerPayload<ExtArgs>[]
+      communityUsers: Prisma.$CommunityUserPayload<ExtArgs>[]
+      admins: Prisma.$AdminPayload<ExtArgs>[]
+      tasks: Prisma.$TaskPayload<ExtArgs>[]
+      healthReportOthers: Prisma.$HealthReportOthersPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -3063,7 +11353,10 @@ export namespace Prisma {
       city: string
       state: string
       country: string
+      postalCode: string
       clusterId: number | null
+      createdAt: Date
+      updatedAt: Date
     }, ExtArgs["result"]["location"]>
     composites: {}
   }
@@ -3387,10 +11680,15 @@ export namespace Prisma {
    */
   export interface Prisma__LocationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    HealthReport<T extends Location$HealthReportArgs<ExtArgs> = {}>(args?: Subset<T, Location$HealthReportArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HealthReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    User<T extends Location$UserArgs<ExtArgs> = {}>(args?: Subset<T, Location$UserArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     WaterQualityReport<T extends Location$WaterQualityReportArgs<ExtArgs> = {}>(args?: Subset<T, Location$WaterQualityReportArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WaterQualityReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     cluster<T extends Location$clusterArgs<ExtArgs> = {}>(args?: Subset<T, Location$clusterArgs<ExtArgs>>): Prisma__LocationClusterClient<$Result.GetResult<Prisma.$LocationClusterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    healthOfficials<T extends Location$healthOfficialsArgs<ExtArgs> = {}>(args?: Subset<T, Location$healthOfficialsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HealthOfficialPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    hospitalHealthOfficials<T extends Location$hospitalHealthOfficialsArgs<ExtArgs> = {}>(args?: Subset<T, Location$hospitalHealthOfficialsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HealthOfficialPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    volunteers<T extends Location$volunteersArgs<ExtArgs> = {}>(args?: Subset<T, Location$volunteersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VolunteerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    communityUsers<T extends Location$communityUsersArgs<ExtArgs> = {}>(args?: Subset<T, Location$communityUsersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityUserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    admins<T extends Location$adminsArgs<ExtArgs> = {}>(args?: Subset<T, Location$adminsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AdminPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    tasks<T extends Location$tasksArgs<ExtArgs> = {}>(args?: Subset<T, Location$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    healthReportOthers<T extends Location$healthReportOthersArgs<ExtArgs> = {}>(args?: Subset<T, Location$healthReportOthersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HealthReportOthersPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3425,7 +11723,10 @@ export namespace Prisma {
     readonly city: FieldRef<"Location", 'String'>
     readonly state: FieldRef<"Location", 'String'>
     readonly country: FieldRef<"Location", 'String'>
+    readonly postalCode: FieldRef<"Location", 'String'>
     readonly clusterId: FieldRef<"Location", 'Int'>
+    readonly createdAt: FieldRef<"Location", 'DateTime'>
+    readonly updatedAt: FieldRef<"Location", 'DateTime'>
   }
     
 
@@ -3736,54 +12037,6 @@ export namespace Prisma {
   }
 
   /**
-   * Location.HealthReport
-   */
-  export type Location$HealthReportArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the HealthReport
-     */
-    select?: HealthReportSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the HealthReport
-     */
-    omit?: HealthReportOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: HealthReportInclude<ExtArgs> | null
-    where?: HealthReportWhereInput
-    orderBy?: HealthReportOrderByWithRelationInput | HealthReportOrderByWithRelationInput[]
-    cursor?: HealthReportWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: HealthReportScalarFieldEnum | HealthReportScalarFieldEnum[]
-  }
-
-  /**
-   * Location.User
-   */
-  export type Location$UserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the User
-     */
-    select?: UserSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the User
-     */
-    omit?: UserOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: UserInclude<ExtArgs> | null
-    where?: UserWhereInput
-    orderBy?: UserOrderByWithRelationInput | UserOrderByWithRelationInput[]
-    cursor?: UserWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: UserScalarFieldEnum | UserScalarFieldEnum[]
-  }
-
-  /**
    * Location.WaterQualityReport
    */
   export type Location$WaterQualityReportArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3827,6 +12080,174 @@ export namespace Prisma {
   }
 
   /**
+   * Location.healthOfficials
+   */
+  export type Location$healthOfficialsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthOfficial
+     */
+    select?: HealthOfficialSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthOfficial
+     */
+    omit?: HealthOfficialOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthOfficialInclude<ExtArgs> | null
+    where?: HealthOfficialWhereInput
+    orderBy?: HealthOfficialOrderByWithRelationInput | HealthOfficialOrderByWithRelationInput[]
+    cursor?: HealthOfficialWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: HealthOfficialScalarFieldEnum | HealthOfficialScalarFieldEnum[]
+  }
+
+  /**
+   * Location.hospitalHealthOfficials
+   */
+  export type Location$hospitalHealthOfficialsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthOfficial
+     */
+    select?: HealthOfficialSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthOfficial
+     */
+    omit?: HealthOfficialOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthOfficialInclude<ExtArgs> | null
+    where?: HealthOfficialWhereInput
+    orderBy?: HealthOfficialOrderByWithRelationInput | HealthOfficialOrderByWithRelationInput[]
+    cursor?: HealthOfficialWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: HealthOfficialScalarFieldEnum | HealthOfficialScalarFieldEnum[]
+  }
+
+  /**
+   * Location.volunteers
+   */
+  export type Location$volunteersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Volunteer
+     */
+    select?: VolunteerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Volunteer
+     */
+    omit?: VolunteerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VolunteerInclude<ExtArgs> | null
+    where?: VolunteerWhereInput
+    orderBy?: VolunteerOrderByWithRelationInput | VolunteerOrderByWithRelationInput[]
+    cursor?: VolunteerWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: VolunteerScalarFieldEnum | VolunteerScalarFieldEnum[]
+  }
+
+  /**
+   * Location.communityUsers
+   */
+  export type Location$communityUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityUser
+     */
+    select?: CommunityUserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityUser
+     */
+    omit?: CommunityUserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityUserInclude<ExtArgs> | null
+    where?: CommunityUserWhereInput
+    orderBy?: CommunityUserOrderByWithRelationInput | CommunityUserOrderByWithRelationInput[]
+    cursor?: CommunityUserWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CommunityUserScalarFieldEnum | CommunityUserScalarFieldEnum[]
+  }
+
+  /**
+   * Location.admins
+   */
+  export type Location$adminsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Admin
+     */
+    select?: AdminSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Admin
+     */
+    omit?: AdminOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminInclude<ExtArgs> | null
+    where?: AdminWhereInput
+    orderBy?: AdminOrderByWithRelationInput | AdminOrderByWithRelationInput[]
+    cursor?: AdminWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AdminScalarFieldEnum | AdminScalarFieldEnum[]
+  }
+
+  /**
+   * Location.tasks
+   */
+  export type Location$tasksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskInclude<ExtArgs> | null
+    where?: TaskWhereInput
+    orderBy?: TaskOrderByWithRelationInput | TaskOrderByWithRelationInput[]
+    cursor?: TaskWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TaskScalarFieldEnum | TaskScalarFieldEnum[]
+  }
+
+  /**
+   * Location.healthReportOthers
+   */
+  export type Location$healthReportOthersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthReportOthers
+     */
+    select?: HealthReportOthersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthReportOthers
+     */
+    omit?: HealthReportOthersOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthReportOthersInclude<ExtArgs> | null
+    where?: HealthReportOthersWhereInput
+    orderBy?: HealthReportOthersOrderByWithRelationInput | HealthReportOthersOrderByWithRelationInput[]
+    cursor?: HealthReportOthersWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: HealthReportOthersScalarFieldEnum | HealthReportOthersScalarFieldEnum[]
+  }
+
+  /**
    * Location without action
    */
   export type LocationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3846,1175 +12267,6 @@ export namespace Prisma {
 
 
   /**
-   * Model HealthReport
-   */
-
-  export type AggregateHealthReport = {
-    _count: HealthReportCountAggregateOutputType | null
-    _avg: HealthReportAvgAggregateOutputType | null
-    _sum: HealthReportSumAggregateOutputType | null
-    _min: HealthReportMinAggregateOutputType | null
-    _max: HealthReportMaxAggregateOutputType | null
-  }
-
-  export type HealthReportAvgAggregateOutputType = {
-    id: number | null
-    severity: number | null
-    locationId: number | null
-  }
-
-  export type HealthReportSumAggregateOutputType = {
-    id: number | null
-    severity: number | null
-    locationId: number | null
-  }
-
-  export type HealthReportMinAggregateOutputType = {
-    id: number | null
-    userCognitoId: string | null
-    severity: number | null
-    diseasePred: $Enums.Disease | null
-    taste: string | null
-    looks: string | null
-    source: string | null
-    locationId: number | null
-    createdAt: Date | null
-  }
-
-  export type HealthReportMaxAggregateOutputType = {
-    id: number | null
-    userCognitoId: string | null
-    severity: number | null
-    diseasePred: $Enums.Disease | null
-    taste: string | null
-    looks: string | null
-    source: string | null
-    locationId: number | null
-    createdAt: Date | null
-  }
-
-  export type HealthReportCountAggregateOutputType = {
-    id: number
-    userCognitoId: number
-    symptoms: number
-    severity: number
-    diseasePred: number
-    taste: number
-    looks: number
-    source: number
-    locationId: number
-    createdAt: number
-    _all: number
-  }
-
-
-  export type HealthReportAvgAggregateInputType = {
-    id?: true
-    severity?: true
-    locationId?: true
-  }
-
-  export type HealthReportSumAggregateInputType = {
-    id?: true
-    severity?: true
-    locationId?: true
-  }
-
-  export type HealthReportMinAggregateInputType = {
-    id?: true
-    userCognitoId?: true
-    severity?: true
-    diseasePred?: true
-    taste?: true
-    looks?: true
-    source?: true
-    locationId?: true
-    createdAt?: true
-  }
-
-  export type HealthReportMaxAggregateInputType = {
-    id?: true
-    userCognitoId?: true
-    severity?: true
-    diseasePred?: true
-    taste?: true
-    looks?: true
-    source?: true
-    locationId?: true
-    createdAt?: true
-  }
-
-  export type HealthReportCountAggregateInputType = {
-    id?: true
-    userCognitoId?: true
-    symptoms?: true
-    severity?: true
-    diseasePred?: true
-    taste?: true
-    looks?: true
-    source?: true
-    locationId?: true
-    createdAt?: true
-    _all?: true
-  }
-
-  export type HealthReportAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which HealthReport to aggregate.
-     */
-    where?: HealthReportWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of HealthReports to fetch.
-     */
-    orderBy?: HealthReportOrderByWithRelationInput | HealthReportOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the start position
-     */
-    cursor?: HealthReportWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` HealthReports from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` HealthReports.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Count returned HealthReports
-    **/
-    _count?: true | HealthReportCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to average
-    **/
-    _avg?: HealthReportAvgAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to sum
-    **/
-    _sum?: HealthReportSumAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the minimum value
-    **/
-    _min?: HealthReportMinAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the maximum value
-    **/
-    _max?: HealthReportMaxAggregateInputType
-  }
-
-  export type GetHealthReportAggregateType<T extends HealthReportAggregateArgs> = {
-        [P in keyof T & keyof AggregateHealthReport]: P extends '_count' | 'count'
-      ? T[P] extends true
-        ? number
-        : GetScalarType<T[P], AggregateHealthReport[P]>
-      : GetScalarType<T[P], AggregateHealthReport[P]>
-  }
-
-
-
-
-  export type HealthReportGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: HealthReportWhereInput
-    orderBy?: HealthReportOrderByWithAggregationInput | HealthReportOrderByWithAggregationInput[]
-    by: HealthReportScalarFieldEnum[] | HealthReportScalarFieldEnum
-    having?: HealthReportScalarWhereWithAggregatesInput
-    take?: number
-    skip?: number
-    _count?: HealthReportCountAggregateInputType | true
-    _avg?: HealthReportAvgAggregateInputType
-    _sum?: HealthReportSumAggregateInputType
-    _min?: HealthReportMinAggregateInputType
-    _max?: HealthReportMaxAggregateInputType
-  }
-
-  export type HealthReportGroupByOutputType = {
-    id: number
-    userCognitoId: string
-    symptoms: string[]
-    severity: number
-    diseasePred: $Enums.Disease
-    taste: string
-    looks: string
-    source: string
-    locationId: number
-    createdAt: Date
-    _count: HealthReportCountAggregateOutputType | null
-    _avg: HealthReportAvgAggregateOutputType | null
-    _sum: HealthReportSumAggregateOutputType | null
-    _min: HealthReportMinAggregateOutputType | null
-    _max: HealthReportMaxAggregateOutputType | null
-  }
-
-  type GetHealthReportGroupByPayload<T extends HealthReportGroupByArgs> = Prisma.PrismaPromise<
-    Array<
-      PickEnumerable<HealthReportGroupByOutputType, T['by']> &
-        {
-          [P in ((keyof T) & (keyof HealthReportGroupByOutputType))]: P extends '_count'
-            ? T[P] extends boolean
-              ? number
-              : GetScalarType<T[P], HealthReportGroupByOutputType[P]>
-            : GetScalarType<T[P], HealthReportGroupByOutputType[P]>
-        }
-      >
-    >
-
-
-  export type HealthReportSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    userCognitoId?: boolean
-    symptoms?: boolean
-    severity?: boolean
-    diseasePred?: boolean
-    taste?: boolean
-    looks?: boolean
-    source?: boolean
-    locationId?: boolean
-    createdAt?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
-    location?: boolean | LocationDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["healthReport"]>
-
-  export type HealthReportSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    userCognitoId?: boolean
-    symptoms?: boolean
-    severity?: boolean
-    diseasePred?: boolean
-    taste?: boolean
-    looks?: boolean
-    source?: boolean
-    locationId?: boolean
-    createdAt?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
-    location?: boolean | LocationDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["healthReport"]>
-
-  export type HealthReportSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    userCognitoId?: boolean
-    symptoms?: boolean
-    severity?: boolean
-    diseasePred?: boolean
-    taste?: boolean
-    looks?: boolean
-    source?: boolean
-    locationId?: boolean
-    createdAt?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
-    location?: boolean | LocationDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["healthReport"]>
-
-  export type HealthReportSelectScalar = {
-    id?: boolean
-    userCognitoId?: boolean
-    symptoms?: boolean
-    severity?: boolean
-    diseasePred?: boolean
-    taste?: boolean
-    looks?: boolean
-    source?: boolean
-    locationId?: boolean
-    createdAt?: boolean
-  }
-
-  export type HealthReportOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userCognitoId" | "symptoms" | "severity" | "diseasePred" | "taste" | "looks" | "source" | "locationId" | "createdAt", ExtArgs["result"]["healthReport"]>
-  export type HealthReportInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
-    location?: boolean | LocationDefaultArgs<ExtArgs>
-  }
-  export type HealthReportIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
-    location?: boolean | LocationDefaultArgs<ExtArgs>
-  }
-  export type HealthReportIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
-    location?: boolean | LocationDefaultArgs<ExtArgs>
-  }
-
-  export type $HealthReportPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "HealthReport"
-    objects: {
-      user: Prisma.$UserPayload<ExtArgs>
-      location: Prisma.$LocationPayload<ExtArgs>
-    }
-    scalars: $Extensions.GetPayloadResult<{
-      id: number
-      userCognitoId: string
-      symptoms: string[]
-      severity: number
-      diseasePred: $Enums.Disease
-      taste: string
-      looks: string
-      source: string
-      locationId: number
-      createdAt: Date
-    }, ExtArgs["result"]["healthReport"]>
-    composites: {}
-  }
-
-  type HealthReportGetPayload<S extends boolean | null | undefined | HealthReportDefaultArgs> = $Result.GetResult<Prisma.$HealthReportPayload, S>
-
-  type HealthReportCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<HealthReportFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: HealthReportCountAggregateInputType | true
-    }
-
-  export interface HealthReportDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['HealthReport'], meta: { name: 'HealthReport' } }
-    /**
-     * Find zero or one HealthReport that matches the filter.
-     * @param {HealthReportFindUniqueArgs} args - Arguments to find a HealthReport
-     * @example
-     * // Get one HealthReport
-     * const healthReport = await prisma.healthReport.findUnique({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUnique<T extends HealthReportFindUniqueArgs>(args: SelectSubset<T, HealthReportFindUniqueArgs<ExtArgs>>): Prisma__HealthReportClient<$Result.GetResult<Prisma.$HealthReportPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find one HealthReport that matches the filter or throw an error with `error.code='P2025'`
-     * if no matches were found.
-     * @param {HealthReportFindUniqueOrThrowArgs} args - Arguments to find a HealthReport
-     * @example
-     * // Get one HealthReport
-     * const healthReport = await prisma.healthReport.findUniqueOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUniqueOrThrow<T extends HealthReportFindUniqueOrThrowArgs>(args: SelectSubset<T, HealthReportFindUniqueOrThrowArgs<ExtArgs>>): Prisma__HealthReportClient<$Result.GetResult<Prisma.$HealthReportPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first HealthReport that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {HealthReportFindFirstArgs} args - Arguments to find a HealthReport
-     * @example
-     * // Get one HealthReport
-     * const healthReport = await prisma.healthReport.findFirst({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirst<T extends HealthReportFindFirstArgs>(args?: SelectSubset<T, HealthReportFindFirstArgs<ExtArgs>>): Prisma__HealthReportClient<$Result.GetResult<Prisma.$HealthReportPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first HealthReport that matches the filter or
-     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {HealthReportFindFirstOrThrowArgs} args - Arguments to find a HealthReport
-     * @example
-     * // Get one HealthReport
-     * const healthReport = await prisma.healthReport.findFirstOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirstOrThrow<T extends HealthReportFindFirstOrThrowArgs>(args?: SelectSubset<T, HealthReportFindFirstOrThrowArgs<ExtArgs>>): Prisma__HealthReportClient<$Result.GetResult<Prisma.$HealthReportPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find zero or more HealthReports that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {HealthReportFindManyArgs} args - Arguments to filter and select certain fields only.
-     * @example
-     * // Get all HealthReports
-     * const healthReports = await prisma.healthReport.findMany()
-     * 
-     * // Get first 10 HealthReports
-     * const healthReports = await prisma.healthReport.findMany({ take: 10 })
-     * 
-     * // Only select the `id`
-     * const healthReportWithIdOnly = await prisma.healthReport.findMany({ select: { id: true } })
-     * 
-     */
-    findMany<T extends HealthReportFindManyArgs>(args?: SelectSubset<T, HealthReportFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HealthReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
-
-    /**
-     * Create a HealthReport.
-     * @param {HealthReportCreateArgs} args - Arguments to create a HealthReport.
-     * @example
-     * // Create one HealthReport
-     * const HealthReport = await prisma.healthReport.create({
-     *   data: {
-     *     // ... data to create a HealthReport
-     *   }
-     * })
-     * 
-     */
-    create<T extends HealthReportCreateArgs>(args: SelectSubset<T, HealthReportCreateArgs<ExtArgs>>): Prisma__HealthReportClient<$Result.GetResult<Prisma.$HealthReportPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Create many HealthReports.
-     * @param {HealthReportCreateManyArgs} args - Arguments to create many HealthReports.
-     * @example
-     * // Create many HealthReports
-     * const healthReport = await prisma.healthReport.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *     
-     */
-    createMany<T extends HealthReportCreateManyArgs>(args?: SelectSubset<T, HealthReportCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create many HealthReports and returns the data saved in the database.
-     * @param {HealthReportCreateManyAndReturnArgs} args - Arguments to create many HealthReports.
-     * @example
-     * // Create many HealthReports
-     * const healthReport = await prisma.healthReport.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many HealthReports and only return the `id`
-     * const healthReportWithIdOnly = await prisma.healthReport.createManyAndReturn({
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends HealthReportCreateManyAndReturnArgs>(args?: SelectSubset<T, HealthReportCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HealthReportPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Delete a HealthReport.
-     * @param {HealthReportDeleteArgs} args - Arguments to delete one HealthReport.
-     * @example
-     * // Delete one HealthReport
-     * const HealthReport = await prisma.healthReport.delete({
-     *   where: {
-     *     // ... filter to delete one HealthReport
-     *   }
-     * })
-     * 
-     */
-    delete<T extends HealthReportDeleteArgs>(args: SelectSubset<T, HealthReportDeleteArgs<ExtArgs>>): Prisma__HealthReportClient<$Result.GetResult<Prisma.$HealthReportPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Update one HealthReport.
-     * @param {HealthReportUpdateArgs} args - Arguments to update one HealthReport.
-     * @example
-     * // Update one HealthReport
-     * const healthReport = await prisma.healthReport.update({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    update<T extends HealthReportUpdateArgs>(args: SelectSubset<T, HealthReportUpdateArgs<ExtArgs>>): Prisma__HealthReportClient<$Result.GetResult<Prisma.$HealthReportPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Delete zero or more HealthReports.
-     * @param {HealthReportDeleteManyArgs} args - Arguments to filter HealthReports to delete.
-     * @example
-     * // Delete a few HealthReports
-     * const { count } = await prisma.healthReport.deleteMany({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     * 
-     */
-    deleteMany<T extends HealthReportDeleteManyArgs>(args?: SelectSubset<T, HealthReportDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more HealthReports.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {HealthReportUpdateManyArgs} args - Arguments to update one or more rows.
-     * @example
-     * // Update many HealthReports
-     * const healthReport = await prisma.healthReport.updateMany({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    updateMany<T extends HealthReportUpdateManyArgs>(args: SelectSubset<T, HealthReportUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more HealthReports and returns the data updated in the database.
-     * @param {HealthReportUpdateManyAndReturnArgs} args - Arguments to update many HealthReports.
-     * @example
-     * // Update many HealthReports
-     * const healthReport = await prisma.healthReport.updateManyAndReturn({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Update zero or more HealthReports and only return the `id`
-     * const healthReportWithIdOnly = await prisma.healthReport.updateManyAndReturn({
-     *   select: { id: true },
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    updateManyAndReturn<T extends HealthReportUpdateManyAndReturnArgs>(args: SelectSubset<T, HealthReportUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HealthReportPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Create or update one HealthReport.
-     * @param {HealthReportUpsertArgs} args - Arguments to update or create a HealthReport.
-     * @example
-     * // Update or create a HealthReport
-     * const healthReport = await prisma.healthReport.upsert({
-     *   create: {
-     *     // ... data to create a HealthReport
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the HealthReport we want to update
-     *   }
-     * })
-     */
-    upsert<T extends HealthReportUpsertArgs>(args: SelectSubset<T, HealthReportUpsertArgs<ExtArgs>>): Prisma__HealthReportClient<$Result.GetResult<Prisma.$HealthReportPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-
-    /**
-     * Count the number of HealthReports.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {HealthReportCountArgs} args - Arguments to filter HealthReports to count.
-     * @example
-     * // Count the number of HealthReports
-     * const count = await prisma.healthReport.count({
-     *   where: {
-     *     // ... the filter for the HealthReports we want to count
-     *   }
-     * })
-    **/
-    count<T extends HealthReportCountArgs>(
-      args?: Subset<T, HealthReportCountArgs>,
-    ): Prisma.PrismaPromise<
-      T extends $Utils.Record<'select', any>
-        ? T['select'] extends true
-          ? number
-          : GetScalarType<T['select'], HealthReportCountAggregateOutputType>
-        : number
-    >
-
-    /**
-     * Allows you to perform aggregations operations on a HealthReport.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {HealthReportAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
-     * @example
-     * // Ordered by age ascending
-     * // Where email contains prisma.io
-     * // Limited to the 10 users
-     * const aggregations = await prisma.user.aggregate({
-     *   _avg: {
-     *     age: true,
-     *   },
-     *   where: {
-     *     email: {
-     *       contains: "prisma.io",
-     *     },
-     *   },
-     *   orderBy: {
-     *     age: "asc",
-     *   },
-     *   take: 10,
-     * })
-    **/
-    aggregate<T extends HealthReportAggregateArgs>(args: Subset<T, HealthReportAggregateArgs>): Prisma.PrismaPromise<GetHealthReportAggregateType<T>>
-
-    /**
-     * Group by HealthReport.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {HealthReportGroupByArgs} args - Group by arguments.
-     * @example
-     * // Group by city, order by createdAt, get count
-     * const result = await prisma.user.groupBy({
-     *   by: ['city', 'createdAt'],
-     *   orderBy: {
-     *     createdAt: true
-     *   },
-     *   _count: {
-     *     _all: true
-     *   },
-     * })
-     * 
-    **/
-    groupBy<
-      T extends HealthReportGroupByArgs,
-      HasSelectOrTake extends Or<
-        Extends<'skip', Keys<T>>,
-        Extends<'take', Keys<T>>
-      >,
-      OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: HealthReportGroupByArgs['orderBy'] }
-        : { orderBy?: HealthReportGroupByArgs['orderBy'] },
-      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
-      ByFields extends MaybeTupleToUnion<T['by']>,
-      ByValid extends Has<ByFields, OrderFields>,
-      HavingFields extends GetHavingFields<T['having']>,
-      HavingValid extends Has<ByFields, HavingFields>,
-      ByEmpty extends T['by'] extends never[] ? True : False,
-      InputErrors extends ByEmpty extends True
-      ? `Error: "by" must not be empty.`
-      : HavingValid extends False
-      ? {
-          [P in HavingFields]: P extends ByFields
-            ? never
-            : P extends string
-            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
-            : [
-                Error,
-                'Field ',
-                P,
-                ` in "having" needs to be provided in "by"`,
-              ]
-        }[HavingFields]
-      : 'take' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "take", you also need to provide "orderBy"'
-      : 'skip' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "skip", you also need to provide "orderBy"'
-      : ByValid extends True
-      ? {}
-      : {
-          [P in OrderFields]: P extends ByFields
-            ? never
-            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-        }[OrderFields]
-    >(args: SubsetIntersection<T, HealthReportGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetHealthReportGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
-  /**
-   * Fields of the HealthReport model
-   */
-  readonly fields: HealthReportFieldRefs;
-  }
-
-  /**
-   * The delegate class that acts as a "Promise-like" for HealthReport.
-   * Why is this prefixed with `Prisma__`?
-   * Because we want to prevent naming conflicts as mentioned in
-   * https://github.com/prisma/prisma-client-js/issues/707
-   */
-  export interface Prisma__HealthReportClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: "PrismaPromise"
-    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    location<T extends LocationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LocationDefaultArgs<ExtArgs>>): Prisma__LocationClient<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    /**
-     * Attaches callbacks for the resolution and/or rejection of the Promise.
-     * @param onfulfilled The callback to execute when the Promise is resolved.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of which ever callback is executed.
-     */
-    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
-    /**
-     * Attaches a callback for only the rejection of the Promise.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of the callback.
-     */
-    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
-    /**
-     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
-     * resolved value cannot be modified from the callback.
-     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
-     * @returns A Promise for the completion of the callback.
-     */
-    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
-  }
-
-
-
-
-  /**
-   * Fields of the HealthReport model
-   */
-  interface HealthReportFieldRefs {
-    readonly id: FieldRef<"HealthReport", 'Int'>
-    readonly userCognitoId: FieldRef<"HealthReport", 'String'>
-    readonly symptoms: FieldRef<"HealthReport", 'String[]'>
-    readonly severity: FieldRef<"HealthReport", 'Float'>
-    readonly diseasePred: FieldRef<"HealthReport", 'Disease'>
-    readonly taste: FieldRef<"HealthReport", 'String'>
-    readonly looks: FieldRef<"HealthReport", 'String'>
-    readonly source: FieldRef<"HealthReport", 'String'>
-    readonly locationId: FieldRef<"HealthReport", 'Int'>
-    readonly createdAt: FieldRef<"HealthReport", 'DateTime'>
-  }
-    
-
-  // Custom InputTypes
-  /**
-   * HealthReport findUnique
-   */
-  export type HealthReportFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the HealthReport
-     */
-    select?: HealthReportSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the HealthReport
-     */
-    omit?: HealthReportOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: HealthReportInclude<ExtArgs> | null
-    /**
-     * Filter, which HealthReport to fetch.
-     */
-    where: HealthReportWhereUniqueInput
-  }
-
-  /**
-   * HealthReport findUniqueOrThrow
-   */
-  export type HealthReportFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the HealthReport
-     */
-    select?: HealthReportSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the HealthReport
-     */
-    omit?: HealthReportOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: HealthReportInclude<ExtArgs> | null
-    /**
-     * Filter, which HealthReport to fetch.
-     */
-    where: HealthReportWhereUniqueInput
-  }
-
-  /**
-   * HealthReport findFirst
-   */
-  export type HealthReportFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the HealthReport
-     */
-    select?: HealthReportSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the HealthReport
-     */
-    omit?: HealthReportOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: HealthReportInclude<ExtArgs> | null
-    /**
-     * Filter, which HealthReport to fetch.
-     */
-    where?: HealthReportWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of HealthReports to fetch.
-     */
-    orderBy?: HealthReportOrderByWithRelationInput | HealthReportOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for HealthReports.
-     */
-    cursor?: HealthReportWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` HealthReports from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` HealthReports.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of HealthReports.
-     */
-    distinct?: HealthReportScalarFieldEnum | HealthReportScalarFieldEnum[]
-  }
-
-  /**
-   * HealthReport findFirstOrThrow
-   */
-  export type HealthReportFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the HealthReport
-     */
-    select?: HealthReportSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the HealthReport
-     */
-    omit?: HealthReportOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: HealthReportInclude<ExtArgs> | null
-    /**
-     * Filter, which HealthReport to fetch.
-     */
-    where?: HealthReportWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of HealthReports to fetch.
-     */
-    orderBy?: HealthReportOrderByWithRelationInput | HealthReportOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for HealthReports.
-     */
-    cursor?: HealthReportWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` HealthReports from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` HealthReports.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of HealthReports.
-     */
-    distinct?: HealthReportScalarFieldEnum | HealthReportScalarFieldEnum[]
-  }
-
-  /**
-   * HealthReport findMany
-   */
-  export type HealthReportFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the HealthReport
-     */
-    select?: HealthReportSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the HealthReport
-     */
-    omit?: HealthReportOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: HealthReportInclude<ExtArgs> | null
-    /**
-     * Filter, which HealthReports to fetch.
-     */
-    where?: HealthReportWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of HealthReports to fetch.
-     */
-    orderBy?: HealthReportOrderByWithRelationInput | HealthReportOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for listing HealthReports.
-     */
-    cursor?: HealthReportWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` HealthReports from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` HealthReports.
-     */
-    skip?: number
-    distinct?: HealthReportScalarFieldEnum | HealthReportScalarFieldEnum[]
-  }
-
-  /**
-   * HealthReport create
-   */
-  export type HealthReportCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the HealthReport
-     */
-    select?: HealthReportSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the HealthReport
-     */
-    omit?: HealthReportOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: HealthReportInclude<ExtArgs> | null
-    /**
-     * The data needed to create a HealthReport.
-     */
-    data: XOR<HealthReportCreateInput, HealthReportUncheckedCreateInput>
-  }
-
-  /**
-   * HealthReport createMany
-   */
-  export type HealthReportCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many HealthReports.
-     */
-    data: HealthReportCreateManyInput | HealthReportCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * HealthReport createManyAndReturn
-   */
-  export type HealthReportCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the HealthReport
-     */
-    select?: HealthReportSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the HealthReport
-     */
-    omit?: HealthReportOmit<ExtArgs> | null
-    /**
-     * The data used to create many HealthReports.
-     */
-    data: HealthReportCreateManyInput | HealthReportCreateManyInput[]
-    skipDuplicates?: boolean
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: HealthReportIncludeCreateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * HealthReport update
-   */
-  export type HealthReportUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the HealthReport
-     */
-    select?: HealthReportSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the HealthReport
-     */
-    omit?: HealthReportOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: HealthReportInclude<ExtArgs> | null
-    /**
-     * The data needed to update a HealthReport.
-     */
-    data: XOR<HealthReportUpdateInput, HealthReportUncheckedUpdateInput>
-    /**
-     * Choose, which HealthReport to update.
-     */
-    where: HealthReportWhereUniqueInput
-  }
-
-  /**
-   * HealthReport updateMany
-   */
-  export type HealthReportUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update HealthReports.
-     */
-    data: XOR<HealthReportUpdateManyMutationInput, HealthReportUncheckedUpdateManyInput>
-    /**
-     * Filter which HealthReports to update
-     */
-    where?: HealthReportWhereInput
-    /**
-     * Limit how many HealthReports to update.
-     */
-    limit?: number
-  }
-
-  /**
-   * HealthReport updateManyAndReturn
-   */
-  export type HealthReportUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the HealthReport
-     */
-    select?: HealthReportSelectUpdateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the HealthReport
-     */
-    omit?: HealthReportOmit<ExtArgs> | null
-    /**
-     * The data used to update HealthReports.
-     */
-    data: XOR<HealthReportUpdateManyMutationInput, HealthReportUncheckedUpdateManyInput>
-    /**
-     * Filter which HealthReports to update
-     */
-    where?: HealthReportWhereInput
-    /**
-     * Limit how many HealthReports to update.
-     */
-    limit?: number
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: HealthReportIncludeUpdateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * HealthReport upsert
-   */
-  export type HealthReportUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the HealthReport
-     */
-    select?: HealthReportSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the HealthReport
-     */
-    omit?: HealthReportOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: HealthReportInclude<ExtArgs> | null
-    /**
-     * The filter to search for the HealthReport to update in case it exists.
-     */
-    where: HealthReportWhereUniqueInput
-    /**
-     * In case the HealthReport found by the `where` argument doesn't exist, create a new HealthReport with this data.
-     */
-    create: XOR<HealthReportCreateInput, HealthReportUncheckedCreateInput>
-    /**
-     * In case the HealthReport was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<HealthReportUpdateInput, HealthReportUncheckedUpdateInput>
-  }
-
-  /**
-   * HealthReport delete
-   */
-  export type HealthReportDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the HealthReport
-     */
-    select?: HealthReportSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the HealthReport
-     */
-    omit?: HealthReportOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: HealthReportInclude<ExtArgs> | null
-    /**
-     * Filter which HealthReport to delete.
-     */
-    where: HealthReportWhereUniqueInput
-  }
-
-  /**
-   * HealthReport deleteMany
-   */
-  export type HealthReportDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which HealthReports to delete
-     */
-    where?: HealthReportWhereInput
-    /**
-     * Limit how many HealthReports to delete.
-     */
-    limit?: number
-  }
-
-  /**
-   * HealthReport without action
-   */
-  export type HealthReportDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the HealthReport
-     */
-    select?: HealthReportSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the HealthReport
-     */
-    omit?: HealthReportOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: HealthReportInclude<ExtArgs> | null
-  }
-
-
-  /**
    * Model WaterQualityReport
    */
 
@@ -5028,9 +12280,8 @@ export namespace Prisma {
 
   export type WaterQualityReportAvgAggregateOutputType = {
     id: number | null
-    userId: number | null
     turbidity: number | null
-    pHlevel: number | null
+    phLevel: number | null
     hardness: number | null
     tds: number | null
     chloramines: number | null
@@ -5038,16 +12289,15 @@ export namespace Prisma {
     conductivity: number | null
     organicCarbon: number | null
     trihalomethanes: number | null
-    qualityPred: number | null
+    qualityPredicted: number | null
     deviceId: number | null
     locationId: number | null
   }
 
   export type WaterQualityReportSumAggregateOutputType = {
     id: number | null
-    userId: number | null
     turbidity: number | null
-    pHlevel: number | null
+    phLevel: number | null
     hardness: number | null
     tds: number | null
     chloramines: number | null
@@ -5055,16 +12305,19 @@ export namespace Prisma {
     conductivity: number | null
     organicCarbon: number | null
     trihalomethanes: number | null
-    qualityPred: number | null
+    qualityPredicted: number | null
     deviceId: number | null
     locationId: number | null
   }
 
   export type WaterQualityReportMinAggregateOutputType = {
     id: number | null
-    userId: number | null
+    communityUserId: string | null
+    healthOfficialId: string | null
+    volunteerId: string | null
+    userType: $Enums.Role | null
     turbidity: number | null
-    pHlevel: number | null
+    phLevel: number | null
     hardness: number | null
     tds: number | null
     chloramines: number | null
@@ -5072,17 +12325,24 @@ export namespace Prisma {
     conductivity: number | null
     organicCarbon: number | null
     trihalomethanes: number | null
-    qualityPred: number | null
+    waterTaste: $Enums.WaterTaste | null
+    waterLooks: $Enums.WaterLooks | null
+    waterSource: $Enums.WaterSource | null
+    qualityPredicted: number | null
     deviceId: number | null
     locationId: number | null
+    status: $Enums.ReportStatus | null
     createdAt: Date | null
   }
 
   export type WaterQualityReportMaxAggregateOutputType = {
     id: number | null
-    userId: number | null
+    communityUserId: string | null
+    healthOfficialId: string | null
+    volunteerId: string | null
+    userType: $Enums.Role | null
     turbidity: number | null
-    pHlevel: number | null
+    phLevel: number | null
     hardness: number | null
     tds: number | null
     chloramines: number | null
@@ -5090,17 +12350,24 @@ export namespace Prisma {
     conductivity: number | null
     organicCarbon: number | null
     trihalomethanes: number | null
-    qualityPred: number | null
+    waterTaste: $Enums.WaterTaste | null
+    waterLooks: $Enums.WaterLooks | null
+    waterSource: $Enums.WaterSource | null
+    qualityPredicted: number | null
     deviceId: number | null
     locationId: number | null
+    status: $Enums.ReportStatus | null
     createdAt: Date | null
   }
 
   export type WaterQualityReportCountAggregateOutputType = {
     id: number
-    userId: number
+    communityUserId: number
+    healthOfficialId: number
+    volunteerId: number
+    userType: number
     turbidity: number
-    pHlevel: number
+    phLevel: number
     hardness: number
     tds: number
     chloramines: number
@@ -5108,9 +12375,13 @@ export namespace Prisma {
     conductivity: number
     organicCarbon: number
     trihalomethanes: number
-    qualityPred: number
+    waterTaste: number
+    waterLooks: number
+    waterSource: number
+    qualityPredicted: number
     deviceId: number
     locationId: number
+    status: number
     createdAt: number
     _all: number
   }
@@ -5118,9 +12389,8 @@ export namespace Prisma {
 
   export type WaterQualityReportAvgAggregateInputType = {
     id?: true
-    userId?: true
     turbidity?: true
-    pHlevel?: true
+    phLevel?: true
     hardness?: true
     tds?: true
     chloramines?: true
@@ -5128,16 +12398,15 @@ export namespace Prisma {
     conductivity?: true
     organicCarbon?: true
     trihalomethanes?: true
-    qualityPred?: true
+    qualityPredicted?: true
     deviceId?: true
     locationId?: true
   }
 
   export type WaterQualityReportSumAggregateInputType = {
     id?: true
-    userId?: true
     turbidity?: true
-    pHlevel?: true
+    phLevel?: true
     hardness?: true
     tds?: true
     chloramines?: true
@@ -5145,16 +12414,19 @@ export namespace Prisma {
     conductivity?: true
     organicCarbon?: true
     trihalomethanes?: true
-    qualityPred?: true
+    qualityPredicted?: true
     deviceId?: true
     locationId?: true
   }
 
   export type WaterQualityReportMinAggregateInputType = {
     id?: true
-    userId?: true
+    communityUserId?: true
+    healthOfficialId?: true
+    volunteerId?: true
+    userType?: true
     turbidity?: true
-    pHlevel?: true
+    phLevel?: true
     hardness?: true
     tds?: true
     chloramines?: true
@@ -5162,17 +12434,24 @@ export namespace Prisma {
     conductivity?: true
     organicCarbon?: true
     trihalomethanes?: true
-    qualityPred?: true
+    waterTaste?: true
+    waterLooks?: true
+    waterSource?: true
+    qualityPredicted?: true
     deviceId?: true
     locationId?: true
+    status?: true
     createdAt?: true
   }
 
   export type WaterQualityReportMaxAggregateInputType = {
     id?: true
-    userId?: true
+    communityUserId?: true
+    healthOfficialId?: true
+    volunteerId?: true
+    userType?: true
     turbidity?: true
-    pHlevel?: true
+    phLevel?: true
     hardness?: true
     tds?: true
     chloramines?: true
@@ -5180,17 +12459,24 @@ export namespace Prisma {
     conductivity?: true
     organicCarbon?: true
     trihalomethanes?: true
-    qualityPred?: true
+    waterTaste?: true
+    waterLooks?: true
+    waterSource?: true
+    qualityPredicted?: true
     deviceId?: true
     locationId?: true
+    status?: true
     createdAt?: true
   }
 
   export type WaterQualityReportCountAggregateInputType = {
     id?: true
-    userId?: true
+    communityUserId?: true
+    healthOfficialId?: true
+    volunteerId?: true
+    userType?: true
     turbidity?: true
-    pHlevel?: true
+    phLevel?: true
     hardness?: true
     tds?: true
     chloramines?: true
@@ -5198,9 +12484,13 @@ export namespace Prisma {
     conductivity?: true
     organicCarbon?: true
     trihalomethanes?: true
-    qualityPred?: true
+    waterTaste?: true
+    waterLooks?: true
+    waterSource?: true
+    qualityPredicted?: true
     deviceId?: true
     locationId?: true
+    status?: true
     createdAt?: true
     _all?: true
   }
@@ -5293,9 +12583,12 @@ export namespace Prisma {
 
   export type WaterQualityReportGroupByOutputType = {
     id: number
-    userId: number
+    communityUserId: string | null
+    healthOfficialId: string | null
+    volunteerId: string | null
+    userType: $Enums.Role
     turbidity: number
-    pHlevel: number
+    phLevel: number
     hardness: number
     tds: number
     chloramines: number
@@ -5303,9 +12596,13 @@ export namespace Prisma {
     conductivity: number
     organicCarbon: number
     trihalomethanes: number
-    qualityPred: number
+    waterTaste: $Enums.WaterTaste
+    waterLooks: $Enums.WaterLooks
+    waterSource: $Enums.WaterSource
+    qualityPredicted: number
     deviceId: number
     locationId: number
+    status: $Enums.ReportStatus
     createdAt: Date
     _count: WaterQualityReportCountAggregateOutputType | null
     _avg: WaterQualityReportAvgAggregateOutputType | null
@@ -5330,9 +12627,12 @@ export namespace Prisma {
 
   export type WaterQualityReportSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    userId?: boolean
+    communityUserId?: boolean
+    healthOfficialId?: boolean
+    volunteerId?: boolean
+    userType?: boolean
     turbidity?: boolean
-    pHlevel?: boolean
+    phLevel?: boolean
     hardness?: boolean
     tds?: boolean
     chloramines?: boolean
@@ -5340,19 +12640,28 @@ export namespace Prisma {
     conductivity?: boolean
     organicCarbon?: boolean
     trihalomethanes?: boolean
-    qualityPred?: boolean
+    waterTaste?: boolean
+    waterLooks?: boolean
+    waterSource?: boolean
+    qualityPredicted?: boolean
     deviceId?: boolean
     locationId?: boolean
+    status?: boolean
     createdAt?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
     location?: boolean | LocationDefaultArgs<ExtArgs>
+    volunteer?: boolean | WaterQualityReport$volunteerArgs<ExtArgs>
+    healthOfficial?: boolean | WaterQualityReport$healthOfficialArgs<ExtArgs>
+    communityUser?: boolean | WaterQualityReport$communityUserArgs<ExtArgs>
   }, ExtArgs["result"]["waterQualityReport"]>
 
   export type WaterQualityReportSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    userId?: boolean
+    communityUserId?: boolean
+    healthOfficialId?: boolean
+    volunteerId?: boolean
+    userType?: boolean
     turbidity?: boolean
-    pHlevel?: boolean
+    phLevel?: boolean
     hardness?: boolean
     tds?: boolean
     chloramines?: boolean
@@ -5360,19 +12669,28 @@ export namespace Prisma {
     conductivity?: boolean
     organicCarbon?: boolean
     trihalomethanes?: boolean
-    qualityPred?: boolean
+    waterTaste?: boolean
+    waterLooks?: boolean
+    waterSource?: boolean
+    qualityPredicted?: boolean
     deviceId?: boolean
     locationId?: boolean
+    status?: boolean
     createdAt?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
     location?: boolean | LocationDefaultArgs<ExtArgs>
+    volunteer?: boolean | WaterQualityReport$volunteerArgs<ExtArgs>
+    healthOfficial?: boolean | WaterQualityReport$healthOfficialArgs<ExtArgs>
+    communityUser?: boolean | WaterQualityReport$communityUserArgs<ExtArgs>
   }, ExtArgs["result"]["waterQualityReport"]>
 
   export type WaterQualityReportSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    userId?: boolean
+    communityUserId?: boolean
+    healthOfficialId?: boolean
+    volunteerId?: boolean
+    userType?: boolean
     turbidity?: boolean
-    pHlevel?: boolean
+    phLevel?: boolean
     hardness?: boolean
     tds?: boolean
     chloramines?: boolean
@@ -5380,19 +12698,28 @@ export namespace Prisma {
     conductivity?: boolean
     organicCarbon?: boolean
     trihalomethanes?: boolean
-    qualityPred?: boolean
+    waterTaste?: boolean
+    waterLooks?: boolean
+    waterSource?: boolean
+    qualityPredicted?: boolean
     deviceId?: boolean
     locationId?: boolean
+    status?: boolean
     createdAt?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
     location?: boolean | LocationDefaultArgs<ExtArgs>
+    volunteer?: boolean | WaterQualityReport$volunteerArgs<ExtArgs>
+    healthOfficial?: boolean | WaterQualityReport$healthOfficialArgs<ExtArgs>
+    communityUser?: boolean | WaterQualityReport$communityUserArgs<ExtArgs>
   }, ExtArgs["result"]["waterQualityReport"]>
 
   export type WaterQualityReportSelectScalar = {
     id?: boolean
-    userId?: boolean
+    communityUserId?: boolean
+    healthOfficialId?: boolean
+    volunteerId?: boolean
+    userType?: boolean
     turbidity?: boolean
-    pHlevel?: boolean
+    phLevel?: boolean
     hardness?: boolean
     tds?: boolean
     chloramines?: boolean
@@ -5400,37 +12727,52 @@ export namespace Prisma {
     conductivity?: boolean
     organicCarbon?: boolean
     trihalomethanes?: boolean
-    qualityPred?: boolean
+    waterTaste?: boolean
+    waterLooks?: boolean
+    waterSource?: boolean
+    qualityPredicted?: boolean
     deviceId?: boolean
     locationId?: boolean
+    status?: boolean
     createdAt?: boolean
   }
 
-  export type WaterQualityReportOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "turbidity" | "pHlevel" | "hardness" | "tds" | "chloramines" | "suflates" | "conductivity" | "organicCarbon" | "trihalomethanes" | "qualityPred" | "deviceId" | "locationId" | "createdAt", ExtArgs["result"]["waterQualityReport"]>
+  export type WaterQualityReportOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "communityUserId" | "healthOfficialId" | "volunteerId" | "userType" | "turbidity" | "phLevel" | "hardness" | "tds" | "chloramines" | "suflates" | "conductivity" | "organicCarbon" | "trihalomethanes" | "waterTaste" | "waterLooks" | "waterSource" | "qualityPredicted" | "deviceId" | "locationId" | "status" | "createdAt", ExtArgs["result"]["waterQualityReport"]>
   export type WaterQualityReportInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
     location?: boolean | LocationDefaultArgs<ExtArgs>
+    volunteer?: boolean | WaterQualityReport$volunteerArgs<ExtArgs>
+    healthOfficial?: boolean | WaterQualityReport$healthOfficialArgs<ExtArgs>
+    communityUser?: boolean | WaterQualityReport$communityUserArgs<ExtArgs>
   }
   export type WaterQualityReportIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
     location?: boolean | LocationDefaultArgs<ExtArgs>
+    volunteer?: boolean | WaterQualityReport$volunteerArgs<ExtArgs>
+    healthOfficial?: boolean | WaterQualityReport$healthOfficialArgs<ExtArgs>
+    communityUser?: boolean | WaterQualityReport$communityUserArgs<ExtArgs>
   }
   export type WaterQualityReportIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
     location?: boolean | LocationDefaultArgs<ExtArgs>
+    volunteer?: boolean | WaterQualityReport$volunteerArgs<ExtArgs>
+    healthOfficial?: boolean | WaterQualityReport$healthOfficialArgs<ExtArgs>
+    communityUser?: boolean | WaterQualityReport$communityUserArgs<ExtArgs>
   }
 
   export type $WaterQualityReportPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "WaterQualityReport"
     objects: {
-      user: Prisma.$UserPayload<ExtArgs>
       location: Prisma.$LocationPayload<ExtArgs>
+      volunteer: Prisma.$VolunteerPayload<ExtArgs> | null
+      healthOfficial: Prisma.$HealthOfficialPayload<ExtArgs> | null
+      communityUser: Prisma.$CommunityUserPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
-      userId: number
+      communityUserId: string | null
+      healthOfficialId: string | null
+      volunteerId: string | null
+      userType: $Enums.Role
       turbidity: number
-      pHlevel: number
+      phLevel: number
       hardness: number
       tds: number
       chloramines: number
@@ -5438,9 +12780,13 @@ export namespace Prisma {
       conductivity: number
       organicCarbon: number
       trihalomethanes: number
-      qualityPred: number
+      waterTaste: $Enums.WaterTaste
+      waterLooks: $Enums.WaterLooks
+      waterSource: $Enums.WaterSource
+      qualityPredicted: number
       deviceId: number
       locationId: number
+      status: $Enums.ReportStatus
       createdAt: Date
     }, ExtArgs["result"]["waterQualityReport"]>
     composites: {}
@@ -5836,8 +13182,10 @@ export namespace Prisma {
    */
   export interface Prisma__WaterQualityReportClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     location<T extends LocationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LocationDefaultArgs<ExtArgs>>): Prisma__LocationClient<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    volunteer<T extends WaterQualityReport$volunteerArgs<ExtArgs> = {}>(args?: Subset<T, WaterQualityReport$volunteerArgs<ExtArgs>>): Prisma__VolunteerClient<$Result.GetResult<Prisma.$VolunteerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    healthOfficial<T extends WaterQualityReport$healthOfficialArgs<ExtArgs> = {}>(args?: Subset<T, WaterQualityReport$healthOfficialArgs<ExtArgs>>): Prisma__HealthOfficialClient<$Result.GetResult<Prisma.$HealthOfficialPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    communityUser<T extends WaterQualityReport$communityUserArgs<ExtArgs> = {}>(args?: Subset<T, WaterQualityReport$communityUserArgs<ExtArgs>>): Prisma__CommunityUserClient<$Result.GetResult<Prisma.$CommunityUserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5868,9 +13216,12 @@ export namespace Prisma {
    */
   interface WaterQualityReportFieldRefs {
     readonly id: FieldRef<"WaterQualityReport", 'Int'>
-    readonly userId: FieldRef<"WaterQualityReport", 'Int'>
+    readonly communityUserId: FieldRef<"WaterQualityReport", 'String'>
+    readonly healthOfficialId: FieldRef<"WaterQualityReport", 'String'>
+    readonly volunteerId: FieldRef<"WaterQualityReport", 'String'>
+    readonly userType: FieldRef<"WaterQualityReport", 'Role'>
     readonly turbidity: FieldRef<"WaterQualityReport", 'Float'>
-    readonly pHlevel: FieldRef<"WaterQualityReport", 'Float'>
+    readonly phLevel: FieldRef<"WaterQualityReport", 'Float'>
     readonly hardness: FieldRef<"WaterQualityReport", 'Float'>
     readonly tds: FieldRef<"WaterQualityReport", 'Float'>
     readonly chloramines: FieldRef<"WaterQualityReport", 'Float'>
@@ -5878,9 +13229,13 @@ export namespace Prisma {
     readonly conductivity: FieldRef<"WaterQualityReport", 'Float'>
     readonly organicCarbon: FieldRef<"WaterQualityReport", 'Float'>
     readonly trihalomethanes: FieldRef<"WaterQualityReport", 'Float'>
-    readonly qualityPred: FieldRef<"WaterQualityReport", 'Float'>
+    readonly waterTaste: FieldRef<"WaterQualityReport", 'WaterTaste'>
+    readonly waterLooks: FieldRef<"WaterQualityReport", 'WaterLooks'>
+    readonly waterSource: FieldRef<"WaterQualityReport", 'WaterSource'>
+    readonly qualityPredicted: FieldRef<"WaterQualityReport", 'Float'>
     readonly deviceId: FieldRef<"WaterQualityReport", 'Int'>
     readonly locationId: FieldRef<"WaterQualityReport", 'Int'>
+    readonly status: FieldRef<"WaterQualityReport", 'ReportStatus'>
     readonly createdAt: FieldRef<"WaterQualityReport", 'DateTime'>
   }
     
@@ -6278,6 +13633,63 @@ export namespace Prisma {
   }
 
   /**
+   * WaterQualityReport.volunteer
+   */
+  export type WaterQualityReport$volunteerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Volunteer
+     */
+    select?: VolunteerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Volunteer
+     */
+    omit?: VolunteerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VolunteerInclude<ExtArgs> | null
+    where?: VolunteerWhereInput
+  }
+
+  /**
+   * WaterQualityReport.healthOfficial
+   */
+  export type WaterQualityReport$healthOfficialArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthOfficial
+     */
+    select?: HealthOfficialSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthOfficial
+     */
+    omit?: HealthOfficialOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthOfficialInclude<ExtArgs> | null
+    where?: HealthOfficialWhereInput
+  }
+
+  /**
+   * WaterQualityReport.communityUser
+   */
+  export type WaterQualityReport$communityUserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityUser
+     */
+    select?: CommunityUserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityUser
+     */
+    omit?: CommunityUserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityUserInclude<ExtArgs> | null
+    where?: CommunityUserWhereInput
+  }
+
+  /**
    * WaterQualityReport without action
    */
   export type WaterQualityReportDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6321,6 +13733,7 @@ export namespace Prisma {
     name: string | null
     description: string | null
     createdAt: Date | null
+    updatedAt: Date | null
   }
 
   export type LocationClusterMaxAggregateOutputType = {
@@ -6328,6 +13741,7 @@ export namespace Prisma {
     name: string | null
     description: string | null
     createdAt: Date | null
+    updatedAt: Date | null
   }
 
   export type LocationClusterCountAggregateOutputType = {
@@ -6335,6 +13749,7 @@ export namespace Prisma {
     name: number
     description: number
     createdAt: number
+    updatedAt: number
     _all: number
   }
 
@@ -6352,6 +13767,7 @@ export namespace Prisma {
     name?: true
     description?: true
     createdAt?: true
+    updatedAt?: true
   }
 
   export type LocationClusterMaxAggregateInputType = {
@@ -6359,6 +13775,7 @@ export namespace Prisma {
     name?: true
     description?: true
     createdAt?: true
+    updatedAt?: true
   }
 
   export type LocationClusterCountAggregateInputType = {
@@ -6366,6 +13783,7 @@ export namespace Prisma {
     name?: true
     description?: true
     createdAt?: true
+    updatedAt?: true
     _all?: true
   }
 
@@ -6460,6 +13878,7 @@ export namespace Prisma {
     name: string
     description: string
     createdAt: Date
+    updatedAt: Date
     _count: LocationClusterCountAggregateOutputType | null
     _avg: LocationClusterAvgAggregateOutputType | null
     _sum: LocationClusterSumAggregateOutputType | null
@@ -6486,6 +13905,7 @@ export namespace Prisma {
     name?: boolean
     description?: boolean
     createdAt?: boolean
+    updatedAt?: boolean
     locations?: boolean | LocationCluster$locationsArgs<ExtArgs>
     alerts?: boolean | LocationCluster$alertsArgs<ExtArgs>
     _count?: boolean | LocationClusterCountOutputTypeDefaultArgs<ExtArgs>
@@ -6496,6 +13916,7 @@ export namespace Prisma {
     name?: boolean
     description?: boolean
     createdAt?: boolean
+    updatedAt?: boolean
   }, ExtArgs["result"]["locationCluster"]>
 
   export type LocationClusterSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -6503,6 +13924,7 @@ export namespace Prisma {
     name?: boolean
     description?: boolean
     createdAt?: boolean
+    updatedAt?: boolean
   }, ExtArgs["result"]["locationCluster"]>
 
   export type LocationClusterSelectScalar = {
@@ -6510,9 +13932,10 @@ export namespace Prisma {
     name?: boolean
     description?: boolean
     createdAt?: boolean
+    updatedAt?: boolean
   }
 
-  export type LocationClusterOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "createdAt", ExtArgs["result"]["locationCluster"]>
+  export type LocationClusterOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "createdAt" | "updatedAt", ExtArgs["result"]["locationCluster"]>
   export type LocationClusterInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     locations?: boolean | LocationCluster$locationsArgs<ExtArgs>
     alerts?: boolean | LocationCluster$alertsArgs<ExtArgs>
@@ -6532,6 +13955,7 @@ export namespace Prisma {
       name: string
       description: string
       createdAt: Date
+      updatedAt: Date
     }, ExtArgs["result"]["locationCluster"]>
     composites: {}
   }
@@ -6961,6 +14385,7 @@ export namespace Prisma {
     readonly name: FieldRef<"LocationCluster", 'String'>
     readonly description: FieldRef<"LocationCluster", 'String'>
     readonly createdAt: FieldRef<"LocationCluster", 'DateTime'>
+    readonly updatedAt: FieldRef<"LocationCluster", 'DateTime'>
   }
     
 
@@ -7440,25 +14865,34 @@ export namespace Prisma {
   export type AlertMinAggregateOutputType = {
     id: number | null
     message: string | null
+    description: string | null
+    disease: $Enums.Disease | null
     severity: $Enums.Severity | null
     clusterId: number | null
     createdAt: Date | null
+    updatedAt: Date | null
   }
 
   export type AlertMaxAggregateOutputType = {
     id: number | null
     message: string | null
+    description: string | null
+    disease: $Enums.Disease | null
     severity: $Enums.Severity | null
     clusterId: number | null
     createdAt: Date | null
+    updatedAt: Date | null
   }
 
   export type AlertCountAggregateOutputType = {
     id: number
     message: number
+    description: number
+    disease: number
     severity: number
     clusterId: number
     createdAt: number
+    updatedAt: number
     _all: number
   }
 
@@ -7476,25 +14910,34 @@ export namespace Prisma {
   export type AlertMinAggregateInputType = {
     id?: true
     message?: true
+    description?: true
+    disease?: true
     severity?: true
     clusterId?: true
     createdAt?: true
+    updatedAt?: true
   }
 
   export type AlertMaxAggregateInputType = {
     id?: true
     message?: true
+    description?: true
+    disease?: true
     severity?: true
     clusterId?: true
     createdAt?: true
+    updatedAt?: true
   }
 
   export type AlertCountAggregateInputType = {
     id?: true
     message?: true
+    description?: true
+    disease?: true
     severity?: true
     clusterId?: true
     createdAt?: true
+    updatedAt?: true
     _all?: true
   }
 
@@ -7587,9 +15030,12 @@ export namespace Prisma {
   export type AlertGroupByOutputType = {
     id: number
     message: string
+    description: string
+    disease: $Enums.Disease
     severity: $Enums.Severity
     clusterId: number
     createdAt: Date
+    updatedAt: Date
     _count: AlertCountAggregateOutputType | null
     _avg: AlertAvgAggregateOutputType | null
     _sum: AlertSumAggregateOutputType | null
@@ -7614,45 +15060,53 @@ export namespace Prisma {
   export type AlertSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     message?: boolean
+    description?: boolean
+    disease?: boolean
     severity?: boolean
     clusterId?: boolean
     createdAt?: boolean
+    updatedAt?: boolean
     cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
-    notifiedUsers?: boolean | Alert$notifiedUsersArgs<ExtArgs>
-    _count?: boolean | AlertCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["alert"]>
 
   export type AlertSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     message?: boolean
+    description?: boolean
+    disease?: boolean
     severity?: boolean
     clusterId?: boolean
     createdAt?: boolean
+    updatedAt?: boolean
     cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["alert"]>
 
   export type AlertSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     message?: boolean
+    description?: boolean
+    disease?: boolean
     severity?: boolean
     clusterId?: boolean
     createdAt?: boolean
+    updatedAt?: boolean
     cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["alert"]>
 
   export type AlertSelectScalar = {
     id?: boolean
     message?: boolean
+    description?: boolean
+    disease?: boolean
     severity?: boolean
     clusterId?: boolean
     createdAt?: boolean
+    updatedAt?: boolean
   }
 
-  export type AlertOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "message" | "severity" | "clusterId" | "createdAt", ExtArgs["result"]["alert"]>
+  export type AlertOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "message" | "description" | "disease" | "severity" | "clusterId" | "createdAt" | "updatedAt", ExtArgs["result"]["alert"]>
   export type AlertInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
-    notifiedUsers?: boolean | Alert$notifiedUsersArgs<ExtArgs>
-    _count?: boolean | AlertCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type AlertIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
@@ -7665,14 +15119,16 @@ export namespace Prisma {
     name: "Alert"
     objects: {
       cluster: Prisma.$LocationClusterPayload<ExtArgs>
-      notifiedUsers: Prisma.$UserPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
       message: string
+      description: string
+      disease: $Enums.Disease
       severity: $Enums.Severity
       clusterId: number
       createdAt: Date
+      updatedAt: Date
     }, ExtArgs["result"]["alert"]>
     composites: {}
   }
@@ -8068,7 +15524,6 @@ export namespace Prisma {
   export interface Prisma__AlertClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     cluster<T extends LocationClusterDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LocationClusterDefaultArgs<ExtArgs>>): Prisma__LocationClusterClient<$Result.GetResult<Prisma.$LocationClusterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    notifiedUsers<T extends Alert$notifiedUsersArgs<ExtArgs> = {}>(args?: Subset<T, Alert$notifiedUsersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8100,9 +15555,12 @@ export namespace Prisma {
   interface AlertFieldRefs {
     readonly id: FieldRef<"Alert", 'Int'>
     readonly message: FieldRef<"Alert", 'String'>
+    readonly description: FieldRef<"Alert", 'String'>
+    readonly disease: FieldRef<"Alert", 'Disease'>
     readonly severity: FieldRef<"Alert", 'Severity'>
     readonly clusterId: FieldRef<"Alert", 'Int'>
     readonly createdAt: FieldRef<"Alert", 'DateTime'>
+    readonly updatedAt: FieldRef<"Alert", 'DateTime'>
   }
     
 
@@ -8499,30 +15957,6 @@ export namespace Prisma {
   }
 
   /**
-   * Alert.notifiedUsers
-   */
-  export type Alert$notifiedUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the User
-     */
-    select?: UserSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the User
-     */
-    omit?: UserOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: UserInclude<ExtArgs> | null
-    where?: UserWhereInput
-    orderBy?: UserOrderByWithRelationInput | UserOrderByWithRelationInput[]
-    cursor?: UserWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: UserScalarFieldEnum | UserScalarFieldEnum[]
-  }
-
-  /**
    * Alert without action
    */
   export type AlertDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -8555,9 +15989,9 @@ export namespace Prisma {
   export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
-  export const UserScalarFieldEnum: {
+  export const HealthOfficialScalarFieldEnum: {
     id: 'id',
-    userCognitoId: 'userCognitoId',
+    cognitoId: 'cognitoId',
     name: 'name',
     email: 'email',
     role: 'role',
@@ -8565,11 +15999,124 @@ export namespace Prisma {
     abhaId: 'abhaId',
     age: 'age',
     locationId: 'locationId',
+    licenseNumber: 'licenseNumber',
+    hospitalName: 'hospitalName',
+    hospitalLocationId: 'hospitalLocationId',
+    bedsAvailable: 'bedsAvailable',
+    specialization: 'specialization',
+    doctorsAvailable: 'doctorsAvailable',
+    emergencyContact: 'emergencyContact',
+    emergencyWardsAvailable: 'emergencyWardsAvailable',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
 
-  export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+  export type HealthOfficialScalarFieldEnum = (typeof HealthOfficialScalarFieldEnum)[keyof typeof HealthOfficialScalarFieldEnum]
+
+
+  export const VolunteerScalarFieldEnum: {
+    id: 'id',
+    cognitoId: 'cognitoId',
+    name: 'name',
+    email: 'email',
+    role: 'role',
+    phone: 'phone',
+    age: 'age',
+    locationId: 'locationId',
+    activeAssignments: 'activeAssignments',
+    tasksCompleted: 'tasksCompleted',
+    peopleHelped: 'peopleHelped',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type VolunteerScalarFieldEnum = (typeof VolunteerScalarFieldEnum)[keyof typeof VolunteerScalarFieldEnum]
+
+
+  export const CommunityUserScalarFieldEnum: {
+    id: 'id',
+    cognitoId: 'cognitoId',
+    name: 'name',
+    email: 'email',
+    role: 'role',
+    phone: 'phone',
+    age: 'age',
+    locationId: 'locationId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type CommunityUserScalarFieldEnum = (typeof CommunityUserScalarFieldEnum)[keyof typeof CommunityUserScalarFieldEnum]
+
+
+  export const AdminScalarFieldEnum: {
+    id: 'id',
+    cognitoId: 'cognitoId',
+    name: 'name',
+    email: 'email',
+    role: 'role',
+    phone: 'phone',
+    age: 'age',
+    locationId: 'locationId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type AdminScalarFieldEnum = (typeof AdminScalarFieldEnum)[keyof typeof AdminScalarFieldEnum]
+
+
+  export const HealthReportSelfScalarFieldEnum: {
+    id: 'id',
+    communityUserId: 'communityUserId',
+    healthOfficialId: 'healthOfficialId',
+    volunteerId: 'volunteerId',
+    userType: 'userType',
+    symptoms: 'symptoms',
+    diseasePredicted: 'diseasePredicted',
+    severity: 'severity',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type HealthReportSelfScalarFieldEnum = (typeof HealthReportSelfScalarFieldEnum)[keyof typeof HealthReportSelfScalarFieldEnum]
+
+
+  export const HealthReportOthersScalarFieldEnum: {
+    id: 'id',
+    reporterId: 'reporterId',
+    patientName: 'patientName',
+    patientAge: 'patientAge',
+    patientGender: 'patientGender',
+    patientPhone: 'patientPhone',
+    patientLocationId: 'patientLocationId',
+    symptoms: 'symptoms',
+    diseasePredicted: 'diseasePredicted',
+    severity: 'severity',
+    status: 'status',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type HealthReportOthersScalarFieldEnum = (typeof HealthReportOthersScalarFieldEnum)[keyof typeof HealthReportOthersScalarFieldEnum]
+
+
+  export const TaskScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    description: 'description',
+    type: 'type',
+    priority: 'priority',
+    dateCompleted: 'dateCompleted',
+    status: 'status',
+    locationId: 'locationId',
+    volunteerId: 'volunteerId',
+    healthOfficialId: 'healthOfficialId',
+    volunteerRequired: 'volunteerRequired',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type TaskScalarFieldEnum = (typeof TaskScalarFieldEnum)[keyof typeof TaskScalarFieldEnum]
 
 
   export const LocationScalarFieldEnum: {
@@ -8578,33 +16125,23 @@ export namespace Prisma {
     city: 'city',
     state: 'state',
     country: 'country',
-    clusterId: 'clusterId'
+    postalCode: 'postalCode',
+    clusterId: 'clusterId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
   };
 
   export type LocationScalarFieldEnum = (typeof LocationScalarFieldEnum)[keyof typeof LocationScalarFieldEnum]
 
 
-  export const HealthReportScalarFieldEnum: {
-    id: 'id',
-    userCognitoId: 'userCognitoId',
-    symptoms: 'symptoms',
-    severity: 'severity',
-    diseasePred: 'diseasePred',
-    taste: 'taste',
-    looks: 'looks',
-    source: 'source',
-    locationId: 'locationId',
-    createdAt: 'createdAt'
-  };
-
-  export type HealthReportScalarFieldEnum = (typeof HealthReportScalarFieldEnum)[keyof typeof HealthReportScalarFieldEnum]
-
-
   export const WaterQualityReportScalarFieldEnum: {
     id: 'id',
-    userId: 'userId',
+    communityUserId: 'communityUserId',
+    healthOfficialId: 'healthOfficialId',
+    volunteerId: 'volunteerId',
+    userType: 'userType',
     turbidity: 'turbidity',
-    pHlevel: 'pHlevel',
+    phLevel: 'phLevel',
     hardness: 'hardness',
     tds: 'tds',
     chloramines: 'chloramines',
@@ -8612,9 +16149,13 @@ export namespace Prisma {
     conductivity: 'conductivity',
     organicCarbon: 'organicCarbon',
     trihalomethanes: 'trihalomethanes',
-    qualityPred: 'qualityPred',
+    waterTaste: 'waterTaste',
+    waterLooks: 'waterLooks',
+    waterSource: 'waterSource',
+    qualityPredicted: 'qualityPredicted',
     deviceId: 'deviceId',
     locationId: 'locationId',
+    status: 'status',
     createdAt: 'createdAt'
   };
 
@@ -8625,7 +16166,8 @@ export namespace Prisma {
     id: 'id',
     name: 'name',
     description: 'description',
-    createdAt: 'createdAt'
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
   };
 
   export type LocationClusterScalarFieldEnum = (typeof LocationClusterScalarFieldEnum)[keyof typeof LocationClusterScalarFieldEnum]
@@ -8634,9 +16176,12 @@ export namespace Prisma {
   export const AlertScalarFieldEnum: {
     id: 'id',
     message: 'message',
+    description: 'description',
+    disease: 'disease',
     severity: 'severity',
     clusterId: 'clusterId',
-    createdAt: 'createdAt'
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
   };
 
   export type AlertScalarFieldEnum = (typeof AlertScalarFieldEnum)[keyof typeof AlertScalarFieldEnum]
@@ -8714,6 +16259,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Specialization[]'
+   */
+  export type ListEnumSpecializationFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Specialization[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Specialization'
+   */
+  export type EnumSpecializationFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Specialization'>
+    
+
+
+  /**
    * Reference to a field of type 'DateTime'
    */
   export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
@@ -8724,6 +16283,20 @@ export namespace Prisma {
    * Reference to a field of type 'DateTime[]'
    */
   export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Disease'
+   */
+  export type EnumDiseaseFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Disease'>
+    
+
+
+  /**
+   * Reference to a field of type 'Disease[]'
+   */
+  export type ListEnumDiseaseFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Disease[]'>
     
 
 
@@ -8742,16 +16315,114 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Disease'
+   * Reference to a field of type 'Gender'
    */
-  export type EnumDiseaseFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Disease'>
+  export type EnumGenderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Gender'>
     
 
 
   /**
-   * Reference to a field of type 'Disease[]'
+   * Reference to a field of type 'Gender[]'
    */
-  export type ListEnumDiseaseFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Disease[]'>
+  export type ListEnumGenderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Gender[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'ReportStatus'
+   */
+  export type EnumReportStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReportStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'ReportStatus[]'
+   */
+  export type ListEnumReportStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReportStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'TaskType'
+   */
+  export type EnumTaskTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TaskType'>
+    
+
+
+  /**
+   * Reference to a field of type 'TaskType[]'
+   */
+  export type ListEnumTaskTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TaskType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'TaskPriority'
+   */
+  export type EnumTaskPriorityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TaskPriority'>
+    
+
+
+  /**
+   * Reference to a field of type 'TaskPriority[]'
+   */
+  export type ListEnumTaskPriorityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TaskPriority[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'TaskStatus'
+   */
+  export type EnumTaskStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TaskStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'TaskStatus[]'
+   */
+  export type ListEnumTaskStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TaskStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'WaterTaste'
+   */
+  export type EnumWaterTasteFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WaterTaste'>
+    
+
+
+  /**
+   * Reference to a field of type 'WaterTaste[]'
+   */
+  export type ListEnumWaterTasteFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WaterTaste[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'WaterLooks'
+   */
+  export type EnumWaterLooksFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WaterLooks'>
+    
+
+
+  /**
+   * Reference to a field of type 'WaterLooks[]'
+   */
+  export type ListEnumWaterLooksFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WaterLooks[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'WaterSource'
+   */
+  export type EnumWaterSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WaterSource'>
+    
+
+
+  /**
+   * Reference to a field of type 'WaterSource[]'
+   */
+  export type ListEnumWaterSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WaterSource[]'>
     
 
 
@@ -8772,100 +16443,713 @@ export namespace Prisma {
    */
 
 
-  export type UserWhereInput = {
-    AND?: UserWhereInput | UserWhereInput[]
-    OR?: UserWhereInput[]
-    NOT?: UserWhereInput | UserWhereInput[]
-    id?: IntFilter<"User"> | number
-    userCognitoId?: StringFilter<"User"> | string
-    name?: StringFilter<"User"> | string
-    email?: StringFilter<"User"> | string
-    role?: EnumRoleFilter<"User"> | $Enums.Role
-    phone?: StringFilter<"User"> | string
-    abhaId?: StringNullableFilter<"User"> | string | null
-    age?: IntFilter<"User"> | number
-    locationId?: IntFilter<"User"> | number
-    createdAt?: DateTimeFilter<"User"> | Date | string
-    updatedAt?: DateTimeFilter<"User"> | Date | string
-    reports?: HealthReportListRelationFilter
-    waterReports?: WaterQualityReportListRelationFilter
-    location?: XOR<LocationNullableScalarRelationFilter, LocationWhereInput> | null
-    alerts?: AlertListRelationFilter
+  export type HealthOfficialWhereInput = {
+    AND?: HealthOfficialWhereInput | HealthOfficialWhereInput[]
+    OR?: HealthOfficialWhereInput[]
+    NOT?: HealthOfficialWhereInput | HealthOfficialWhereInput[]
+    id?: IntFilter<"HealthOfficial"> | number
+    cognitoId?: StringFilter<"HealthOfficial"> | string
+    name?: StringFilter<"HealthOfficial"> | string
+    email?: StringFilter<"HealthOfficial"> | string
+    role?: EnumRoleFilter<"HealthOfficial"> | $Enums.Role
+    phone?: StringFilter<"HealthOfficial"> | string
+    abhaId?: StringNullableFilter<"HealthOfficial"> | string | null
+    age?: IntNullableFilter<"HealthOfficial"> | number | null
+    locationId?: IntFilter<"HealthOfficial"> | number
+    licenseNumber?: StringNullableFilter<"HealthOfficial"> | string | null
+    hospitalName?: StringNullableFilter<"HealthOfficial"> | string | null
+    hospitalLocationId?: IntNullableFilter<"HealthOfficial"> | number | null
+    bedsAvailable?: IntNullableFilter<"HealthOfficial"> | number | null
+    specialization?: EnumSpecializationNullableListFilter<"HealthOfficial">
+    doctorsAvailable?: IntNullableFilter<"HealthOfficial"> | number | null
+    emergencyContact?: StringNullableFilter<"HealthOfficial"> | string | null
+    emergencyWardsAvailable?: IntNullableFilter<"HealthOfficial"> | number | null
+    createdAt?: DateTimeFilter<"HealthOfficial"> | Date | string
+    updatedAt?: DateTimeFilter<"HealthOfficial"> | Date | string
+    location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
+    hospitalLocation?: XOR<LocationNullableScalarRelationFilter, LocationWhereInput> | null
+    reports?: HealthReportSelfListRelationFilter
+    tasks?: TaskListRelationFilter
+    waterQualityReports?: WaterQualityReportListRelationFilter
   }
 
-  export type UserOrderByWithRelationInput = {
+  export type HealthOfficialOrderByWithRelationInput = {
     id?: SortOrder
-    userCognitoId?: SortOrder
+    cognitoId?: SortOrder
     name?: SortOrder
     email?: SortOrder
     role?: SortOrder
     phone?: SortOrder
     abhaId?: SortOrderInput | SortOrder
-    age?: SortOrder
+    age?: SortOrderInput | SortOrder
     locationId?: SortOrder
+    licenseNumber?: SortOrderInput | SortOrder
+    hospitalName?: SortOrderInput | SortOrder
+    hospitalLocationId?: SortOrderInput | SortOrder
+    bedsAvailable?: SortOrderInput | SortOrder
+    specialization?: SortOrder
+    doctorsAvailable?: SortOrderInput | SortOrder
+    emergencyContact?: SortOrderInput | SortOrder
+    emergencyWardsAvailable?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    reports?: HealthReportOrderByRelationAggregateInput
-    waterReports?: WaterQualityReportOrderByRelationAggregateInput
     location?: LocationOrderByWithRelationInput
-    alerts?: AlertOrderByRelationAggregateInput
+    hospitalLocation?: LocationOrderByWithRelationInput
+    reports?: HealthReportSelfOrderByRelationAggregateInput
+    tasks?: TaskOrderByRelationAggregateInput
+    waterQualityReports?: WaterQualityReportOrderByRelationAggregateInput
   }
 
-  export type UserWhereUniqueInput = Prisma.AtLeast<{
+  export type HealthOfficialWhereUniqueInput = Prisma.AtLeast<{
     id?: number
-    userCognitoId?: string
+    cognitoId?: string
     email?: string
-    AND?: UserWhereInput | UserWhereInput[]
-    OR?: UserWhereInput[]
-    NOT?: UserWhereInput | UserWhereInput[]
-    name?: StringFilter<"User"> | string
-    role?: EnumRoleFilter<"User"> | $Enums.Role
-    phone?: StringFilter<"User"> | string
-    abhaId?: StringNullableFilter<"User"> | string | null
-    age?: IntFilter<"User"> | number
-    locationId?: IntFilter<"User"> | number
-    createdAt?: DateTimeFilter<"User"> | Date | string
-    updatedAt?: DateTimeFilter<"User"> | Date | string
-    reports?: HealthReportListRelationFilter
-    waterReports?: WaterQualityReportListRelationFilter
-    location?: XOR<LocationNullableScalarRelationFilter, LocationWhereInput> | null
-    alerts?: AlertListRelationFilter
-  }, "id" | "userCognitoId" | "email">
+    abhaId?: string
+    licenseNumber?: string
+    AND?: HealthOfficialWhereInput | HealthOfficialWhereInput[]
+    OR?: HealthOfficialWhereInput[]
+    NOT?: HealthOfficialWhereInput | HealthOfficialWhereInput[]
+    name?: StringFilter<"HealthOfficial"> | string
+    role?: EnumRoleFilter<"HealthOfficial"> | $Enums.Role
+    phone?: StringFilter<"HealthOfficial"> | string
+    age?: IntNullableFilter<"HealthOfficial"> | number | null
+    locationId?: IntFilter<"HealthOfficial"> | number
+    hospitalName?: StringNullableFilter<"HealthOfficial"> | string | null
+    hospitalLocationId?: IntNullableFilter<"HealthOfficial"> | number | null
+    bedsAvailable?: IntNullableFilter<"HealthOfficial"> | number | null
+    specialization?: EnumSpecializationNullableListFilter<"HealthOfficial">
+    doctorsAvailable?: IntNullableFilter<"HealthOfficial"> | number | null
+    emergencyContact?: StringNullableFilter<"HealthOfficial"> | string | null
+    emergencyWardsAvailable?: IntNullableFilter<"HealthOfficial"> | number | null
+    createdAt?: DateTimeFilter<"HealthOfficial"> | Date | string
+    updatedAt?: DateTimeFilter<"HealthOfficial"> | Date | string
+    location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
+    hospitalLocation?: XOR<LocationNullableScalarRelationFilter, LocationWhereInput> | null
+    reports?: HealthReportSelfListRelationFilter
+    tasks?: TaskListRelationFilter
+    waterQualityReports?: WaterQualityReportListRelationFilter
+  }, "id" | "cognitoId" | "email" | "abhaId" | "licenseNumber">
 
-  export type UserOrderByWithAggregationInput = {
+  export type HealthOfficialOrderByWithAggregationInput = {
     id?: SortOrder
-    userCognitoId?: SortOrder
+    cognitoId?: SortOrder
     name?: SortOrder
     email?: SortOrder
     role?: SortOrder
     phone?: SortOrder
     abhaId?: SortOrderInput | SortOrder
-    age?: SortOrder
+    age?: SortOrderInput | SortOrder
+    locationId?: SortOrder
+    licenseNumber?: SortOrderInput | SortOrder
+    hospitalName?: SortOrderInput | SortOrder
+    hospitalLocationId?: SortOrderInput | SortOrder
+    bedsAvailable?: SortOrderInput | SortOrder
+    specialization?: SortOrder
+    doctorsAvailable?: SortOrderInput | SortOrder
+    emergencyContact?: SortOrderInput | SortOrder
+    emergencyWardsAvailable?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: HealthOfficialCountOrderByAggregateInput
+    _avg?: HealthOfficialAvgOrderByAggregateInput
+    _max?: HealthOfficialMaxOrderByAggregateInput
+    _min?: HealthOfficialMinOrderByAggregateInput
+    _sum?: HealthOfficialSumOrderByAggregateInput
+  }
+
+  export type HealthOfficialScalarWhereWithAggregatesInput = {
+    AND?: HealthOfficialScalarWhereWithAggregatesInput | HealthOfficialScalarWhereWithAggregatesInput[]
+    OR?: HealthOfficialScalarWhereWithAggregatesInput[]
+    NOT?: HealthOfficialScalarWhereWithAggregatesInput | HealthOfficialScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"HealthOfficial"> | number
+    cognitoId?: StringWithAggregatesFilter<"HealthOfficial"> | string
+    name?: StringWithAggregatesFilter<"HealthOfficial"> | string
+    email?: StringWithAggregatesFilter<"HealthOfficial"> | string
+    role?: EnumRoleWithAggregatesFilter<"HealthOfficial"> | $Enums.Role
+    phone?: StringWithAggregatesFilter<"HealthOfficial"> | string
+    abhaId?: StringNullableWithAggregatesFilter<"HealthOfficial"> | string | null
+    age?: IntNullableWithAggregatesFilter<"HealthOfficial"> | number | null
+    locationId?: IntWithAggregatesFilter<"HealthOfficial"> | number
+    licenseNumber?: StringNullableWithAggregatesFilter<"HealthOfficial"> | string | null
+    hospitalName?: StringNullableWithAggregatesFilter<"HealthOfficial"> | string | null
+    hospitalLocationId?: IntNullableWithAggregatesFilter<"HealthOfficial"> | number | null
+    bedsAvailable?: IntNullableWithAggregatesFilter<"HealthOfficial"> | number | null
+    specialization?: EnumSpecializationNullableListFilter<"HealthOfficial">
+    doctorsAvailable?: IntNullableWithAggregatesFilter<"HealthOfficial"> | number | null
+    emergencyContact?: StringNullableWithAggregatesFilter<"HealthOfficial"> | string | null
+    emergencyWardsAvailable?: IntNullableWithAggregatesFilter<"HealthOfficial"> | number | null
+    createdAt?: DateTimeWithAggregatesFilter<"HealthOfficial"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"HealthOfficial"> | Date | string
+  }
+
+  export type VolunteerWhereInput = {
+    AND?: VolunteerWhereInput | VolunteerWhereInput[]
+    OR?: VolunteerWhereInput[]
+    NOT?: VolunteerWhereInput | VolunteerWhereInput[]
+    id?: IntFilter<"Volunteer"> | number
+    cognitoId?: StringFilter<"Volunteer"> | string
+    name?: StringFilter<"Volunteer"> | string
+    email?: StringFilter<"Volunteer"> | string
+    role?: EnumRoleFilter<"Volunteer"> | $Enums.Role
+    phone?: StringFilter<"Volunteer"> | string
+    age?: IntNullableFilter<"Volunteer"> | number | null
+    locationId?: IntFilter<"Volunteer"> | number
+    activeAssignments?: IntFilter<"Volunteer"> | number
+    tasksCompleted?: IntFilter<"Volunteer"> | number
+    peopleHelped?: IntFilter<"Volunteer"> | number
+    createdAt?: DateTimeFilter<"Volunteer"> | Date | string
+    updatedAt?: DateTimeFilter<"Volunteer"> | Date | string
+    location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
+    tasks?: TaskListRelationFilter
+    reports?: HealthReportSelfListRelationFilter
+    healthReportOthers?: HealthReportOthersListRelationFilter
+    waterQualityReports?: WaterQualityReportListRelationFilter
+  }
+
+  export type VolunteerOrderByWithRelationInput = {
+    id?: SortOrder
+    cognitoId?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    role?: SortOrder
+    phone?: SortOrder
+    age?: SortOrderInput | SortOrder
+    locationId?: SortOrder
+    activeAssignments?: SortOrder
+    tasksCompleted?: SortOrder
+    peopleHelped?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    location?: LocationOrderByWithRelationInput
+    tasks?: TaskOrderByRelationAggregateInput
+    reports?: HealthReportSelfOrderByRelationAggregateInput
+    healthReportOthers?: HealthReportOthersOrderByRelationAggregateInput
+    waterQualityReports?: WaterQualityReportOrderByRelationAggregateInput
+  }
+
+  export type VolunteerWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    cognitoId?: string
+    email?: string
+    AND?: VolunteerWhereInput | VolunteerWhereInput[]
+    OR?: VolunteerWhereInput[]
+    NOT?: VolunteerWhereInput | VolunteerWhereInput[]
+    name?: StringFilter<"Volunteer"> | string
+    role?: EnumRoleFilter<"Volunteer"> | $Enums.Role
+    phone?: StringFilter<"Volunteer"> | string
+    age?: IntNullableFilter<"Volunteer"> | number | null
+    locationId?: IntFilter<"Volunteer"> | number
+    activeAssignments?: IntFilter<"Volunteer"> | number
+    tasksCompleted?: IntFilter<"Volunteer"> | number
+    peopleHelped?: IntFilter<"Volunteer"> | number
+    createdAt?: DateTimeFilter<"Volunteer"> | Date | string
+    updatedAt?: DateTimeFilter<"Volunteer"> | Date | string
+    location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
+    tasks?: TaskListRelationFilter
+    reports?: HealthReportSelfListRelationFilter
+    healthReportOthers?: HealthReportOthersListRelationFilter
+    waterQualityReports?: WaterQualityReportListRelationFilter
+  }, "id" | "cognitoId" | "email">
+
+  export type VolunteerOrderByWithAggregationInput = {
+    id?: SortOrder
+    cognitoId?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    role?: SortOrder
+    phone?: SortOrder
+    age?: SortOrderInput | SortOrder
+    locationId?: SortOrder
+    activeAssignments?: SortOrder
+    tasksCompleted?: SortOrder
+    peopleHelped?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: VolunteerCountOrderByAggregateInput
+    _avg?: VolunteerAvgOrderByAggregateInput
+    _max?: VolunteerMaxOrderByAggregateInput
+    _min?: VolunteerMinOrderByAggregateInput
+    _sum?: VolunteerSumOrderByAggregateInput
+  }
+
+  export type VolunteerScalarWhereWithAggregatesInput = {
+    AND?: VolunteerScalarWhereWithAggregatesInput | VolunteerScalarWhereWithAggregatesInput[]
+    OR?: VolunteerScalarWhereWithAggregatesInput[]
+    NOT?: VolunteerScalarWhereWithAggregatesInput | VolunteerScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"Volunteer"> | number
+    cognitoId?: StringWithAggregatesFilter<"Volunteer"> | string
+    name?: StringWithAggregatesFilter<"Volunteer"> | string
+    email?: StringWithAggregatesFilter<"Volunteer"> | string
+    role?: EnumRoleWithAggregatesFilter<"Volunteer"> | $Enums.Role
+    phone?: StringWithAggregatesFilter<"Volunteer"> | string
+    age?: IntNullableWithAggregatesFilter<"Volunteer"> | number | null
+    locationId?: IntWithAggregatesFilter<"Volunteer"> | number
+    activeAssignments?: IntWithAggregatesFilter<"Volunteer"> | number
+    tasksCompleted?: IntWithAggregatesFilter<"Volunteer"> | number
+    peopleHelped?: IntWithAggregatesFilter<"Volunteer"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"Volunteer"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Volunteer"> | Date | string
+  }
+
+  export type CommunityUserWhereInput = {
+    AND?: CommunityUserWhereInput | CommunityUserWhereInput[]
+    OR?: CommunityUserWhereInput[]
+    NOT?: CommunityUserWhereInput | CommunityUserWhereInput[]
+    id?: IntFilter<"CommunityUser"> | number
+    cognitoId?: StringFilter<"CommunityUser"> | string
+    name?: StringFilter<"CommunityUser"> | string
+    email?: StringFilter<"CommunityUser"> | string
+    role?: EnumRoleFilter<"CommunityUser"> | $Enums.Role
+    phone?: StringFilter<"CommunityUser"> | string
+    age?: IntNullableFilter<"CommunityUser"> | number | null
+    locationId?: IntFilter<"CommunityUser"> | number
+    createdAt?: DateTimeFilter<"CommunityUser"> | Date | string
+    updatedAt?: DateTimeFilter<"CommunityUser"> | Date | string
+    location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
+    reports?: HealthReportSelfListRelationFilter
+    waterQualityReports?: WaterQualityReportListRelationFilter
+  }
+
+  export type CommunityUserOrderByWithRelationInput = {
+    id?: SortOrder
+    cognitoId?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    role?: SortOrder
+    phone?: SortOrder
+    age?: SortOrderInput | SortOrder
     locationId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    _count?: UserCountOrderByAggregateInput
-    _avg?: UserAvgOrderByAggregateInput
-    _max?: UserMaxOrderByAggregateInput
-    _min?: UserMinOrderByAggregateInput
-    _sum?: UserSumOrderByAggregateInput
+    location?: LocationOrderByWithRelationInput
+    reports?: HealthReportSelfOrderByRelationAggregateInput
+    waterQualityReports?: WaterQualityReportOrderByRelationAggregateInput
   }
 
-  export type UserScalarWhereWithAggregatesInput = {
-    AND?: UserScalarWhereWithAggregatesInput | UserScalarWhereWithAggregatesInput[]
-    OR?: UserScalarWhereWithAggregatesInput[]
-    NOT?: UserScalarWhereWithAggregatesInput | UserScalarWhereWithAggregatesInput[]
-    id?: IntWithAggregatesFilter<"User"> | number
-    userCognitoId?: StringWithAggregatesFilter<"User"> | string
-    name?: StringWithAggregatesFilter<"User"> | string
-    email?: StringWithAggregatesFilter<"User"> | string
-    role?: EnumRoleWithAggregatesFilter<"User"> | $Enums.Role
-    phone?: StringWithAggregatesFilter<"User"> | string
-    abhaId?: StringNullableWithAggregatesFilter<"User"> | string | null
-    age?: IntWithAggregatesFilter<"User"> | number
-    locationId?: IntWithAggregatesFilter<"User"> | number
-    createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
-    updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
+  export type CommunityUserWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    cognitoId?: string
+    email?: string
+    AND?: CommunityUserWhereInput | CommunityUserWhereInput[]
+    OR?: CommunityUserWhereInput[]
+    NOT?: CommunityUserWhereInput | CommunityUserWhereInput[]
+    name?: StringFilter<"CommunityUser"> | string
+    role?: EnumRoleFilter<"CommunityUser"> | $Enums.Role
+    phone?: StringFilter<"CommunityUser"> | string
+    age?: IntNullableFilter<"CommunityUser"> | number | null
+    locationId?: IntFilter<"CommunityUser"> | number
+    createdAt?: DateTimeFilter<"CommunityUser"> | Date | string
+    updatedAt?: DateTimeFilter<"CommunityUser"> | Date | string
+    location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
+    reports?: HealthReportSelfListRelationFilter
+    waterQualityReports?: WaterQualityReportListRelationFilter
+  }, "id" | "cognitoId" | "email">
+
+  export type CommunityUserOrderByWithAggregationInput = {
+    id?: SortOrder
+    cognitoId?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    role?: SortOrder
+    phone?: SortOrder
+    age?: SortOrderInput | SortOrder
+    locationId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: CommunityUserCountOrderByAggregateInput
+    _avg?: CommunityUserAvgOrderByAggregateInput
+    _max?: CommunityUserMaxOrderByAggregateInput
+    _min?: CommunityUserMinOrderByAggregateInput
+    _sum?: CommunityUserSumOrderByAggregateInput
+  }
+
+  export type CommunityUserScalarWhereWithAggregatesInput = {
+    AND?: CommunityUserScalarWhereWithAggregatesInput | CommunityUserScalarWhereWithAggregatesInput[]
+    OR?: CommunityUserScalarWhereWithAggregatesInput[]
+    NOT?: CommunityUserScalarWhereWithAggregatesInput | CommunityUserScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"CommunityUser"> | number
+    cognitoId?: StringWithAggregatesFilter<"CommunityUser"> | string
+    name?: StringWithAggregatesFilter<"CommunityUser"> | string
+    email?: StringWithAggregatesFilter<"CommunityUser"> | string
+    role?: EnumRoleWithAggregatesFilter<"CommunityUser"> | $Enums.Role
+    phone?: StringWithAggregatesFilter<"CommunityUser"> | string
+    age?: IntNullableWithAggregatesFilter<"CommunityUser"> | number | null
+    locationId?: IntWithAggregatesFilter<"CommunityUser"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"CommunityUser"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"CommunityUser"> | Date | string
+  }
+
+  export type AdminWhereInput = {
+    AND?: AdminWhereInput | AdminWhereInput[]
+    OR?: AdminWhereInput[]
+    NOT?: AdminWhereInput | AdminWhereInput[]
+    id?: IntFilter<"Admin"> | number
+    cognitoId?: StringFilter<"Admin"> | string
+    name?: StringFilter<"Admin"> | string
+    email?: StringFilter<"Admin"> | string
+    role?: EnumRoleFilter<"Admin"> | $Enums.Role
+    phone?: StringFilter<"Admin"> | string
+    age?: IntNullableFilter<"Admin"> | number | null
+    locationId?: IntFilter<"Admin"> | number
+    createdAt?: DateTimeFilter<"Admin"> | Date | string
+    updatedAt?: DateTimeFilter<"Admin"> | Date | string
+    location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
+  }
+
+  export type AdminOrderByWithRelationInput = {
+    id?: SortOrder
+    cognitoId?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    role?: SortOrder
+    phone?: SortOrder
+    age?: SortOrderInput | SortOrder
+    locationId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    location?: LocationOrderByWithRelationInput
+  }
+
+  export type AdminWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    cognitoId?: string
+    email?: string
+    AND?: AdminWhereInput | AdminWhereInput[]
+    OR?: AdminWhereInput[]
+    NOT?: AdminWhereInput | AdminWhereInput[]
+    name?: StringFilter<"Admin"> | string
+    role?: EnumRoleFilter<"Admin"> | $Enums.Role
+    phone?: StringFilter<"Admin"> | string
+    age?: IntNullableFilter<"Admin"> | number | null
+    locationId?: IntFilter<"Admin"> | number
+    createdAt?: DateTimeFilter<"Admin"> | Date | string
+    updatedAt?: DateTimeFilter<"Admin"> | Date | string
+    location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
+  }, "id" | "cognitoId" | "email">
+
+  export type AdminOrderByWithAggregationInput = {
+    id?: SortOrder
+    cognitoId?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    role?: SortOrder
+    phone?: SortOrder
+    age?: SortOrderInput | SortOrder
+    locationId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: AdminCountOrderByAggregateInput
+    _avg?: AdminAvgOrderByAggregateInput
+    _max?: AdminMaxOrderByAggregateInput
+    _min?: AdminMinOrderByAggregateInput
+    _sum?: AdminSumOrderByAggregateInput
+  }
+
+  export type AdminScalarWhereWithAggregatesInput = {
+    AND?: AdminScalarWhereWithAggregatesInput | AdminScalarWhereWithAggregatesInput[]
+    OR?: AdminScalarWhereWithAggregatesInput[]
+    NOT?: AdminScalarWhereWithAggregatesInput | AdminScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"Admin"> | number
+    cognitoId?: StringWithAggregatesFilter<"Admin"> | string
+    name?: StringWithAggregatesFilter<"Admin"> | string
+    email?: StringWithAggregatesFilter<"Admin"> | string
+    role?: EnumRoleWithAggregatesFilter<"Admin"> | $Enums.Role
+    phone?: StringWithAggregatesFilter<"Admin"> | string
+    age?: IntNullableWithAggregatesFilter<"Admin"> | number | null
+    locationId?: IntWithAggregatesFilter<"Admin"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"Admin"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Admin"> | Date | string
+  }
+
+  export type HealthReportSelfWhereInput = {
+    AND?: HealthReportSelfWhereInput | HealthReportSelfWhereInput[]
+    OR?: HealthReportSelfWhereInput[]
+    NOT?: HealthReportSelfWhereInput | HealthReportSelfWhereInput[]
+    id?: IntFilter<"HealthReportSelf"> | number
+    communityUserId?: StringNullableFilter<"HealthReportSelf"> | string | null
+    healthOfficialId?: StringNullableFilter<"HealthReportSelf"> | string | null
+    volunteerId?: StringNullableFilter<"HealthReportSelf"> | string | null
+    userType?: EnumRoleFilter<"HealthReportSelf"> | $Enums.Role
+    symptoms?: StringNullableListFilter<"HealthReportSelf">
+    diseasePredicted?: EnumDiseaseFilter<"HealthReportSelf"> | $Enums.Disease
+    severity?: FloatFilter<"HealthReportSelf"> | number
+    createdAt?: DateTimeFilter<"HealthReportSelf"> | Date | string
+    updatedAt?: DateTimeFilter<"HealthReportSelf"> | Date | string
+    healthOfficial?: XOR<HealthOfficialNullableScalarRelationFilter, HealthOfficialWhereInput> | null
+    volunteer?: XOR<VolunteerNullableScalarRelationFilter, VolunteerWhereInput> | null
+    communityUser?: XOR<CommunityUserNullableScalarRelationFilter, CommunityUserWhereInput> | null
+  }
+
+  export type HealthReportSelfOrderByWithRelationInput = {
+    id?: SortOrder
+    communityUserId?: SortOrderInput | SortOrder
+    healthOfficialId?: SortOrderInput | SortOrder
+    volunteerId?: SortOrderInput | SortOrder
+    userType?: SortOrder
+    symptoms?: SortOrder
+    diseasePredicted?: SortOrder
+    severity?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    healthOfficial?: HealthOfficialOrderByWithRelationInput
+    volunteer?: VolunteerOrderByWithRelationInput
+    communityUser?: CommunityUserOrderByWithRelationInput
+  }
+
+  export type HealthReportSelfWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: HealthReportSelfWhereInput | HealthReportSelfWhereInput[]
+    OR?: HealthReportSelfWhereInput[]
+    NOT?: HealthReportSelfWhereInput | HealthReportSelfWhereInput[]
+    communityUserId?: StringNullableFilter<"HealthReportSelf"> | string | null
+    healthOfficialId?: StringNullableFilter<"HealthReportSelf"> | string | null
+    volunteerId?: StringNullableFilter<"HealthReportSelf"> | string | null
+    userType?: EnumRoleFilter<"HealthReportSelf"> | $Enums.Role
+    symptoms?: StringNullableListFilter<"HealthReportSelf">
+    diseasePredicted?: EnumDiseaseFilter<"HealthReportSelf"> | $Enums.Disease
+    severity?: FloatFilter<"HealthReportSelf"> | number
+    createdAt?: DateTimeFilter<"HealthReportSelf"> | Date | string
+    updatedAt?: DateTimeFilter<"HealthReportSelf"> | Date | string
+    healthOfficial?: XOR<HealthOfficialNullableScalarRelationFilter, HealthOfficialWhereInput> | null
+    volunteer?: XOR<VolunteerNullableScalarRelationFilter, VolunteerWhereInput> | null
+    communityUser?: XOR<CommunityUserNullableScalarRelationFilter, CommunityUserWhereInput> | null
+  }, "id">
+
+  export type HealthReportSelfOrderByWithAggregationInput = {
+    id?: SortOrder
+    communityUserId?: SortOrderInput | SortOrder
+    healthOfficialId?: SortOrderInput | SortOrder
+    volunteerId?: SortOrderInput | SortOrder
+    userType?: SortOrder
+    symptoms?: SortOrder
+    diseasePredicted?: SortOrder
+    severity?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: HealthReportSelfCountOrderByAggregateInput
+    _avg?: HealthReportSelfAvgOrderByAggregateInput
+    _max?: HealthReportSelfMaxOrderByAggregateInput
+    _min?: HealthReportSelfMinOrderByAggregateInput
+    _sum?: HealthReportSelfSumOrderByAggregateInput
+  }
+
+  export type HealthReportSelfScalarWhereWithAggregatesInput = {
+    AND?: HealthReportSelfScalarWhereWithAggregatesInput | HealthReportSelfScalarWhereWithAggregatesInput[]
+    OR?: HealthReportSelfScalarWhereWithAggregatesInput[]
+    NOT?: HealthReportSelfScalarWhereWithAggregatesInput | HealthReportSelfScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"HealthReportSelf"> | number
+    communityUserId?: StringNullableWithAggregatesFilter<"HealthReportSelf"> | string | null
+    healthOfficialId?: StringNullableWithAggregatesFilter<"HealthReportSelf"> | string | null
+    volunteerId?: StringNullableWithAggregatesFilter<"HealthReportSelf"> | string | null
+    userType?: EnumRoleWithAggregatesFilter<"HealthReportSelf"> | $Enums.Role
+    symptoms?: StringNullableListFilter<"HealthReportSelf">
+    diseasePredicted?: EnumDiseaseWithAggregatesFilter<"HealthReportSelf"> | $Enums.Disease
+    severity?: FloatWithAggregatesFilter<"HealthReportSelf"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"HealthReportSelf"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"HealthReportSelf"> | Date | string
+  }
+
+  export type HealthReportOthersWhereInput = {
+    AND?: HealthReportOthersWhereInput | HealthReportOthersWhereInput[]
+    OR?: HealthReportOthersWhereInput[]
+    NOT?: HealthReportOthersWhereInput | HealthReportOthersWhereInput[]
+    id?: IntFilter<"HealthReportOthers"> | number
+    reporterId?: StringFilter<"HealthReportOthers"> | string
+    patientName?: StringFilter<"HealthReportOthers"> | string
+    patientAge?: IntFilter<"HealthReportOthers"> | number
+    patientGender?: EnumGenderFilter<"HealthReportOthers"> | $Enums.Gender
+    patientPhone?: StringFilter<"HealthReportOthers"> | string
+    patientLocationId?: IntFilter<"HealthReportOthers"> | number
+    symptoms?: StringNullableListFilter<"HealthReportOthers">
+    diseasePredicted?: EnumDiseaseFilter<"HealthReportOthers"> | $Enums.Disease
+    severity?: FloatFilter<"HealthReportOthers"> | number
+    status?: EnumReportStatusFilter<"HealthReportOthers"> | $Enums.ReportStatus
+    createdAt?: DateTimeFilter<"HealthReportOthers"> | Date | string
+    updatedAt?: DateTimeFilter<"HealthReportOthers"> | Date | string
+    reporter?: XOR<VolunteerScalarRelationFilter, VolunteerWhereInput>
+    patientLocation?: XOR<LocationScalarRelationFilter, LocationWhereInput>
+  }
+
+  export type HealthReportOthersOrderByWithRelationInput = {
+    id?: SortOrder
+    reporterId?: SortOrder
+    patientName?: SortOrder
+    patientAge?: SortOrder
+    patientGender?: SortOrder
+    patientPhone?: SortOrder
+    patientLocationId?: SortOrder
+    symptoms?: SortOrder
+    diseasePredicted?: SortOrder
+    severity?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    reporter?: VolunteerOrderByWithRelationInput
+    patientLocation?: LocationOrderByWithRelationInput
+  }
+
+  export type HealthReportOthersWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: HealthReportOthersWhereInput | HealthReportOthersWhereInput[]
+    OR?: HealthReportOthersWhereInput[]
+    NOT?: HealthReportOthersWhereInput | HealthReportOthersWhereInput[]
+    reporterId?: StringFilter<"HealthReportOthers"> | string
+    patientName?: StringFilter<"HealthReportOthers"> | string
+    patientAge?: IntFilter<"HealthReportOthers"> | number
+    patientGender?: EnumGenderFilter<"HealthReportOthers"> | $Enums.Gender
+    patientPhone?: StringFilter<"HealthReportOthers"> | string
+    patientLocationId?: IntFilter<"HealthReportOthers"> | number
+    symptoms?: StringNullableListFilter<"HealthReportOthers">
+    diseasePredicted?: EnumDiseaseFilter<"HealthReportOthers"> | $Enums.Disease
+    severity?: FloatFilter<"HealthReportOthers"> | number
+    status?: EnumReportStatusFilter<"HealthReportOthers"> | $Enums.ReportStatus
+    createdAt?: DateTimeFilter<"HealthReportOthers"> | Date | string
+    updatedAt?: DateTimeFilter<"HealthReportOthers"> | Date | string
+    reporter?: XOR<VolunteerScalarRelationFilter, VolunteerWhereInput>
+    patientLocation?: XOR<LocationScalarRelationFilter, LocationWhereInput>
+  }, "id">
+
+  export type HealthReportOthersOrderByWithAggregationInput = {
+    id?: SortOrder
+    reporterId?: SortOrder
+    patientName?: SortOrder
+    patientAge?: SortOrder
+    patientGender?: SortOrder
+    patientPhone?: SortOrder
+    patientLocationId?: SortOrder
+    symptoms?: SortOrder
+    diseasePredicted?: SortOrder
+    severity?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: HealthReportOthersCountOrderByAggregateInput
+    _avg?: HealthReportOthersAvgOrderByAggregateInput
+    _max?: HealthReportOthersMaxOrderByAggregateInput
+    _min?: HealthReportOthersMinOrderByAggregateInput
+    _sum?: HealthReportOthersSumOrderByAggregateInput
+  }
+
+  export type HealthReportOthersScalarWhereWithAggregatesInput = {
+    AND?: HealthReportOthersScalarWhereWithAggregatesInput | HealthReportOthersScalarWhereWithAggregatesInput[]
+    OR?: HealthReportOthersScalarWhereWithAggregatesInput[]
+    NOT?: HealthReportOthersScalarWhereWithAggregatesInput | HealthReportOthersScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"HealthReportOthers"> | number
+    reporterId?: StringWithAggregatesFilter<"HealthReportOthers"> | string
+    patientName?: StringWithAggregatesFilter<"HealthReportOthers"> | string
+    patientAge?: IntWithAggregatesFilter<"HealthReportOthers"> | number
+    patientGender?: EnumGenderWithAggregatesFilter<"HealthReportOthers"> | $Enums.Gender
+    patientPhone?: StringWithAggregatesFilter<"HealthReportOthers"> | string
+    patientLocationId?: IntWithAggregatesFilter<"HealthReportOthers"> | number
+    symptoms?: StringNullableListFilter<"HealthReportOthers">
+    diseasePredicted?: EnumDiseaseWithAggregatesFilter<"HealthReportOthers"> | $Enums.Disease
+    severity?: FloatWithAggregatesFilter<"HealthReportOthers"> | number
+    status?: EnumReportStatusWithAggregatesFilter<"HealthReportOthers"> | $Enums.ReportStatus
+    createdAt?: DateTimeWithAggregatesFilter<"HealthReportOthers"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"HealthReportOthers"> | Date | string
+  }
+
+  export type TaskWhereInput = {
+    AND?: TaskWhereInput | TaskWhereInput[]
+    OR?: TaskWhereInput[]
+    NOT?: TaskWhereInput | TaskWhereInput[]
+    id?: IntFilter<"Task"> | number
+    name?: StringNullableFilter<"Task"> | string | null
+    description?: StringNullableFilter<"Task"> | string | null
+    type?: EnumTaskTypeFilter<"Task"> | $Enums.TaskType
+    priority?: EnumTaskPriorityFilter<"Task"> | $Enums.TaskPriority
+    dateCompleted?: DateTimeNullableFilter<"Task"> | Date | string | null
+    status?: EnumTaskStatusFilter<"Task"> | $Enums.TaskStatus
+    locationId?: IntFilter<"Task"> | number
+    volunteerId?: StringNullableFilter<"Task"> | string | null
+    healthOfficialId?: StringFilter<"Task"> | string
+    volunteerRequired?: IntFilter<"Task"> | number
+    createdAt?: DateTimeFilter<"Task"> | Date | string
+    updatedAt?: DateTimeFilter<"Task"> | Date | string
+    location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
+    volunteer?: XOR<VolunteerNullableScalarRelationFilter, VolunteerWhereInput> | null
+    healthOfficial?: XOR<HealthOfficialScalarRelationFilter, HealthOfficialWhereInput>
+  }
+
+  export type TaskOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrderInput | SortOrder
+    description?: SortOrderInput | SortOrder
+    type?: SortOrder
+    priority?: SortOrder
+    dateCompleted?: SortOrderInput | SortOrder
+    status?: SortOrder
+    locationId?: SortOrder
+    volunteerId?: SortOrderInput | SortOrder
+    healthOfficialId?: SortOrder
+    volunteerRequired?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    location?: LocationOrderByWithRelationInput
+    volunteer?: VolunteerOrderByWithRelationInput
+    healthOfficial?: HealthOfficialOrderByWithRelationInput
+  }
+
+  export type TaskWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: TaskWhereInput | TaskWhereInput[]
+    OR?: TaskWhereInput[]
+    NOT?: TaskWhereInput | TaskWhereInput[]
+    name?: StringNullableFilter<"Task"> | string | null
+    description?: StringNullableFilter<"Task"> | string | null
+    type?: EnumTaskTypeFilter<"Task"> | $Enums.TaskType
+    priority?: EnumTaskPriorityFilter<"Task"> | $Enums.TaskPriority
+    dateCompleted?: DateTimeNullableFilter<"Task"> | Date | string | null
+    status?: EnumTaskStatusFilter<"Task"> | $Enums.TaskStatus
+    locationId?: IntFilter<"Task"> | number
+    volunteerId?: StringNullableFilter<"Task"> | string | null
+    healthOfficialId?: StringFilter<"Task"> | string
+    volunteerRequired?: IntFilter<"Task"> | number
+    createdAt?: DateTimeFilter<"Task"> | Date | string
+    updatedAt?: DateTimeFilter<"Task"> | Date | string
+    location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
+    volunteer?: XOR<VolunteerNullableScalarRelationFilter, VolunteerWhereInput> | null
+    healthOfficial?: XOR<HealthOfficialScalarRelationFilter, HealthOfficialWhereInput>
+  }, "id">
+
+  export type TaskOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrderInput | SortOrder
+    description?: SortOrderInput | SortOrder
+    type?: SortOrder
+    priority?: SortOrder
+    dateCompleted?: SortOrderInput | SortOrder
+    status?: SortOrder
+    locationId?: SortOrder
+    volunteerId?: SortOrderInput | SortOrder
+    healthOfficialId?: SortOrder
+    volunteerRequired?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: TaskCountOrderByAggregateInput
+    _avg?: TaskAvgOrderByAggregateInput
+    _max?: TaskMaxOrderByAggregateInput
+    _min?: TaskMinOrderByAggregateInput
+    _sum?: TaskSumOrderByAggregateInput
+  }
+
+  export type TaskScalarWhereWithAggregatesInput = {
+    AND?: TaskScalarWhereWithAggregatesInput | TaskScalarWhereWithAggregatesInput[]
+    OR?: TaskScalarWhereWithAggregatesInput[]
+    NOT?: TaskScalarWhereWithAggregatesInput | TaskScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"Task"> | number
+    name?: StringNullableWithAggregatesFilter<"Task"> | string | null
+    description?: StringNullableWithAggregatesFilter<"Task"> | string | null
+    type?: EnumTaskTypeWithAggregatesFilter<"Task"> | $Enums.TaskType
+    priority?: EnumTaskPriorityWithAggregatesFilter<"Task"> | $Enums.TaskPriority
+    dateCompleted?: DateTimeNullableWithAggregatesFilter<"Task"> | Date | string | null
+    status?: EnumTaskStatusWithAggregatesFilter<"Task"> | $Enums.TaskStatus
+    locationId?: IntWithAggregatesFilter<"Task"> | number
+    volunteerId?: StringNullableWithAggregatesFilter<"Task"> | string | null
+    healthOfficialId?: StringWithAggregatesFilter<"Task"> | string
+    volunteerRequired?: IntWithAggregatesFilter<"Task"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"Task"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Task"> | Date | string
   }
 
   export type LocationWhereInput = {
@@ -8877,11 +17161,19 @@ export namespace Prisma {
     city?: StringFilter<"Location"> | string
     state?: StringFilter<"Location"> | string
     country?: StringFilter<"Location"> | string
+    postalCode?: StringFilter<"Location"> | string
     clusterId?: IntNullableFilter<"Location"> | number | null
-    HealthReport?: HealthReportListRelationFilter
-    User?: UserListRelationFilter
+    createdAt?: DateTimeFilter<"Location"> | Date | string
+    updatedAt?: DateTimeFilter<"Location"> | Date | string
     WaterQualityReport?: WaterQualityReportListRelationFilter
     cluster?: XOR<LocationClusterNullableScalarRelationFilter, LocationClusterWhereInput> | null
+    healthOfficials?: HealthOfficialListRelationFilter
+    hospitalHealthOfficials?: HealthOfficialListRelationFilter
+    volunteers?: VolunteerListRelationFilter
+    communityUsers?: CommunityUserListRelationFilter
+    admins?: AdminListRelationFilter
+    tasks?: TaskListRelationFilter
+    healthReportOthers?: HealthReportOthersListRelationFilter
   }
 
   export type LocationOrderByWithRelationInput = {
@@ -8890,11 +17182,19 @@ export namespace Prisma {
     city?: SortOrder
     state?: SortOrder
     country?: SortOrder
+    postalCode?: SortOrder
     clusterId?: SortOrderInput | SortOrder
-    HealthReport?: HealthReportOrderByRelationAggregateInput
-    User?: UserOrderByRelationAggregateInput
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
     WaterQualityReport?: WaterQualityReportOrderByRelationAggregateInput
     cluster?: LocationClusterOrderByWithRelationInput
+    healthOfficials?: HealthOfficialOrderByRelationAggregateInput
+    hospitalHealthOfficials?: HealthOfficialOrderByRelationAggregateInput
+    volunteers?: VolunteerOrderByRelationAggregateInput
+    communityUsers?: CommunityUserOrderByRelationAggregateInput
+    admins?: AdminOrderByRelationAggregateInput
+    tasks?: TaskOrderByRelationAggregateInput
+    healthReportOthers?: HealthReportOthersOrderByRelationAggregateInput
   }
 
   export type LocationWhereUniqueInput = Prisma.AtLeast<{
@@ -8906,11 +17206,19 @@ export namespace Prisma {
     city?: StringFilter<"Location"> | string
     state?: StringFilter<"Location"> | string
     country?: StringFilter<"Location"> | string
+    postalCode?: StringFilter<"Location"> | string
     clusterId?: IntNullableFilter<"Location"> | number | null
-    HealthReport?: HealthReportListRelationFilter
-    User?: UserListRelationFilter
+    createdAt?: DateTimeFilter<"Location"> | Date | string
+    updatedAt?: DateTimeFilter<"Location"> | Date | string
     WaterQualityReport?: WaterQualityReportListRelationFilter
     cluster?: XOR<LocationClusterNullableScalarRelationFilter, LocationClusterWhereInput> | null
+    healthOfficials?: HealthOfficialListRelationFilter
+    hospitalHealthOfficials?: HealthOfficialListRelationFilter
+    volunteers?: VolunteerListRelationFilter
+    communityUsers?: CommunityUserListRelationFilter
+    admins?: AdminListRelationFilter
+    tasks?: TaskListRelationFilter
+    healthReportOthers?: HealthReportOthersListRelationFilter
   }, "id">
 
   export type LocationOrderByWithAggregationInput = {
@@ -8919,7 +17227,10 @@ export namespace Prisma {
     city?: SortOrder
     state?: SortOrder
     country?: SortOrder
+    postalCode?: SortOrder
     clusterId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
     _count?: LocationCountOrderByAggregateInput
     _avg?: LocationAvgOrderByAggregateInput
     _max?: LocationMaxOrderByAggregateInput
@@ -8936,92 +17247,10 @@ export namespace Prisma {
     city?: StringWithAggregatesFilter<"Location"> | string
     state?: StringWithAggregatesFilter<"Location"> | string
     country?: StringWithAggregatesFilter<"Location"> | string
+    postalCode?: StringWithAggregatesFilter<"Location"> | string
     clusterId?: IntNullableWithAggregatesFilter<"Location"> | number | null
-  }
-
-  export type HealthReportWhereInput = {
-    AND?: HealthReportWhereInput | HealthReportWhereInput[]
-    OR?: HealthReportWhereInput[]
-    NOT?: HealthReportWhereInput | HealthReportWhereInput[]
-    id?: IntFilter<"HealthReport"> | number
-    userCognitoId?: StringFilter<"HealthReport"> | string
-    symptoms?: StringNullableListFilter<"HealthReport">
-    severity?: FloatFilter<"HealthReport"> | number
-    diseasePred?: EnumDiseaseFilter<"HealthReport"> | $Enums.Disease
-    taste?: StringFilter<"HealthReport"> | string
-    looks?: StringFilter<"HealthReport"> | string
-    source?: StringFilter<"HealthReport"> | string
-    locationId?: IntFilter<"HealthReport"> | number
-    createdAt?: DateTimeFilter<"HealthReport"> | Date | string
-    user?: XOR<UserScalarRelationFilter, UserWhereInput>
-    location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
-  }
-
-  export type HealthReportOrderByWithRelationInput = {
-    id?: SortOrder
-    userCognitoId?: SortOrder
-    symptoms?: SortOrder
-    severity?: SortOrder
-    diseasePred?: SortOrder
-    taste?: SortOrder
-    looks?: SortOrder
-    source?: SortOrder
-    locationId?: SortOrder
-    createdAt?: SortOrder
-    user?: UserOrderByWithRelationInput
-    location?: LocationOrderByWithRelationInput
-  }
-
-  export type HealthReportWhereUniqueInput = Prisma.AtLeast<{
-    id?: number
-    AND?: HealthReportWhereInput | HealthReportWhereInput[]
-    OR?: HealthReportWhereInput[]
-    NOT?: HealthReportWhereInput | HealthReportWhereInput[]
-    userCognitoId?: StringFilter<"HealthReport"> | string
-    symptoms?: StringNullableListFilter<"HealthReport">
-    severity?: FloatFilter<"HealthReport"> | number
-    diseasePred?: EnumDiseaseFilter<"HealthReport"> | $Enums.Disease
-    taste?: StringFilter<"HealthReport"> | string
-    looks?: StringFilter<"HealthReport"> | string
-    source?: StringFilter<"HealthReport"> | string
-    locationId?: IntFilter<"HealthReport"> | number
-    createdAt?: DateTimeFilter<"HealthReport"> | Date | string
-    user?: XOR<UserScalarRelationFilter, UserWhereInput>
-    location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
-  }, "id">
-
-  export type HealthReportOrderByWithAggregationInput = {
-    id?: SortOrder
-    userCognitoId?: SortOrder
-    symptoms?: SortOrder
-    severity?: SortOrder
-    diseasePred?: SortOrder
-    taste?: SortOrder
-    looks?: SortOrder
-    source?: SortOrder
-    locationId?: SortOrder
-    createdAt?: SortOrder
-    _count?: HealthReportCountOrderByAggregateInput
-    _avg?: HealthReportAvgOrderByAggregateInput
-    _max?: HealthReportMaxOrderByAggregateInput
-    _min?: HealthReportMinOrderByAggregateInput
-    _sum?: HealthReportSumOrderByAggregateInput
-  }
-
-  export type HealthReportScalarWhereWithAggregatesInput = {
-    AND?: HealthReportScalarWhereWithAggregatesInput | HealthReportScalarWhereWithAggregatesInput[]
-    OR?: HealthReportScalarWhereWithAggregatesInput[]
-    NOT?: HealthReportScalarWhereWithAggregatesInput | HealthReportScalarWhereWithAggregatesInput[]
-    id?: IntWithAggregatesFilter<"HealthReport"> | number
-    userCognitoId?: StringWithAggregatesFilter<"HealthReport"> | string
-    symptoms?: StringNullableListFilter<"HealthReport">
-    severity?: FloatWithAggregatesFilter<"HealthReport"> | number
-    diseasePred?: EnumDiseaseWithAggregatesFilter<"HealthReport"> | $Enums.Disease
-    taste?: StringWithAggregatesFilter<"HealthReport"> | string
-    looks?: StringWithAggregatesFilter<"HealthReport"> | string
-    source?: StringWithAggregatesFilter<"HealthReport"> | string
-    locationId?: IntWithAggregatesFilter<"HealthReport"> | number
-    createdAt?: DateTimeWithAggregatesFilter<"HealthReport"> | Date | string
+    createdAt?: DateTimeWithAggregatesFilter<"Location"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Location"> | Date | string
   }
 
   export type WaterQualityReportWhereInput = {
@@ -9029,9 +17258,12 @@ export namespace Prisma {
     OR?: WaterQualityReportWhereInput[]
     NOT?: WaterQualityReportWhereInput | WaterQualityReportWhereInput[]
     id?: IntFilter<"WaterQualityReport"> | number
-    userId?: IntFilter<"WaterQualityReport"> | number
+    communityUserId?: StringNullableFilter<"WaterQualityReport"> | string | null
+    healthOfficialId?: StringNullableFilter<"WaterQualityReport"> | string | null
+    volunteerId?: StringNullableFilter<"WaterQualityReport"> | string | null
+    userType?: EnumRoleFilter<"WaterQualityReport"> | $Enums.Role
     turbidity?: FloatFilter<"WaterQualityReport"> | number
-    pHlevel?: FloatFilter<"WaterQualityReport"> | number
+    phLevel?: FloatFilter<"WaterQualityReport"> | number
     hardness?: FloatFilter<"WaterQualityReport"> | number
     tds?: FloatFilter<"WaterQualityReport"> | number
     chloramines?: FloatFilter<"WaterQualityReport"> | number
@@ -9039,19 +17271,28 @@ export namespace Prisma {
     conductivity?: FloatFilter<"WaterQualityReport"> | number
     organicCarbon?: FloatFilter<"WaterQualityReport"> | number
     trihalomethanes?: FloatFilter<"WaterQualityReport"> | number
-    qualityPred?: FloatFilter<"WaterQualityReport"> | number
+    waterTaste?: EnumWaterTasteFilter<"WaterQualityReport"> | $Enums.WaterTaste
+    waterLooks?: EnumWaterLooksFilter<"WaterQualityReport"> | $Enums.WaterLooks
+    waterSource?: EnumWaterSourceFilter<"WaterQualityReport"> | $Enums.WaterSource
+    qualityPredicted?: FloatFilter<"WaterQualityReport"> | number
     deviceId?: IntFilter<"WaterQualityReport"> | number
     locationId?: IntFilter<"WaterQualityReport"> | number
+    status?: EnumReportStatusFilter<"WaterQualityReport"> | $Enums.ReportStatus
     createdAt?: DateTimeFilter<"WaterQualityReport"> | Date | string
-    user?: XOR<UserScalarRelationFilter, UserWhereInput>
     location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
+    volunteer?: XOR<VolunteerNullableScalarRelationFilter, VolunteerWhereInput> | null
+    healthOfficial?: XOR<HealthOfficialNullableScalarRelationFilter, HealthOfficialWhereInput> | null
+    communityUser?: XOR<CommunityUserNullableScalarRelationFilter, CommunityUserWhereInput> | null
   }
 
   export type WaterQualityReportOrderByWithRelationInput = {
     id?: SortOrder
-    userId?: SortOrder
+    communityUserId?: SortOrderInput | SortOrder
+    healthOfficialId?: SortOrderInput | SortOrder
+    volunteerId?: SortOrderInput | SortOrder
+    userType?: SortOrder
     turbidity?: SortOrder
-    pHlevel?: SortOrder
+    phLevel?: SortOrder
     hardness?: SortOrder
     tds?: SortOrder
     chloramines?: SortOrder
@@ -9059,12 +17300,18 @@ export namespace Prisma {
     conductivity?: SortOrder
     organicCarbon?: SortOrder
     trihalomethanes?: SortOrder
-    qualityPred?: SortOrder
+    waterTaste?: SortOrder
+    waterLooks?: SortOrder
+    waterSource?: SortOrder
+    qualityPredicted?: SortOrder
     deviceId?: SortOrder
     locationId?: SortOrder
+    status?: SortOrder
     createdAt?: SortOrder
-    user?: UserOrderByWithRelationInput
     location?: LocationOrderByWithRelationInput
+    volunteer?: VolunteerOrderByWithRelationInput
+    healthOfficial?: HealthOfficialOrderByWithRelationInput
+    communityUser?: CommunityUserOrderByWithRelationInput
   }
 
   export type WaterQualityReportWhereUniqueInput = Prisma.AtLeast<{
@@ -9072,9 +17319,12 @@ export namespace Prisma {
     AND?: WaterQualityReportWhereInput | WaterQualityReportWhereInput[]
     OR?: WaterQualityReportWhereInput[]
     NOT?: WaterQualityReportWhereInput | WaterQualityReportWhereInput[]
-    userId?: IntFilter<"WaterQualityReport"> | number
+    communityUserId?: StringNullableFilter<"WaterQualityReport"> | string | null
+    healthOfficialId?: StringNullableFilter<"WaterQualityReport"> | string | null
+    volunteerId?: StringNullableFilter<"WaterQualityReport"> | string | null
+    userType?: EnumRoleFilter<"WaterQualityReport"> | $Enums.Role
     turbidity?: FloatFilter<"WaterQualityReport"> | number
-    pHlevel?: FloatFilter<"WaterQualityReport"> | number
+    phLevel?: FloatFilter<"WaterQualityReport"> | number
     hardness?: FloatFilter<"WaterQualityReport"> | number
     tds?: FloatFilter<"WaterQualityReport"> | number
     chloramines?: FloatFilter<"WaterQualityReport"> | number
@@ -9082,19 +17332,28 @@ export namespace Prisma {
     conductivity?: FloatFilter<"WaterQualityReport"> | number
     organicCarbon?: FloatFilter<"WaterQualityReport"> | number
     trihalomethanes?: FloatFilter<"WaterQualityReport"> | number
-    qualityPred?: FloatFilter<"WaterQualityReport"> | number
+    waterTaste?: EnumWaterTasteFilter<"WaterQualityReport"> | $Enums.WaterTaste
+    waterLooks?: EnumWaterLooksFilter<"WaterQualityReport"> | $Enums.WaterLooks
+    waterSource?: EnumWaterSourceFilter<"WaterQualityReport"> | $Enums.WaterSource
+    qualityPredicted?: FloatFilter<"WaterQualityReport"> | number
     deviceId?: IntFilter<"WaterQualityReport"> | number
     locationId?: IntFilter<"WaterQualityReport"> | number
+    status?: EnumReportStatusFilter<"WaterQualityReport"> | $Enums.ReportStatus
     createdAt?: DateTimeFilter<"WaterQualityReport"> | Date | string
-    user?: XOR<UserScalarRelationFilter, UserWhereInput>
     location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
+    volunteer?: XOR<VolunteerNullableScalarRelationFilter, VolunteerWhereInput> | null
+    healthOfficial?: XOR<HealthOfficialNullableScalarRelationFilter, HealthOfficialWhereInput> | null
+    communityUser?: XOR<CommunityUserNullableScalarRelationFilter, CommunityUserWhereInput> | null
   }, "id">
 
   export type WaterQualityReportOrderByWithAggregationInput = {
     id?: SortOrder
-    userId?: SortOrder
+    communityUserId?: SortOrderInput | SortOrder
+    healthOfficialId?: SortOrderInput | SortOrder
+    volunteerId?: SortOrderInput | SortOrder
+    userType?: SortOrder
     turbidity?: SortOrder
-    pHlevel?: SortOrder
+    phLevel?: SortOrder
     hardness?: SortOrder
     tds?: SortOrder
     chloramines?: SortOrder
@@ -9102,9 +17361,13 @@ export namespace Prisma {
     conductivity?: SortOrder
     organicCarbon?: SortOrder
     trihalomethanes?: SortOrder
-    qualityPred?: SortOrder
+    waterTaste?: SortOrder
+    waterLooks?: SortOrder
+    waterSource?: SortOrder
+    qualityPredicted?: SortOrder
     deviceId?: SortOrder
     locationId?: SortOrder
+    status?: SortOrder
     createdAt?: SortOrder
     _count?: WaterQualityReportCountOrderByAggregateInput
     _avg?: WaterQualityReportAvgOrderByAggregateInput
@@ -9118,9 +17381,12 @@ export namespace Prisma {
     OR?: WaterQualityReportScalarWhereWithAggregatesInput[]
     NOT?: WaterQualityReportScalarWhereWithAggregatesInput | WaterQualityReportScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"WaterQualityReport"> | number
-    userId?: IntWithAggregatesFilter<"WaterQualityReport"> | number
+    communityUserId?: StringNullableWithAggregatesFilter<"WaterQualityReport"> | string | null
+    healthOfficialId?: StringNullableWithAggregatesFilter<"WaterQualityReport"> | string | null
+    volunteerId?: StringNullableWithAggregatesFilter<"WaterQualityReport"> | string | null
+    userType?: EnumRoleWithAggregatesFilter<"WaterQualityReport"> | $Enums.Role
     turbidity?: FloatWithAggregatesFilter<"WaterQualityReport"> | number
-    pHlevel?: FloatWithAggregatesFilter<"WaterQualityReport"> | number
+    phLevel?: FloatWithAggregatesFilter<"WaterQualityReport"> | number
     hardness?: FloatWithAggregatesFilter<"WaterQualityReport"> | number
     tds?: FloatWithAggregatesFilter<"WaterQualityReport"> | number
     chloramines?: FloatWithAggregatesFilter<"WaterQualityReport"> | number
@@ -9128,9 +17394,13 @@ export namespace Prisma {
     conductivity?: FloatWithAggregatesFilter<"WaterQualityReport"> | number
     organicCarbon?: FloatWithAggregatesFilter<"WaterQualityReport"> | number
     trihalomethanes?: FloatWithAggregatesFilter<"WaterQualityReport"> | number
-    qualityPred?: FloatWithAggregatesFilter<"WaterQualityReport"> | number
+    waterTaste?: EnumWaterTasteWithAggregatesFilter<"WaterQualityReport"> | $Enums.WaterTaste
+    waterLooks?: EnumWaterLooksWithAggregatesFilter<"WaterQualityReport"> | $Enums.WaterLooks
+    waterSource?: EnumWaterSourceWithAggregatesFilter<"WaterQualityReport"> | $Enums.WaterSource
+    qualityPredicted?: FloatWithAggregatesFilter<"WaterQualityReport"> | number
     deviceId?: IntWithAggregatesFilter<"WaterQualityReport"> | number
     locationId?: IntWithAggregatesFilter<"WaterQualityReport"> | number
+    status?: EnumReportStatusWithAggregatesFilter<"WaterQualityReport"> | $Enums.ReportStatus
     createdAt?: DateTimeWithAggregatesFilter<"WaterQualityReport"> | Date | string
   }
 
@@ -9142,6 +17412,7 @@ export namespace Prisma {
     name?: StringFilter<"LocationCluster"> | string
     description?: StringFilter<"LocationCluster"> | string
     createdAt?: DateTimeFilter<"LocationCluster"> | Date | string
+    updatedAt?: DateTimeFilter<"LocationCluster"> | Date | string
     locations?: LocationListRelationFilter
     alerts?: AlertListRelationFilter
   }
@@ -9151,6 +17422,7 @@ export namespace Prisma {
     name?: SortOrder
     description?: SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
     locations?: LocationOrderByRelationAggregateInput
     alerts?: AlertOrderByRelationAggregateInput
   }
@@ -9163,6 +17435,7 @@ export namespace Prisma {
     name?: StringFilter<"LocationCluster"> | string
     description?: StringFilter<"LocationCluster"> | string
     createdAt?: DateTimeFilter<"LocationCluster"> | Date | string
+    updatedAt?: DateTimeFilter<"LocationCluster"> | Date | string
     locations?: LocationListRelationFilter
     alerts?: AlertListRelationFilter
   }, "id">
@@ -9172,6 +17445,7 @@ export namespace Prisma {
     name?: SortOrder
     description?: SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
     _count?: LocationClusterCountOrderByAggregateInput
     _avg?: LocationClusterAvgOrderByAggregateInput
     _max?: LocationClusterMaxOrderByAggregateInput
@@ -9187,6 +17461,7 @@ export namespace Prisma {
     name?: StringWithAggregatesFilter<"LocationCluster"> | string
     description?: StringWithAggregatesFilter<"LocationCluster"> | string
     createdAt?: DateTimeWithAggregatesFilter<"LocationCluster"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"LocationCluster"> | Date | string
   }
 
   export type AlertWhereInput = {
@@ -9195,21 +17470,25 @@ export namespace Prisma {
     NOT?: AlertWhereInput | AlertWhereInput[]
     id?: IntFilter<"Alert"> | number
     message?: StringFilter<"Alert"> | string
+    description?: StringFilter<"Alert"> | string
+    disease?: EnumDiseaseFilter<"Alert"> | $Enums.Disease
     severity?: EnumSeverityFilter<"Alert"> | $Enums.Severity
     clusterId?: IntFilter<"Alert"> | number
     createdAt?: DateTimeFilter<"Alert"> | Date | string
+    updatedAt?: DateTimeFilter<"Alert"> | Date | string
     cluster?: XOR<LocationClusterScalarRelationFilter, LocationClusterWhereInput>
-    notifiedUsers?: UserListRelationFilter
   }
 
   export type AlertOrderByWithRelationInput = {
     id?: SortOrder
     message?: SortOrder
+    description?: SortOrder
+    disease?: SortOrder
     severity?: SortOrder
     clusterId?: SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
     cluster?: LocationClusterOrderByWithRelationInput
-    notifiedUsers?: UserOrderByRelationAggregateInput
   }
 
   export type AlertWhereUniqueInput = Prisma.AtLeast<{
@@ -9218,19 +17497,24 @@ export namespace Prisma {
     OR?: AlertWhereInput[]
     NOT?: AlertWhereInput | AlertWhereInput[]
     message?: StringFilter<"Alert"> | string
+    description?: StringFilter<"Alert"> | string
+    disease?: EnumDiseaseFilter<"Alert"> | $Enums.Disease
     severity?: EnumSeverityFilter<"Alert"> | $Enums.Severity
     clusterId?: IntFilter<"Alert"> | number
     createdAt?: DateTimeFilter<"Alert"> | Date | string
+    updatedAt?: DateTimeFilter<"Alert"> | Date | string
     cluster?: XOR<LocationClusterScalarRelationFilter, LocationClusterWhereInput>
-    notifiedUsers?: UserListRelationFilter
   }, "id">
 
   export type AlertOrderByWithAggregationInput = {
     id?: SortOrder
     message?: SortOrder
+    description?: SortOrder
+    disease?: SortOrder
     severity?: SortOrder
     clusterId?: SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
     _count?: AlertCountOrderByAggregateInput
     _avg?: AlertAvgOrderByAggregateInput
     _max?: AlertMaxOrderByAggregateInput
@@ -9244,113 +17528,775 @@ export namespace Prisma {
     NOT?: AlertScalarWhereWithAggregatesInput | AlertScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"Alert"> | number
     message?: StringWithAggregatesFilter<"Alert"> | string
+    description?: StringWithAggregatesFilter<"Alert"> | string
+    disease?: EnumDiseaseWithAggregatesFilter<"Alert"> | $Enums.Disease
     severity?: EnumSeverityWithAggregatesFilter<"Alert"> | $Enums.Severity
     clusterId?: IntWithAggregatesFilter<"Alert"> | number
     createdAt?: DateTimeWithAggregatesFilter<"Alert"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Alert"> | Date | string
   }
 
-  export type UserCreateInput = {
-    userCognitoId: string
+  export type HealthOfficialCreateInput = {
+    cognitoId: string
     name: string
     email: string
-    role: $Enums.Role
+    role?: $Enums.Role
     phone: string
     abhaId?: string | null
-    age: number
+    age?: number | null
+    licenseNumber?: string | null
+    hospitalName?: string | null
+    bedsAvailable?: number | null
+    specialization?: HealthOfficialCreatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: number | null
+    emergencyContact?: string | null
+    emergencyWardsAvailable?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    reports?: HealthReportCreateNestedManyWithoutUserInput
-    waterReports?: WaterQualityReportCreateNestedManyWithoutUserInput
-    location?: LocationCreateNestedOneWithoutUserInput
-    alerts?: AlertCreateNestedManyWithoutNotifiedUsersInput
+    location: LocationCreateNestedOneWithoutHealthOfficialsInput
+    hospitalLocation?: LocationCreateNestedOneWithoutHospitalHealthOfficialsInput
+    reports?: HealthReportSelfCreateNestedManyWithoutHealthOfficialInput
+    tasks?: TaskCreateNestedManyWithoutHealthOfficialInput
+    waterQualityReports?: WaterQualityReportCreateNestedManyWithoutHealthOfficialInput
   }
 
-  export type UserUncheckedCreateInput = {
+  export type HealthOfficialUncheckedCreateInput = {
     id?: number
-    userCognitoId: string
+    cognitoId: string
     name: string
     email: string
-    role: $Enums.Role
+    role?: $Enums.Role
     phone: string
     abhaId?: string | null
-    age: number
+    age?: number | null
+    locationId: number
+    licenseNumber?: string | null
+    hospitalName?: string | null
+    hospitalLocationId?: number | null
+    bedsAvailable?: number | null
+    specialization?: HealthOfficialCreatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: number | null
+    emergencyContact?: string | null
+    emergencyWardsAvailable?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    reports?: HealthReportSelfUncheckedCreateNestedManyWithoutHealthOfficialInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutHealthOfficialInput
+    waterQualityReports?: WaterQualityReportUncheckedCreateNestedManyWithoutHealthOfficialInput
+  }
+
+  export type HealthOfficialUpdateInput = {
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    hospitalName?: NullableStringFieldUpdateOperationsInput | string | null
+    bedsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    specialization?: HealthOfficialUpdatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyWardsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: LocationUpdateOneRequiredWithoutHealthOfficialsNestedInput
+    hospitalLocation?: LocationUpdateOneWithoutHospitalHealthOfficialsNestedInput
+    reports?: HealthReportSelfUpdateManyWithoutHealthOfficialNestedInput
+    tasks?: TaskUpdateManyWithoutHealthOfficialNestedInput
+    waterQualityReports?: WaterQualityReportUpdateManyWithoutHealthOfficialNestedInput
+  }
+
+  export type HealthOfficialUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    locationId?: IntFieldUpdateOperationsInput | number
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    hospitalName?: NullableStringFieldUpdateOperationsInput | string | null
+    hospitalLocationId?: NullableIntFieldUpdateOperationsInput | number | null
+    bedsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    specialization?: HealthOfficialUpdatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyWardsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reports?: HealthReportSelfUncheckedUpdateManyWithoutHealthOfficialNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutHealthOfficialNestedInput
+    waterQualityReports?: WaterQualityReportUncheckedUpdateManyWithoutHealthOfficialNestedInput
+  }
+
+  export type HealthOfficialCreateManyInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    abhaId?: string | null
+    age?: number | null
+    locationId: number
+    licenseNumber?: string | null
+    hospitalName?: string | null
+    hospitalLocationId?: number | null
+    bedsAvailable?: number | null
+    specialization?: HealthOfficialCreatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: number | null
+    emergencyContact?: string | null
+    emergencyWardsAvailable?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HealthOfficialUpdateManyMutationInput = {
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    hospitalName?: NullableStringFieldUpdateOperationsInput | string | null
+    bedsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    specialization?: HealthOfficialUpdatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyWardsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HealthOfficialUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    locationId?: IntFieldUpdateOperationsInput | number
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    hospitalName?: NullableStringFieldUpdateOperationsInput | string | null
+    hospitalLocationId?: NullableIntFieldUpdateOperationsInput | number | null
+    bedsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    specialization?: HealthOfficialUpdatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyWardsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VolunteerCreateInput = {
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    activeAssignments?: number
+    tasksCompleted?: number
+    peopleHelped?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    location: LocationCreateNestedOneWithoutVolunteersInput
+    tasks?: TaskCreateNestedManyWithoutVolunteerInput
+    reports?: HealthReportSelfCreateNestedManyWithoutVolunteerInput
+    healthReportOthers?: HealthReportOthersCreateNestedManyWithoutReporterInput
+    waterQualityReports?: WaterQualityReportCreateNestedManyWithoutVolunteerInput
+  }
+
+  export type VolunteerUncheckedCreateInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    locationId: number
+    activeAssignments?: number
+    tasksCompleted?: number
+    peopleHelped?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tasks?: TaskUncheckedCreateNestedManyWithoutVolunteerInput
+    reports?: HealthReportSelfUncheckedCreateNestedManyWithoutVolunteerInput
+    healthReportOthers?: HealthReportOthersUncheckedCreateNestedManyWithoutReporterInput
+    waterQualityReports?: WaterQualityReportUncheckedCreateNestedManyWithoutVolunteerInput
+  }
+
+  export type VolunteerUpdateInput = {
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    activeAssignments?: IntFieldUpdateOperationsInput | number
+    tasksCompleted?: IntFieldUpdateOperationsInput | number
+    peopleHelped?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: LocationUpdateOneRequiredWithoutVolunteersNestedInput
+    tasks?: TaskUpdateManyWithoutVolunteerNestedInput
+    reports?: HealthReportSelfUpdateManyWithoutVolunteerNestedInput
+    healthReportOthers?: HealthReportOthersUpdateManyWithoutReporterNestedInput
+    waterQualityReports?: WaterQualityReportUpdateManyWithoutVolunteerNestedInput
+  }
+
+  export type VolunteerUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    locationId?: IntFieldUpdateOperationsInput | number
+    activeAssignments?: IntFieldUpdateOperationsInput | number
+    tasksCompleted?: IntFieldUpdateOperationsInput | number
+    peopleHelped?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tasks?: TaskUncheckedUpdateManyWithoutVolunteerNestedInput
+    reports?: HealthReportSelfUncheckedUpdateManyWithoutVolunteerNestedInput
+    healthReportOthers?: HealthReportOthersUncheckedUpdateManyWithoutReporterNestedInput
+    waterQualityReports?: WaterQualityReportUncheckedUpdateManyWithoutVolunteerNestedInput
+  }
+
+  export type VolunteerCreateManyInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    locationId: number
+    activeAssignments?: number
+    tasksCompleted?: number
+    peopleHelped?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type VolunteerUpdateManyMutationInput = {
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    activeAssignments?: IntFieldUpdateOperationsInput | number
+    tasksCompleted?: IntFieldUpdateOperationsInput | number
+    peopleHelped?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VolunteerUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    locationId?: IntFieldUpdateOperationsInput | number
+    activeAssignments?: IntFieldUpdateOperationsInput | number
+    tasksCompleted?: IntFieldUpdateOperationsInput | number
+    peopleHelped?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityUserCreateInput = {
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    location: LocationCreateNestedOneWithoutCommunityUsersInput
+    reports?: HealthReportSelfCreateNestedManyWithoutCommunityUserInput
+    waterQualityReports?: WaterQualityReportCreateNestedManyWithoutCommunityUserInput
+  }
+
+  export type CommunityUserUncheckedCreateInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
     locationId: number
     createdAt?: Date | string
     updatedAt?: Date | string
-    reports?: HealthReportUncheckedCreateNestedManyWithoutUserInput
-    waterReports?: WaterQualityReportUncheckedCreateNestedManyWithoutUserInput
-    alerts?: AlertUncheckedCreateNestedManyWithoutNotifiedUsersInput
+    reports?: HealthReportSelfUncheckedCreateNestedManyWithoutCommunityUserInput
+    waterQualityReports?: WaterQualityReportUncheckedCreateNestedManyWithoutCommunityUserInput
   }
 
-  export type UserUpdateInput = {
-    userCognitoId?: StringFieldUpdateOperationsInput | string
+  export type CommunityUserUpdateInput = {
+    cognitoId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     phone?: StringFieldUpdateOperationsInput | string
-    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
-    age?: IntFieldUpdateOperationsInput | number
+    age?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    reports?: HealthReportUpdateManyWithoutUserNestedInput
-    waterReports?: WaterQualityReportUpdateManyWithoutUserNestedInput
-    location?: LocationUpdateOneWithoutUserNestedInput
-    alerts?: AlertUpdateManyWithoutNotifiedUsersNestedInput
+    location?: LocationUpdateOneRequiredWithoutCommunityUsersNestedInput
+    reports?: HealthReportSelfUpdateManyWithoutCommunityUserNestedInput
+    waterQualityReports?: WaterQualityReportUpdateManyWithoutCommunityUserNestedInput
   }
 
-  export type UserUncheckedUpdateInput = {
+  export type CommunityUserUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
-    userCognitoId?: StringFieldUpdateOperationsInput | string
+    cognitoId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     phone?: StringFieldUpdateOperationsInput | string
-    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
-    age?: IntFieldUpdateOperationsInput | number
+    age?: NullableIntFieldUpdateOperationsInput | number | null
     locationId?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    reports?: HealthReportUncheckedUpdateManyWithoutUserNestedInput
-    waterReports?: WaterQualityReportUncheckedUpdateManyWithoutUserNestedInput
-    alerts?: AlertUncheckedUpdateManyWithoutNotifiedUsersNestedInput
+    reports?: HealthReportSelfUncheckedUpdateManyWithoutCommunityUserNestedInput
+    waterQualityReports?: WaterQualityReportUncheckedUpdateManyWithoutCommunityUserNestedInput
   }
 
-  export type UserCreateManyInput = {
+  export type CommunityUserCreateManyInput = {
     id?: number
-    userCognitoId: string
+    cognitoId: string
     name: string
     email: string
-    role: $Enums.Role
+    role?: $Enums.Role
     phone: string
-    abhaId?: string | null
-    age: number
+    age?: number | null
     locationId: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
-  export type UserUpdateManyMutationInput = {
-    userCognitoId?: StringFieldUpdateOperationsInput | string
+  export type CommunityUserUpdateManyMutationInput = {
+    cognitoId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     phone?: StringFieldUpdateOperationsInput | string
-    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
-    age?: IntFieldUpdateOperationsInput | number
+    age?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type UserUncheckedUpdateManyInput = {
+  export type CommunityUserUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
-    userCognitoId?: StringFieldUpdateOperationsInput | string
+    cognitoId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     phone?: StringFieldUpdateOperationsInput | string
-    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
-    age?: IntFieldUpdateOperationsInput | number
+    age?: NullableIntFieldUpdateOperationsInput | number | null
     locationId?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AdminCreateInput = {
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    location: LocationCreateNestedOneWithoutAdminsInput
+  }
+
+  export type AdminUncheckedCreateInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    locationId: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AdminUpdateInput = {
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: LocationUpdateOneRequiredWithoutAdminsNestedInput
+  }
+
+  export type AdminUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    locationId?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AdminCreateManyInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    locationId: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AdminUpdateManyMutationInput = {
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AdminUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    locationId?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HealthReportSelfCreateInput = {
+    userType: $Enums.Role
+    symptoms?: HealthReportSelfCreatesymptomsInput | string[]
+    diseasePredicted: $Enums.Disease
+    severity: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    healthOfficial?: HealthOfficialCreateNestedOneWithoutReportsInput
+    volunteer?: VolunteerCreateNestedOneWithoutReportsInput
+    communityUser?: CommunityUserCreateNestedOneWithoutReportsInput
+  }
+
+  export type HealthReportSelfUncheckedCreateInput = {
+    id?: number
+    communityUserId?: string | null
+    healthOfficialId?: string | null
+    volunteerId?: string | null
+    userType: $Enums.Role
+    symptoms?: HealthReportSelfCreatesymptomsInput | string[]
+    diseasePredicted: $Enums.Disease
+    severity: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HealthReportSelfUpdateInput = {
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
+    diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
+    severity?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    healthOfficial?: HealthOfficialUpdateOneWithoutReportsNestedInput
+    volunteer?: VolunteerUpdateOneWithoutReportsNestedInput
+    communityUser?: CommunityUserUpdateOneWithoutReportsNestedInput
+  }
+
+  export type HealthReportSelfUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    communityUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    healthOfficialId?: NullableStringFieldUpdateOperationsInput | string | null
+    volunteerId?: NullableStringFieldUpdateOperationsInput | string | null
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
+    diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
+    severity?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HealthReportSelfCreateManyInput = {
+    id?: number
+    communityUserId?: string | null
+    healthOfficialId?: string | null
+    volunteerId?: string | null
+    userType: $Enums.Role
+    symptoms?: HealthReportSelfCreatesymptomsInput | string[]
+    diseasePredicted: $Enums.Disease
+    severity: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HealthReportSelfUpdateManyMutationInput = {
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
+    diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
+    severity?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HealthReportSelfUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    communityUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    healthOfficialId?: NullableStringFieldUpdateOperationsInput | string | null
+    volunteerId?: NullableStringFieldUpdateOperationsInput | string | null
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
+    diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
+    severity?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HealthReportOthersCreateInput = {
+    patientName: string
+    patientAge: number
+    patientGender: $Enums.Gender
+    patientPhone: string
+    symptoms?: HealthReportOthersCreatesymptomsInput | string[]
+    diseasePredicted: $Enums.Disease
+    severity: number
+    status: $Enums.ReportStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    reporter: VolunteerCreateNestedOneWithoutHealthReportOthersInput
+    patientLocation: LocationCreateNestedOneWithoutHealthReportOthersInput
+  }
+
+  export type HealthReportOthersUncheckedCreateInput = {
+    id?: number
+    reporterId: string
+    patientName: string
+    patientAge: number
+    patientGender: $Enums.Gender
+    patientPhone: string
+    patientLocationId: number
+    symptoms?: HealthReportOthersCreatesymptomsInput | string[]
+    diseasePredicted: $Enums.Disease
+    severity: number
+    status: $Enums.ReportStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HealthReportOthersUpdateInput = {
+    patientName?: StringFieldUpdateOperationsInput | string
+    patientAge?: IntFieldUpdateOperationsInput | number
+    patientGender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    patientPhone?: StringFieldUpdateOperationsInput | string
+    symptoms?: HealthReportOthersUpdatesymptomsInput | string[]
+    diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
+    severity?: FloatFieldUpdateOperationsInput | number
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reporter?: VolunteerUpdateOneRequiredWithoutHealthReportOthersNestedInput
+    patientLocation?: LocationUpdateOneRequiredWithoutHealthReportOthersNestedInput
+  }
+
+  export type HealthReportOthersUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    reporterId?: StringFieldUpdateOperationsInput | string
+    patientName?: StringFieldUpdateOperationsInput | string
+    patientAge?: IntFieldUpdateOperationsInput | number
+    patientGender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    patientPhone?: StringFieldUpdateOperationsInput | string
+    patientLocationId?: IntFieldUpdateOperationsInput | number
+    symptoms?: HealthReportOthersUpdatesymptomsInput | string[]
+    diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
+    severity?: FloatFieldUpdateOperationsInput | number
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HealthReportOthersCreateManyInput = {
+    id?: number
+    reporterId: string
+    patientName: string
+    patientAge: number
+    patientGender: $Enums.Gender
+    patientPhone: string
+    patientLocationId: number
+    symptoms?: HealthReportOthersCreatesymptomsInput | string[]
+    diseasePredicted: $Enums.Disease
+    severity: number
+    status: $Enums.ReportStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HealthReportOthersUpdateManyMutationInput = {
+    patientName?: StringFieldUpdateOperationsInput | string
+    patientAge?: IntFieldUpdateOperationsInput | number
+    patientGender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    patientPhone?: StringFieldUpdateOperationsInput | string
+    symptoms?: HealthReportOthersUpdatesymptomsInput | string[]
+    diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
+    severity?: FloatFieldUpdateOperationsInput | number
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HealthReportOthersUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    reporterId?: StringFieldUpdateOperationsInput | string
+    patientName?: StringFieldUpdateOperationsInput | string
+    patientAge?: IntFieldUpdateOperationsInput | number
+    patientGender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    patientPhone?: StringFieldUpdateOperationsInput | string
+    patientLocationId?: IntFieldUpdateOperationsInput | number
+    symptoms?: HealthReportOthersUpdatesymptomsInput | string[]
+    diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
+    severity?: FloatFieldUpdateOperationsInput | number
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaskCreateInput = {
+    name?: string | null
+    description?: string | null
+    type: $Enums.TaskType
+    priority?: $Enums.TaskPriority
+    dateCompleted?: Date | string | null
+    status?: $Enums.TaskStatus
+    volunteerRequired: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    location: LocationCreateNestedOneWithoutTasksInput
+    volunteer?: VolunteerCreateNestedOneWithoutTasksInput
+    healthOfficial: HealthOfficialCreateNestedOneWithoutTasksInput
+  }
+
+  export type TaskUncheckedCreateInput = {
+    id?: number
+    name?: string | null
+    description?: string | null
+    type: $Enums.TaskType
+    priority?: $Enums.TaskPriority
+    dateCompleted?: Date | string | null
+    status?: $Enums.TaskStatus
+    locationId: number
+    volunteerId?: string | null
+    healthOfficialId: string
+    volunteerRequired: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TaskUpdateInput = {
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTaskTypeFieldUpdateOperationsInput | $Enums.TaskType
+    priority?: EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+    dateCompleted?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    volunteerRequired?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: LocationUpdateOneRequiredWithoutTasksNestedInput
+    volunteer?: VolunteerUpdateOneWithoutTasksNestedInput
+    healthOfficial?: HealthOfficialUpdateOneRequiredWithoutTasksNestedInput
+  }
+
+  export type TaskUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTaskTypeFieldUpdateOperationsInput | $Enums.TaskType
+    priority?: EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+    dateCompleted?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    locationId?: IntFieldUpdateOperationsInput | number
+    volunteerId?: NullableStringFieldUpdateOperationsInput | string | null
+    healthOfficialId?: StringFieldUpdateOperationsInput | string
+    volunteerRequired?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaskCreateManyInput = {
+    id?: number
+    name?: string | null
+    description?: string | null
+    type: $Enums.TaskType
+    priority?: $Enums.TaskPriority
+    dateCompleted?: Date | string | null
+    status?: $Enums.TaskStatus
+    locationId: number
+    volunteerId?: string | null
+    healthOfficialId: string
+    volunteerRequired: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TaskUpdateManyMutationInput = {
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTaskTypeFieldUpdateOperationsInput | $Enums.TaskType
+    priority?: EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+    dateCompleted?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    volunteerRequired?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaskUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTaskTypeFieldUpdateOperationsInput | $Enums.TaskType
+    priority?: EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+    dateCompleted?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    locationId?: IntFieldUpdateOperationsInput | number
+    volunteerId?: NullableStringFieldUpdateOperationsInput | string | null
+    healthOfficialId?: StringFieldUpdateOperationsInput | string
+    volunteerRequired?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -9360,10 +18306,18 @@ export namespace Prisma {
     city?: StringFieldUpdateOperationsInput | string
     state?: StringFieldUpdateOperationsInput | string
     country?: StringFieldUpdateOperationsInput | string
-    HealthReport?: HealthReportUpdateManyWithoutLocationNestedInput
-    User?: UserUpdateManyWithoutLocationNestedInput
+    postalCode?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     WaterQualityReport?: WaterQualityReportUpdateManyWithoutLocationNestedInput
     cluster?: LocationClusterUpdateOneWithoutLocationsNestedInput
+    healthOfficials?: HealthOfficialUpdateManyWithoutLocationNestedInput
+    hospitalHealthOfficials?: HealthOfficialUpdateManyWithoutHospitalLocationNestedInput
+    volunteers?: VolunteerUpdateManyWithoutLocationNestedInput
+    communityUsers?: CommunityUserUpdateManyWithoutLocationNestedInput
+    admins?: AdminUpdateManyWithoutLocationNestedInput
+    tasks?: TaskUpdateManyWithoutLocationNestedInput
+    healthReportOthers?: HealthReportOthersUpdateManyWithoutPatientLocationNestedInput
   }
 
   export type LocationUncheckedUpdateInput = {
@@ -9372,10 +18326,18 @@ export namespace Prisma {
     city?: StringFieldUpdateOperationsInput | string
     state?: StringFieldUpdateOperationsInput | string
     country?: StringFieldUpdateOperationsInput | string
+    postalCode?: StringFieldUpdateOperationsInput | string
     clusterId?: NullableIntFieldUpdateOperationsInput | number | null
-    HealthReport?: HealthReportUncheckedUpdateManyWithoutLocationNestedInput
-    User?: UserUncheckedUpdateManyWithoutLocationNestedInput
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     WaterQualityReport?: WaterQualityReportUncheckedUpdateManyWithoutLocationNestedInput
+    healthOfficials?: HealthOfficialUncheckedUpdateManyWithoutLocationNestedInput
+    hospitalHealthOfficials?: HealthOfficialUncheckedUpdateManyWithoutHospitalLocationNestedInput
+    volunteers?: VolunteerUncheckedUpdateManyWithoutLocationNestedInput
+    communityUsers?: CommunityUserUncheckedUpdateManyWithoutLocationNestedInput
+    admins?: AdminUncheckedUpdateManyWithoutLocationNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutLocationNestedInput
+    healthReportOthers?: HealthReportOthersUncheckedUpdateManyWithoutPatientLocationNestedInput
   }
 
   export type LocationUpdateManyMutationInput = {
@@ -9383,6 +18345,9 @@ export namespace Prisma {
     city?: StringFieldUpdateOperationsInput | string
     state?: StringFieldUpdateOperationsInput | string
     country?: StringFieldUpdateOperationsInput | string
+    postalCode?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LocationUncheckedUpdateManyInput = {
@@ -9391,98 +18356,16 @@ export namespace Prisma {
     city?: StringFieldUpdateOperationsInput | string
     state?: StringFieldUpdateOperationsInput | string
     country?: StringFieldUpdateOperationsInput | string
+    postalCode?: StringFieldUpdateOperationsInput | string
     clusterId?: NullableIntFieldUpdateOperationsInput | number | null
-  }
-
-  export type HealthReportCreateInput = {
-    symptoms?: HealthReportCreatesymptomsInput | string[]
-    severity: number
-    diseasePred: $Enums.Disease
-    taste: string
-    looks: string
-    source: string
-    createdAt?: Date | string
-    user: UserCreateNestedOneWithoutReportsInput
-    location: LocationCreateNestedOneWithoutHealthReportInput
-  }
-
-  export type HealthReportUncheckedCreateInput = {
-    id?: number
-    userCognitoId: string
-    symptoms?: HealthReportCreatesymptomsInput | string[]
-    severity: number
-    diseasePred: $Enums.Disease
-    taste: string
-    looks: string
-    source: string
-    locationId: number
-    createdAt?: Date | string
-  }
-
-  export type HealthReportUpdateInput = {
-    symptoms?: HealthReportUpdatesymptomsInput | string[]
-    severity?: FloatFieldUpdateOperationsInput | number
-    diseasePred?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
-    taste?: StringFieldUpdateOperationsInput | string
-    looks?: StringFieldUpdateOperationsInput | string
-    source?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    user?: UserUpdateOneRequiredWithoutReportsNestedInput
-    location?: LocationUpdateOneRequiredWithoutHealthReportNestedInput
-  }
-
-  export type HealthReportUncheckedUpdateInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    userCognitoId?: StringFieldUpdateOperationsInput | string
-    symptoms?: HealthReportUpdatesymptomsInput | string[]
-    severity?: FloatFieldUpdateOperationsInput | number
-    diseasePred?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
-    taste?: StringFieldUpdateOperationsInput | string
-    looks?: StringFieldUpdateOperationsInput | string
-    source?: StringFieldUpdateOperationsInput | string
-    locationId?: IntFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type HealthReportCreateManyInput = {
-    id?: number
-    userCognitoId: string
-    symptoms?: HealthReportCreatesymptomsInput | string[]
-    severity: number
-    diseasePred: $Enums.Disease
-    taste: string
-    looks: string
-    source: string
-    locationId: number
-    createdAt?: Date | string
-  }
-
-  export type HealthReportUpdateManyMutationInput = {
-    symptoms?: HealthReportUpdatesymptomsInput | string[]
-    severity?: FloatFieldUpdateOperationsInput | number
-    diseasePred?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
-    taste?: StringFieldUpdateOperationsInput | string
-    looks?: StringFieldUpdateOperationsInput | string
-    source?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type HealthReportUncheckedUpdateManyInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    userCognitoId?: StringFieldUpdateOperationsInput | string
-    symptoms?: HealthReportUpdatesymptomsInput | string[]
-    severity?: FloatFieldUpdateOperationsInput | number
-    diseasePred?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
-    taste?: StringFieldUpdateOperationsInput | string
-    looks?: StringFieldUpdateOperationsInput | string
-    source?: StringFieldUpdateOperationsInput | string
-    locationId?: IntFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type WaterQualityReportCreateInput = {
+    userType: $Enums.Role
     turbidity: number
-    pHlevel: number
+    phLevel: number
     hardness: number
     tds: number
     chloramines: number
@@ -9490,18 +18373,27 @@ export namespace Prisma {
     conductivity: number
     organicCarbon: number
     trihalomethanes: number
-    qualityPred: number
+    waterTaste: $Enums.WaterTaste
+    waterLooks: $Enums.WaterLooks
+    waterSource: $Enums.WaterSource
+    qualityPredicted: number
     deviceId: number
+    status: $Enums.ReportStatus
     createdAt?: Date | string
-    user: UserCreateNestedOneWithoutWaterReportsInput
     location: LocationCreateNestedOneWithoutWaterQualityReportInput
+    volunteer?: VolunteerCreateNestedOneWithoutWaterQualityReportsInput
+    healthOfficial?: HealthOfficialCreateNestedOneWithoutWaterQualityReportsInput
+    communityUser?: CommunityUserCreateNestedOneWithoutWaterQualityReportsInput
   }
 
   export type WaterQualityReportUncheckedCreateInput = {
     id?: number
-    userId: number
+    communityUserId?: string | null
+    healthOfficialId?: string | null
+    volunteerId?: string | null
+    userType: $Enums.Role
     turbidity: number
-    pHlevel: number
+    phLevel: number
     hardness: number
     tds: number
     chloramines: number
@@ -9509,15 +18401,20 @@ export namespace Prisma {
     conductivity: number
     organicCarbon: number
     trihalomethanes: number
-    qualityPred: number
+    waterTaste: $Enums.WaterTaste
+    waterLooks: $Enums.WaterLooks
+    waterSource: $Enums.WaterSource
+    qualityPredicted: number
     deviceId: number
     locationId: number
+    status: $Enums.ReportStatus
     createdAt?: Date | string
   }
 
   export type WaterQualityReportUpdateInput = {
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     turbidity?: FloatFieldUpdateOperationsInput | number
-    pHlevel?: FloatFieldUpdateOperationsInput | number
+    phLevel?: FloatFieldUpdateOperationsInput | number
     hardness?: FloatFieldUpdateOperationsInput | number
     tds?: FloatFieldUpdateOperationsInput | number
     chloramines?: FloatFieldUpdateOperationsInput | number
@@ -9525,18 +18422,27 @@ export namespace Prisma {
     conductivity?: FloatFieldUpdateOperationsInput | number
     organicCarbon?: FloatFieldUpdateOperationsInput | number
     trihalomethanes?: FloatFieldUpdateOperationsInput | number
-    qualityPred?: FloatFieldUpdateOperationsInput | number
+    waterTaste?: EnumWaterTasteFieldUpdateOperationsInput | $Enums.WaterTaste
+    waterLooks?: EnumWaterLooksFieldUpdateOperationsInput | $Enums.WaterLooks
+    waterSource?: EnumWaterSourceFieldUpdateOperationsInput | $Enums.WaterSource
+    qualityPredicted?: FloatFieldUpdateOperationsInput | number
     deviceId?: IntFieldUpdateOperationsInput | number
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    user?: UserUpdateOneRequiredWithoutWaterReportsNestedInput
     location?: LocationUpdateOneRequiredWithoutWaterQualityReportNestedInput
+    volunteer?: VolunteerUpdateOneWithoutWaterQualityReportsNestedInput
+    healthOfficial?: HealthOfficialUpdateOneWithoutWaterQualityReportsNestedInput
+    communityUser?: CommunityUserUpdateOneWithoutWaterQualityReportsNestedInput
   }
 
   export type WaterQualityReportUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
-    userId?: IntFieldUpdateOperationsInput | number
+    communityUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    healthOfficialId?: NullableStringFieldUpdateOperationsInput | string | null
+    volunteerId?: NullableStringFieldUpdateOperationsInput | string | null
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     turbidity?: FloatFieldUpdateOperationsInput | number
-    pHlevel?: FloatFieldUpdateOperationsInput | number
+    phLevel?: FloatFieldUpdateOperationsInput | number
     hardness?: FloatFieldUpdateOperationsInput | number
     tds?: FloatFieldUpdateOperationsInput | number
     chloramines?: FloatFieldUpdateOperationsInput | number
@@ -9544,17 +18450,24 @@ export namespace Prisma {
     conductivity?: FloatFieldUpdateOperationsInput | number
     organicCarbon?: FloatFieldUpdateOperationsInput | number
     trihalomethanes?: FloatFieldUpdateOperationsInput | number
-    qualityPred?: FloatFieldUpdateOperationsInput | number
+    waterTaste?: EnumWaterTasteFieldUpdateOperationsInput | $Enums.WaterTaste
+    waterLooks?: EnumWaterLooksFieldUpdateOperationsInput | $Enums.WaterLooks
+    waterSource?: EnumWaterSourceFieldUpdateOperationsInput | $Enums.WaterSource
+    qualityPredicted?: FloatFieldUpdateOperationsInput | number
     deviceId?: IntFieldUpdateOperationsInput | number
     locationId?: IntFieldUpdateOperationsInput | number
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type WaterQualityReportCreateManyInput = {
     id?: number
-    userId: number
+    communityUserId?: string | null
+    healthOfficialId?: string | null
+    volunteerId?: string | null
+    userType: $Enums.Role
     turbidity: number
-    pHlevel: number
+    phLevel: number
     hardness: number
     tds: number
     chloramines: number
@@ -9562,15 +18475,20 @@ export namespace Prisma {
     conductivity: number
     organicCarbon: number
     trihalomethanes: number
-    qualityPred: number
+    waterTaste: $Enums.WaterTaste
+    waterLooks: $Enums.WaterLooks
+    waterSource: $Enums.WaterSource
+    qualityPredicted: number
     deviceId: number
     locationId: number
+    status: $Enums.ReportStatus
     createdAt?: Date | string
   }
 
   export type WaterQualityReportUpdateManyMutationInput = {
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     turbidity?: FloatFieldUpdateOperationsInput | number
-    pHlevel?: FloatFieldUpdateOperationsInput | number
+    phLevel?: FloatFieldUpdateOperationsInput | number
     hardness?: FloatFieldUpdateOperationsInput | number
     tds?: FloatFieldUpdateOperationsInput | number
     chloramines?: FloatFieldUpdateOperationsInput | number
@@ -9578,16 +18496,23 @@ export namespace Prisma {
     conductivity?: FloatFieldUpdateOperationsInput | number
     organicCarbon?: FloatFieldUpdateOperationsInput | number
     trihalomethanes?: FloatFieldUpdateOperationsInput | number
-    qualityPred?: FloatFieldUpdateOperationsInput | number
+    waterTaste?: EnumWaterTasteFieldUpdateOperationsInput | $Enums.WaterTaste
+    waterLooks?: EnumWaterLooksFieldUpdateOperationsInput | $Enums.WaterLooks
+    waterSource?: EnumWaterSourceFieldUpdateOperationsInput | $Enums.WaterSource
+    qualityPredicted?: FloatFieldUpdateOperationsInput | number
     deviceId?: IntFieldUpdateOperationsInput | number
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type WaterQualityReportUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
-    userId?: IntFieldUpdateOperationsInput | number
+    communityUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    healthOfficialId?: NullableStringFieldUpdateOperationsInput | string | null
+    volunteerId?: NullableStringFieldUpdateOperationsInput | string | null
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     turbidity?: FloatFieldUpdateOperationsInput | number
-    pHlevel?: FloatFieldUpdateOperationsInput | number
+    phLevel?: FloatFieldUpdateOperationsInput | number
     hardness?: FloatFieldUpdateOperationsInput | number
     tds?: FloatFieldUpdateOperationsInput | number
     chloramines?: FloatFieldUpdateOperationsInput | number
@@ -9595,9 +18520,13 @@ export namespace Prisma {
     conductivity?: FloatFieldUpdateOperationsInput | number
     organicCarbon?: FloatFieldUpdateOperationsInput | number
     trihalomethanes?: FloatFieldUpdateOperationsInput | number
-    qualityPred?: FloatFieldUpdateOperationsInput | number
+    waterTaste?: EnumWaterTasteFieldUpdateOperationsInput | $Enums.WaterTaste
+    waterLooks?: EnumWaterLooksFieldUpdateOperationsInput | $Enums.WaterLooks
+    waterSource?: EnumWaterSourceFieldUpdateOperationsInput | $Enums.WaterSource
+    qualityPredicted?: FloatFieldUpdateOperationsInput | number
     deviceId?: IntFieldUpdateOperationsInput | number
     locationId?: IntFieldUpdateOperationsInput | number
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -9605,6 +18534,7 @@ export namespace Prisma {
     name: string
     description: string
     createdAt?: Date | string
+    updatedAt?: Date | string
     locations?: LocationCreateNestedManyWithoutClusterInput
     alerts?: AlertCreateNestedManyWithoutClusterInput
   }
@@ -9614,6 +18544,7 @@ export namespace Prisma {
     name: string
     description: string
     createdAt?: Date | string
+    updatedAt?: Date | string
     locations?: LocationUncheckedCreateNestedManyWithoutClusterInput
     alerts?: AlertUncheckedCreateNestedManyWithoutClusterInput
   }
@@ -9622,6 +18553,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     locations?: LocationUpdateManyWithoutClusterNestedInput
     alerts?: AlertUpdateManyWithoutClusterNestedInput
   }
@@ -9631,6 +18563,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     locations?: LocationUncheckedUpdateManyWithoutClusterNestedInput
     alerts?: AlertUncheckedUpdateManyWithoutClusterNestedInput
   }
@@ -9640,12 +18573,14 @@ export namespace Prisma {
     name: string
     description: string
     createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type LocationClusterUpdateManyMutationInput = {
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LocationClusterUncheckedUpdateManyInput = {
@@ -9653,62 +18588,80 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AlertCreateInput = {
     message: string
+    description: string
+    disease: $Enums.Disease
     severity: $Enums.Severity
     createdAt?: Date | string
+    updatedAt?: Date | string
     cluster: LocationClusterCreateNestedOneWithoutAlertsInput
-    notifiedUsers?: UserCreateNestedManyWithoutAlertsInput
   }
 
   export type AlertUncheckedCreateInput = {
     id?: number
     message: string
+    description: string
+    disease: $Enums.Disease
     severity: $Enums.Severity
     clusterId: number
     createdAt?: Date | string
-    notifiedUsers?: UserUncheckedCreateNestedManyWithoutAlertsInput
+    updatedAt?: Date | string
   }
 
   export type AlertUpdateInput = {
     message?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    disease?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: EnumSeverityFieldUpdateOperationsInput | $Enums.Severity
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     cluster?: LocationClusterUpdateOneRequiredWithoutAlertsNestedInput
-    notifiedUsers?: UserUpdateManyWithoutAlertsNestedInput
   }
 
   export type AlertUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     message?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    disease?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: EnumSeverityFieldUpdateOperationsInput | $Enums.Severity
     clusterId?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    notifiedUsers?: UserUncheckedUpdateManyWithoutAlertsNestedInput
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AlertCreateManyInput = {
     id?: number
     message: string
+    description: string
+    disease: $Enums.Disease
     severity: $Enums.Severity
     clusterId: number
     createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type AlertUpdateManyMutationInput = {
     message?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    disease?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: EnumSeverityFieldUpdateOperationsInput | $Enums.Severity
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AlertUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     message?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    disease?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: EnumSeverityFieldUpdateOperationsInput | $Enums.Severity
     clusterId?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type IntFilter<$PrismaModel = never> = {
@@ -9759,6 +18712,25 @@ export namespace Prisma {
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
+  export type IntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type EnumSpecializationNullableListFilter<$PrismaModel = never> = {
+    equals?: $Enums.Specialization[] | ListEnumSpecializationFieldRefInput<$PrismaModel> | null
+    has?: $Enums.Specialization | EnumSpecializationFieldRefInput<$PrismaModel> | null
+    hasEvery?: $Enums.Specialization[] | ListEnumSpecializationFieldRefInput<$PrismaModel>
+    hasSome?: $Enums.Specialization[] | ListEnumSpecializationFieldRefInput<$PrismaModel>
+    isEmpty?: boolean
+  }
+
   export type DateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -9770,10 +18742,26 @@ export namespace Prisma {
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
-  export type HealthReportListRelationFilter = {
-    every?: HealthReportWhereInput
-    some?: HealthReportWhereInput
-    none?: HealthReportWhereInput
+  export type LocationScalarRelationFilter = {
+    is?: LocationWhereInput
+    isNot?: LocationWhereInput
+  }
+
+  export type LocationNullableScalarRelationFilter = {
+    is?: LocationWhereInput | null
+    isNot?: LocationWhereInput | null
+  }
+
+  export type HealthReportSelfListRelationFilter = {
+    every?: HealthReportSelfWhereInput
+    some?: HealthReportSelfWhereInput
+    none?: HealthReportSelfWhereInput
+  }
+
+  export type TaskListRelationFilter = {
+    every?: TaskWhereInput
+    some?: TaskWhereInput
+    none?: TaskWhereInput
   }
 
   export type WaterQualityReportListRelationFilter = {
@@ -9782,23 +18770,16 @@ export namespace Prisma {
     none?: WaterQualityReportWhereInput
   }
 
-  export type LocationNullableScalarRelationFilter = {
-    is?: LocationWhereInput | null
-    isNot?: LocationWhereInput | null
-  }
-
-  export type AlertListRelationFilter = {
-    every?: AlertWhereInput
-    some?: AlertWhereInput
-    none?: AlertWhereInput
-  }
-
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
   }
 
-  export type HealthReportOrderByRelationAggregateInput = {
+  export type HealthReportSelfOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type TaskOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -9806,13 +18787,9 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
-  export type AlertOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type UserCountOrderByAggregateInput = {
+  export type HealthOfficialCountOrderByAggregateInput = {
     id?: SortOrder
-    userCognitoId?: SortOrder
+    cognitoId?: SortOrder
     name?: SortOrder
     email?: SortOrder
     role?: SortOrder
@@ -9820,19 +18797,31 @@ export namespace Prisma {
     abhaId?: SortOrder
     age?: SortOrder
     locationId?: SortOrder
+    licenseNumber?: SortOrder
+    hospitalName?: SortOrder
+    hospitalLocationId?: SortOrder
+    bedsAvailable?: SortOrder
+    specialization?: SortOrder
+    doctorsAvailable?: SortOrder
+    emergencyContact?: SortOrder
+    emergencyWardsAvailable?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
-  export type UserAvgOrderByAggregateInput = {
+  export type HealthOfficialAvgOrderByAggregateInput = {
     id?: SortOrder
     age?: SortOrder
     locationId?: SortOrder
+    hospitalLocationId?: SortOrder
+    bedsAvailable?: SortOrder
+    doctorsAvailable?: SortOrder
+    emergencyWardsAvailable?: SortOrder
   }
 
-  export type UserMaxOrderByAggregateInput = {
+  export type HealthOfficialMaxOrderByAggregateInput = {
     id?: SortOrder
-    userCognitoId?: SortOrder
+    cognitoId?: SortOrder
     name?: SortOrder
     email?: SortOrder
     role?: SortOrder
@@ -9840,13 +18829,20 @@ export namespace Prisma {
     abhaId?: SortOrder
     age?: SortOrder
     locationId?: SortOrder
+    licenseNumber?: SortOrder
+    hospitalName?: SortOrder
+    hospitalLocationId?: SortOrder
+    bedsAvailable?: SortOrder
+    doctorsAvailable?: SortOrder
+    emergencyContact?: SortOrder
+    emergencyWardsAvailable?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
-  export type UserMinOrderByAggregateInput = {
+  export type HealthOfficialMinOrderByAggregateInput = {
     id?: SortOrder
-    userCognitoId?: SortOrder
+    cognitoId?: SortOrder
     name?: SortOrder
     email?: SortOrder
     role?: SortOrder
@@ -9854,14 +18850,25 @@ export namespace Prisma {
     abhaId?: SortOrder
     age?: SortOrder
     locationId?: SortOrder
+    licenseNumber?: SortOrder
+    hospitalName?: SortOrder
+    hospitalLocationId?: SortOrder
+    bedsAvailable?: SortOrder
+    doctorsAvailable?: SortOrder
+    emergencyContact?: SortOrder
+    emergencyWardsAvailable?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
-  export type UserSumOrderByAggregateInput = {
+  export type HealthOfficialSumOrderByAggregateInput = {
     id?: SortOrder
     age?: SortOrder
     locationId?: SortOrder
+    hospitalLocationId?: SortOrder
+    bedsAvailable?: SortOrder
+    doctorsAvailable?: SortOrder
+    emergencyWardsAvailable?: SortOrder
   }
 
   export type IntWithAggregatesFilter<$PrismaModel = never> = {
@@ -9926,83 +18933,6 @@ export namespace Prisma {
     _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
-  export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedDateTimeFilter<$PrismaModel>
-    _max?: NestedDateTimeFilter<$PrismaModel>
-  }
-
-  export type IntNullableFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
-  }
-
-  export type UserListRelationFilter = {
-    every?: UserWhereInput
-    some?: UserWhereInput
-    none?: UserWhereInput
-  }
-
-  export type LocationClusterNullableScalarRelationFilter = {
-    is?: LocationClusterWhereInput | null
-    isNot?: LocationClusterWhereInput | null
-  }
-
-  export type UserOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type LocationCountOrderByAggregateInput = {
-    id?: SortOrder
-    address?: SortOrder
-    city?: SortOrder
-    state?: SortOrder
-    country?: SortOrder
-    clusterId?: SortOrder
-  }
-
-  export type LocationAvgOrderByAggregateInput = {
-    id?: SortOrder
-    clusterId?: SortOrder
-  }
-
-  export type LocationMaxOrderByAggregateInput = {
-    id?: SortOrder
-    address?: SortOrder
-    city?: SortOrder
-    state?: SortOrder
-    country?: SortOrder
-    clusterId?: SortOrder
-  }
-
-  export type LocationMinOrderByAggregateInput = {
-    id?: SortOrder
-    address?: SortOrder
-    city?: SortOrder
-    state?: SortOrder
-    country?: SortOrder
-    clusterId?: SortOrder
-  }
-
-  export type LocationSumOrderByAggregateInput = {
-    id?: SortOrder
-    clusterId?: SortOrder
-  }
-
   export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
     in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
@@ -10019,12 +18949,211 @@ export namespace Prisma {
     _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
+  export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedDateTimeFilter<$PrismaModel>
+    _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type HealthReportOthersListRelationFilter = {
+    every?: HealthReportOthersWhereInput
+    some?: HealthReportOthersWhereInput
+    none?: HealthReportOthersWhereInput
+  }
+
+  export type HealthReportOthersOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type VolunteerCountOrderByAggregateInput = {
+    id?: SortOrder
+    cognitoId?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    role?: SortOrder
+    phone?: SortOrder
+    age?: SortOrder
+    locationId?: SortOrder
+    activeAssignments?: SortOrder
+    tasksCompleted?: SortOrder
+    peopleHelped?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type VolunteerAvgOrderByAggregateInput = {
+    id?: SortOrder
+    age?: SortOrder
+    locationId?: SortOrder
+    activeAssignments?: SortOrder
+    tasksCompleted?: SortOrder
+    peopleHelped?: SortOrder
+  }
+
+  export type VolunteerMaxOrderByAggregateInput = {
+    id?: SortOrder
+    cognitoId?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    role?: SortOrder
+    phone?: SortOrder
+    age?: SortOrder
+    locationId?: SortOrder
+    activeAssignments?: SortOrder
+    tasksCompleted?: SortOrder
+    peopleHelped?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type VolunteerMinOrderByAggregateInput = {
+    id?: SortOrder
+    cognitoId?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    role?: SortOrder
+    phone?: SortOrder
+    age?: SortOrder
+    locationId?: SortOrder
+    activeAssignments?: SortOrder
+    tasksCompleted?: SortOrder
+    peopleHelped?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type VolunteerSumOrderByAggregateInput = {
+    id?: SortOrder
+    age?: SortOrder
+    locationId?: SortOrder
+    activeAssignments?: SortOrder
+    tasksCompleted?: SortOrder
+    peopleHelped?: SortOrder
+  }
+
+  export type CommunityUserCountOrderByAggregateInput = {
+    id?: SortOrder
+    cognitoId?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    role?: SortOrder
+    phone?: SortOrder
+    age?: SortOrder
+    locationId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CommunityUserAvgOrderByAggregateInput = {
+    id?: SortOrder
+    age?: SortOrder
+    locationId?: SortOrder
+  }
+
+  export type CommunityUserMaxOrderByAggregateInput = {
+    id?: SortOrder
+    cognitoId?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    role?: SortOrder
+    phone?: SortOrder
+    age?: SortOrder
+    locationId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CommunityUserMinOrderByAggregateInput = {
+    id?: SortOrder
+    cognitoId?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    role?: SortOrder
+    phone?: SortOrder
+    age?: SortOrder
+    locationId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CommunityUserSumOrderByAggregateInput = {
+    id?: SortOrder
+    age?: SortOrder
+    locationId?: SortOrder
+  }
+
+  export type AdminCountOrderByAggregateInput = {
+    id?: SortOrder
+    cognitoId?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    role?: SortOrder
+    phone?: SortOrder
+    age?: SortOrder
+    locationId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AdminAvgOrderByAggregateInput = {
+    id?: SortOrder
+    age?: SortOrder
+    locationId?: SortOrder
+  }
+
+  export type AdminMaxOrderByAggregateInput = {
+    id?: SortOrder
+    cognitoId?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    role?: SortOrder
+    phone?: SortOrder
+    age?: SortOrder
+    locationId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AdminMinOrderByAggregateInput = {
+    id?: SortOrder
+    cognitoId?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    role?: SortOrder
+    phone?: SortOrder
+    age?: SortOrder
+    locationId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AdminSumOrderByAggregateInput = {
+    id?: SortOrder
+    age?: SortOrder
+    locationId?: SortOrder
+  }
+
   export type StringNullableListFilter<$PrismaModel = never> = {
     equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     has?: string | StringFieldRefInput<$PrismaModel> | null
     hasEvery?: string[] | ListStringFieldRefInput<$PrismaModel>
     hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
     isEmpty?: boolean
+  }
+
+  export type EnumDiseaseFilter<$PrismaModel = never> = {
+    equals?: $Enums.Disease | EnumDiseaseFieldRefInput<$PrismaModel>
+    in?: $Enums.Disease[] | ListEnumDiseaseFieldRefInput<$PrismaModel>
+    notIn?: $Enums.Disease[] | ListEnumDiseaseFieldRefInput<$PrismaModel>
+    not?: NestedEnumDiseaseFilter<$PrismaModel> | $Enums.Disease
   }
 
   export type FloatFilter<$PrismaModel = never> = {
@@ -10038,70 +19167,76 @@ export namespace Prisma {
     not?: NestedFloatFilter<$PrismaModel> | number
   }
 
-  export type EnumDiseaseFilter<$PrismaModel = never> = {
+  export type HealthOfficialNullableScalarRelationFilter = {
+    is?: HealthOfficialWhereInput | null
+    isNot?: HealthOfficialWhereInput | null
+  }
+
+  export type VolunteerNullableScalarRelationFilter = {
+    is?: VolunteerWhereInput | null
+    isNot?: VolunteerWhereInput | null
+  }
+
+  export type CommunityUserNullableScalarRelationFilter = {
+    is?: CommunityUserWhereInput | null
+    isNot?: CommunityUserWhereInput | null
+  }
+
+  export type HealthReportSelfCountOrderByAggregateInput = {
+    id?: SortOrder
+    communityUserId?: SortOrder
+    healthOfficialId?: SortOrder
+    volunteerId?: SortOrder
+    userType?: SortOrder
+    symptoms?: SortOrder
+    diseasePredicted?: SortOrder
+    severity?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type HealthReportSelfAvgOrderByAggregateInput = {
+    id?: SortOrder
+    severity?: SortOrder
+  }
+
+  export type HealthReportSelfMaxOrderByAggregateInput = {
+    id?: SortOrder
+    communityUserId?: SortOrder
+    healthOfficialId?: SortOrder
+    volunteerId?: SortOrder
+    userType?: SortOrder
+    diseasePredicted?: SortOrder
+    severity?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type HealthReportSelfMinOrderByAggregateInput = {
+    id?: SortOrder
+    communityUserId?: SortOrder
+    healthOfficialId?: SortOrder
+    volunteerId?: SortOrder
+    userType?: SortOrder
+    diseasePredicted?: SortOrder
+    severity?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type HealthReportSelfSumOrderByAggregateInput = {
+    id?: SortOrder
+    severity?: SortOrder
+  }
+
+  export type EnumDiseaseWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.Disease | EnumDiseaseFieldRefInput<$PrismaModel>
     in?: $Enums.Disease[] | ListEnumDiseaseFieldRefInput<$PrismaModel>
     notIn?: $Enums.Disease[] | ListEnumDiseaseFieldRefInput<$PrismaModel>
-    not?: NestedEnumDiseaseFilter<$PrismaModel> | $Enums.Disease
-  }
-
-  export type UserScalarRelationFilter = {
-    is?: UserWhereInput
-    isNot?: UserWhereInput
-  }
-
-  export type LocationScalarRelationFilter = {
-    is?: LocationWhereInput
-    isNot?: LocationWhereInput
-  }
-
-  export type HealthReportCountOrderByAggregateInput = {
-    id?: SortOrder
-    userCognitoId?: SortOrder
-    symptoms?: SortOrder
-    severity?: SortOrder
-    diseasePred?: SortOrder
-    taste?: SortOrder
-    looks?: SortOrder
-    source?: SortOrder
-    locationId?: SortOrder
-    createdAt?: SortOrder
-  }
-
-  export type HealthReportAvgOrderByAggregateInput = {
-    id?: SortOrder
-    severity?: SortOrder
-    locationId?: SortOrder
-  }
-
-  export type HealthReportMaxOrderByAggregateInput = {
-    id?: SortOrder
-    userCognitoId?: SortOrder
-    severity?: SortOrder
-    diseasePred?: SortOrder
-    taste?: SortOrder
-    looks?: SortOrder
-    source?: SortOrder
-    locationId?: SortOrder
-    createdAt?: SortOrder
-  }
-
-  export type HealthReportMinOrderByAggregateInput = {
-    id?: SortOrder
-    userCognitoId?: SortOrder
-    severity?: SortOrder
-    diseasePred?: SortOrder
-    taste?: SortOrder
-    looks?: SortOrder
-    source?: SortOrder
-    locationId?: SortOrder
-    createdAt?: SortOrder
-  }
-
-  export type HealthReportSumOrderByAggregateInput = {
-    id?: SortOrder
-    severity?: SortOrder
-    locationId?: SortOrder
+    not?: NestedEnumDiseaseWithAggregatesFilter<$PrismaModel> | $Enums.Disease
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumDiseaseFilter<$PrismaModel>
+    _max?: NestedEnumDiseaseFilter<$PrismaModel>
   }
 
   export type FloatWithAggregatesFilter<$PrismaModel = never> = {
@@ -10120,21 +19255,366 @@ export namespace Prisma {
     _max?: NestedFloatFilter<$PrismaModel>
   }
 
-  export type EnumDiseaseWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.Disease | EnumDiseaseFieldRefInput<$PrismaModel>
-    in?: $Enums.Disease[] | ListEnumDiseaseFieldRefInput<$PrismaModel>
-    notIn?: $Enums.Disease[] | ListEnumDiseaseFieldRefInput<$PrismaModel>
-    not?: NestedEnumDiseaseWithAggregatesFilter<$PrismaModel> | $Enums.Disease
+  export type EnumGenderFilter<$PrismaModel = never> = {
+    equals?: $Enums.Gender | EnumGenderFieldRefInput<$PrismaModel>
+    in?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
+    notIn?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
+    not?: NestedEnumGenderFilter<$PrismaModel> | $Enums.Gender
+  }
+
+  export type EnumReportStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReportStatus | EnumReportStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumReportStatusFilter<$PrismaModel> | $Enums.ReportStatus
+  }
+
+  export type VolunteerScalarRelationFilter = {
+    is?: VolunteerWhereInput
+    isNot?: VolunteerWhereInput
+  }
+
+  export type HealthReportOthersCountOrderByAggregateInput = {
+    id?: SortOrder
+    reporterId?: SortOrder
+    patientName?: SortOrder
+    patientAge?: SortOrder
+    patientGender?: SortOrder
+    patientPhone?: SortOrder
+    patientLocationId?: SortOrder
+    symptoms?: SortOrder
+    diseasePredicted?: SortOrder
+    severity?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type HealthReportOthersAvgOrderByAggregateInput = {
+    id?: SortOrder
+    patientAge?: SortOrder
+    patientLocationId?: SortOrder
+    severity?: SortOrder
+  }
+
+  export type HealthReportOthersMaxOrderByAggregateInput = {
+    id?: SortOrder
+    reporterId?: SortOrder
+    patientName?: SortOrder
+    patientAge?: SortOrder
+    patientGender?: SortOrder
+    patientPhone?: SortOrder
+    patientLocationId?: SortOrder
+    diseasePredicted?: SortOrder
+    severity?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type HealthReportOthersMinOrderByAggregateInput = {
+    id?: SortOrder
+    reporterId?: SortOrder
+    patientName?: SortOrder
+    patientAge?: SortOrder
+    patientGender?: SortOrder
+    patientPhone?: SortOrder
+    patientLocationId?: SortOrder
+    diseasePredicted?: SortOrder
+    severity?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type HealthReportOthersSumOrderByAggregateInput = {
+    id?: SortOrder
+    patientAge?: SortOrder
+    patientLocationId?: SortOrder
+    severity?: SortOrder
+  }
+
+  export type EnumGenderWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.Gender | EnumGenderFieldRefInput<$PrismaModel>
+    in?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
+    notIn?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
+    not?: NestedEnumGenderWithAggregatesFilter<$PrismaModel> | $Enums.Gender
     _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumDiseaseFilter<$PrismaModel>
-    _max?: NestedEnumDiseaseFilter<$PrismaModel>
+    _min?: NestedEnumGenderFilter<$PrismaModel>
+    _max?: NestedEnumGenderFilter<$PrismaModel>
+  }
+
+  export type EnumReportStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReportStatus | EnumReportStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumReportStatusWithAggregatesFilter<$PrismaModel> | $Enums.ReportStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumReportStatusFilter<$PrismaModel>
+    _max?: NestedEnumReportStatusFilter<$PrismaModel>
+  }
+
+  export type EnumTaskTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.TaskType | EnumTaskTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.TaskType[] | ListEnumTaskTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TaskType[] | ListEnumTaskTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumTaskTypeFilter<$PrismaModel> | $Enums.TaskType
+  }
+
+  export type EnumTaskPriorityFilter<$PrismaModel = never> = {
+    equals?: $Enums.TaskPriority | EnumTaskPriorityFieldRefInput<$PrismaModel>
+    in?: $Enums.TaskPriority[] | ListEnumTaskPriorityFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TaskPriority[] | ListEnumTaskPriorityFieldRefInput<$PrismaModel>
+    not?: NestedEnumTaskPriorityFilter<$PrismaModel> | $Enums.TaskPriority
+  }
+
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type EnumTaskStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.TaskStatus | EnumTaskStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.TaskStatus[] | ListEnumTaskStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TaskStatus[] | ListEnumTaskStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumTaskStatusFilter<$PrismaModel> | $Enums.TaskStatus
+  }
+
+  export type HealthOfficialScalarRelationFilter = {
+    is?: HealthOfficialWhereInput
+    isNot?: HealthOfficialWhereInput
+  }
+
+  export type TaskCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    type?: SortOrder
+    priority?: SortOrder
+    dateCompleted?: SortOrder
+    status?: SortOrder
+    locationId?: SortOrder
+    volunteerId?: SortOrder
+    healthOfficialId?: SortOrder
+    volunteerRequired?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TaskAvgOrderByAggregateInput = {
+    id?: SortOrder
+    locationId?: SortOrder
+    volunteerRequired?: SortOrder
+  }
+
+  export type TaskMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    type?: SortOrder
+    priority?: SortOrder
+    dateCompleted?: SortOrder
+    status?: SortOrder
+    locationId?: SortOrder
+    volunteerId?: SortOrder
+    healthOfficialId?: SortOrder
+    volunteerRequired?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TaskMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    type?: SortOrder
+    priority?: SortOrder
+    dateCompleted?: SortOrder
+    status?: SortOrder
+    locationId?: SortOrder
+    volunteerId?: SortOrder
+    healthOfficialId?: SortOrder
+    volunteerRequired?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TaskSumOrderByAggregateInput = {
+    id?: SortOrder
+    locationId?: SortOrder
+    volunteerRequired?: SortOrder
+  }
+
+  export type EnumTaskTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TaskType | EnumTaskTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.TaskType[] | ListEnumTaskTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TaskType[] | ListEnumTaskTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumTaskTypeWithAggregatesFilter<$PrismaModel> | $Enums.TaskType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTaskTypeFilter<$PrismaModel>
+    _max?: NestedEnumTaskTypeFilter<$PrismaModel>
+  }
+
+  export type EnumTaskPriorityWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TaskPriority | EnumTaskPriorityFieldRefInput<$PrismaModel>
+    in?: $Enums.TaskPriority[] | ListEnumTaskPriorityFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TaskPriority[] | ListEnumTaskPriorityFieldRefInput<$PrismaModel>
+    not?: NestedEnumTaskPriorityWithAggregatesFilter<$PrismaModel> | $Enums.TaskPriority
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTaskPriorityFilter<$PrismaModel>
+    _max?: NestedEnumTaskPriorityFilter<$PrismaModel>
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type EnumTaskStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TaskStatus | EnumTaskStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.TaskStatus[] | ListEnumTaskStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TaskStatus[] | ListEnumTaskStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumTaskStatusWithAggregatesFilter<$PrismaModel> | $Enums.TaskStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTaskStatusFilter<$PrismaModel>
+    _max?: NestedEnumTaskStatusFilter<$PrismaModel>
+  }
+
+  export type LocationClusterNullableScalarRelationFilter = {
+    is?: LocationClusterWhereInput | null
+    isNot?: LocationClusterWhereInput | null
+  }
+
+  export type HealthOfficialListRelationFilter = {
+    every?: HealthOfficialWhereInput
+    some?: HealthOfficialWhereInput
+    none?: HealthOfficialWhereInput
+  }
+
+  export type VolunteerListRelationFilter = {
+    every?: VolunteerWhereInput
+    some?: VolunteerWhereInput
+    none?: VolunteerWhereInput
+  }
+
+  export type CommunityUserListRelationFilter = {
+    every?: CommunityUserWhereInput
+    some?: CommunityUserWhereInput
+    none?: CommunityUserWhereInput
+  }
+
+  export type AdminListRelationFilter = {
+    every?: AdminWhereInput
+    some?: AdminWhereInput
+    none?: AdminWhereInput
+  }
+
+  export type HealthOfficialOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type VolunteerOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CommunityUserOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AdminOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type LocationCountOrderByAggregateInput = {
+    id?: SortOrder
+    address?: SortOrder
+    city?: SortOrder
+    state?: SortOrder
+    country?: SortOrder
+    postalCode?: SortOrder
+    clusterId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LocationAvgOrderByAggregateInput = {
+    id?: SortOrder
+    clusterId?: SortOrder
+  }
+
+  export type LocationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    address?: SortOrder
+    city?: SortOrder
+    state?: SortOrder
+    country?: SortOrder
+    postalCode?: SortOrder
+    clusterId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LocationMinOrderByAggregateInput = {
+    id?: SortOrder
+    address?: SortOrder
+    city?: SortOrder
+    state?: SortOrder
+    country?: SortOrder
+    postalCode?: SortOrder
+    clusterId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LocationSumOrderByAggregateInput = {
+    id?: SortOrder
+    clusterId?: SortOrder
+  }
+
+  export type EnumWaterTasteFilter<$PrismaModel = never> = {
+    equals?: $Enums.WaterTaste | EnumWaterTasteFieldRefInput<$PrismaModel>
+    in?: $Enums.WaterTaste[] | ListEnumWaterTasteFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WaterTaste[] | ListEnumWaterTasteFieldRefInput<$PrismaModel>
+    not?: NestedEnumWaterTasteFilter<$PrismaModel> | $Enums.WaterTaste
+  }
+
+  export type EnumWaterLooksFilter<$PrismaModel = never> = {
+    equals?: $Enums.WaterLooks | EnumWaterLooksFieldRefInput<$PrismaModel>
+    in?: $Enums.WaterLooks[] | ListEnumWaterLooksFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WaterLooks[] | ListEnumWaterLooksFieldRefInput<$PrismaModel>
+    not?: NestedEnumWaterLooksFilter<$PrismaModel> | $Enums.WaterLooks
+  }
+
+  export type EnumWaterSourceFilter<$PrismaModel = never> = {
+    equals?: $Enums.WaterSource | EnumWaterSourceFieldRefInput<$PrismaModel>
+    in?: $Enums.WaterSource[] | ListEnumWaterSourceFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WaterSource[] | ListEnumWaterSourceFieldRefInput<$PrismaModel>
+    not?: NestedEnumWaterSourceFilter<$PrismaModel> | $Enums.WaterSource
   }
 
   export type WaterQualityReportCountOrderByAggregateInput = {
     id?: SortOrder
-    userId?: SortOrder
+    communityUserId?: SortOrder
+    healthOfficialId?: SortOrder
+    volunteerId?: SortOrder
+    userType?: SortOrder
     turbidity?: SortOrder
-    pHlevel?: SortOrder
+    phLevel?: SortOrder
     hardness?: SortOrder
     tds?: SortOrder
     chloramines?: SortOrder
@@ -10142,17 +19622,20 @@ export namespace Prisma {
     conductivity?: SortOrder
     organicCarbon?: SortOrder
     trihalomethanes?: SortOrder
-    qualityPred?: SortOrder
+    waterTaste?: SortOrder
+    waterLooks?: SortOrder
+    waterSource?: SortOrder
+    qualityPredicted?: SortOrder
     deviceId?: SortOrder
     locationId?: SortOrder
+    status?: SortOrder
     createdAt?: SortOrder
   }
 
   export type WaterQualityReportAvgOrderByAggregateInput = {
     id?: SortOrder
-    userId?: SortOrder
     turbidity?: SortOrder
-    pHlevel?: SortOrder
+    phLevel?: SortOrder
     hardness?: SortOrder
     tds?: SortOrder
     chloramines?: SortOrder
@@ -10160,16 +19643,19 @@ export namespace Prisma {
     conductivity?: SortOrder
     organicCarbon?: SortOrder
     trihalomethanes?: SortOrder
-    qualityPred?: SortOrder
+    qualityPredicted?: SortOrder
     deviceId?: SortOrder
     locationId?: SortOrder
   }
 
   export type WaterQualityReportMaxOrderByAggregateInput = {
     id?: SortOrder
-    userId?: SortOrder
+    communityUserId?: SortOrder
+    healthOfficialId?: SortOrder
+    volunteerId?: SortOrder
+    userType?: SortOrder
     turbidity?: SortOrder
-    pHlevel?: SortOrder
+    phLevel?: SortOrder
     hardness?: SortOrder
     tds?: SortOrder
     chloramines?: SortOrder
@@ -10177,17 +19663,24 @@ export namespace Prisma {
     conductivity?: SortOrder
     organicCarbon?: SortOrder
     trihalomethanes?: SortOrder
-    qualityPred?: SortOrder
+    waterTaste?: SortOrder
+    waterLooks?: SortOrder
+    waterSource?: SortOrder
+    qualityPredicted?: SortOrder
     deviceId?: SortOrder
     locationId?: SortOrder
+    status?: SortOrder
     createdAt?: SortOrder
   }
 
   export type WaterQualityReportMinOrderByAggregateInput = {
     id?: SortOrder
-    userId?: SortOrder
+    communityUserId?: SortOrder
+    healthOfficialId?: SortOrder
+    volunteerId?: SortOrder
+    userType?: SortOrder
     turbidity?: SortOrder
-    pHlevel?: SortOrder
+    phLevel?: SortOrder
     hardness?: SortOrder
     tds?: SortOrder
     chloramines?: SortOrder
@@ -10195,17 +19688,20 @@ export namespace Prisma {
     conductivity?: SortOrder
     organicCarbon?: SortOrder
     trihalomethanes?: SortOrder
-    qualityPred?: SortOrder
+    waterTaste?: SortOrder
+    waterLooks?: SortOrder
+    waterSource?: SortOrder
+    qualityPredicted?: SortOrder
     deviceId?: SortOrder
     locationId?: SortOrder
+    status?: SortOrder
     createdAt?: SortOrder
   }
 
   export type WaterQualityReportSumOrderByAggregateInput = {
     id?: SortOrder
-    userId?: SortOrder
     turbidity?: SortOrder
-    pHlevel?: SortOrder
+    phLevel?: SortOrder
     hardness?: SortOrder
     tds?: SortOrder
     chloramines?: SortOrder
@@ -10213,9 +19709,39 @@ export namespace Prisma {
     conductivity?: SortOrder
     organicCarbon?: SortOrder
     trihalomethanes?: SortOrder
-    qualityPred?: SortOrder
+    qualityPredicted?: SortOrder
     deviceId?: SortOrder
     locationId?: SortOrder
+  }
+
+  export type EnumWaterTasteWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.WaterTaste | EnumWaterTasteFieldRefInput<$PrismaModel>
+    in?: $Enums.WaterTaste[] | ListEnumWaterTasteFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WaterTaste[] | ListEnumWaterTasteFieldRefInput<$PrismaModel>
+    not?: NestedEnumWaterTasteWithAggregatesFilter<$PrismaModel> | $Enums.WaterTaste
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumWaterTasteFilter<$PrismaModel>
+    _max?: NestedEnumWaterTasteFilter<$PrismaModel>
+  }
+
+  export type EnumWaterLooksWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.WaterLooks | EnumWaterLooksFieldRefInput<$PrismaModel>
+    in?: $Enums.WaterLooks[] | ListEnumWaterLooksFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WaterLooks[] | ListEnumWaterLooksFieldRefInput<$PrismaModel>
+    not?: NestedEnumWaterLooksWithAggregatesFilter<$PrismaModel> | $Enums.WaterLooks
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumWaterLooksFilter<$PrismaModel>
+    _max?: NestedEnumWaterLooksFilter<$PrismaModel>
+  }
+
+  export type EnumWaterSourceWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.WaterSource | EnumWaterSourceFieldRefInput<$PrismaModel>
+    in?: $Enums.WaterSource[] | ListEnumWaterSourceFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WaterSource[] | ListEnumWaterSourceFieldRefInput<$PrismaModel>
+    not?: NestedEnumWaterSourceWithAggregatesFilter<$PrismaModel> | $Enums.WaterSource
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumWaterSourceFilter<$PrismaModel>
+    _max?: NestedEnumWaterSourceFilter<$PrismaModel>
   }
 
   export type LocationListRelationFilter = {
@@ -10224,7 +19750,17 @@ export namespace Prisma {
     none?: LocationWhereInput
   }
 
+  export type AlertListRelationFilter = {
+    every?: AlertWhereInput
+    some?: AlertWhereInput
+    none?: AlertWhereInput
+  }
+
   export type LocationOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AlertOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -10233,6 +19769,7 @@ export namespace Prisma {
     name?: SortOrder
     description?: SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type LocationClusterAvgOrderByAggregateInput = {
@@ -10244,6 +19781,7 @@ export namespace Prisma {
     name?: SortOrder
     description?: SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type LocationClusterMinOrderByAggregateInput = {
@@ -10251,6 +19789,7 @@ export namespace Prisma {
     name?: SortOrder
     description?: SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type LocationClusterSumOrderByAggregateInput = {
@@ -10272,9 +19811,12 @@ export namespace Prisma {
   export type AlertCountOrderByAggregateInput = {
     id?: SortOrder
     message?: SortOrder
+    description?: SortOrder
+    disease?: SortOrder
     severity?: SortOrder
     clusterId?: SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type AlertAvgOrderByAggregateInput = {
@@ -10285,17 +19827,23 @@ export namespace Prisma {
   export type AlertMaxOrderByAggregateInput = {
     id?: SortOrder
     message?: SortOrder
+    description?: SortOrder
+    disease?: SortOrder
     severity?: SortOrder
     clusterId?: SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type AlertMinOrderByAggregateInput = {
     id?: SortOrder
     message?: SortOrder
+    description?: SortOrder
+    disease?: SortOrder
     severity?: SortOrder
     clusterId?: SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type AlertSumOrderByAggregateInput = {
@@ -10313,48 +19861,58 @@ export namespace Prisma {
     _max?: NestedEnumSeverityFilter<$PrismaModel>
   }
 
-  export type HealthReportCreateNestedManyWithoutUserInput = {
-    create?: XOR<HealthReportCreateWithoutUserInput, HealthReportUncheckedCreateWithoutUserInput> | HealthReportCreateWithoutUserInput[] | HealthReportUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: HealthReportCreateOrConnectWithoutUserInput | HealthReportCreateOrConnectWithoutUserInput[]
-    createMany?: HealthReportCreateManyUserInputEnvelope
-    connect?: HealthReportWhereUniqueInput | HealthReportWhereUniqueInput[]
+  export type HealthOfficialCreatespecializationInput = {
+    set: $Enums.Specialization[]
   }
 
-  export type WaterQualityReportCreateNestedManyWithoutUserInput = {
-    create?: XOR<WaterQualityReportCreateWithoutUserInput, WaterQualityReportUncheckedCreateWithoutUserInput> | WaterQualityReportCreateWithoutUserInput[] | WaterQualityReportUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: WaterQualityReportCreateOrConnectWithoutUserInput | WaterQualityReportCreateOrConnectWithoutUserInput[]
-    createMany?: WaterQualityReportCreateManyUserInputEnvelope
-    connect?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
-  }
-
-  export type LocationCreateNestedOneWithoutUserInput = {
+  export type LocationCreateNestedOneWithoutHealthOfficialsInput = {
     connect?: LocationWhereUniqueInput
   }
 
-  export type AlertCreateNestedManyWithoutNotifiedUsersInput = {
-    create?: XOR<AlertCreateWithoutNotifiedUsersInput, AlertUncheckedCreateWithoutNotifiedUsersInput> | AlertCreateWithoutNotifiedUsersInput[] | AlertUncheckedCreateWithoutNotifiedUsersInput[]
-    connectOrCreate?: AlertCreateOrConnectWithoutNotifiedUsersInput | AlertCreateOrConnectWithoutNotifiedUsersInput[]
-    connect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+  export type LocationCreateNestedOneWithoutHospitalHealthOfficialsInput = {
+    connect?: LocationWhereUniqueInput
   }
 
-  export type HealthReportUncheckedCreateNestedManyWithoutUserInput = {
-    create?: XOR<HealthReportCreateWithoutUserInput, HealthReportUncheckedCreateWithoutUserInput> | HealthReportCreateWithoutUserInput[] | HealthReportUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: HealthReportCreateOrConnectWithoutUserInput | HealthReportCreateOrConnectWithoutUserInput[]
-    createMany?: HealthReportCreateManyUserInputEnvelope
-    connect?: HealthReportWhereUniqueInput | HealthReportWhereUniqueInput[]
+  export type HealthReportSelfCreateNestedManyWithoutHealthOfficialInput = {
+    create?: XOR<HealthReportSelfCreateWithoutHealthOfficialInput, HealthReportSelfUncheckedCreateWithoutHealthOfficialInput> | HealthReportSelfCreateWithoutHealthOfficialInput[] | HealthReportSelfUncheckedCreateWithoutHealthOfficialInput[]
+    connectOrCreate?: HealthReportSelfCreateOrConnectWithoutHealthOfficialInput | HealthReportSelfCreateOrConnectWithoutHealthOfficialInput[]
+    createMany?: HealthReportSelfCreateManyHealthOfficialInputEnvelope
+    connect?: HealthReportSelfWhereUniqueInput | HealthReportSelfWhereUniqueInput[]
   }
 
-  export type WaterQualityReportUncheckedCreateNestedManyWithoutUserInput = {
-    create?: XOR<WaterQualityReportCreateWithoutUserInput, WaterQualityReportUncheckedCreateWithoutUserInput> | WaterQualityReportCreateWithoutUserInput[] | WaterQualityReportUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: WaterQualityReportCreateOrConnectWithoutUserInput | WaterQualityReportCreateOrConnectWithoutUserInput[]
-    createMany?: WaterQualityReportCreateManyUserInputEnvelope
+  export type TaskCreateNestedManyWithoutHealthOfficialInput = {
+    create?: XOR<TaskCreateWithoutHealthOfficialInput, TaskUncheckedCreateWithoutHealthOfficialInput> | TaskCreateWithoutHealthOfficialInput[] | TaskUncheckedCreateWithoutHealthOfficialInput[]
+    connectOrCreate?: TaskCreateOrConnectWithoutHealthOfficialInput | TaskCreateOrConnectWithoutHealthOfficialInput[]
+    createMany?: TaskCreateManyHealthOfficialInputEnvelope
+    connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+  }
+
+  export type WaterQualityReportCreateNestedManyWithoutHealthOfficialInput = {
+    create?: XOR<WaterQualityReportCreateWithoutHealthOfficialInput, WaterQualityReportUncheckedCreateWithoutHealthOfficialInput> | WaterQualityReportCreateWithoutHealthOfficialInput[] | WaterQualityReportUncheckedCreateWithoutHealthOfficialInput[]
+    connectOrCreate?: WaterQualityReportCreateOrConnectWithoutHealthOfficialInput | WaterQualityReportCreateOrConnectWithoutHealthOfficialInput[]
+    createMany?: WaterQualityReportCreateManyHealthOfficialInputEnvelope
     connect?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
   }
 
-  export type AlertUncheckedCreateNestedManyWithoutNotifiedUsersInput = {
-    create?: XOR<AlertCreateWithoutNotifiedUsersInput, AlertUncheckedCreateWithoutNotifiedUsersInput> | AlertCreateWithoutNotifiedUsersInput[] | AlertUncheckedCreateWithoutNotifiedUsersInput[]
-    connectOrCreate?: AlertCreateOrConnectWithoutNotifiedUsersInput | AlertCreateOrConnectWithoutNotifiedUsersInput[]
-    connect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+  export type HealthReportSelfUncheckedCreateNestedManyWithoutHealthOfficialInput = {
+    create?: XOR<HealthReportSelfCreateWithoutHealthOfficialInput, HealthReportSelfUncheckedCreateWithoutHealthOfficialInput> | HealthReportSelfCreateWithoutHealthOfficialInput[] | HealthReportSelfUncheckedCreateWithoutHealthOfficialInput[]
+    connectOrCreate?: HealthReportSelfCreateOrConnectWithoutHealthOfficialInput | HealthReportSelfCreateOrConnectWithoutHealthOfficialInput[]
+    createMany?: HealthReportSelfCreateManyHealthOfficialInputEnvelope
+    connect?: HealthReportSelfWhereUniqueInput | HealthReportSelfWhereUniqueInput[]
+  }
+
+  export type TaskUncheckedCreateNestedManyWithoutHealthOfficialInput = {
+    create?: XOR<TaskCreateWithoutHealthOfficialInput, TaskUncheckedCreateWithoutHealthOfficialInput> | TaskCreateWithoutHealthOfficialInput[] | TaskUncheckedCreateWithoutHealthOfficialInput[]
+    connectOrCreate?: TaskCreateOrConnectWithoutHealthOfficialInput | TaskCreateOrConnectWithoutHealthOfficialInput[]
+    createMany?: TaskCreateManyHealthOfficialInputEnvelope
+    connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+  }
+
+  export type WaterQualityReportUncheckedCreateNestedManyWithoutHealthOfficialInput = {
+    create?: XOR<WaterQualityReportCreateWithoutHealthOfficialInput, WaterQualityReportUncheckedCreateWithoutHealthOfficialInput> | WaterQualityReportCreateWithoutHealthOfficialInput[] | WaterQualityReportUncheckedCreateWithoutHealthOfficialInput[]
+    connectOrCreate?: WaterQualityReportCreateOrConnectWithoutHealthOfficialInput | WaterQualityReportCreateOrConnectWithoutHealthOfficialInput[]
+    createMany?: WaterQualityReportCreateManyHealthOfficialInputEnvelope
+    connect?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -10369,6 +19927,77 @@ export namespace Prisma {
     set?: string | null
   }
 
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type HealthOfficialUpdatespecializationInput = {
+    set?: $Enums.Specialization[]
+    push?: $Enums.Specialization | $Enums.Specialization[]
+  }
+
+  export type DateTimeFieldUpdateOperationsInput = {
+    set?: Date | string
+  }
+
+  export type LocationUpdateOneRequiredWithoutHealthOfficialsNestedInput = {
+    connect?: LocationWhereUniqueInput
+    update?: XOR<XOR<LocationUpdateToOneWithWhereWithoutHealthOfficialsInput, LocationUpdateWithoutHealthOfficialsInput>, LocationUncheckedUpdateWithoutHealthOfficialsInput>
+  }
+
+  export type LocationUpdateOneWithoutHospitalHealthOfficialsNestedInput = {
+    disconnect?: LocationWhereInput | boolean
+    delete?: LocationWhereInput | boolean
+    connect?: LocationWhereUniqueInput
+    update?: XOR<XOR<LocationUpdateToOneWithWhereWithoutHospitalHealthOfficialsInput, LocationUpdateWithoutHospitalHealthOfficialsInput>, LocationUncheckedUpdateWithoutHospitalHealthOfficialsInput>
+  }
+
+  export type HealthReportSelfUpdateManyWithoutHealthOfficialNestedInput = {
+    create?: XOR<HealthReportSelfCreateWithoutHealthOfficialInput, HealthReportSelfUncheckedCreateWithoutHealthOfficialInput> | HealthReportSelfCreateWithoutHealthOfficialInput[] | HealthReportSelfUncheckedCreateWithoutHealthOfficialInput[]
+    connectOrCreate?: HealthReportSelfCreateOrConnectWithoutHealthOfficialInput | HealthReportSelfCreateOrConnectWithoutHealthOfficialInput[]
+    upsert?: HealthReportSelfUpsertWithWhereUniqueWithoutHealthOfficialInput | HealthReportSelfUpsertWithWhereUniqueWithoutHealthOfficialInput[]
+    createMany?: HealthReportSelfCreateManyHealthOfficialInputEnvelope
+    set?: HealthReportSelfWhereUniqueInput | HealthReportSelfWhereUniqueInput[]
+    disconnect?: HealthReportSelfWhereUniqueInput | HealthReportSelfWhereUniqueInput[]
+    delete?: HealthReportSelfWhereUniqueInput | HealthReportSelfWhereUniqueInput[]
+    connect?: HealthReportSelfWhereUniqueInput | HealthReportSelfWhereUniqueInput[]
+    update?: HealthReportSelfUpdateWithWhereUniqueWithoutHealthOfficialInput | HealthReportSelfUpdateWithWhereUniqueWithoutHealthOfficialInput[]
+    updateMany?: HealthReportSelfUpdateManyWithWhereWithoutHealthOfficialInput | HealthReportSelfUpdateManyWithWhereWithoutHealthOfficialInput[]
+    deleteMany?: HealthReportSelfScalarWhereInput | HealthReportSelfScalarWhereInput[]
+  }
+
+  export type TaskUpdateManyWithoutHealthOfficialNestedInput = {
+    create?: XOR<TaskCreateWithoutHealthOfficialInput, TaskUncheckedCreateWithoutHealthOfficialInput> | TaskCreateWithoutHealthOfficialInput[] | TaskUncheckedCreateWithoutHealthOfficialInput[]
+    connectOrCreate?: TaskCreateOrConnectWithoutHealthOfficialInput | TaskCreateOrConnectWithoutHealthOfficialInput[]
+    upsert?: TaskUpsertWithWhereUniqueWithoutHealthOfficialInput | TaskUpsertWithWhereUniqueWithoutHealthOfficialInput[]
+    createMany?: TaskCreateManyHealthOfficialInputEnvelope
+    set?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    disconnect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    delete?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    update?: TaskUpdateWithWhereUniqueWithoutHealthOfficialInput | TaskUpdateWithWhereUniqueWithoutHealthOfficialInput[]
+    updateMany?: TaskUpdateManyWithWhereWithoutHealthOfficialInput | TaskUpdateManyWithWhereWithoutHealthOfficialInput[]
+    deleteMany?: TaskScalarWhereInput | TaskScalarWhereInput[]
+  }
+
+  export type WaterQualityReportUpdateManyWithoutHealthOfficialNestedInput = {
+    create?: XOR<WaterQualityReportCreateWithoutHealthOfficialInput, WaterQualityReportUncheckedCreateWithoutHealthOfficialInput> | WaterQualityReportCreateWithoutHealthOfficialInput[] | WaterQualityReportUncheckedCreateWithoutHealthOfficialInput[]
+    connectOrCreate?: WaterQualityReportCreateOrConnectWithoutHealthOfficialInput | WaterQualityReportCreateOrConnectWithoutHealthOfficialInput[]
+    upsert?: WaterQualityReportUpsertWithWhereUniqueWithoutHealthOfficialInput | WaterQualityReportUpsertWithWhereUniqueWithoutHealthOfficialInput[]
+    createMany?: WaterQualityReportCreateManyHealthOfficialInputEnvelope
+    set?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
+    disconnect?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
+    delete?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
+    connect?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
+    update?: WaterQualityReportUpdateWithWhereUniqueWithoutHealthOfficialInput | WaterQualityReportUpdateWithWhereUniqueWithoutHealthOfficialInput[]
+    updateMany?: WaterQualityReportUpdateManyWithWhereWithoutHealthOfficialInput | WaterQualityReportUpdateManyWithWhereWithoutHealthOfficialInput[]
+    deleteMany?: WaterQualityReportScalarWhereInput | WaterQualityReportScalarWhereInput[]
+  }
+
   export type IntFieldUpdateOperationsInput = {
     set?: number
     increment?: number
@@ -10377,125 +20006,489 @@ export namespace Prisma {
     divide?: number
   }
 
-  export type DateTimeFieldUpdateOperationsInput = {
-    set?: Date | string
+  export type HealthReportSelfUncheckedUpdateManyWithoutHealthOfficialNestedInput = {
+    create?: XOR<HealthReportSelfCreateWithoutHealthOfficialInput, HealthReportSelfUncheckedCreateWithoutHealthOfficialInput> | HealthReportSelfCreateWithoutHealthOfficialInput[] | HealthReportSelfUncheckedCreateWithoutHealthOfficialInput[]
+    connectOrCreate?: HealthReportSelfCreateOrConnectWithoutHealthOfficialInput | HealthReportSelfCreateOrConnectWithoutHealthOfficialInput[]
+    upsert?: HealthReportSelfUpsertWithWhereUniqueWithoutHealthOfficialInput | HealthReportSelfUpsertWithWhereUniqueWithoutHealthOfficialInput[]
+    createMany?: HealthReportSelfCreateManyHealthOfficialInputEnvelope
+    set?: HealthReportSelfWhereUniqueInput | HealthReportSelfWhereUniqueInput[]
+    disconnect?: HealthReportSelfWhereUniqueInput | HealthReportSelfWhereUniqueInput[]
+    delete?: HealthReportSelfWhereUniqueInput | HealthReportSelfWhereUniqueInput[]
+    connect?: HealthReportSelfWhereUniqueInput | HealthReportSelfWhereUniqueInput[]
+    update?: HealthReportSelfUpdateWithWhereUniqueWithoutHealthOfficialInput | HealthReportSelfUpdateWithWhereUniqueWithoutHealthOfficialInput[]
+    updateMany?: HealthReportSelfUpdateManyWithWhereWithoutHealthOfficialInput | HealthReportSelfUpdateManyWithWhereWithoutHealthOfficialInput[]
+    deleteMany?: HealthReportSelfScalarWhereInput | HealthReportSelfScalarWhereInput[]
   }
 
-  export type HealthReportUpdateManyWithoutUserNestedInput = {
-    create?: XOR<HealthReportCreateWithoutUserInput, HealthReportUncheckedCreateWithoutUserInput> | HealthReportCreateWithoutUserInput[] | HealthReportUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: HealthReportCreateOrConnectWithoutUserInput | HealthReportCreateOrConnectWithoutUserInput[]
-    upsert?: HealthReportUpsertWithWhereUniqueWithoutUserInput | HealthReportUpsertWithWhereUniqueWithoutUserInput[]
-    createMany?: HealthReportCreateManyUserInputEnvelope
-    set?: HealthReportWhereUniqueInput | HealthReportWhereUniqueInput[]
-    disconnect?: HealthReportWhereUniqueInput | HealthReportWhereUniqueInput[]
-    delete?: HealthReportWhereUniqueInput | HealthReportWhereUniqueInput[]
-    connect?: HealthReportWhereUniqueInput | HealthReportWhereUniqueInput[]
-    update?: HealthReportUpdateWithWhereUniqueWithoutUserInput | HealthReportUpdateWithWhereUniqueWithoutUserInput[]
-    updateMany?: HealthReportUpdateManyWithWhereWithoutUserInput | HealthReportUpdateManyWithWhereWithoutUserInput[]
-    deleteMany?: HealthReportScalarWhereInput | HealthReportScalarWhereInput[]
+  export type TaskUncheckedUpdateManyWithoutHealthOfficialNestedInput = {
+    create?: XOR<TaskCreateWithoutHealthOfficialInput, TaskUncheckedCreateWithoutHealthOfficialInput> | TaskCreateWithoutHealthOfficialInput[] | TaskUncheckedCreateWithoutHealthOfficialInput[]
+    connectOrCreate?: TaskCreateOrConnectWithoutHealthOfficialInput | TaskCreateOrConnectWithoutHealthOfficialInput[]
+    upsert?: TaskUpsertWithWhereUniqueWithoutHealthOfficialInput | TaskUpsertWithWhereUniqueWithoutHealthOfficialInput[]
+    createMany?: TaskCreateManyHealthOfficialInputEnvelope
+    set?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    disconnect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    delete?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    update?: TaskUpdateWithWhereUniqueWithoutHealthOfficialInput | TaskUpdateWithWhereUniqueWithoutHealthOfficialInput[]
+    updateMany?: TaskUpdateManyWithWhereWithoutHealthOfficialInput | TaskUpdateManyWithWhereWithoutHealthOfficialInput[]
+    deleteMany?: TaskScalarWhereInput | TaskScalarWhereInput[]
   }
 
-  export type WaterQualityReportUpdateManyWithoutUserNestedInput = {
-    create?: XOR<WaterQualityReportCreateWithoutUserInput, WaterQualityReportUncheckedCreateWithoutUserInput> | WaterQualityReportCreateWithoutUserInput[] | WaterQualityReportUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: WaterQualityReportCreateOrConnectWithoutUserInput | WaterQualityReportCreateOrConnectWithoutUserInput[]
-    upsert?: WaterQualityReportUpsertWithWhereUniqueWithoutUserInput | WaterQualityReportUpsertWithWhereUniqueWithoutUserInput[]
-    createMany?: WaterQualityReportCreateManyUserInputEnvelope
+  export type WaterQualityReportUncheckedUpdateManyWithoutHealthOfficialNestedInput = {
+    create?: XOR<WaterQualityReportCreateWithoutHealthOfficialInput, WaterQualityReportUncheckedCreateWithoutHealthOfficialInput> | WaterQualityReportCreateWithoutHealthOfficialInput[] | WaterQualityReportUncheckedCreateWithoutHealthOfficialInput[]
+    connectOrCreate?: WaterQualityReportCreateOrConnectWithoutHealthOfficialInput | WaterQualityReportCreateOrConnectWithoutHealthOfficialInput[]
+    upsert?: WaterQualityReportUpsertWithWhereUniqueWithoutHealthOfficialInput | WaterQualityReportUpsertWithWhereUniqueWithoutHealthOfficialInput[]
+    createMany?: WaterQualityReportCreateManyHealthOfficialInputEnvelope
     set?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
     disconnect?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
     delete?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
     connect?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
-    update?: WaterQualityReportUpdateWithWhereUniqueWithoutUserInput | WaterQualityReportUpdateWithWhereUniqueWithoutUserInput[]
-    updateMany?: WaterQualityReportUpdateManyWithWhereWithoutUserInput | WaterQualityReportUpdateManyWithWhereWithoutUserInput[]
+    update?: WaterQualityReportUpdateWithWhereUniqueWithoutHealthOfficialInput | WaterQualityReportUpdateWithWhereUniqueWithoutHealthOfficialInput[]
+    updateMany?: WaterQualityReportUpdateManyWithWhereWithoutHealthOfficialInput | WaterQualityReportUpdateManyWithWhereWithoutHealthOfficialInput[]
     deleteMany?: WaterQualityReportScalarWhereInput | WaterQualityReportScalarWhereInput[]
   }
 
-  export type LocationUpdateOneWithoutUserNestedInput = {
-    disconnect?: LocationWhereInput | boolean
-    delete?: LocationWhereInput | boolean
+  export type LocationCreateNestedOneWithoutVolunteersInput = {
     connect?: LocationWhereUniqueInput
-    update?: XOR<XOR<LocationUpdateToOneWithWhereWithoutUserInput, LocationUpdateWithoutUserInput>, LocationUncheckedUpdateWithoutUserInput>
   }
 
-  export type AlertUpdateManyWithoutNotifiedUsersNestedInput = {
-    create?: XOR<AlertCreateWithoutNotifiedUsersInput, AlertUncheckedCreateWithoutNotifiedUsersInput> | AlertCreateWithoutNotifiedUsersInput[] | AlertUncheckedCreateWithoutNotifiedUsersInput[]
-    connectOrCreate?: AlertCreateOrConnectWithoutNotifiedUsersInput | AlertCreateOrConnectWithoutNotifiedUsersInput[]
-    upsert?: AlertUpsertWithWhereUniqueWithoutNotifiedUsersInput | AlertUpsertWithWhereUniqueWithoutNotifiedUsersInput[]
-    set?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
-    disconnect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
-    delete?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
-    connect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
-    update?: AlertUpdateWithWhereUniqueWithoutNotifiedUsersInput | AlertUpdateWithWhereUniqueWithoutNotifiedUsersInput[]
-    updateMany?: AlertUpdateManyWithWhereWithoutNotifiedUsersInput | AlertUpdateManyWithWhereWithoutNotifiedUsersInput[]
-    deleteMany?: AlertScalarWhereInput | AlertScalarWhereInput[]
+  export type TaskCreateNestedManyWithoutVolunteerInput = {
+    create?: XOR<TaskCreateWithoutVolunteerInput, TaskUncheckedCreateWithoutVolunteerInput> | TaskCreateWithoutVolunteerInput[] | TaskUncheckedCreateWithoutVolunteerInput[]
+    connectOrCreate?: TaskCreateOrConnectWithoutVolunteerInput | TaskCreateOrConnectWithoutVolunteerInput[]
+    createMany?: TaskCreateManyVolunteerInputEnvelope
+    connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
   }
 
-  export type HealthReportUncheckedUpdateManyWithoutUserNestedInput = {
-    create?: XOR<HealthReportCreateWithoutUserInput, HealthReportUncheckedCreateWithoutUserInput> | HealthReportCreateWithoutUserInput[] | HealthReportUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: HealthReportCreateOrConnectWithoutUserInput | HealthReportCreateOrConnectWithoutUserInput[]
-    upsert?: HealthReportUpsertWithWhereUniqueWithoutUserInput | HealthReportUpsertWithWhereUniqueWithoutUserInput[]
-    createMany?: HealthReportCreateManyUserInputEnvelope
-    set?: HealthReportWhereUniqueInput | HealthReportWhereUniqueInput[]
-    disconnect?: HealthReportWhereUniqueInput | HealthReportWhereUniqueInput[]
-    delete?: HealthReportWhereUniqueInput | HealthReportWhereUniqueInput[]
-    connect?: HealthReportWhereUniqueInput | HealthReportWhereUniqueInput[]
-    update?: HealthReportUpdateWithWhereUniqueWithoutUserInput | HealthReportUpdateWithWhereUniqueWithoutUserInput[]
-    updateMany?: HealthReportUpdateManyWithWhereWithoutUserInput | HealthReportUpdateManyWithWhereWithoutUserInput[]
-    deleteMany?: HealthReportScalarWhereInput | HealthReportScalarWhereInput[]
+  export type HealthReportSelfCreateNestedManyWithoutVolunteerInput = {
+    create?: XOR<HealthReportSelfCreateWithoutVolunteerInput, HealthReportSelfUncheckedCreateWithoutVolunteerInput> | HealthReportSelfCreateWithoutVolunteerInput[] | HealthReportSelfUncheckedCreateWithoutVolunteerInput[]
+    connectOrCreate?: HealthReportSelfCreateOrConnectWithoutVolunteerInput | HealthReportSelfCreateOrConnectWithoutVolunteerInput[]
+    createMany?: HealthReportSelfCreateManyVolunteerInputEnvelope
+    connect?: HealthReportSelfWhereUniqueInput | HealthReportSelfWhereUniqueInput[]
   }
 
-  export type WaterQualityReportUncheckedUpdateManyWithoutUserNestedInput = {
-    create?: XOR<WaterQualityReportCreateWithoutUserInput, WaterQualityReportUncheckedCreateWithoutUserInput> | WaterQualityReportCreateWithoutUserInput[] | WaterQualityReportUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: WaterQualityReportCreateOrConnectWithoutUserInput | WaterQualityReportCreateOrConnectWithoutUserInput[]
-    upsert?: WaterQualityReportUpsertWithWhereUniqueWithoutUserInput | WaterQualityReportUpsertWithWhereUniqueWithoutUserInput[]
-    createMany?: WaterQualityReportCreateManyUserInputEnvelope
+  export type HealthReportOthersCreateNestedManyWithoutReporterInput = {
+    create?: XOR<HealthReportOthersCreateWithoutReporterInput, HealthReportOthersUncheckedCreateWithoutReporterInput> | HealthReportOthersCreateWithoutReporterInput[] | HealthReportOthersUncheckedCreateWithoutReporterInput[]
+    connectOrCreate?: HealthReportOthersCreateOrConnectWithoutReporterInput | HealthReportOthersCreateOrConnectWithoutReporterInput[]
+    createMany?: HealthReportOthersCreateManyReporterInputEnvelope
+    connect?: HealthReportOthersWhereUniqueInput | HealthReportOthersWhereUniqueInput[]
+  }
+
+  export type WaterQualityReportCreateNestedManyWithoutVolunteerInput = {
+    create?: XOR<WaterQualityReportCreateWithoutVolunteerInput, WaterQualityReportUncheckedCreateWithoutVolunteerInput> | WaterQualityReportCreateWithoutVolunteerInput[] | WaterQualityReportUncheckedCreateWithoutVolunteerInput[]
+    connectOrCreate?: WaterQualityReportCreateOrConnectWithoutVolunteerInput | WaterQualityReportCreateOrConnectWithoutVolunteerInput[]
+    createMany?: WaterQualityReportCreateManyVolunteerInputEnvelope
+    connect?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
+  }
+
+  export type TaskUncheckedCreateNestedManyWithoutVolunteerInput = {
+    create?: XOR<TaskCreateWithoutVolunteerInput, TaskUncheckedCreateWithoutVolunteerInput> | TaskCreateWithoutVolunteerInput[] | TaskUncheckedCreateWithoutVolunteerInput[]
+    connectOrCreate?: TaskCreateOrConnectWithoutVolunteerInput | TaskCreateOrConnectWithoutVolunteerInput[]
+    createMany?: TaskCreateManyVolunteerInputEnvelope
+    connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+  }
+
+  export type HealthReportSelfUncheckedCreateNestedManyWithoutVolunteerInput = {
+    create?: XOR<HealthReportSelfCreateWithoutVolunteerInput, HealthReportSelfUncheckedCreateWithoutVolunteerInput> | HealthReportSelfCreateWithoutVolunteerInput[] | HealthReportSelfUncheckedCreateWithoutVolunteerInput[]
+    connectOrCreate?: HealthReportSelfCreateOrConnectWithoutVolunteerInput | HealthReportSelfCreateOrConnectWithoutVolunteerInput[]
+    createMany?: HealthReportSelfCreateManyVolunteerInputEnvelope
+    connect?: HealthReportSelfWhereUniqueInput | HealthReportSelfWhereUniqueInput[]
+  }
+
+  export type HealthReportOthersUncheckedCreateNestedManyWithoutReporterInput = {
+    create?: XOR<HealthReportOthersCreateWithoutReporterInput, HealthReportOthersUncheckedCreateWithoutReporterInput> | HealthReportOthersCreateWithoutReporterInput[] | HealthReportOthersUncheckedCreateWithoutReporterInput[]
+    connectOrCreate?: HealthReportOthersCreateOrConnectWithoutReporterInput | HealthReportOthersCreateOrConnectWithoutReporterInput[]
+    createMany?: HealthReportOthersCreateManyReporterInputEnvelope
+    connect?: HealthReportOthersWhereUniqueInput | HealthReportOthersWhereUniqueInput[]
+  }
+
+  export type WaterQualityReportUncheckedCreateNestedManyWithoutVolunteerInput = {
+    create?: XOR<WaterQualityReportCreateWithoutVolunteerInput, WaterQualityReportUncheckedCreateWithoutVolunteerInput> | WaterQualityReportCreateWithoutVolunteerInput[] | WaterQualityReportUncheckedCreateWithoutVolunteerInput[]
+    connectOrCreate?: WaterQualityReportCreateOrConnectWithoutVolunteerInput | WaterQualityReportCreateOrConnectWithoutVolunteerInput[]
+    createMany?: WaterQualityReportCreateManyVolunteerInputEnvelope
+    connect?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
+  }
+
+  export type LocationUpdateOneRequiredWithoutVolunteersNestedInput = {
+    connect?: LocationWhereUniqueInput
+    update?: XOR<XOR<LocationUpdateToOneWithWhereWithoutVolunteersInput, LocationUpdateWithoutVolunteersInput>, LocationUncheckedUpdateWithoutVolunteersInput>
+  }
+
+  export type TaskUpdateManyWithoutVolunteerNestedInput = {
+    create?: XOR<TaskCreateWithoutVolunteerInput, TaskUncheckedCreateWithoutVolunteerInput> | TaskCreateWithoutVolunteerInput[] | TaskUncheckedCreateWithoutVolunteerInput[]
+    connectOrCreate?: TaskCreateOrConnectWithoutVolunteerInput | TaskCreateOrConnectWithoutVolunteerInput[]
+    upsert?: TaskUpsertWithWhereUniqueWithoutVolunteerInput | TaskUpsertWithWhereUniqueWithoutVolunteerInput[]
+    createMany?: TaskCreateManyVolunteerInputEnvelope
+    set?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    disconnect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    delete?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    update?: TaskUpdateWithWhereUniqueWithoutVolunteerInput | TaskUpdateWithWhereUniqueWithoutVolunteerInput[]
+    updateMany?: TaskUpdateManyWithWhereWithoutVolunteerInput | TaskUpdateManyWithWhereWithoutVolunteerInput[]
+    deleteMany?: TaskScalarWhereInput | TaskScalarWhereInput[]
+  }
+
+  export type HealthReportSelfUpdateManyWithoutVolunteerNestedInput = {
+    create?: XOR<HealthReportSelfCreateWithoutVolunteerInput, HealthReportSelfUncheckedCreateWithoutVolunteerInput> | HealthReportSelfCreateWithoutVolunteerInput[] | HealthReportSelfUncheckedCreateWithoutVolunteerInput[]
+    connectOrCreate?: HealthReportSelfCreateOrConnectWithoutVolunteerInput | HealthReportSelfCreateOrConnectWithoutVolunteerInput[]
+    upsert?: HealthReportSelfUpsertWithWhereUniqueWithoutVolunteerInput | HealthReportSelfUpsertWithWhereUniqueWithoutVolunteerInput[]
+    createMany?: HealthReportSelfCreateManyVolunteerInputEnvelope
+    set?: HealthReportSelfWhereUniqueInput | HealthReportSelfWhereUniqueInput[]
+    disconnect?: HealthReportSelfWhereUniqueInput | HealthReportSelfWhereUniqueInput[]
+    delete?: HealthReportSelfWhereUniqueInput | HealthReportSelfWhereUniqueInput[]
+    connect?: HealthReportSelfWhereUniqueInput | HealthReportSelfWhereUniqueInput[]
+    update?: HealthReportSelfUpdateWithWhereUniqueWithoutVolunteerInput | HealthReportSelfUpdateWithWhereUniqueWithoutVolunteerInput[]
+    updateMany?: HealthReportSelfUpdateManyWithWhereWithoutVolunteerInput | HealthReportSelfUpdateManyWithWhereWithoutVolunteerInput[]
+    deleteMany?: HealthReportSelfScalarWhereInput | HealthReportSelfScalarWhereInput[]
+  }
+
+  export type HealthReportOthersUpdateManyWithoutReporterNestedInput = {
+    create?: XOR<HealthReportOthersCreateWithoutReporterInput, HealthReportOthersUncheckedCreateWithoutReporterInput> | HealthReportOthersCreateWithoutReporterInput[] | HealthReportOthersUncheckedCreateWithoutReporterInput[]
+    connectOrCreate?: HealthReportOthersCreateOrConnectWithoutReporterInput | HealthReportOthersCreateOrConnectWithoutReporterInput[]
+    upsert?: HealthReportOthersUpsertWithWhereUniqueWithoutReporterInput | HealthReportOthersUpsertWithWhereUniqueWithoutReporterInput[]
+    createMany?: HealthReportOthersCreateManyReporterInputEnvelope
+    set?: HealthReportOthersWhereUniqueInput | HealthReportOthersWhereUniqueInput[]
+    disconnect?: HealthReportOthersWhereUniqueInput | HealthReportOthersWhereUniqueInput[]
+    delete?: HealthReportOthersWhereUniqueInput | HealthReportOthersWhereUniqueInput[]
+    connect?: HealthReportOthersWhereUniqueInput | HealthReportOthersWhereUniqueInput[]
+    update?: HealthReportOthersUpdateWithWhereUniqueWithoutReporterInput | HealthReportOthersUpdateWithWhereUniqueWithoutReporterInput[]
+    updateMany?: HealthReportOthersUpdateManyWithWhereWithoutReporterInput | HealthReportOthersUpdateManyWithWhereWithoutReporterInput[]
+    deleteMany?: HealthReportOthersScalarWhereInput | HealthReportOthersScalarWhereInput[]
+  }
+
+  export type WaterQualityReportUpdateManyWithoutVolunteerNestedInput = {
+    create?: XOR<WaterQualityReportCreateWithoutVolunteerInput, WaterQualityReportUncheckedCreateWithoutVolunteerInput> | WaterQualityReportCreateWithoutVolunteerInput[] | WaterQualityReportUncheckedCreateWithoutVolunteerInput[]
+    connectOrCreate?: WaterQualityReportCreateOrConnectWithoutVolunteerInput | WaterQualityReportCreateOrConnectWithoutVolunteerInput[]
+    upsert?: WaterQualityReportUpsertWithWhereUniqueWithoutVolunteerInput | WaterQualityReportUpsertWithWhereUniqueWithoutVolunteerInput[]
+    createMany?: WaterQualityReportCreateManyVolunteerInputEnvelope
     set?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
     disconnect?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
     delete?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
     connect?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
-    update?: WaterQualityReportUpdateWithWhereUniqueWithoutUserInput | WaterQualityReportUpdateWithWhereUniqueWithoutUserInput[]
-    updateMany?: WaterQualityReportUpdateManyWithWhereWithoutUserInput | WaterQualityReportUpdateManyWithWhereWithoutUserInput[]
+    update?: WaterQualityReportUpdateWithWhereUniqueWithoutVolunteerInput | WaterQualityReportUpdateWithWhereUniqueWithoutVolunteerInput[]
+    updateMany?: WaterQualityReportUpdateManyWithWhereWithoutVolunteerInput | WaterQualityReportUpdateManyWithWhereWithoutVolunteerInput[]
     deleteMany?: WaterQualityReportScalarWhereInput | WaterQualityReportScalarWhereInput[]
   }
 
-  export type AlertUncheckedUpdateManyWithoutNotifiedUsersNestedInput = {
-    create?: XOR<AlertCreateWithoutNotifiedUsersInput, AlertUncheckedCreateWithoutNotifiedUsersInput> | AlertCreateWithoutNotifiedUsersInput[] | AlertUncheckedCreateWithoutNotifiedUsersInput[]
-    connectOrCreate?: AlertCreateOrConnectWithoutNotifiedUsersInput | AlertCreateOrConnectWithoutNotifiedUsersInput[]
-    upsert?: AlertUpsertWithWhereUniqueWithoutNotifiedUsersInput | AlertUpsertWithWhereUniqueWithoutNotifiedUsersInput[]
-    set?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
-    disconnect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
-    delete?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
-    connect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
-    update?: AlertUpdateWithWhereUniqueWithoutNotifiedUsersInput | AlertUpdateWithWhereUniqueWithoutNotifiedUsersInput[]
-    updateMany?: AlertUpdateManyWithWhereWithoutNotifiedUsersInput | AlertUpdateManyWithWhereWithoutNotifiedUsersInput[]
-    deleteMany?: AlertScalarWhereInput | AlertScalarWhereInput[]
+  export type TaskUncheckedUpdateManyWithoutVolunteerNestedInput = {
+    create?: XOR<TaskCreateWithoutVolunteerInput, TaskUncheckedCreateWithoutVolunteerInput> | TaskCreateWithoutVolunteerInput[] | TaskUncheckedCreateWithoutVolunteerInput[]
+    connectOrCreate?: TaskCreateOrConnectWithoutVolunteerInput | TaskCreateOrConnectWithoutVolunteerInput[]
+    upsert?: TaskUpsertWithWhereUniqueWithoutVolunteerInput | TaskUpsertWithWhereUniqueWithoutVolunteerInput[]
+    createMany?: TaskCreateManyVolunteerInputEnvelope
+    set?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    disconnect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    delete?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    update?: TaskUpdateWithWhereUniqueWithoutVolunteerInput | TaskUpdateWithWhereUniqueWithoutVolunteerInput[]
+    updateMany?: TaskUpdateManyWithWhereWithoutVolunteerInput | TaskUpdateManyWithWhereWithoutVolunteerInput[]
+    deleteMany?: TaskScalarWhereInput | TaskScalarWhereInput[]
   }
 
-  export type HealthReportUpdateManyWithoutLocationNestedInput = {
-    create?: XOR<HealthReportCreateWithoutLocationInput, HealthReportUncheckedCreateWithoutLocationInput> | HealthReportCreateWithoutLocationInput[] | HealthReportUncheckedCreateWithoutLocationInput[]
-    connectOrCreate?: HealthReportCreateOrConnectWithoutLocationInput | HealthReportCreateOrConnectWithoutLocationInput[]
-    upsert?: HealthReportUpsertWithWhereUniqueWithoutLocationInput | HealthReportUpsertWithWhereUniqueWithoutLocationInput[]
-    createMany?: HealthReportCreateManyLocationInputEnvelope
-    set?: HealthReportWhereUniqueInput | HealthReportWhereUniqueInput[]
-    disconnect?: HealthReportWhereUniqueInput | HealthReportWhereUniqueInput[]
-    delete?: HealthReportWhereUniqueInput | HealthReportWhereUniqueInput[]
-    connect?: HealthReportWhereUniqueInput | HealthReportWhereUniqueInput[]
-    update?: HealthReportUpdateWithWhereUniqueWithoutLocationInput | HealthReportUpdateWithWhereUniqueWithoutLocationInput[]
-    updateMany?: HealthReportUpdateManyWithWhereWithoutLocationInput | HealthReportUpdateManyWithWhereWithoutLocationInput[]
-    deleteMany?: HealthReportScalarWhereInput | HealthReportScalarWhereInput[]
+  export type HealthReportSelfUncheckedUpdateManyWithoutVolunteerNestedInput = {
+    create?: XOR<HealthReportSelfCreateWithoutVolunteerInput, HealthReportSelfUncheckedCreateWithoutVolunteerInput> | HealthReportSelfCreateWithoutVolunteerInput[] | HealthReportSelfUncheckedCreateWithoutVolunteerInput[]
+    connectOrCreate?: HealthReportSelfCreateOrConnectWithoutVolunteerInput | HealthReportSelfCreateOrConnectWithoutVolunteerInput[]
+    upsert?: HealthReportSelfUpsertWithWhereUniqueWithoutVolunteerInput | HealthReportSelfUpsertWithWhereUniqueWithoutVolunteerInput[]
+    createMany?: HealthReportSelfCreateManyVolunteerInputEnvelope
+    set?: HealthReportSelfWhereUniqueInput | HealthReportSelfWhereUniqueInput[]
+    disconnect?: HealthReportSelfWhereUniqueInput | HealthReportSelfWhereUniqueInput[]
+    delete?: HealthReportSelfWhereUniqueInput | HealthReportSelfWhereUniqueInput[]
+    connect?: HealthReportSelfWhereUniqueInput | HealthReportSelfWhereUniqueInput[]
+    update?: HealthReportSelfUpdateWithWhereUniqueWithoutVolunteerInput | HealthReportSelfUpdateWithWhereUniqueWithoutVolunteerInput[]
+    updateMany?: HealthReportSelfUpdateManyWithWhereWithoutVolunteerInput | HealthReportSelfUpdateManyWithWhereWithoutVolunteerInput[]
+    deleteMany?: HealthReportSelfScalarWhereInput | HealthReportSelfScalarWhereInput[]
   }
 
-  export type UserUpdateManyWithoutLocationNestedInput = {
-    create?: XOR<UserCreateWithoutLocationInput, UserUncheckedCreateWithoutLocationInput> | UserCreateWithoutLocationInput[] | UserUncheckedCreateWithoutLocationInput[]
-    connectOrCreate?: UserCreateOrConnectWithoutLocationInput | UserCreateOrConnectWithoutLocationInput[]
-    upsert?: UserUpsertWithWhereUniqueWithoutLocationInput | UserUpsertWithWhereUniqueWithoutLocationInput[]
-    createMany?: UserCreateManyLocationInputEnvelope
-    set?: UserWhereUniqueInput | UserWhereUniqueInput[]
-    disconnect?: UserWhereUniqueInput | UserWhereUniqueInput[]
-    delete?: UserWhereUniqueInput | UserWhereUniqueInput[]
-    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
-    update?: UserUpdateWithWhereUniqueWithoutLocationInput | UserUpdateWithWhereUniqueWithoutLocationInput[]
-    updateMany?: UserUpdateManyWithWhereWithoutLocationInput | UserUpdateManyWithWhereWithoutLocationInput[]
-    deleteMany?: UserScalarWhereInput | UserScalarWhereInput[]
+  export type HealthReportOthersUncheckedUpdateManyWithoutReporterNestedInput = {
+    create?: XOR<HealthReportOthersCreateWithoutReporterInput, HealthReportOthersUncheckedCreateWithoutReporterInput> | HealthReportOthersCreateWithoutReporterInput[] | HealthReportOthersUncheckedCreateWithoutReporterInput[]
+    connectOrCreate?: HealthReportOthersCreateOrConnectWithoutReporterInput | HealthReportOthersCreateOrConnectWithoutReporterInput[]
+    upsert?: HealthReportOthersUpsertWithWhereUniqueWithoutReporterInput | HealthReportOthersUpsertWithWhereUniqueWithoutReporterInput[]
+    createMany?: HealthReportOthersCreateManyReporterInputEnvelope
+    set?: HealthReportOthersWhereUniqueInput | HealthReportOthersWhereUniqueInput[]
+    disconnect?: HealthReportOthersWhereUniqueInput | HealthReportOthersWhereUniqueInput[]
+    delete?: HealthReportOthersWhereUniqueInput | HealthReportOthersWhereUniqueInput[]
+    connect?: HealthReportOthersWhereUniqueInput | HealthReportOthersWhereUniqueInput[]
+    update?: HealthReportOthersUpdateWithWhereUniqueWithoutReporterInput | HealthReportOthersUpdateWithWhereUniqueWithoutReporterInput[]
+    updateMany?: HealthReportOthersUpdateManyWithWhereWithoutReporterInput | HealthReportOthersUpdateManyWithWhereWithoutReporterInput[]
+    deleteMany?: HealthReportOthersScalarWhereInput | HealthReportOthersScalarWhereInput[]
+  }
+
+  export type WaterQualityReportUncheckedUpdateManyWithoutVolunteerNestedInput = {
+    create?: XOR<WaterQualityReportCreateWithoutVolunteerInput, WaterQualityReportUncheckedCreateWithoutVolunteerInput> | WaterQualityReportCreateWithoutVolunteerInput[] | WaterQualityReportUncheckedCreateWithoutVolunteerInput[]
+    connectOrCreate?: WaterQualityReportCreateOrConnectWithoutVolunteerInput | WaterQualityReportCreateOrConnectWithoutVolunteerInput[]
+    upsert?: WaterQualityReportUpsertWithWhereUniqueWithoutVolunteerInput | WaterQualityReportUpsertWithWhereUniqueWithoutVolunteerInput[]
+    createMany?: WaterQualityReportCreateManyVolunteerInputEnvelope
+    set?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
+    disconnect?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
+    delete?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
+    connect?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
+    update?: WaterQualityReportUpdateWithWhereUniqueWithoutVolunteerInput | WaterQualityReportUpdateWithWhereUniqueWithoutVolunteerInput[]
+    updateMany?: WaterQualityReportUpdateManyWithWhereWithoutVolunteerInput | WaterQualityReportUpdateManyWithWhereWithoutVolunteerInput[]
+    deleteMany?: WaterQualityReportScalarWhereInput | WaterQualityReportScalarWhereInput[]
+  }
+
+  export type LocationCreateNestedOneWithoutCommunityUsersInput = {
+    connect?: LocationWhereUniqueInput
+  }
+
+  export type HealthReportSelfCreateNestedManyWithoutCommunityUserInput = {
+    create?: XOR<HealthReportSelfCreateWithoutCommunityUserInput, HealthReportSelfUncheckedCreateWithoutCommunityUserInput> | HealthReportSelfCreateWithoutCommunityUserInput[] | HealthReportSelfUncheckedCreateWithoutCommunityUserInput[]
+    connectOrCreate?: HealthReportSelfCreateOrConnectWithoutCommunityUserInput | HealthReportSelfCreateOrConnectWithoutCommunityUserInput[]
+    createMany?: HealthReportSelfCreateManyCommunityUserInputEnvelope
+    connect?: HealthReportSelfWhereUniqueInput | HealthReportSelfWhereUniqueInput[]
+  }
+
+  export type WaterQualityReportCreateNestedManyWithoutCommunityUserInput = {
+    create?: XOR<WaterQualityReportCreateWithoutCommunityUserInput, WaterQualityReportUncheckedCreateWithoutCommunityUserInput> | WaterQualityReportCreateWithoutCommunityUserInput[] | WaterQualityReportUncheckedCreateWithoutCommunityUserInput[]
+    connectOrCreate?: WaterQualityReportCreateOrConnectWithoutCommunityUserInput | WaterQualityReportCreateOrConnectWithoutCommunityUserInput[]
+    createMany?: WaterQualityReportCreateManyCommunityUserInputEnvelope
+    connect?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
+  }
+
+  export type HealthReportSelfUncheckedCreateNestedManyWithoutCommunityUserInput = {
+    create?: XOR<HealthReportSelfCreateWithoutCommunityUserInput, HealthReportSelfUncheckedCreateWithoutCommunityUserInput> | HealthReportSelfCreateWithoutCommunityUserInput[] | HealthReportSelfUncheckedCreateWithoutCommunityUserInput[]
+    connectOrCreate?: HealthReportSelfCreateOrConnectWithoutCommunityUserInput | HealthReportSelfCreateOrConnectWithoutCommunityUserInput[]
+    createMany?: HealthReportSelfCreateManyCommunityUserInputEnvelope
+    connect?: HealthReportSelfWhereUniqueInput | HealthReportSelfWhereUniqueInput[]
+  }
+
+  export type WaterQualityReportUncheckedCreateNestedManyWithoutCommunityUserInput = {
+    create?: XOR<WaterQualityReportCreateWithoutCommunityUserInput, WaterQualityReportUncheckedCreateWithoutCommunityUserInput> | WaterQualityReportCreateWithoutCommunityUserInput[] | WaterQualityReportUncheckedCreateWithoutCommunityUserInput[]
+    connectOrCreate?: WaterQualityReportCreateOrConnectWithoutCommunityUserInput | WaterQualityReportCreateOrConnectWithoutCommunityUserInput[]
+    createMany?: WaterQualityReportCreateManyCommunityUserInputEnvelope
+    connect?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
+  }
+
+  export type LocationUpdateOneRequiredWithoutCommunityUsersNestedInput = {
+    connect?: LocationWhereUniqueInput
+    update?: XOR<XOR<LocationUpdateToOneWithWhereWithoutCommunityUsersInput, LocationUpdateWithoutCommunityUsersInput>, LocationUncheckedUpdateWithoutCommunityUsersInput>
+  }
+
+  export type HealthReportSelfUpdateManyWithoutCommunityUserNestedInput = {
+    create?: XOR<HealthReportSelfCreateWithoutCommunityUserInput, HealthReportSelfUncheckedCreateWithoutCommunityUserInput> | HealthReportSelfCreateWithoutCommunityUserInput[] | HealthReportSelfUncheckedCreateWithoutCommunityUserInput[]
+    connectOrCreate?: HealthReportSelfCreateOrConnectWithoutCommunityUserInput | HealthReportSelfCreateOrConnectWithoutCommunityUserInput[]
+    upsert?: HealthReportSelfUpsertWithWhereUniqueWithoutCommunityUserInput | HealthReportSelfUpsertWithWhereUniqueWithoutCommunityUserInput[]
+    createMany?: HealthReportSelfCreateManyCommunityUserInputEnvelope
+    set?: HealthReportSelfWhereUniqueInput | HealthReportSelfWhereUniqueInput[]
+    disconnect?: HealthReportSelfWhereUniqueInput | HealthReportSelfWhereUniqueInput[]
+    delete?: HealthReportSelfWhereUniqueInput | HealthReportSelfWhereUniqueInput[]
+    connect?: HealthReportSelfWhereUniqueInput | HealthReportSelfWhereUniqueInput[]
+    update?: HealthReportSelfUpdateWithWhereUniqueWithoutCommunityUserInput | HealthReportSelfUpdateWithWhereUniqueWithoutCommunityUserInput[]
+    updateMany?: HealthReportSelfUpdateManyWithWhereWithoutCommunityUserInput | HealthReportSelfUpdateManyWithWhereWithoutCommunityUserInput[]
+    deleteMany?: HealthReportSelfScalarWhereInput | HealthReportSelfScalarWhereInput[]
+  }
+
+  export type WaterQualityReportUpdateManyWithoutCommunityUserNestedInput = {
+    create?: XOR<WaterQualityReportCreateWithoutCommunityUserInput, WaterQualityReportUncheckedCreateWithoutCommunityUserInput> | WaterQualityReportCreateWithoutCommunityUserInput[] | WaterQualityReportUncheckedCreateWithoutCommunityUserInput[]
+    connectOrCreate?: WaterQualityReportCreateOrConnectWithoutCommunityUserInput | WaterQualityReportCreateOrConnectWithoutCommunityUserInput[]
+    upsert?: WaterQualityReportUpsertWithWhereUniqueWithoutCommunityUserInput | WaterQualityReportUpsertWithWhereUniqueWithoutCommunityUserInput[]
+    createMany?: WaterQualityReportCreateManyCommunityUserInputEnvelope
+    set?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
+    disconnect?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
+    delete?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
+    connect?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
+    update?: WaterQualityReportUpdateWithWhereUniqueWithoutCommunityUserInput | WaterQualityReportUpdateWithWhereUniqueWithoutCommunityUserInput[]
+    updateMany?: WaterQualityReportUpdateManyWithWhereWithoutCommunityUserInput | WaterQualityReportUpdateManyWithWhereWithoutCommunityUserInput[]
+    deleteMany?: WaterQualityReportScalarWhereInput | WaterQualityReportScalarWhereInput[]
+  }
+
+  export type HealthReportSelfUncheckedUpdateManyWithoutCommunityUserNestedInput = {
+    create?: XOR<HealthReportSelfCreateWithoutCommunityUserInput, HealthReportSelfUncheckedCreateWithoutCommunityUserInput> | HealthReportSelfCreateWithoutCommunityUserInput[] | HealthReportSelfUncheckedCreateWithoutCommunityUserInput[]
+    connectOrCreate?: HealthReportSelfCreateOrConnectWithoutCommunityUserInput | HealthReportSelfCreateOrConnectWithoutCommunityUserInput[]
+    upsert?: HealthReportSelfUpsertWithWhereUniqueWithoutCommunityUserInput | HealthReportSelfUpsertWithWhereUniqueWithoutCommunityUserInput[]
+    createMany?: HealthReportSelfCreateManyCommunityUserInputEnvelope
+    set?: HealthReportSelfWhereUniqueInput | HealthReportSelfWhereUniqueInput[]
+    disconnect?: HealthReportSelfWhereUniqueInput | HealthReportSelfWhereUniqueInput[]
+    delete?: HealthReportSelfWhereUniqueInput | HealthReportSelfWhereUniqueInput[]
+    connect?: HealthReportSelfWhereUniqueInput | HealthReportSelfWhereUniqueInput[]
+    update?: HealthReportSelfUpdateWithWhereUniqueWithoutCommunityUserInput | HealthReportSelfUpdateWithWhereUniqueWithoutCommunityUserInput[]
+    updateMany?: HealthReportSelfUpdateManyWithWhereWithoutCommunityUserInput | HealthReportSelfUpdateManyWithWhereWithoutCommunityUserInput[]
+    deleteMany?: HealthReportSelfScalarWhereInput | HealthReportSelfScalarWhereInput[]
+  }
+
+  export type WaterQualityReportUncheckedUpdateManyWithoutCommunityUserNestedInput = {
+    create?: XOR<WaterQualityReportCreateWithoutCommunityUserInput, WaterQualityReportUncheckedCreateWithoutCommunityUserInput> | WaterQualityReportCreateWithoutCommunityUserInput[] | WaterQualityReportUncheckedCreateWithoutCommunityUserInput[]
+    connectOrCreate?: WaterQualityReportCreateOrConnectWithoutCommunityUserInput | WaterQualityReportCreateOrConnectWithoutCommunityUserInput[]
+    upsert?: WaterQualityReportUpsertWithWhereUniqueWithoutCommunityUserInput | WaterQualityReportUpsertWithWhereUniqueWithoutCommunityUserInput[]
+    createMany?: WaterQualityReportCreateManyCommunityUserInputEnvelope
+    set?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
+    disconnect?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
+    delete?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
+    connect?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
+    update?: WaterQualityReportUpdateWithWhereUniqueWithoutCommunityUserInput | WaterQualityReportUpdateWithWhereUniqueWithoutCommunityUserInput[]
+    updateMany?: WaterQualityReportUpdateManyWithWhereWithoutCommunityUserInput | WaterQualityReportUpdateManyWithWhereWithoutCommunityUserInput[]
+    deleteMany?: WaterQualityReportScalarWhereInput | WaterQualityReportScalarWhereInput[]
+  }
+
+  export type LocationCreateNestedOneWithoutAdminsInput = {
+    connect?: LocationWhereUniqueInput
+  }
+
+  export type LocationUpdateOneRequiredWithoutAdminsNestedInput = {
+    connect?: LocationWhereUniqueInput
+    update?: XOR<XOR<LocationUpdateToOneWithWhereWithoutAdminsInput, LocationUpdateWithoutAdminsInput>, LocationUncheckedUpdateWithoutAdminsInput>
+  }
+
+  export type HealthReportSelfCreatesymptomsInput = {
+    set: string[]
+  }
+
+  export type HealthOfficialCreateNestedOneWithoutReportsInput = {
+    create?: XOR<HealthOfficialCreateWithoutReportsInput, HealthOfficialUncheckedCreateWithoutReportsInput>
+    connectOrCreate?: HealthOfficialCreateOrConnectWithoutReportsInput
+    connect?: HealthOfficialWhereUniqueInput
+  }
+
+  export type VolunteerCreateNestedOneWithoutReportsInput = {
+    create?: XOR<VolunteerCreateWithoutReportsInput, VolunteerUncheckedCreateWithoutReportsInput>
+    connectOrCreate?: VolunteerCreateOrConnectWithoutReportsInput
+    connect?: VolunteerWhereUniqueInput
+  }
+
+  export type CommunityUserCreateNestedOneWithoutReportsInput = {
+    create?: XOR<CommunityUserCreateWithoutReportsInput, CommunityUserUncheckedCreateWithoutReportsInput>
+    connectOrCreate?: CommunityUserCreateOrConnectWithoutReportsInput
+    connect?: CommunityUserWhereUniqueInput
+  }
+
+  export type HealthReportSelfUpdatesymptomsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type EnumDiseaseFieldUpdateOperationsInput = {
+    set?: $Enums.Disease
+  }
+
+  export type FloatFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type HealthOfficialUpdateOneWithoutReportsNestedInput = {
+    create?: XOR<HealthOfficialCreateWithoutReportsInput, HealthOfficialUncheckedCreateWithoutReportsInput>
+    connectOrCreate?: HealthOfficialCreateOrConnectWithoutReportsInput
+    upsert?: HealthOfficialUpsertWithoutReportsInput
+    disconnect?: HealthOfficialWhereInput | boolean
+    delete?: HealthOfficialWhereInput | boolean
+    connect?: HealthOfficialWhereUniqueInput
+    update?: XOR<XOR<HealthOfficialUpdateToOneWithWhereWithoutReportsInput, HealthOfficialUpdateWithoutReportsInput>, HealthOfficialUncheckedUpdateWithoutReportsInput>
+  }
+
+  export type VolunteerUpdateOneWithoutReportsNestedInput = {
+    create?: XOR<VolunteerCreateWithoutReportsInput, VolunteerUncheckedCreateWithoutReportsInput>
+    connectOrCreate?: VolunteerCreateOrConnectWithoutReportsInput
+    upsert?: VolunteerUpsertWithoutReportsInput
+    disconnect?: VolunteerWhereInput | boolean
+    delete?: VolunteerWhereInput | boolean
+    connect?: VolunteerWhereUniqueInput
+    update?: XOR<XOR<VolunteerUpdateToOneWithWhereWithoutReportsInput, VolunteerUpdateWithoutReportsInput>, VolunteerUncheckedUpdateWithoutReportsInput>
+  }
+
+  export type CommunityUserUpdateOneWithoutReportsNestedInput = {
+    create?: XOR<CommunityUserCreateWithoutReportsInput, CommunityUserUncheckedCreateWithoutReportsInput>
+    connectOrCreate?: CommunityUserCreateOrConnectWithoutReportsInput
+    upsert?: CommunityUserUpsertWithoutReportsInput
+    disconnect?: CommunityUserWhereInput | boolean
+    delete?: CommunityUserWhereInput | boolean
+    connect?: CommunityUserWhereUniqueInput
+    update?: XOR<XOR<CommunityUserUpdateToOneWithWhereWithoutReportsInput, CommunityUserUpdateWithoutReportsInput>, CommunityUserUncheckedUpdateWithoutReportsInput>
+  }
+
+  export type HealthReportOthersCreatesymptomsInput = {
+    set: string[]
+  }
+
+  export type VolunteerCreateNestedOneWithoutHealthReportOthersInput = {
+    create?: XOR<VolunteerCreateWithoutHealthReportOthersInput, VolunteerUncheckedCreateWithoutHealthReportOthersInput>
+    connectOrCreate?: VolunteerCreateOrConnectWithoutHealthReportOthersInput
+    connect?: VolunteerWhereUniqueInput
+  }
+
+  export type LocationCreateNestedOneWithoutHealthReportOthersInput = {
+    connect?: LocationWhereUniqueInput
+  }
+
+  export type EnumGenderFieldUpdateOperationsInput = {
+    set?: $Enums.Gender
+  }
+
+  export type HealthReportOthersUpdatesymptomsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type EnumReportStatusFieldUpdateOperationsInput = {
+    set?: $Enums.ReportStatus
+  }
+
+  export type VolunteerUpdateOneRequiredWithoutHealthReportOthersNestedInput = {
+    create?: XOR<VolunteerCreateWithoutHealthReportOthersInput, VolunteerUncheckedCreateWithoutHealthReportOthersInput>
+    connectOrCreate?: VolunteerCreateOrConnectWithoutHealthReportOthersInput
+    upsert?: VolunteerUpsertWithoutHealthReportOthersInput
+    connect?: VolunteerWhereUniqueInput
+    update?: XOR<XOR<VolunteerUpdateToOneWithWhereWithoutHealthReportOthersInput, VolunteerUpdateWithoutHealthReportOthersInput>, VolunteerUncheckedUpdateWithoutHealthReportOthersInput>
+  }
+
+  export type LocationUpdateOneRequiredWithoutHealthReportOthersNestedInput = {
+    connect?: LocationWhereUniqueInput
+    update?: XOR<XOR<LocationUpdateToOneWithWhereWithoutHealthReportOthersInput, LocationUpdateWithoutHealthReportOthersInput>, LocationUncheckedUpdateWithoutHealthReportOthersInput>
+  }
+
+  export type LocationCreateNestedOneWithoutTasksInput = {
+    connect?: LocationWhereUniqueInput
+  }
+
+  export type VolunteerCreateNestedOneWithoutTasksInput = {
+    create?: XOR<VolunteerCreateWithoutTasksInput, VolunteerUncheckedCreateWithoutTasksInput>
+    connectOrCreate?: VolunteerCreateOrConnectWithoutTasksInput
+    connect?: VolunteerWhereUniqueInput
+  }
+
+  export type HealthOfficialCreateNestedOneWithoutTasksInput = {
+    create?: XOR<HealthOfficialCreateWithoutTasksInput, HealthOfficialUncheckedCreateWithoutTasksInput>
+    connectOrCreate?: HealthOfficialCreateOrConnectWithoutTasksInput
+    connect?: HealthOfficialWhereUniqueInput
+  }
+
+  export type EnumTaskTypeFieldUpdateOperationsInput = {
+    set?: $Enums.TaskType
+  }
+
+  export type EnumTaskPriorityFieldUpdateOperationsInput = {
+    set?: $Enums.TaskPriority
+  }
+
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
+  }
+
+  export type EnumTaskStatusFieldUpdateOperationsInput = {
+    set?: $Enums.TaskStatus
+  }
+
+  export type LocationUpdateOneRequiredWithoutTasksNestedInput = {
+    connect?: LocationWhereUniqueInput
+    update?: XOR<XOR<LocationUpdateToOneWithWhereWithoutTasksInput, LocationUpdateWithoutTasksInput>, LocationUncheckedUpdateWithoutTasksInput>
+  }
+
+  export type VolunteerUpdateOneWithoutTasksNestedInput = {
+    create?: XOR<VolunteerCreateWithoutTasksInput, VolunteerUncheckedCreateWithoutTasksInput>
+    connectOrCreate?: VolunteerCreateOrConnectWithoutTasksInput
+    upsert?: VolunteerUpsertWithoutTasksInput
+    disconnect?: VolunteerWhereInput | boolean
+    delete?: VolunteerWhereInput | boolean
+    connect?: VolunteerWhereUniqueInput
+    update?: XOR<XOR<VolunteerUpdateToOneWithWhereWithoutTasksInput, VolunteerUpdateWithoutTasksInput>, VolunteerUncheckedUpdateWithoutTasksInput>
+  }
+
+  export type HealthOfficialUpdateOneRequiredWithoutTasksNestedInput = {
+    create?: XOR<HealthOfficialCreateWithoutTasksInput, HealthOfficialUncheckedCreateWithoutTasksInput>
+    connectOrCreate?: HealthOfficialCreateOrConnectWithoutTasksInput
+    upsert?: HealthOfficialUpsertWithoutTasksInput
+    connect?: HealthOfficialWhereUniqueInput
+    update?: XOR<XOR<HealthOfficialUpdateToOneWithWhereWithoutTasksInput, HealthOfficialUpdateWithoutTasksInput>, HealthOfficialUncheckedUpdateWithoutTasksInput>
   }
 
   export type WaterQualityReportUpdateManyWithoutLocationNestedInput = {
@@ -10522,40 +20515,102 @@ export namespace Prisma {
     update?: XOR<XOR<LocationClusterUpdateToOneWithWhereWithoutLocationsInput, LocationClusterUpdateWithoutLocationsInput>, LocationClusterUncheckedUpdateWithoutLocationsInput>
   }
 
-  export type NullableIntFieldUpdateOperationsInput = {
-    set?: number | null
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
+  export type HealthOfficialUpdateManyWithoutLocationNestedInput = {
+    create?: XOR<HealthOfficialCreateWithoutLocationInput, HealthOfficialUncheckedCreateWithoutLocationInput> | HealthOfficialCreateWithoutLocationInput[] | HealthOfficialUncheckedCreateWithoutLocationInput[]
+    connectOrCreate?: HealthOfficialCreateOrConnectWithoutLocationInput | HealthOfficialCreateOrConnectWithoutLocationInput[]
+    upsert?: HealthOfficialUpsertWithWhereUniqueWithoutLocationInput | HealthOfficialUpsertWithWhereUniqueWithoutLocationInput[]
+    createMany?: HealthOfficialCreateManyLocationInputEnvelope
+    set?: HealthOfficialWhereUniqueInput | HealthOfficialWhereUniqueInput[]
+    disconnect?: HealthOfficialWhereUniqueInput | HealthOfficialWhereUniqueInput[]
+    delete?: HealthOfficialWhereUniqueInput | HealthOfficialWhereUniqueInput[]
+    connect?: HealthOfficialWhereUniqueInput | HealthOfficialWhereUniqueInput[]
+    update?: HealthOfficialUpdateWithWhereUniqueWithoutLocationInput | HealthOfficialUpdateWithWhereUniqueWithoutLocationInput[]
+    updateMany?: HealthOfficialUpdateManyWithWhereWithoutLocationInput | HealthOfficialUpdateManyWithWhereWithoutLocationInput[]
+    deleteMany?: HealthOfficialScalarWhereInput | HealthOfficialScalarWhereInput[]
   }
 
-  export type HealthReportUncheckedUpdateManyWithoutLocationNestedInput = {
-    create?: XOR<HealthReportCreateWithoutLocationInput, HealthReportUncheckedCreateWithoutLocationInput> | HealthReportCreateWithoutLocationInput[] | HealthReportUncheckedCreateWithoutLocationInput[]
-    connectOrCreate?: HealthReportCreateOrConnectWithoutLocationInput | HealthReportCreateOrConnectWithoutLocationInput[]
-    upsert?: HealthReportUpsertWithWhereUniqueWithoutLocationInput | HealthReportUpsertWithWhereUniqueWithoutLocationInput[]
-    createMany?: HealthReportCreateManyLocationInputEnvelope
-    set?: HealthReportWhereUniqueInput | HealthReportWhereUniqueInput[]
-    disconnect?: HealthReportWhereUniqueInput | HealthReportWhereUniqueInput[]
-    delete?: HealthReportWhereUniqueInput | HealthReportWhereUniqueInput[]
-    connect?: HealthReportWhereUniqueInput | HealthReportWhereUniqueInput[]
-    update?: HealthReportUpdateWithWhereUniqueWithoutLocationInput | HealthReportUpdateWithWhereUniqueWithoutLocationInput[]
-    updateMany?: HealthReportUpdateManyWithWhereWithoutLocationInput | HealthReportUpdateManyWithWhereWithoutLocationInput[]
-    deleteMany?: HealthReportScalarWhereInput | HealthReportScalarWhereInput[]
+  export type HealthOfficialUpdateManyWithoutHospitalLocationNestedInput = {
+    create?: XOR<HealthOfficialCreateWithoutHospitalLocationInput, HealthOfficialUncheckedCreateWithoutHospitalLocationInput> | HealthOfficialCreateWithoutHospitalLocationInput[] | HealthOfficialUncheckedCreateWithoutHospitalLocationInput[]
+    connectOrCreate?: HealthOfficialCreateOrConnectWithoutHospitalLocationInput | HealthOfficialCreateOrConnectWithoutHospitalLocationInput[]
+    upsert?: HealthOfficialUpsertWithWhereUniqueWithoutHospitalLocationInput | HealthOfficialUpsertWithWhereUniqueWithoutHospitalLocationInput[]
+    createMany?: HealthOfficialCreateManyHospitalLocationInputEnvelope
+    set?: HealthOfficialWhereUniqueInput | HealthOfficialWhereUniqueInput[]
+    disconnect?: HealthOfficialWhereUniqueInput | HealthOfficialWhereUniqueInput[]
+    delete?: HealthOfficialWhereUniqueInput | HealthOfficialWhereUniqueInput[]
+    connect?: HealthOfficialWhereUniqueInput | HealthOfficialWhereUniqueInput[]
+    update?: HealthOfficialUpdateWithWhereUniqueWithoutHospitalLocationInput | HealthOfficialUpdateWithWhereUniqueWithoutHospitalLocationInput[]
+    updateMany?: HealthOfficialUpdateManyWithWhereWithoutHospitalLocationInput | HealthOfficialUpdateManyWithWhereWithoutHospitalLocationInput[]
+    deleteMany?: HealthOfficialScalarWhereInput | HealthOfficialScalarWhereInput[]
   }
 
-  export type UserUncheckedUpdateManyWithoutLocationNestedInput = {
-    create?: XOR<UserCreateWithoutLocationInput, UserUncheckedCreateWithoutLocationInput> | UserCreateWithoutLocationInput[] | UserUncheckedCreateWithoutLocationInput[]
-    connectOrCreate?: UserCreateOrConnectWithoutLocationInput | UserCreateOrConnectWithoutLocationInput[]
-    upsert?: UserUpsertWithWhereUniqueWithoutLocationInput | UserUpsertWithWhereUniqueWithoutLocationInput[]
-    createMany?: UserCreateManyLocationInputEnvelope
-    set?: UserWhereUniqueInput | UserWhereUniqueInput[]
-    disconnect?: UserWhereUniqueInput | UserWhereUniqueInput[]
-    delete?: UserWhereUniqueInput | UserWhereUniqueInput[]
-    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
-    update?: UserUpdateWithWhereUniqueWithoutLocationInput | UserUpdateWithWhereUniqueWithoutLocationInput[]
-    updateMany?: UserUpdateManyWithWhereWithoutLocationInput | UserUpdateManyWithWhereWithoutLocationInput[]
-    deleteMany?: UserScalarWhereInput | UserScalarWhereInput[]
+  export type VolunteerUpdateManyWithoutLocationNestedInput = {
+    create?: XOR<VolunteerCreateWithoutLocationInput, VolunteerUncheckedCreateWithoutLocationInput> | VolunteerCreateWithoutLocationInput[] | VolunteerUncheckedCreateWithoutLocationInput[]
+    connectOrCreate?: VolunteerCreateOrConnectWithoutLocationInput | VolunteerCreateOrConnectWithoutLocationInput[]
+    upsert?: VolunteerUpsertWithWhereUniqueWithoutLocationInput | VolunteerUpsertWithWhereUniqueWithoutLocationInput[]
+    createMany?: VolunteerCreateManyLocationInputEnvelope
+    set?: VolunteerWhereUniqueInput | VolunteerWhereUniqueInput[]
+    disconnect?: VolunteerWhereUniqueInput | VolunteerWhereUniqueInput[]
+    delete?: VolunteerWhereUniqueInput | VolunteerWhereUniqueInput[]
+    connect?: VolunteerWhereUniqueInput | VolunteerWhereUniqueInput[]
+    update?: VolunteerUpdateWithWhereUniqueWithoutLocationInput | VolunteerUpdateWithWhereUniqueWithoutLocationInput[]
+    updateMany?: VolunteerUpdateManyWithWhereWithoutLocationInput | VolunteerUpdateManyWithWhereWithoutLocationInput[]
+    deleteMany?: VolunteerScalarWhereInput | VolunteerScalarWhereInput[]
+  }
+
+  export type CommunityUserUpdateManyWithoutLocationNestedInput = {
+    create?: XOR<CommunityUserCreateWithoutLocationInput, CommunityUserUncheckedCreateWithoutLocationInput> | CommunityUserCreateWithoutLocationInput[] | CommunityUserUncheckedCreateWithoutLocationInput[]
+    connectOrCreate?: CommunityUserCreateOrConnectWithoutLocationInput | CommunityUserCreateOrConnectWithoutLocationInput[]
+    upsert?: CommunityUserUpsertWithWhereUniqueWithoutLocationInput | CommunityUserUpsertWithWhereUniqueWithoutLocationInput[]
+    createMany?: CommunityUserCreateManyLocationInputEnvelope
+    set?: CommunityUserWhereUniqueInput | CommunityUserWhereUniqueInput[]
+    disconnect?: CommunityUserWhereUniqueInput | CommunityUserWhereUniqueInput[]
+    delete?: CommunityUserWhereUniqueInput | CommunityUserWhereUniqueInput[]
+    connect?: CommunityUserWhereUniqueInput | CommunityUserWhereUniqueInput[]
+    update?: CommunityUserUpdateWithWhereUniqueWithoutLocationInput | CommunityUserUpdateWithWhereUniqueWithoutLocationInput[]
+    updateMany?: CommunityUserUpdateManyWithWhereWithoutLocationInput | CommunityUserUpdateManyWithWhereWithoutLocationInput[]
+    deleteMany?: CommunityUserScalarWhereInput | CommunityUserScalarWhereInput[]
+  }
+
+  export type AdminUpdateManyWithoutLocationNestedInput = {
+    create?: XOR<AdminCreateWithoutLocationInput, AdminUncheckedCreateWithoutLocationInput> | AdminCreateWithoutLocationInput[] | AdminUncheckedCreateWithoutLocationInput[]
+    connectOrCreate?: AdminCreateOrConnectWithoutLocationInput | AdminCreateOrConnectWithoutLocationInput[]
+    upsert?: AdminUpsertWithWhereUniqueWithoutLocationInput | AdminUpsertWithWhereUniqueWithoutLocationInput[]
+    createMany?: AdminCreateManyLocationInputEnvelope
+    set?: AdminWhereUniqueInput | AdminWhereUniqueInput[]
+    disconnect?: AdminWhereUniqueInput | AdminWhereUniqueInput[]
+    delete?: AdminWhereUniqueInput | AdminWhereUniqueInput[]
+    connect?: AdminWhereUniqueInput | AdminWhereUniqueInput[]
+    update?: AdminUpdateWithWhereUniqueWithoutLocationInput | AdminUpdateWithWhereUniqueWithoutLocationInput[]
+    updateMany?: AdminUpdateManyWithWhereWithoutLocationInput | AdminUpdateManyWithWhereWithoutLocationInput[]
+    deleteMany?: AdminScalarWhereInput | AdminScalarWhereInput[]
+  }
+
+  export type TaskUpdateManyWithoutLocationNestedInput = {
+    create?: XOR<TaskCreateWithoutLocationInput, TaskUncheckedCreateWithoutLocationInput> | TaskCreateWithoutLocationInput[] | TaskUncheckedCreateWithoutLocationInput[]
+    connectOrCreate?: TaskCreateOrConnectWithoutLocationInput | TaskCreateOrConnectWithoutLocationInput[]
+    upsert?: TaskUpsertWithWhereUniqueWithoutLocationInput | TaskUpsertWithWhereUniqueWithoutLocationInput[]
+    createMany?: TaskCreateManyLocationInputEnvelope
+    set?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    disconnect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    delete?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    update?: TaskUpdateWithWhereUniqueWithoutLocationInput | TaskUpdateWithWhereUniqueWithoutLocationInput[]
+    updateMany?: TaskUpdateManyWithWhereWithoutLocationInput | TaskUpdateManyWithWhereWithoutLocationInput[]
+    deleteMany?: TaskScalarWhereInput | TaskScalarWhereInput[]
+  }
+
+  export type HealthReportOthersUpdateManyWithoutPatientLocationNestedInput = {
+    create?: XOR<HealthReportOthersCreateWithoutPatientLocationInput, HealthReportOthersUncheckedCreateWithoutPatientLocationInput> | HealthReportOthersCreateWithoutPatientLocationInput[] | HealthReportOthersUncheckedCreateWithoutPatientLocationInput[]
+    connectOrCreate?: HealthReportOthersCreateOrConnectWithoutPatientLocationInput | HealthReportOthersCreateOrConnectWithoutPatientLocationInput[]
+    upsert?: HealthReportOthersUpsertWithWhereUniqueWithoutPatientLocationInput | HealthReportOthersUpsertWithWhereUniqueWithoutPatientLocationInput[]
+    createMany?: HealthReportOthersCreateManyPatientLocationInputEnvelope
+    set?: HealthReportOthersWhereUniqueInput | HealthReportOthersWhereUniqueInput[]
+    disconnect?: HealthReportOthersWhereUniqueInput | HealthReportOthersWhereUniqueInput[]
+    delete?: HealthReportOthersWhereUniqueInput | HealthReportOthersWhereUniqueInput[]
+    connect?: HealthReportOthersWhereUniqueInput | HealthReportOthersWhereUniqueInput[]
+    update?: HealthReportOthersUpdateWithWhereUniqueWithoutPatientLocationInput | HealthReportOthersUpdateWithWhereUniqueWithoutPatientLocationInput[]
+    updateMany?: HealthReportOthersUpdateManyWithWhereWithoutPatientLocationInput | HealthReportOthersUpdateManyWithWhereWithoutPatientLocationInput[]
+    deleteMany?: HealthReportOthersScalarWhereInput | HealthReportOthersScalarWhereInput[]
   }
 
   export type WaterQualityReportUncheckedUpdateManyWithoutLocationNestedInput = {
@@ -10572,71 +20627,171 @@ export namespace Prisma {
     deleteMany?: WaterQualityReportScalarWhereInput | WaterQualityReportScalarWhereInput[]
   }
 
-  export type HealthReportCreatesymptomsInput = {
-    set: string[]
+  export type HealthOfficialUncheckedUpdateManyWithoutLocationNestedInput = {
+    create?: XOR<HealthOfficialCreateWithoutLocationInput, HealthOfficialUncheckedCreateWithoutLocationInput> | HealthOfficialCreateWithoutLocationInput[] | HealthOfficialUncheckedCreateWithoutLocationInput[]
+    connectOrCreate?: HealthOfficialCreateOrConnectWithoutLocationInput | HealthOfficialCreateOrConnectWithoutLocationInput[]
+    upsert?: HealthOfficialUpsertWithWhereUniqueWithoutLocationInput | HealthOfficialUpsertWithWhereUniqueWithoutLocationInput[]
+    createMany?: HealthOfficialCreateManyLocationInputEnvelope
+    set?: HealthOfficialWhereUniqueInput | HealthOfficialWhereUniqueInput[]
+    disconnect?: HealthOfficialWhereUniqueInput | HealthOfficialWhereUniqueInput[]
+    delete?: HealthOfficialWhereUniqueInput | HealthOfficialWhereUniqueInput[]
+    connect?: HealthOfficialWhereUniqueInput | HealthOfficialWhereUniqueInput[]
+    update?: HealthOfficialUpdateWithWhereUniqueWithoutLocationInput | HealthOfficialUpdateWithWhereUniqueWithoutLocationInput[]
+    updateMany?: HealthOfficialUpdateManyWithWhereWithoutLocationInput | HealthOfficialUpdateManyWithWhereWithoutLocationInput[]
+    deleteMany?: HealthOfficialScalarWhereInput | HealthOfficialScalarWhereInput[]
   }
 
-  export type UserCreateNestedOneWithoutReportsInput = {
-    create?: XOR<UserCreateWithoutReportsInput, UserUncheckedCreateWithoutReportsInput>
-    connectOrCreate?: UserCreateOrConnectWithoutReportsInput
-    connect?: UserWhereUniqueInput
+  export type HealthOfficialUncheckedUpdateManyWithoutHospitalLocationNestedInput = {
+    create?: XOR<HealthOfficialCreateWithoutHospitalLocationInput, HealthOfficialUncheckedCreateWithoutHospitalLocationInput> | HealthOfficialCreateWithoutHospitalLocationInput[] | HealthOfficialUncheckedCreateWithoutHospitalLocationInput[]
+    connectOrCreate?: HealthOfficialCreateOrConnectWithoutHospitalLocationInput | HealthOfficialCreateOrConnectWithoutHospitalLocationInput[]
+    upsert?: HealthOfficialUpsertWithWhereUniqueWithoutHospitalLocationInput | HealthOfficialUpsertWithWhereUniqueWithoutHospitalLocationInput[]
+    createMany?: HealthOfficialCreateManyHospitalLocationInputEnvelope
+    set?: HealthOfficialWhereUniqueInput | HealthOfficialWhereUniqueInput[]
+    disconnect?: HealthOfficialWhereUniqueInput | HealthOfficialWhereUniqueInput[]
+    delete?: HealthOfficialWhereUniqueInput | HealthOfficialWhereUniqueInput[]
+    connect?: HealthOfficialWhereUniqueInput | HealthOfficialWhereUniqueInput[]
+    update?: HealthOfficialUpdateWithWhereUniqueWithoutHospitalLocationInput | HealthOfficialUpdateWithWhereUniqueWithoutHospitalLocationInput[]
+    updateMany?: HealthOfficialUpdateManyWithWhereWithoutHospitalLocationInput | HealthOfficialUpdateManyWithWhereWithoutHospitalLocationInput[]
+    deleteMany?: HealthOfficialScalarWhereInput | HealthOfficialScalarWhereInput[]
   }
 
-  export type LocationCreateNestedOneWithoutHealthReportInput = {
-    connect?: LocationWhereUniqueInput
+  export type VolunteerUncheckedUpdateManyWithoutLocationNestedInput = {
+    create?: XOR<VolunteerCreateWithoutLocationInput, VolunteerUncheckedCreateWithoutLocationInput> | VolunteerCreateWithoutLocationInput[] | VolunteerUncheckedCreateWithoutLocationInput[]
+    connectOrCreate?: VolunteerCreateOrConnectWithoutLocationInput | VolunteerCreateOrConnectWithoutLocationInput[]
+    upsert?: VolunteerUpsertWithWhereUniqueWithoutLocationInput | VolunteerUpsertWithWhereUniqueWithoutLocationInput[]
+    createMany?: VolunteerCreateManyLocationInputEnvelope
+    set?: VolunteerWhereUniqueInput | VolunteerWhereUniqueInput[]
+    disconnect?: VolunteerWhereUniqueInput | VolunteerWhereUniqueInput[]
+    delete?: VolunteerWhereUniqueInput | VolunteerWhereUniqueInput[]
+    connect?: VolunteerWhereUniqueInput | VolunteerWhereUniqueInput[]
+    update?: VolunteerUpdateWithWhereUniqueWithoutLocationInput | VolunteerUpdateWithWhereUniqueWithoutLocationInput[]
+    updateMany?: VolunteerUpdateManyWithWhereWithoutLocationInput | VolunteerUpdateManyWithWhereWithoutLocationInput[]
+    deleteMany?: VolunteerScalarWhereInput | VolunteerScalarWhereInput[]
   }
 
-  export type HealthReportUpdatesymptomsInput = {
-    set?: string[]
-    push?: string | string[]
+  export type CommunityUserUncheckedUpdateManyWithoutLocationNestedInput = {
+    create?: XOR<CommunityUserCreateWithoutLocationInput, CommunityUserUncheckedCreateWithoutLocationInput> | CommunityUserCreateWithoutLocationInput[] | CommunityUserUncheckedCreateWithoutLocationInput[]
+    connectOrCreate?: CommunityUserCreateOrConnectWithoutLocationInput | CommunityUserCreateOrConnectWithoutLocationInput[]
+    upsert?: CommunityUserUpsertWithWhereUniqueWithoutLocationInput | CommunityUserUpsertWithWhereUniqueWithoutLocationInput[]
+    createMany?: CommunityUserCreateManyLocationInputEnvelope
+    set?: CommunityUserWhereUniqueInput | CommunityUserWhereUniqueInput[]
+    disconnect?: CommunityUserWhereUniqueInput | CommunityUserWhereUniqueInput[]
+    delete?: CommunityUserWhereUniqueInput | CommunityUserWhereUniqueInput[]
+    connect?: CommunityUserWhereUniqueInput | CommunityUserWhereUniqueInput[]
+    update?: CommunityUserUpdateWithWhereUniqueWithoutLocationInput | CommunityUserUpdateWithWhereUniqueWithoutLocationInput[]
+    updateMany?: CommunityUserUpdateManyWithWhereWithoutLocationInput | CommunityUserUpdateManyWithWhereWithoutLocationInput[]
+    deleteMany?: CommunityUserScalarWhereInput | CommunityUserScalarWhereInput[]
   }
 
-  export type FloatFieldUpdateOperationsInput = {
-    set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
+  export type AdminUncheckedUpdateManyWithoutLocationNestedInput = {
+    create?: XOR<AdminCreateWithoutLocationInput, AdminUncheckedCreateWithoutLocationInput> | AdminCreateWithoutLocationInput[] | AdminUncheckedCreateWithoutLocationInput[]
+    connectOrCreate?: AdminCreateOrConnectWithoutLocationInput | AdminCreateOrConnectWithoutLocationInput[]
+    upsert?: AdminUpsertWithWhereUniqueWithoutLocationInput | AdminUpsertWithWhereUniqueWithoutLocationInput[]
+    createMany?: AdminCreateManyLocationInputEnvelope
+    set?: AdminWhereUniqueInput | AdminWhereUniqueInput[]
+    disconnect?: AdminWhereUniqueInput | AdminWhereUniqueInput[]
+    delete?: AdminWhereUniqueInput | AdminWhereUniqueInput[]
+    connect?: AdminWhereUniqueInput | AdminWhereUniqueInput[]
+    update?: AdminUpdateWithWhereUniqueWithoutLocationInput | AdminUpdateWithWhereUniqueWithoutLocationInput[]
+    updateMany?: AdminUpdateManyWithWhereWithoutLocationInput | AdminUpdateManyWithWhereWithoutLocationInput[]
+    deleteMany?: AdminScalarWhereInput | AdminScalarWhereInput[]
   }
 
-  export type EnumDiseaseFieldUpdateOperationsInput = {
-    set?: $Enums.Disease
+  export type TaskUncheckedUpdateManyWithoutLocationNestedInput = {
+    create?: XOR<TaskCreateWithoutLocationInput, TaskUncheckedCreateWithoutLocationInput> | TaskCreateWithoutLocationInput[] | TaskUncheckedCreateWithoutLocationInput[]
+    connectOrCreate?: TaskCreateOrConnectWithoutLocationInput | TaskCreateOrConnectWithoutLocationInput[]
+    upsert?: TaskUpsertWithWhereUniqueWithoutLocationInput | TaskUpsertWithWhereUniqueWithoutLocationInput[]
+    createMany?: TaskCreateManyLocationInputEnvelope
+    set?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    disconnect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    delete?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    connect?: TaskWhereUniqueInput | TaskWhereUniqueInput[]
+    update?: TaskUpdateWithWhereUniqueWithoutLocationInput | TaskUpdateWithWhereUniqueWithoutLocationInput[]
+    updateMany?: TaskUpdateManyWithWhereWithoutLocationInput | TaskUpdateManyWithWhereWithoutLocationInput[]
+    deleteMany?: TaskScalarWhereInput | TaskScalarWhereInput[]
   }
 
-  export type UserUpdateOneRequiredWithoutReportsNestedInput = {
-    create?: XOR<UserCreateWithoutReportsInput, UserUncheckedCreateWithoutReportsInput>
-    connectOrCreate?: UserCreateOrConnectWithoutReportsInput
-    upsert?: UserUpsertWithoutReportsInput
-    connect?: UserWhereUniqueInput
-    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutReportsInput, UserUpdateWithoutReportsInput>, UserUncheckedUpdateWithoutReportsInput>
-  }
-
-  export type LocationUpdateOneRequiredWithoutHealthReportNestedInput = {
-    connect?: LocationWhereUniqueInput
-    update?: XOR<XOR<LocationUpdateToOneWithWhereWithoutHealthReportInput, LocationUpdateWithoutHealthReportInput>, LocationUncheckedUpdateWithoutHealthReportInput>
-  }
-
-  export type UserCreateNestedOneWithoutWaterReportsInput = {
-    create?: XOR<UserCreateWithoutWaterReportsInput, UserUncheckedCreateWithoutWaterReportsInput>
-    connectOrCreate?: UserCreateOrConnectWithoutWaterReportsInput
-    connect?: UserWhereUniqueInput
+  export type HealthReportOthersUncheckedUpdateManyWithoutPatientLocationNestedInput = {
+    create?: XOR<HealthReportOthersCreateWithoutPatientLocationInput, HealthReportOthersUncheckedCreateWithoutPatientLocationInput> | HealthReportOthersCreateWithoutPatientLocationInput[] | HealthReportOthersUncheckedCreateWithoutPatientLocationInput[]
+    connectOrCreate?: HealthReportOthersCreateOrConnectWithoutPatientLocationInput | HealthReportOthersCreateOrConnectWithoutPatientLocationInput[]
+    upsert?: HealthReportOthersUpsertWithWhereUniqueWithoutPatientLocationInput | HealthReportOthersUpsertWithWhereUniqueWithoutPatientLocationInput[]
+    createMany?: HealthReportOthersCreateManyPatientLocationInputEnvelope
+    set?: HealthReportOthersWhereUniqueInput | HealthReportOthersWhereUniqueInput[]
+    disconnect?: HealthReportOthersWhereUniqueInput | HealthReportOthersWhereUniqueInput[]
+    delete?: HealthReportOthersWhereUniqueInput | HealthReportOthersWhereUniqueInput[]
+    connect?: HealthReportOthersWhereUniqueInput | HealthReportOthersWhereUniqueInput[]
+    update?: HealthReportOthersUpdateWithWhereUniqueWithoutPatientLocationInput | HealthReportOthersUpdateWithWhereUniqueWithoutPatientLocationInput[]
+    updateMany?: HealthReportOthersUpdateManyWithWhereWithoutPatientLocationInput | HealthReportOthersUpdateManyWithWhereWithoutPatientLocationInput[]
+    deleteMany?: HealthReportOthersScalarWhereInput | HealthReportOthersScalarWhereInput[]
   }
 
   export type LocationCreateNestedOneWithoutWaterQualityReportInput = {
     connect?: LocationWhereUniqueInput
   }
 
-  export type UserUpdateOneRequiredWithoutWaterReportsNestedInput = {
-    create?: XOR<UserCreateWithoutWaterReportsInput, UserUncheckedCreateWithoutWaterReportsInput>
-    connectOrCreate?: UserCreateOrConnectWithoutWaterReportsInput
-    upsert?: UserUpsertWithoutWaterReportsInput
-    connect?: UserWhereUniqueInput
-    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutWaterReportsInput, UserUpdateWithoutWaterReportsInput>, UserUncheckedUpdateWithoutWaterReportsInput>
+  export type VolunteerCreateNestedOneWithoutWaterQualityReportsInput = {
+    create?: XOR<VolunteerCreateWithoutWaterQualityReportsInput, VolunteerUncheckedCreateWithoutWaterQualityReportsInput>
+    connectOrCreate?: VolunteerCreateOrConnectWithoutWaterQualityReportsInput
+    connect?: VolunteerWhereUniqueInput
+  }
+
+  export type HealthOfficialCreateNestedOneWithoutWaterQualityReportsInput = {
+    create?: XOR<HealthOfficialCreateWithoutWaterQualityReportsInput, HealthOfficialUncheckedCreateWithoutWaterQualityReportsInput>
+    connectOrCreate?: HealthOfficialCreateOrConnectWithoutWaterQualityReportsInput
+    connect?: HealthOfficialWhereUniqueInput
+  }
+
+  export type CommunityUserCreateNestedOneWithoutWaterQualityReportsInput = {
+    create?: XOR<CommunityUserCreateWithoutWaterQualityReportsInput, CommunityUserUncheckedCreateWithoutWaterQualityReportsInput>
+    connectOrCreate?: CommunityUserCreateOrConnectWithoutWaterQualityReportsInput
+    connect?: CommunityUserWhereUniqueInput
+  }
+
+  export type EnumWaterTasteFieldUpdateOperationsInput = {
+    set?: $Enums.WaterTaste
+  }
+
+  export type EnumWaterLooksFieldUpdateOperationsInput = {
+    set?: $Enums.WaterLooks
+  }
+
+  export type EnumWaterSourceFieldUpdateOperationsInput = {
+    set?: $Enums.WaterSource
   }
 
   export type LocationUpdateOneRequiredWithoutWaterQualityReportNestedInput = {
     connect?: LocationWhereUniqueInput
     update?: XOR<XOR<LocationUpdateToOneWithWhereWithoutWaterQualityReportInput, LocationUpdateWithoutWaterQualityReportInput>, LocationUncheckedUpdateWithoutWaterQualityReportInput>
+  }
+
+  export type VolunteerUpdateOneWithoutWaterQualityReportsNestedInput = {
+    create?: XOR<VolunteerCreateWithoutWaterQualityReportsInput, VolunteerUncheckedCreateWithoutWaterQualityReportsInput>
+    connectOrCreate?: VolunteerCreateOrConnectWithoutWaterQualityReportsInput
+    upsert?: VolunteerUpsertWithoutWaterQualityReportsInput
+    disconnect?: VolunteerWhereInput | boolean
+    delete?: VolunteerWhereInput | boolean
+    connect?: VolunteerWhereUniqueInput
+    update?: XOR<XOR<VolunteerUpdateToOneWithWhereWithoutWaterQualityReportsInput, VolunteerUpdateWithoutWaterQualityReportsInput>, VolunteerUncheckedUpdateWithoutWaterQualityReportsInput>
+  }
+
+  export type HealthOfficialUpdateOneWithoutWaterQualityReportsNestedInput = {
+    create?: XOR<HealthOfficialCreateWithoutWaterQualityReportsInput, HealthOfficialUncheckedCreateWithoutWaterQualityReportsInput>
+    connectOrCreate?: HealthOfficialCreateOrConnectWithoutWaterQualityReportsInput
+    upsert?: HealthOfficialUpsertWithoutWaterQualityReportsInput
+    disconnect?: HealthOfficialWhereInput | boolean
+    delete?: HealthOfficialWhereInput | boolean
+    connect?: HealthOfficialWhereUniqueInput
+    update?: XOR<XOR<HealthOfficialUpdateToOneWithWhereWithoutWaterQualityReportsInput, HealthOfficialUpdateWithoutWaterQualityReportsInput>, HealthOfficialUncheckedUpdateWithoutWaterQualityReportsInput>
+  }
+
+  export type CommunityUserUpdateOneWithoutWaterQualityReportsNestedInput = {
+    create?: XOR<CommunityUserCreateWithoutWaterQualityReportsInput, CommunityUserUncheckedCreateWithoutWaterQualityReportsInput>
+    connectOrCreate?: CommunityUserCreateOrConnectWithoutWaterQualityReportsInput
+    upsert?: CommunityUserUpsertWithoutWaterQualityReportsInput
+    disconnect?: CommunityUserWhereInput | boolean
+    delete?: CommunityUserWhereInput | boolean
+    connect?: CommunityUserWhereUniqueInput
+    update?: XOR<XOR<CommunityUserUpdateToOneWithWhereWithoutWaterQualityReportsInput, CommunityUserUpdateWithoutWaterQualityReportsInput>, CommunityUserUncheckedUpdateWithoutWaterQualityReportsInput>
   }
 
   export type LocationCreateNestedManyWithoutClusterInput = {
@@ -10715,18 +20870,6 @@ export namespace Prisma {
     connect?: LocationClusterWhereUniqueInput
   }
 
-  export type UserCreateNestedManyWithoutAlertsInput = {
-    create?: XOR<UserCreateWithoutAlertsInput, UserUncheckedCreateWithoutAlertsInput> | UserCreateWithoutAlertsInput[] | UserUncheckedCreateWithoutAlertsInput[]
-    connectOrCreate?: UserCreateOrConnectWithoutAlertsInput | UserCreateOrConnectWithoutAlertsInput[]
-    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
-  }
-
-  export type UserUncheckedCreateNestedManyWithoutAlertsInput = {
-    create?: XOR<UserCreateWithoutAlertsInput, UserUncheckedCreateWithoutAlertsInput> | UserCreateWithoutAlertsInput[] | UserUncheckedCreateWithoutAlertsInput[]
-    connectOrCreate?: UserCreateOrConnectWithoutAlertsInput | UserCreateOrConnectWithoutAlertsInput[]
-    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
-  }
-
   export type EnumSeverityFieldUpdateOperationsInput = {
     set?: $Enums.Severity
   }
@@ -10737,32 +20880,6 @@ export namespace Prisma {
     upsert?: LocationClusterUpsertWithoutAlertsInput
     connect?: LocationClusterWhereUniqueInput
     update?: XOR<XOR<LocationClusterUpdateToOneWithWhereWithoutAlertsInput, LocationClusterUpdateWithoutAlertsInput>, LocationClusterUncheckedUpdateWithoutAlertsInput>
-  }
-
-  export type UserUpdateManyWithoutAlertsNestedInput = {
-    create?: XOR<UserCreateWithoutAlertsInput, UserUncheckedCreateWithoutAlertsInput> | UserCreateWithoutAlertsInput[] | UserUncheckedCreateWithoutAlertsInput[]
-    connectOrCreate?: UserCreateOrConnectWithoutAlertsInput | UserCreateOrConnectWithoutAlertsInput[]
-    upsert?: UserUpsertWithWhereUniqueWithoutAlertsInput | UserUpsertWithWhereUniqueWithoutAlertsInput[]
-    set?: UserWhereUniqueInput | UserWhereUniqueInput[]
-    disconnect?: UserWhereUniqueInput | UserWhereUniqueInput[]
-    delete?: UserWhereUniqueInput | UserWhereUniqueInput[]
-    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
-    update?: UserUpdateWithWhereUniqueWithoutAlertsInput | UserUpdateWithWhereUniqueWithoutAlertsInput[]
-    updateMany?: UserUpdateManyWithWhereWithoutAlertsInput | UserUpdateManyWithWhereWithoutAlertsInput[]
-    deleteMany?: UserScalarWhereInput | UserScalarWhereInput[]
-  }
-
-  export type UserUncheckedUpdateManyWithoutAlertsNestedInput = {
-    create?: XOR<UserCreateWithoutAlertsInput, UserUncheckedCreateWithoutAlertsInput> | UserCreateWithoutAlertsInput[] | UserUncheckedCreateWithoutAlertsInput[]
-    connectOrCreate?: UserCreateOrConnectWithoutAlertsInput | UserCreateOrConnectWithoutAlertsInput[]
-    upsert?: UserUpsertWithWhereUniqueWithoutAlertsInput | UserUpsertWithWhereUniqueWithoutAlertsInput[]
-    set?: UserWhereUniqueInput | UserWhereUniqueInput[]
-    disconnect?: UserWhereUniqueInput | UserWhereUniqueInput[]
-    delete?: UserWhereUniqueInput | UserWhereUniqueInput[]
-    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
-    update?: UserUpdateWithWhereUniqueWithoutAlertsInput | UserUpdateWithWhereUniqueWithoutAlertsInput[]
-    updateMany?: UserUpdateManyWithWhereWithoutAlertsInput | UserUpdateManyWithWhereWithoutAlertsInput[]
-    deleteMany?: UserScalarWhereInput | UserScalarWhereInput[]
   }
 
   export type NestedIntFilter<$PrismaModel = never> = {
@@ -10809,6 +20926,17 @@ export namespace Prisma {
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  }
+
+  export type NestedIntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
   export type NestedDateTimeFilter<$PrismaModel = never> = {
@@ -10893,31 +21021,6 @@ export namespace Prisma {
     _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
-  export type NestedIntNullableFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
-  }
-
-  export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedDateTimeFilter<$PrismaModel>
-    _max?: NestedDateTimeFilter<$PrismaModel>
-  }
-
   export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
     in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
@@ -10945,11 +21048,35 @@ export namespace Prisma {
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
 
+  export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedDateTimeFilter<$PrismaModel>
+    _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
   export type NestedEnumDiseaseFilter<$PrismaModel = never> = {
     equals?: $Enums.Disease | EnumDiseaseFieldRefInput<$PrismaModel>
     in?: $Enums.Disease[] | ListEnumDiseaseFieldRefInput<$PrismaModel>
     notIn?: $Enums.Disease[] | ListEnumDiseaseFieldRefInput<$PrismaModel>
     not?: NestedEnumDiseaseFilter<$PrismaModel> | $Enums.Disease
+  }
+
+  export type NestedEnumDiseaseWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.Disease | EnumDiseaseFieldRefInput<$PrismaModel>
+    in?: $Enums.Disease[] | ListEnumDiseaseFieldRefInput<$PrismaModel>
+    notIn?: $Enums.Disease[] | ListEnumDiseaseFieldRefInput<$PrismaModel>
+    not?: NestedEnumDiseaseWithAggregatesFilter<$PrismaModel> | $Enums.Disease
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumDiseaseFilter<$PrismaModel>
+    _max?: NestedEnumDiseaseFilter<$PrismaModel>
   }
 
   export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
@@ -10968,14 +21095,165 @@ export namespace Prisma {
     _max?: NestedFloatFilter<$PrismaModel>
   }
 
-  export type NestedEnumDiseaseWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.Disease | EnumDiseaseFieldRefInput<$PrismaModel>
-    in?: $Enums.Disease[] | ListEnumDiseaseFieldRefInput<$PrismaModel>
-    notIn?: $Enums.Disease[] | ListEnumDiseaseFieldRefInput<$PrismaModel>
-    not?: NestedEnumDiseaseWithAggregatesFilter<$PrismaModel> | $Enums.Disease
+  export type NestedEnumGenderFilter<$PrismaModel = never> = {
+    equals?: $Enums.Gender | EnumGenderFieldRefInput<$PrismaModel>
+    in?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
+    notIn?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
+    not?: NestedEnumGenderFilter<$PrismaModel> | $Enums.Gender
+  }
+
+  export type NestedEnumReportStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReportStatus | EnumReportStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumReportStatusFilter<$PrismaModel> | $Enums.ReportStatus
+  }
+
+  export type NestedEnumGenderWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.Gender | EnumGenderFieldRefInput<$PrismaModel>
+    in?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
+    notIn?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
+    not?: NestedEnumGenderWithAggregatesFilter<$PrismaModel> | $Enums.Gender
     _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumDiseaseFilter<$PrismaModel>
-    _max?: NestedEnumDiseaseFilter<$PrismaModel>
+    _min?: NestedEnumGenderFilter<$PrismaModel>
+    _max?: NestedEnumGenderFilter<$PrismaModel>
+  }
+
+  export type NestedEnumReportStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReportStatus | EnumReportStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumReportStatusWithAggregatesFilter<$PrismaModel> | $Enums.ReportStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumReportStatusFilter<$PrismaModel>
+    _max?: NestedEnumReportStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumTaskTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.TaskType | EnumTaskTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.TaskType[] | ListEnumTaskTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TaskType[] | ListEnumTaskTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumTaskTypeFilter<$PrismaModel> | $Enums.TaskType
+  }
+
+  export type NestedEnumTaskPriorityFilter<$PrismaModel = never> = {
+    equals?: $Enums.TaskPriority | EnumTaskPriorityFieldRefInput<$PrismaModel>
+    in?: $Enums.TaskPriority[] | ListEnumTaskPriorityFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TaskPriority[] | ListEnumTaskPriorityFieldRefInput<$PrismaModel>
+    not?: NestedEnumTaskPriorityFilter<$PrismaModel> | $Enums.TaskPriority
+  }
+
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type NestedEnumTaskStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.TaskStatus | EnumTaskStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.TaskStatus[] | ListEnumTaskStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TaskStatus[] | ListEnumTaskStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumTaskStatusFilter<$PrismaModel> | $Enums.TaskStatus
+  }
+
+  export type NestedEnumTaskTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TaskType | EnumTaskTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.TaskType[] | ListEnumTaskTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TaskType[] | ListEnumTaskTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumTaskTypeWithAggregatesFilter<$PrismaModel> | $Enums.TaskType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTaskTypeFilter<$PrismaModel>
+    _max?: NestedEnumTaskTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumTaskPriorityWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TaskPriority | EnumTaskPriorityFieldRefInput<$PrismaModel>
+    in?: $Enums.TaskPriority[] | ListEnumTaskPriorityFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TaskPriority[] | ListEnumTaskPriorityFieldRefInput<$PrismaModel>
+    not?: NestedEnumTaskPriorityWithAggregatesFilter<$PrismaModel> | $Enums.TaskPriority
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTaskPriorityFilter<$PrismaModel>
+    _max?: NestedEnumTaskPriorityFilter<$PrismaModel>
+  }
+
+  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type NestedEnumTaskStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TaskStatus | EnumTaskStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.TaskStatus[] | ListEnumTaskStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TaskStatus[] | ListEnumTaskStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumTaskStatusWithAggregatesFilter<$PrismaModel> | $Enums.TaskStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTaskStatusFilter<$PrismaModel>
+    _max?: NestedEnumTaskStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumWaterTasteFilter<$PrismaModel = never> = {
+    equals?: $Enums.WaterTaste | EnumWaterTasteFieldRefInput<$PrismaModel>
+    in?: $Enums.WaterTaste[] | ListEnumWaterTasteFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WaterTaste[] | ListEnumWaterTasteFieldRefInput<$PrismaModel>
+    not?: NestedEnumWaterTasteFilter<$PrismaModel> | $Enums.WaterTaste
+  }
+
+  export type NestedEnumWaterLooksFilter<$PrismaModel = never> = {
+    equals?: $Enums.WaterLooks | EnumWaterLooksFieldRefInput<$PrismaModel>
+    in?: $Enums.WaterLooks[] | ListEnumWaterLooksFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WaterLooks[] | ListEnumWaterLooksFieldRefInput<$PrismaModel>
+    not?: NestedEnumWaterLooksFilter<$PrismaModel> | $Enums.WaterLooks
+  }
+
+  export type NestedEnumWaterSourceFilter<$PrismaModel = never> = {
+    equals?: $Enums.WaterSource | EnumWaterSourceFieldRefInput<$PrismaModel>
+    in?: $Enums.WaterSource[] | ListEnumWaterSourceFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WaterSource[] | ListEnumWaterSourceFieldRefInput<$PrismaModel>
+    not?: NestedEnumWaterSourceFilter<$PrismaModel> | $Enums.WaterSource
+  }
+
+  export type NestedEnumWaterTasteWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.WaterTaste | EnumWaterTasteFieldRefInput<$PrismaModel>
+    in?: $Enums.WaterTaste[] | ListEnumWaterTasteFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WaterTaste[] | ListEnumWaterTasteFieldRefInput<$PrismaModel>
+    not?: NestedEnumWaterTasteWithAggregatesFilter<$PrismaModel> | $Enums.WaterTaste
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumWaterTasteFilter<$PrismaModel>
+    _max?: NestedEnumWaterTasteFilter<$PrismaModel>
+  }
+
+  export type NestedEnumWaterLooksWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.WaterLooks | EnumWaterLooksFieldRefInput<$PrismaModel>
+    in?: $Enums.WaterLooks[] | ListEnumWaterLooksFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WaterLooks[] | ListEnumWaterLooksFieldRefInput<$PrismaModel>
+    not?: NestedEnumWaterLooksWithAggregatesFilter<$PrismaModel> | $Enums.WaterLooks
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumWaterLooksFilter<$PrismaModel>
+    _max?: NestedEnumWaterLooksFilter<$PrismaModel>
+  }
+
+  export type NestedEnumWaterSourceWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.WaterSource | EnumWaterSourceFieldRefInput<$PrismaModel>
+    in?: $Enums.WaterSource[] | ListEnumWaterSourceFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WaterSource[] | ListEnumWaterSourceFieldRefInput<$PrismaModel>
+    not?: NestedEnumWaterSourceWithAggregatesFilter<$PrismaModel> | $Enums.WaterSource
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumWaterSourceFilter<$PrismaModel>
+    _max?: NestedEnumWaterSourceFilter<$PrismaModel>
   }
 
   export type NestedEnumSeverityFilter<$PrismaModel = never> = {
@@ -10995,42 +21273,82 @@ export namespace Prisma {
     _max?: NestedEnumSeverityFilter<$PrismaModel>
   }
 
-  export type HealthReportCreateWithoutUserInput = {
-    symptoms?: HealthReportCreatesymptomsInput | string[]
+  export type HealthReportSelfCreateWithoutHealthOfficialInput = {
+    userType: $Enums.Role
+    symptoms?: HealthReportSelfCreatesymptomsInput | string[]
+    diseasePredicted: $Enums.Disease
     severity: number
-    diseasePred: $Enums.Disease
-    taste: string
-    looks: string
-    source: string
     createdAt?: Date | string
-    location: LocationCreateNestedOneWithoutHealthReportInput
+    updatedAt?: Date | string
+    volunteer?: VolunteerCreateNestedOneWithoutReportsInput
+    communityUser?: CommunityUserCreateNestedOneWithoutReportsInput
   }
 
-  export type HealthReportUncheckedCreateWithoutUserInput = {
+  export type HealthReportSelfUncheckedCreateWithoutHealthOfficialInput = {
     id?: number
-    symptoms?: HealthReportCreatesymptomsInput | string[]
+    communityUserId?: string | null
+    volunteerId?: string | null
+    userType: $Enums.Role
+    symptoms?: HealthReportSelfCreatesymptomsInput | string[]
+    diseasePredicted: $Enums.Disease
     severity: number
-    diseasePred: $Enums.Disease
-    taste: string
-    looks: string
-    source: string
-    locationId: number
     createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
-  export type HealthReportCreateOrConnectWithoutUserInput = {
-    where: HealthReportWhereUniqueInput
-    create: XOR<HealthReportCreateWithoutUserInput, HealthReportUncheckedCreateWithoutUserInput>
+  export type HealthReportSelfCreateOrConnectWithoutHealthOfficialInput = {
+    where: HealthReportSelfWhereUniqueInput
+    create: XOR<HealthReportSelfCreateWithoutHealthOfficialInput, HealthReportSelfUncheckedCreateWithoutHealthOfficialInput>
   }
 
-  export type HealthReportCreateManyUserInputEnvelope = {
-    data: HealthReportCreateManyUserInput | HealthReportCreateManyUserInput[]
+  export type HealthReportSelfCreateManyHealthOfficialInputEnvelope = {
+    data: HealthReportSelfCreateManyHealthOfficialInput | HealthReportSelfCreateManyHealthOfficialInput[]
     skipDuplicates?: boolean
   }
 
-  export type WaterQualityReportCreateWithoutUserInput = {
+  export type TaskCreateWithoutHealthOfficialInput = {
+    name?: string | null
+    description?: string | null
+    type: $Enums.TaskType
+    priority?: $Enums.TaskPriority
+    dateCompleted?: Date | string | null
+    status?: $Enums.TaskStatus
+    volunteerRequired: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    location: LocationCreateNestedOneWithoutTasksInput
+    volunteer?: VolunteerCreateNestedOneWithoutTasksInput
+  }
+
+  export type TaskUncheckedCreateWithoutHealthOfficialInput = {
+    id?: number
+    name?: string | null
+    description?: string | null
+    type: $Enums.TaskType
+    priority?: $Enums.TaskPriority
+    dateCompleted?: Date | string | null
+    status?: $Enums.TaskStatus
+    locationId: number
+    volunteerId?: string | null
+    volunteerRequired: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TaskCreateOrConnectWithoutHealthOfficialInput = {
+    where: TaskWhereUniqueInput
+    create: XOR<TaskCreateWithoutHealthOfficialInput, TaskUncheckedCreateWithoutHealthOfficialInput>
+  }
+
+  export type TaskCreateManyHealthOfficialInputEnvelope = {
+    data: TaskCreateManyHealthOfficialInput | TaskCreateManyHealthOfficialInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type WaterQualityReportCreateWithoutHealthOfficialInput = {
+    userType: $Enums.Role
     turbidity: number
-    pHlevel: number
+    phLevel: number
     hardness: number
     tds: number
     chloramines: number
@@ -11038,16 +21356,25 @@ export namespace Prisma {
     conductivity: number
     organicCarbon: number
     trihalomethanes: number
-    qualityPred: number
+    waterTaste: $Enums.WaterTaste
+    waterLooks: $Enums.WaterLooks
+    waterSource: $Enums.WaterSource
+    qualityPredicted: number
     deviceId: number
+    status: $Enums.ReportStatus
     createdAt?: Date | string
     location: LocationCreateNestedOneWithoutWaterQualityReportInput
+    volunteer?: VolunteerCreateNestedOneWithoutWaterQualityReportsInput
+    communityUser?: CommunityUserCreateNestedOneWithoutWaterQualityReportsInput
   }
 
-  export type WaterQualityReportUncheckedCreateWithoutUserInput = {
+  export type WaterQualityReportUncheckedCreateWithoutHealthOfficialInput = {
     id?: number
+    communityUserId?: string | null
+    volunteerId?: string | null
+    userType: $Enums.Role
     turbidity: number
-    pHlevel: number
+    phLevel: number
     hardness: number
     tds: number
     chloramines: number
@@ -11055,88 +21382,191 @@ export namespace Prisma {
     conductivity: number
     organicCarbon: number
     trihalomethanes: number
-    qualityPred: number
+    waterTaste: $Enums.WaterTaste
+    waterLooks: $Enums.WaterLooks
+    waterSource: $Enums.WaterSource
+    qualityPredicted: number
     deviceId: number
     locationId: number
+    status: $Enums.ReportStatus
     createdAt?: Date | string
   }
 
-  export type WaterQualityReportCreateOrConnectWithoutUserInput = {
+  export type WaterQualityReportCreateOrConnectWithoutHealthOfficialInput = {
     where: WaterQualityReportWhereUniqueInput
-    create: XOR<WaterQualityReportCreateWithoutUserInput, WaterQualityReportUncheckedCreateWithoutUserInput>
+    create: XOR<WaterQualityReportCreateWithoutHealthOfficialInput, WaterQualityReportUncheckedCreateWithoutHealthOfficialInput>
   }
 
-  export type WaterQualityReportCreateManyUserInputEnvelope = {
-    data: WaterQualityReportCreateManyUserInput | WaterQualityReportCreateManyUserInput[]
+  export type WaterQualityReportCreateManyHealthOfficialInputEnvelope = {
+    data: WaterQualityReportCreateManyHealthOfficialInput | WaterQualityReportCreateManyHealthOfficialInput[]
     skipDuplicates?: boolean
   }
 
-  export type AlertCreateWithoutNotifiedUsersInput = {
-    message: string
-    severity: $Enums.Severity
-    createdAt?: Date | string
-    cluster: LocationClusterCreateNestedOneWithoutAlertsInput
+  export type LocationUpdateToOneWithWhereWithoutHealthOfficialsInput = {
+    where?: LocationWhereInput
+    data: XOR<LocationUpdateWithoutHealthOfficialsInput, LocationUncheckedUpdateWithoutHealthOfficialsInput>
   }
 
-  export type AlertUncheckedCreateWithoutNotifiedUsersInput = {
-    id?: number
-    message: string
-    severity: $Enums.Severity
-    clusterId: number
-    createdAt?: Date | string
+  export type LocationUpdateWithoutHealthOfficialsInput = {
+    address?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    country?: StringFieldUpdateOperationsInput | string
+    postalCode?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    WaterQualityReport?: WaterQualityReportUpdateManyWithoutLocationNestedInput
+    cluster?: LocationClusterUpdateOneWithoutLocationsNestedInput
+    hospitalHealthOfficials?: HealthOfficialUpdateManyWithoutHospitalLocationNestedInput
+    volunteers?: VolunteerUpdateManyWithoutLocationNestedInput
+    communityUsers?: CommunityUserUpdateManyWithoutLocationNestedInput
+    admins?: AdminUpdateManyWithoutLocationNestedInput
+    tasks?: TaskUpdateManyWithoutLocationNestedInput
+    healthReportOthers?: HealthReportOthersUpdateManyWithoutPatientLocationNestedInput
   }
 
-  export type AlertCreateOrConnectWithoutNotifiedUsersInput = {
-    where: AlertWhereUniqueInput
-    create: XOR<AlertCreateWithoutNotifiedUsersInput, AlertUncheckedCreateWithoutNotifiedUsersInput>
+  export type LocationUncheckedUpdateWithoutHealthOfficialsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    address?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    country?: StringFieldUpdateOperationsInput | string
+    postalCode?: StringFieldUpdateOperationsInput | string
+    clusterId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    WaterQualityReport?: WaterQualityReportUncheckedUpdateManyWithoutLocationNestedInput
+    hospitalHealthOfficials?: HealthOfficialUncheckedUpdateManyWithoutHospitalLocationNestedInput
+    volunteers?: VolunteerUncheckedUpdateManyWithoutLocationNestedInput
+    communityUsers?: CommunityUserUncheckedUpdateManyWithoutLocationNestedInput
+    admins?: AdminUncheckedUpdateManyWithoutLocationNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutLocationNestedInput
+    healthReportOthers?: HealthReportOthersUncheckedUpdateManyWithoutPatientLocationNestedInput
   }
 
-  export type HealthReportUpsertWithWhereUniqueWithoutUserInput = {
-    where: HealthReportWhereUniqueInput
-    update: XOR<HealthReportUpdateWithoutUserInput, HealthReportUncheckedUpdateWithoutUserInput>
-    create: XOR<HealthReportCreateWithoutUserInput, HealthReportUncheckedCreateWithoutUserInput>
+  export type LocationUpdateToOneWithWhereWithoutHospitalHealthOfficialsInput = {
+    where?: LocationWhereInput
+    data: XOR<LocationUpdateWithoutHospitalHealthOfficialsInput, LocationUncheckedUpdateWithoutHospitalHealthOfficialsInput>
   }
 
-  export type HealthReportUpdateWithWhereUniqueWithoutUserInput = {
-    where: HealthReportWhereUniqueInput
-    data: XOR<HealthReportUpdateWithoutUserInput, HealthReportUncheckedUpdateWithoutUserInput>
+  export type LocationUpdateWithoutHospitalHealthOfficialsInput = {
+    address?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    country?: StringFieldUpdateOperationsInput | string
+    postalCode?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    WaterQualityReport?: WaterQualityReportUpdateManyWithoutLocationNestedInput
+    cluster?: LocationClusterUpdateOneWithoutLocationsNestedInput
+    healthOfficials?: HealthOfficialUpdateManyWithoutLocationNestedInput
+    volunteers?: VolunteerUpdateManyWithoutLocationNestedInput
+    communityUsers?: CommunityUserUpdateManyWithoutLocationNestedInput
+    admins?: AdminUpdateManyWithoutLocationNestedInput
+    tasks?: TaskUpdateManyWithoutLocationNestedInput
+    healthReportOthers?: HealthReportOthersUpdateManyWithoutPatientLocationNestedInput
   }
 
-  export type HealthReportUpdateManyWithWhereWithoutUserInput = {
-    where: HealthReportScalarWhereInput
-    data: XOR<HealthReportUpdateManyMutationInput, HealthReportUncheckedUpdateManyWithoutUserInput>
+  export type LocationUncheckedUpdateWithoutHospitalHealthOfficialsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    address?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    country?: StringFieldUpdateOperationsInput | string
+    postalCode?: StringFieldUpdateOperationsInput | string
+    clusterId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    WaterQualityReport?: WaterQualityReportUncheckedUpdateManyWithoutLocationNestedInput
+    healthOfficials?: HealthOfficialUncheckedUpdateManyWithoutLocationNestedInput
+    volunteers?: VolunteerUncheckedUpdateManyWithoutLocationNestedInput
+    communityUsers?: CommunityUserUncheckedUpdateManyWithoutLocationNestedInput
+    admins?: AdminUncheckedUpdateManyWithoutLocationNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutLocationNestedInput
+    healthReportOthers?: HealthReportOthersUncheckedUpdateManyWithoutPatientLocationNestedInput
   }
 
-  export type HealthReportScalarWhereInput = {
-    AND?: HealthReportScalarWhereInput | HealthReportScalarWhereInput[]
-    OR?: HealthReportScalarWhereInput[]
-    NOT?: HealthReportScalarWhereInput | HealthReportScalarWhereInput[]
-    id?: IntFilter<"HealthReport"> | number
-    userCognitoId?: StringFilter<"HealthReport"> | string
-    symptoms?: StringNullableListFilter<"HealthReport">
-    severity?: FloatFilter<"HealthReport"> | number
-    diseasePred?: EnumDiseaseFilter<"HealthReport"> | $Enums.Disease
-    taste?: StringFilter<"HealthReport"> | string
-    looks?: StringFilter<"HealthReport"> | string
-    source?: StringFilter<"HealthReport"> | string
-    locationId?: IntFilter<"HealthReport"> | number
-    createdAt?: DateTimeFilter<"HealthReport"> | Date | string
+  export type HealthReportSelfUpsertWithWhereUniqueWithoutHealthOfficialInput = {
+    where: HealthReportSelfWhereUniqueInput
+    update: XOR<HealthReportSelfUpdateWithoutHealthOfficialInput, HealthReportSelfUncheckedUpdateWithoutHealthOfficialInput>
+    create: XOR<HealthReportSelfCreateWithoutHealthOfficialInput, HealthReportSelfUncheckedCreateWithoutHealthOfficialInput>
   }
 
-  export type WaterQualityReportUpsertWithWhereUniqueWithoutUserInput = {
+  export type HealthReportSelfUpdateWithWhereUniqueWithoutHealthOfficialInput = {
+    where: HealthReportSelfWhereUniqueInput
+    data: XOR<HealthReportSelfUpdateWithoutHealthOfficialInput, HealthReportSelfUncheckedUpdateWithoutHealthOfficialInput>
+  }
+
+  export type HealthReportSelfUpdateManyWithWhereWithoutHealthOfficialInput = {
+    where: HealthReportSelfScalarWhereInput
+    data: XOR<HealthReportSelfUpdateManyMutationInput, HealthReportSelfUncheckedUpdateManyWithoutHealthOfficialInput>
+  }
+
+  export type HealthReportSelfScalarWhereInput = {
+    AND?: HealthReportSelfScalarWhereInput | HealthReportSelfScalarWhereInput[]
+    OR?: HealthReportSelfScalarWhereInput[]
+    NOT?: HealthReportSelfScalarWhereInput | HealthReportSelfScalarWhereInput[]
+    id?: IntFilter<"HealthReportSelf"> | number
+    communityUserId?: StringNullableFilter<"HealthReportSelf"> | string | null
+    healthOfficialId?: StringNullableFilter<"HealthReportSelf"> | string | null
+    volunteerId?: StringNullableFilter<"HealthReportSelf"> | string | null
+    userType?: EnumRoleFilter<"HealthReportSelf"> | $Enums.Role
+    symptoms?: StringNullableListFilter<"HealthReportSelf">
+    diseasePredicted?: EnumDiseaseFilter<"HealthReportSelf"> | $Enums.Disease
+    severity?: FloatFilter<"HealthReportSelf"> | number
+    createdAt?: DateTimeFilter<"HealthReportSelf"> | Date | string
+    updatedAt?: DateTimeFilter<"HealthReportSelf"> | Date | string
+  }
+
+  export type TaskUpsertWithWhereUniqueWithoutHealthOfficialInput = {
+    where: TaskWhereUniqueInput
+    update: XOR<TaskUpdateWithoutHealthOfficialInput, TaskUncheckedUpdateWithoutHealthOfficialInput>
+    create: XOR<TaskCreateWithoutHealthOfficialInput, TaskUncheckedCreateWithoutHealthOfficialInput>
+  }
+
+  export type TaskUpdateWithWhereUniqueWithoutHealthOfficialInput = {
+    where: TaskWhereUniqueInput
+    data: XOR<TaskUpdateWithoutHealthOfficialInput, TaskUncheckedUpdateWithoutHealthOfficialInput>
+  }
+
+  export type TaskUpdateManyWithWhereWithoutHealthOfficialInput = {
+    where: TaskScalarWhereInput
+    data: XOR<TaskUpdateManyMutationInput, TaskUncheckedUpdateManyWithoutHealthOfficialInput>
+  }
+
+  export type TaskScalarWhereInput = {
+    AND?: TaskScalarWhereInput | TaskScalarWhereInput[]
+    OR?: TaskScalarWhereInput[]
+    NOT?: TaskScalarWhereInput | TaskScalarWhereInput[]
+    id?: IntFilter<"Task"> | number
+    name?: StringNullableFilter<"Task"> | string | null
+    description?: StringNullableFilter<"Task"> | string | null
+    type?: EnumTaskTypeFilter<"Task"> | $Enums.TaskType
+    priority?: EnumTaskPriorityFilter<"Task"> | $Enums.TaskPriority
+    dateCompleted?: DateTimeNullableFilter<"Task"> | Date | string | null
+    status?: EnumTaskStatusFilter<"Task"> | $Enums.TaskStatus
+    locationId?: IntFilter<"Task"> | number
+    volunteerId?: StringNullableFilter<"Task"> | string | null
+    healthOfficialId?: StringFilter<"Task"> | string
+    volunteerRequired?: IntFilter<"Task"> | number
+    createdAt?: DateTimeFilter<"Task"> | Date | string
+    updatedAt?: DateTimeFilter<"Task"> | Date | string
+  }
+
+  export type WaterQualityReportUpsertWithWhereUniqueWithoutHealthOfficialInput = {
     where: WaterQualityReportWhereUniqueInput
-    update: XOR<WaterQualityReportUpdateWithoutUserInput, WaterQualityReportUncheckedUpdateWithoutUserInput>
-    create: XOR<WaterQualityReportCreateWithoutUserInput, WaterQualityReportUncheckedCreateWithoutUserInput>
+    update: XOR<WaterQualityReportUpdateWithoutHealthOfficialInput, WaterQualityReportUncheckedUpdateWithoutHealthOfficialInput>
+    create: XOR<WaterQualityReportCreateWithoutHealthOfficialInput, WaterQualityReportUncheckedCreateWithoutHealthOfficialInput>
   }
 
-  export type WaterQualityReportUpdateWithWhereUniqueWithoutUserInput = {
+  export type WaterQualityReportUpdateWithWhereUniqueWithoutHealthOfficialInput = {
     where: WaterQualityReportWhereUniqueInput
-    data: XOR<WaterQualityReportUpdateWithoutUserInput, WaterQualityReportUncheckedUpdateWithoutUserInput>
+    data: XOR<WaterQualityReportUpdateWithoutHealthOfficialInput, WaterQualityReportUncheckedUpdateWithoutHealthOfficialInput>
   }
 
-  export type WaterQualityReportUpdateManyWithWhereWithoutUserInput = {
+  export type WaterQualityReportUpdateManyWithWhereWithoutHealthOfficialInput = {
     where: WaterQualityReportScalarWhereInput
-    data: XOR<WaterQualityReportUpdateManyMutationInput, WaterQualityReportUncheckedUpdateManyWithoutUserInput>
+    data: XOR<WaterQualityReportUpdateManyMutationInput, WaterQualityReportUncheckedUpdateManyWithoutHealthOfficialInput>
   }
 
   export type WaterQualityReportScalarWhereInput = {
@@ -11144,9 +21574,12 @@ export namespace Prisma {
     OR?: WaterQualityReportScalarWhereInput[]
     NOT?: WaterQualityReportScalarWhereInput | WaterQualityReportScalarWhereInput[]
     id?: IntFilter<"WaterQualityReport"> | number
-    userId?: IntFilter<"WaterQualityReport"> | number
+    communityUserId?: StringNullableFilter<"WaterQualityReport"> | string | null
+    healthOfficialId?: StringNullableFilter<"WaterQualityReport"> | string | null
+    volunteerId?: StringNullableFilter<"WaterQualityReport"> | string | null
+    userType?: EnumRoleFilter<"WaterQualityReport"> | $Enums.Role
     turbidity?: FloatFilter<"WaterQualityReport"> | number
-    pHlevel?: FloatFilter<"WaterQualityReport"> | number
+    phLevel?: FloatFilter<"WaterQualityReport"> | number
     hardness?: FloatFilter<"WaterQualityReport"> | number
     tds?: FloatFilter<"WaterQualityReport"> | number
     chloramines?: FloatFilter<"WaterQualityReport"> | number
@@ -11154,191 +21587,346 @@ export namespace Prisma {
     conductivity?: FloatFilter<"WaterQualityReport"> | number
     organicCarbon?: FloatFilter<"WaterQualityReport"> | number
     trihalomethanes?: FloatFilter<"WaterQualityReport"> | number
-    qualityPred?: FloatFilter<"WaterQualityReport"> | number
+    waterTaste?: EnumWaterTasteFilter<"WaterQualityReport"> | $Enums.WaterTaste
+    waterLooks?: EnumWaterLooksFilter<"WaterQualityReport"> | $Enums.WaterLooks
+    waterSource?: EnumWaterSourceFilter<"WaterQualityReport"> | $Enums.WaterSource
+    qualityPredicted?: FloatFilter<"WaterQualityReport"> | number
     deviceId?: IntFilter<"WaterQualityReport"> | number
     locationId?: IntFilter<"WaterQualityReport"> | number
+    status?: EnumReportStatusFilter<"WaterQualityReport"> | $Enums.ReportStatus
     createdAt?: DateTimeFilter<"WaterQualityReport"> | Date | string
   }
 
-  export type LocationUpdateToOneWithWhereWithoutUserInput = {
-    where?: LocationWhereInput
-    data: XOR<LocationUpdateWithoutUserInput, LocationUncheckedUpdateWithoutUserInput>
+  export type TaskCreateWithoutVolunteerInput = {
+    name?: string | null
+    description?: string | null
+    type: $Enums.TaskType
+    priority?: $Enums.TaskPriority
+    dateCompleted?: Date | string | null
+    status?: $Enums.TaskStatus
+    volunteerRequired: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    location: LocationCreateNestedOneWithoutTasksInput
+    healthOfficial: HealthOfficialCreateNestedOneWithoutTasksInput
   }
 
-  export type LocationUpdateWithoutUserInput = {
+  export type TaskUncheckedCreateWithoutVolunteerInput = {
+    id?: number
+    name?: string | null
+    description?: string | null
+    type: $Enums.TaskType
+    priority?: $Enums.TaskPriority
+    dateCompleted?: Date | string | null
+    status?: $Enums.TaskStatus
+    locationId: number
+    healthOfficialId: string
+    volunteerRequired: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TaskCreateOrConnectWithoutVolunteerInput = {
+    where: TaskWhereUniqueInput
+    create: XOR<TaskCreateWithoutVolunteerInput, TaskUncheckedCreateWithoutVolunteerInput>
+  }
+
+  export type TaskCreateManyVolunteerInputEnvelope = {
+    data: TaskCreateManyVolunteerInput | TaskCreateManyVolunteerInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type HealthReportSelfCreateWithoutVolunteerInput = {
+    userType: $Enums.Role
+    symptoms?: HealthReportSelfCreatesymptomsInput | string[]
+    diseasePredicted: $Enums.Disease
+    severity: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    healthOfficial?: HealthOfficialCreateNestedOneWithoutReportsInput
+    communityUser?: CommunityUserCreateNestedOneWithoutReportsInput
+  }
+
+  export type HealthReportSelfUncheckedCreateWithoutVolunteerInput = {
+    id?: number
+    communityUserId?: string | null
+    healthOfficialId?: string | null
+    userType: $Enums.Role
+    symptoms?: HealthReportSelfCreatesymptomsInput | string[]
+    diseasePredicted: $Enums.Disease
+    severity: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HealthReportSelfCreateOrConnectWithoutVolunteerInput = {
+    where: HealthReportSelfWhereUniqueInput
+    create: XOR<HealthReportSelfCreateWithoutVolunteerInput, HealthReportSelfUncheckedCreateWithoutVolunteerInput>
+  }
+
+  export type HealthReportSelfCreateManyVolunteerInputEnvelope = {
+    data: HealthReportSelfCreateManyVolunteerInput | HealthReportSelfCreateManyVolunteerInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type HealthReportOthersCreateWithoutReporterInput = {
+    patientName: string
+    patientAge: number
+    patientGender: $Enums.Gender
+    patientPhone: string
+    symptoms?: HealthReportOthersCreatesymptomsInput | string[]
+    diseasePredicted: $Enums.Disease
+    severity: number
+    status: $Enums.ReportStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    patientLocation: LocationCreateNestedOneWithoutHealthReportOthersInput
+  }
+
+  export type HealthReportOthersUncheckedCreateWithoutReporterInput = {
+    id?: number
+    patientName: string
+    patientAge: number
+    patientGender: $Enums.Gender
+    patientPhone: string
+    patientLocationId: number
+    symptoms?: HealthReportOthersCreatesymptomsInput | string[]
+    diseasePredicted: $Enums.Disease
+    severity: number
+    status: $Enums.ReportStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HealthReportOthersCreateOrConnectWithoutReporterInput = {
+    where: HealthReportOthersWhereUniqueInput
+    create: XOR<HealthReportOthersCreateWithoutReporterInput, HealthReportOthersUncheckedCreateWithoutReporterInput>
+  }
+
+  export type HealthReportOthersCreateManyReporterInputEnvelope = {
+    data: HealthReportOthersCreateManyReporterInput | HealthReportOthersCreateManyReporterInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type WaterQualityReportCreateWithoutVolunteerInput = {
+    userType: $Enums.Role
+    turbidity: number
+    phLevel: number
+    hardness: number
+    tds: number
+    chloramines: number
+    suflates: number
+    conductivity: number
+    organicCarbon: number
+    trihalomethanes: number
+    waterTaste: $Enums.WaterTaste
+    waterLooks: $Enums.WaterLooks
+    waterSource: $Enums.WaterSource
+    qualityPredicted: number
+    deviceId: number
+    status: $Enums.ReportStatus
+    createdAt?: Date | string
+    location: LocationCreateNestedOneWithoutWaterQualityReportInput
+    healthOfficial?: HealthOfficialCreateNestedOneWithoutWaterQualityReportsInput
+    communityUser?: CommunityUserCreateNestedOneWithoutWaterQualityReportsInput
+  }
+
+  export type WaterQualityReportUncheckedCreateWithoutVolunteerInput = {
+    id?: number
+    communityUserId?: string | null
+    healthOfficialId?: string | null
+    userType: $Enums.Role
+    turbidity: number
+    phLevel: number
+    hardness: number
+    tds: number
+    chloramines: number
+    suflates: number
+    conductivity: number
+    organicCarbon: number
+    trihalomethanes: number
+    waterTaste: $Enums.WaterTaste
+    waterLooks: $Enums.WaterLooks
+    waterSource: $Enums.WaterSource
+    qualityPredicted: number
+    deviceId: number
+    locationId: number
+    status: $Enums.ReportStatus
+    createdAt?: Date | string
+  }
+
+  export type WaterQualityReportCreateOrConnectWithoutVolunteerInput = {
+    where: WaterQualityReportWhereUniqueInput
+    create: XOR<WaterQualityReportCreateWithoutVolunteerInput, WaterQualityReportUncheckedCreateWithoutVolunteerInput>
+  }
+
+  export type WaterQualityReportCreateManyVolunteerInputEnvelope = {
+    data: WaterQualityReportCreateManyVolunteerInput | WaterQualityReportCreateManyVolunteerInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type LocationUpdateToOneWithWhereWithoutVolunteersInput = {
+    where?: LocationWhereInput
+    data: XOR<LocationUpdateWithoutVolunteersInput, LocationUncheckedUpdateWithoutVolunteersInput>
+  }
+
+  export type LocationUpdateWithoutVolunteersInput = {
     address?: StringFieldUpdateOperationsInput | string
     city?: StringFieldUpdateOperationsInput | string
     state?: StringFieldUpdateOperationsInput | string
     country?: StringFieldUpdateOperationsInput | string
-    HealthReport?: HealthReportUpdateManyWithoutLocationNestedInput
+    postalCode?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     WaterQualityReport?: WaterQualityReportUpdateManyWithoutLocationNestedInput
     cluster?: LocationClusterUpdateOneWithoutLocationsNestedInput
+    healthOfficials?: HealthOfficialUpdateManyWithoutLocationNestedInput
+    hospitalHealthOfficials?: HealthOfficialUpdateManyWithoutHospitalLocationNestedInput
+    communityUsers?: CommunityUserUpdateManyWithoutLocationNestedInput
+    admins?: AdminUpdateManyWithoutLocationNestedInput
+    tasks?: TaskUpdateManyWithoutLocationNestedInput
+    healthReportOthers?: HealthReportOthersUpdateManyWithoutPatientLocationNestedInput
   }
 
-  export type LocationUncheckedUpdateWithoutUserInput = {
+  export type LocationUncheckedUpdateWithoutVolunteersInput = {
     id?: IntFieldUpdateOperationsInput | number
     address?: StringFieldUpdateOperationsInput | string
     city?: StringFieldUpdateOperationsInput | string
     state?: StringFieldUpdateOperationsInput | string
     country?: StringFieldUpdateOperationsInput | string
+    postalCode?: StringFieldUpdateOperationsInput | string
     clusterId?: NullableIntFieldUpdateOperationsInput | number | null
-    HealthReport?: HealthReportUncheckedUpdateManyWithoutLocationNestedInput
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     WaterQualityReport?: WaterQualityReportUncheckedUpdateManyWithoutLocationNestedInput
+    healthOfficials?: HealthOfficialUncheckedUpdateManyWithoutLocationNestedInput
+    hospitalHealthOfficials?: HealthOfficialUncheckedUpdateManyWithoutHospitalLocationNestedInput
+    communityUsers?: CommunityUserUncheckedUpdateManyWithoutLocationNestedInput
+    admins?: AdminUncheckedUpdateManyWithoutLocationNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutLocationNestedInput
+    healthReportOthers?: HealthReportOthersUncheckedUpdateManyWithoutPatientLocationNestedInput
   }
 
-  export type AlertUpsertWithWhereUniqueWithoutNotifiedUsersInput = {
-    where: AlertWhereUniqueInput
-    update: XOR<AlertUpdateWithoutNotifiedUsersInput, AlertUncheckedUpdateWithoutNotifiedUsersInput>
-    create: XOR<AlertCreateWithoutNotifiedUsersInput, AlertUncheckedCreateWithoutNotifiedUsersInput>
+  export type TaskUpsertWithWhereUniqueWithoutVolunteerInput = {
+    where: TaskWhereUniqueInput
+    update: XOR<TaskUpdateWithoutVolunteerInput, TaskUncheckedUpdateWithoutVolunteerInput>
+    create: XOR<TaskCreateWithoutVolunteerInput, TaskUncheckedCreateWithoutVolunteerInput>
   }
 
-  export type AlertUpdateWithWhereUniqueWithoutNotifiedUsersInput = {
-    where: AlertWhereUniqueInput
-    data: XOR<AlertUpdateWithoutNotifiedUsersInput, AlertUncheckedUpdateWithoutNotifiedUsersInput>
+  export type TaskUpdateWithWhereUniqueWithoutVolunteerInput = {
+    where: TaskWhereUniqueInput
+    data: XOR<TaskUpdateWithoutVolunteerInput, TaskUncheckedUpdateWithoutVolunteerInput>
   }
 
-  export type AlertUpdateManyWithWhereWithoutNotifiedUsersInput = {
-    where: AlertScalarWhereInput
-    data: XOR<AlertUpdateManyMutationInput, AlertUncheckedUpdateManyWithoutNotifiedUsersInput>
+  export type TaskUpdateManyWithWhereWithoutVolunteerInput = {
+    where: TaskScalarWhereInput
+    data: XOR<TaskUpdateManyMutationInput, TaskUncheckedUpdateManyWithoutVolunteerInput>
   }
 
-  export type AlertScalarWhereInput = {
-    AND?: AlertScalarWhereInput | AlertScalarWhereInput[]
-    OR?: AlertScalarWhereInput[]
-    NOT?: AlertScalarWhereInput | AlertScalarWhereInput[]
-    id?: IntFilter<"Alert"> | number
-    message?: StringFilter<"Alert"> | string
-    severity?: EnumSeverityFilter<"Alert"> | $Enums.Severity
-    clusterId?: IntFilter<"Alert"> | number
-    createdAt?: DateTimeFilter<"Alert"> | Date | string
+  export type HealthReportSelfUpsertWithWhereUniqueWithoutVolunteerInput = {
+    where: HealthReportSelfWhereUniqueInput
+    update: XOR<HealthReportSelfUpdateWithoutVolunteerInput, HealthReportSelfUncheckedUpdateWithoutVolunteerInput>
+    create: XOR<HealthReportSelfCreateWithoutVolunteerInput, HealthReportSelfUncheckedCreateWithoutVolunteerInput>
   }
 
-  export type HealthReportCreateWithoutLocationInput = {
-    symptoms?: HealthReportCreatesymptomsInput | string[]
+  export type HealthReportSelfUpdateWithWhereUniqueWithoutVolunteerInput = {
+    where: HealthReportSelfWhereUniqueInput
+    data: XOR<HealthReportSelfUpdateWithoutVolunteerInput, HealthReportSelfUncheckedUpdateWithoutVolunteerInput>
+  }
+
+  export type HealthReportSelfUpdateManyWithWhereWithoutVolunteerInput = {
+    where: HealthReportSelfScalarWhereInput
+    data: XOR<HealthReportSelfUpdateManyMutationInput, HealthReportSelfUncheckedUpdateManyWithoutVolunteerInput>
+  }
+
+  export type HealthReportOthersUpsertWithWhereUniqueWithoutReporterInput = {
+    where: HealthReportOthersWhereUniqueInput
+    update: XOR<HealthReportOthersUpdateWithoutReporterInput, HealthReportOthersUncheckedUpdateWithoutReporterInput>
+    create: XOR<HealthReportOthersCreateWithoutReporterInput, HealthReportOthersUncheckedCreateWithoutReporterInput>
+  }
+
+  export type HealthReportOthersUpdateWithWhereUniqueWithoutReporterInput = {
+    where: HealthReportOthersWhereUniqueInput
+    data: XOR<HealthReportOthersUpdateWithoutReporterInput, HealthReportOthersUncheckedUpdateWithoutReporterInput>
+  }
+
+  export type HealthReportOthersUpdateManyWithWhereWithoutReporterInput = {
+    where: HealthReportOthersScalarWhereInput
+    data: XOR<HealthReportOthersUpdateManyMutationInput, HealthReportOthersUncheckedUpdateManyWithoutReporterInput>
+  }
+
+  export type HealthReportOthersScalarWhereInput = {
+    AND?: HealthReportOthersScalarWhereInput | HealthReportOthersScalarWhereInput[]
+    OR?: HealthReportOthersScalarWhereInput[]
+    NOT?: HealthReportOthersScalarWhereInput | HealthReportOthersScalarWhereInput[]
+    id?: IntFilter<"HealthReportOthers"> | number
+    reporterId?: StringFilter<"HealthReportOthers"> | string
+    patientName?: StringFilter<"HealthReportOthers"> | string
+    patientAge?: IntFilter<"HealthReportOthers"> | number
+    patientGender?: EnumGenderFilter<"HealthReportOthers"> | $Enums.Gender
+    patientPhone?: StringFilter<"HealthReportOthers"> | string
+    patientLocationId?: IntFilter<"HealthReportOthers"> | number
+    symptoms?: StringNullableListFilter<"HealthReportOthers">
+    diseasePredicted?: EnumDiseaseFilter<"HealthReportOthers"> | $Enums.Disease
+    severity?: FloatFilter<"HealthReportOthers"> | number
+    status?: EnumReportStatusFilter<"HealthReportOthers"> | $Enums.ReportStatus
+    createdAt?: DateTimeFilter<"HealthReportOthers"> | Date | string
+    updatedAt?: DateTimeFilter<"HealthReportOthers"> | Date | string
+  }
+
+  export type WaterQualityReportUpsertWithWhereUniqueWithoutVolunteerInput = {
+    where: WaterQualityReportWhereUniqueInput
+    update: XOR<WaterQualityReportUpdateWithoutVolunteerInput, WaterQualityReportUncheckedUpdateWithoutVolunteerInput>
+    create: XOR<WaterQualityReportCreateWithoutVolunteerInput, WaterQualityReportUncheckedCreateWithoutVolunteerInput>
+  }
+
+  export type WaterQualityReportUpdateWithWhereUniqueWithoutVolunteerInput = {
+    where: WaterQualityReportWhereUniqueInput
+    data: XOR<WaterQualityReportUpdateWithoutVolunteerInput, WaterQualityReportUncheckedUpdateWithoutVolunteerInput>
+  }
+
+  export type WaterQualityReportUpdateManyWithWhereWithoutVolunteerInput = {
+    where: WaterQualityReportScalarWhereInput
+    data: XOR<WaterQualityReportUpdateManyMutationInput, WaterQualityReportUncheckedUpdateManyWithoutVolunteerInput>
+  }
+
+  export type HealthReportSelfCreateWithoutCommunityUserInput = {
+    userType: $Enums.Role
+    symptoms?: HealthReportSelfCreatesymptomsInput | string[]
+    diseasePredicted: $Enums.Disease
     severity: number
-    diseasePred: $Enums.Disease
-    taste: string
-    looks: string
-    source: string
     createdAt?: Date | string
-    user: UserCreateNestedOneWithoutReportsInput
+    updatedAt?: Date | string
+    healthOfficial?: HealthOfficialCreateNestedOneWithoutReportsInput
+    volunteer?: VolunteerCreateNestedOneWithoutReportsInput
   }
 
-  export type HealthReportUncheckedCreateWithoutLocationInput = {
+  export type HealthReportSelfUncheckedCreateWithoutCommunityUserInput = {
     id?: number
-    userCognitoId: string
-    symptoms?: HealthReportCreatesymptomsInput | string[]
+    healthOfficialId?: string | null
+    volunteerId?: string | null
+    userType: $Enums.Role
+    symptoms?: HealthReportSelfCreatesymptomsInput | string[]
+    diseasePredicted: $Enums.Disease
     severity: number
-    diseasePred: $Enums.Disease
-    taste: string
-    looks: string
-    source: string
     createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
-  export type HealthReportCreateOrConnectWithoutLocationInput = {
-    where: HealthReportWhereUniqueInput
-    create: XOR<HealthReportCreateWithoutLocationInput, HealthReportUncheckedCreateWithoutLocationInput>
+  export type HealthReportSelfCreateOrConnectWithoutCommunityUserInput = {
+    where: HealthReportSelfWhereUniqueInput
+    create: XOR<HealthReportSelfCreateWithoutCommunityUserInput, HealthReportSelfUncheckedCreateWithoutCommunityUserInput>
   }
 
-  export type HealthReportUpsertWithWhereUniqueWithoutLocationInput = {
-    where: HealthReportWhereUniqueInput
-    update: XOR<HealthReportUpdateWithoutLocationInput, HealthReportUncheckedUpdateWithoutLocationInput>
-    create: XOR<HealthReportCreateWithoutLocationInput, HealthReportUncheckedCreateWithoutLocationInput>
-  }
-
-  export type HealthReportCreateManyLocationInputEnvelope = {
-    data: HealthReportCreateManyLocationInput | HealthReportCreateManyLocationInput[]
+  export type HealthReportSelfCreateManyCommunityUserInputEnvelope = {
+    data: HealthReportSelfCreateManyCommunityUserInput | HealthReportSelfCreateManyCommunityUserInput[]
     skipDuplicates?: boolean
   }
 
-  export type HealthReportUpdateWithWhereUniqueWithoutLocationInput = {
-    where: HealthReportWhereUniqueInput
-    data: XOR<HealthReportUpdateWithoutLocationInput, HealthReportUncheckedUpdateWithoutLocationInput>
-  }
-
-  export type HealthReportUpdateManyWithWhereWithoutLocationInput = {
-    where: HealthReportScalarWhereInput
-    data: XOR<HealthReportUpdateManyMutationInput, HealthReportUncheckedUpdateManyWithoutLocationInput>
-  }
-
-  export type UserCreateWithoutLocationInput = {
-    userCognitoId: string
-    name: string
-    email: string
-    role: $Enums.Role
-    phone: string
-    abhaId?: string | null
-    age: number
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    reports?: HealthReportCreateNestedManyWithoutUserInput
-    waterReports?: WaterQualityReportCreateNestedManyWithoutUserInput
-    alerts?: AlertCreateNestedManyWithoutNotifiedUsersInput
-  }
-
-  export type UserUncheckedCreateWithoutLocationInput = {
-    id?: number
-    userCognitoId: string
-    name: string
-    email: string
-    role: $Enums.Role
-    phone: string
-    abhaId?: string | null
-    age: number
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    reports?: HealthReportUncheckedCreateNestedManyWithoutUserInput
-    waterReports?: WaterQualityReportUncheckedCreateNestedManyWithoutUserInput
-    alerts?: AlertUncheckedCreateNestedManyWithoutNotifiedUsersInput
-  }
-
-  export type UserCreateOrConnectWithoutLocationInput = {
-    where: UserWhereUniqueInput
-    create: XOR<UserCreateWithoutLocationInput, UserUncheckedCreateWithoutLocationInput>
-  }
-
-  export type UserUpsertWithWhereUniqueWithoutLocationInput = {
-    where: UserWhereUniqueInput
-    update: XOR<UserUpdateWithoutLocationInput, UserUncheckedUpdateWithoutLocationInput>
-    create: XOR<UserCreateWithoutLocationInput, UserUncheckedCreateWithoutLocationInput>
-  }
-
-  export type UserCreateManyLocationInputEnvelope = {
-    data: UserCreateManyLocationInput | UserCreateManyLocationInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type UserUpdateWithWhereUniqueWithoutLocationInput = {
-    where: UserWhereUniqueInput
-    data: XOR<UserUpdateWithoutLocationInput, UserUncheckedUpdateWithoutLocationInput>
-  }
-
-  export type UserUpdateManyWithWhereWithoutLocationInput = {
-    where: UserScalarWhereInput
-    data: XOR<UserUpdateManyMutationInput, UserUncheckedUpdateManyWithoutLocationInput>
-  }
-
-  export type UserScalarWhereInput = {
-    AND?: UserScalarWhereInput | UserScalarWhereInput[]
-    OR?: UserScalarWhereInput[]
-    NOT?: UserScalarWhereInput | UserScalarWhereInput[]
-    id?: IntFilter<"User"> | number
-    userCognitoId?: StringFilter<"User"> | string
-    name?: StringFilter<"User"> | string
-    email?: StringFilter<"User"> | string
-    role?: EnumRoleFilter<"User"> | $Enums.Role
-    phone?: StringFilter<"User"> | string
-    abhaId?: StringNullableFilter<"User"> | string | null
-    age?: IntFilter<"User"> | number
-    locationId?: IntFilter<"User"> | number
-    createdAt?: DateTimeFilter<"User"> | Date | string
-    updatedAt?: DateTimeFilter<"User"> | Date | string
-  }
-
-  export type WaterQualityReportCreateWithoutLocationInput = {
+  export type WaterQualityReportCreateWithoutCommunityUserInput = {
+    userType: $Enums.Role
     turbidity: number
-    pHlevel: number
+    phLevel: number
     hardness: number
     tds: number
     chloramines: number
@@ -11346,17 +21934,843 @@ export namespace Prisma {
     conductivity: number
     organicCarbon: number
     trihalomethanes: number
-    qualityPred: number
+    waterTaste: $Enums.WaterTaste
+    waterLooks: $Enums.WaterLooks
+    waterSource: $Enums.WaterSource
+    qualityPredicted: number
     deviceId: number
+    status: $Enums.ReportStatus
     createdAt?: Date | string
-    user: UserCreateNestedOneWithoutWaterReportsInput
+    location: LocationCreateNestedOneWithoutWaterQualityReportInput
+    volunteer?: VolunteerCreateNestedOneWithoutWaterQualityReportsInput
+    healthOfficial?: HealthOfficialCreateNestedOneWithoutWaterQualityReportsInput
+  }
+
+  export type WaterQualityReportUncheckedCreateWithoutCommunityUserInput = {
+    id?: number
+    healthOfficialId?: string | null
+    volunteerId?: string | null
+    userType: $Enums.Role
+    turbidity: number
+    phLevel: number
+    hardness: number
+    tds: number
+    chloramines: number
+    suflates: number
+    conductivity: number
+    organicCarbon: number
+    trihalomethanes: number
+    waterTaste: $Enums.WaterTaste
+    waterLooks: $Enums.WaterLooks
+    waterSource: $Enums.WaterSource
+    qualityPredicted: number
+    deviceId: number
+    locationId: number
+    status: $Enums.ReportStatus
+    createdAt?: Date | string
+  }
+
+  export type WaterQualityReportCreateOrConnectWithoutCommunityUserInput = {
+    where: WaterQualityReportWhereUniqueInput
+    create: XOR<WaterQualityReportCreateWithoutCommunityUserInput, WaterQualityReportUncheckedCreateWithoutCommunityUserInput>
+  }
+
+  export type WaterQualityReportCreateManyCommunityUserInputEnvelope = {
+    data: WaterQualityReportCreateManyCommunityUserInput | WaterQualityReportCreateManyCommunityUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type LocationUpdateToOneWithWhereWithoutCommunityUsersInput = {
+    where?: LocationWhereInput
+    data: XOR<LocationUpdateWithoutCommunityUsersInput, LocationUncheckedUpdateWithoutCommunityUsersInput>
+  }
+
+  export type LocationUpdateWithoutCommunityUsersInput = {
+    address?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    country?: StringFieldUpdateOperationsInput | string
+    postalCode?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    WaterQualityReport?: WaterQualityReportUpdateManyWithoutLocationNestedInput
+    cluster?: LocationClusterUpdateOneWithoutLocationsNestedInput
+    healthOfficials?: HealthOfficialUpdateManyWithoutLocationNestedInput
+    hospitalHealthOfficials?: HealthOfficialUpdateManyWithoutHospitalLocationNestedInput
+    volunteers?: VolunteerUpdateManyWithoutLocationNestedInput
+    admins?: AdminUpdateManyWithoutLocationNestedInput
+    tasks?: TaskUpdateManyWithoutLocationNestedInput
+    healthReportOthers?: HealthReportOthersUpdateManyWithoutPatientLocationNestedInput
+  }
+
+  export type LocationUncheckedUpdateWithoutCommunityUsersInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    address?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    country?: StringFieldUpdateOperationsInput | string
+    postalCode?: StringFieldUpdateOperationsInput | string
+    clusterId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    WaterQualityReport?: WaterQualityReportUncheckedUpdateManyWithoutLocationNestedInput
+    healthOfficials?: HealthOfficialUncheckedUpdateManyWithoutLocationNestedInput
+    hospitalHealthOfficials?: HealthOfficialUncheckedUpdateManyWithoutHospitalLocationNestedInput
+    volunteers?: VolunteerUncheckedUpdateManyWithoutLocationNestedInput
+    admins?: AdminUncheckedUpdateManyWithoutLocationNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutLocationNestedInput
+    healthReportOthers?: HealthReportOthersUncheckedUpdateManyWithoutPatientLocationNestedInput
+  }
+
+  export type HealthReportSelfUpsertWithWhereUniqueWithoutCommunityUserInput = {
+    where: HealthReportSelfWhereUniqueInput
+    update: XOR<HealthReportSelfUpdateWithoutCommunityUserInput, HealthReportSelfUncheckedUpdateWithoutCommunityUserInput>
+    create: XOR<HealthReportSelfCreateWithoutCommunityUserInput, HealthReportSelfUncheckedCreateWithoutCommunityUserInput>
+  }
+
+  export type HealthReportSelfUpdateWithWhereUniqueWithoutCommunityUserInput = {
+    where: HealthReportSelfWhereUniqueInput
+    data: XOR<HealthReportSelfUpdateWithoutCommunityUserInput, HealthReportSelfUncheckedUpdateWithoutCommunityUserInput>
+  }
+
+  export type HealthReportSelfUpdateManyWithWhereWithoutCommunityUserInput = {
+    where: HealthReportSelfScalarWhereInput
+    data: XOR<HealthReportSelfUpdateManyMutationInput, HealthReportSelfUncheckedUpdateManyWithoutCommunityUserInput>
+  }
+
+  export type WaterQualityReportUpsertWithWhereUniqueWithoutCommunityUserInput = {
+    where: WaterQualityReportWhereUniqueInput
+    update: XOR<WaterQualityReportUpdateWithoutCommunityUserInput, WaterQualityReportUncheckedUpdateWithoutCommunityUserInput>
+    create: XOR<WaterQualityReportCreateWithoutCommunityUserInput, WaterQualityReportUncheckedCreateWithoutCommunityUserInput>
+  }
+
+  export type WaterQualityReportUpdateWithWhereUniqueWithoutCommunityUserInput = {
+    where: WaterQualityReportWhereUniqueInput
+    data: XOR<WaterQualityReportUpdateWithoutCommunityUserInput, WaterQualityReportUncheckedUpdateWithoutCommunityUserInput>
+  }
+
+  export type WaterQualityReportUpdateManyWithWhereWithoutCommunityUserInput = {
+    where: WaterQualityReportScalarWhereInput
+    data: XOR<WaterQualityReportUpdateManyMutationInput, WaterQualityReportUncheckedUpdateManyWithoutCommunityUserInput>
+  }
+
+  export type LocationUpdateToOneWithWhereWithoutAdminsInput = {
+    where?: LocationWhereInput
+    data: XOR<LocationUpdateWithoutAdminsInput, LocationUncheckedUpdateWithoutAdminsInput>
+  }
+
+  export type LocationUpdateWithoutAdminsInput = {
+    address?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    country?: StringFieldUpdateOperationsInput | string
+    postalCode?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    WaterQualityReport?: WaterQualityReportUpdateManyWithoutLocationNestedInput
+    cluster?: LocationClusterUpdateOneWithoutLocationsNestedInput
+    healthOfficials?: HealthOfficialUpdateManyWithoutLocationNestedInput
+    hospitalHealthOfficials?: HealthOfficialUpdateManyWithoutHospitalLocationNestedInput
+    volunteers?: VolunteerUpdateManyWithoutLocationNestedInput
+    communityUsers?: CommunityUserUpdateManyWithoutLocationNestedInput
+    tasks?: TaskUpdateManyWithoutLocationNestedInput
+    healthReportOthers?: HealthReportOthersUpdateManyWithoutPatientLocationNestedInput
+  }
+
+  export type LocationUncheckedUpdateWithoutAdminsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    address?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    country?: StringFieldUpdateOperationsInput | string
+    postalCode?: StringFieldUpdateOperationsInput | string
+    clusterId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    WaterQualityReport?: WaterQualityReportUncheckedUpdateManyWithoutLocationNestedInput
+    healthOfficials?: HealthOfficialUncheckedUpdateManyWithoutLocationNestedInput
+    hospitalHealthOfficials?: HealthOfficialUncheckedUpdateManyWithoutHospitalLocationNestedInput
+    volunteers?: VolunteerUncheckedUpdateManyWithoutLocationNestedInput
+    communityUsers?: CommunityUserUncheckedUpdateManyWithoutLocationNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutLocationNestedInput
+    healthReportOthers?: HealthReportOthersUncheckedUpdateManyWithoutPatientLocationNestedInput
+  }
+
+  export type HealthOfficialCreateWithoutReportsInput = {
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    abhaId?: string | null
+    age?: number | null
+    licenseNumber?: string | null
+    hospitalName?: string | null
+    bedsAvailable?: number | null
+    specialization?: HealthOfficialCreatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: number | null
+    emergencyContact?: string | null
+    emergencyWardsAvailable?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    location: LocationCreateNestedOneWithoutHealthOfficialsInput
+    hospitalLocation?: LocationCreateNestedOneWithoutHospitalHealthOfficialsInput
+    tasks?: TaskCreateNestedManyWithoutHealthOfficialInput
+    waterQualityReports?: WaterQualityReportCreateNestedManyWithoutHealthOfficialInput
+  }
+
+  export type HealthOfficialUncheckedCreateWithoutReportsInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    abhaId?: string | null
+    age?: number | null
+    locationId: number
+    licenseNumber?: string | null
+    hospitalName?: string | null
+    hospitalLocationId?: number | null
+    bedsAvailable?: number | null
+    specialization?: HealthOfficialCreatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: number | null
+    emergencyContact?: string | null
+    emergencyWardsAvailable?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tasks?: TaskUncheckedCreateNestedManyWithoutHealthOfficialInput
+    waterQualityReports?: WaterQualityReportUncheckedCreateNestedManyWithoutHealthOfficialInput
+  }
+
+  export type HealthOfficialCreateOrConnectWithoutReportsInput = {
+    where: HealthOfficialWhereUniqueInput
+    create: XOR<HealthOfficialCreateWithoutReportsInput, HealthOfficialUncheckedCreateWithoutReportsInput>
+  }
+
+  export type VolunteerCreateWithoutReportsInput = {
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    activeAssignments?: number
+    tasksCompleted?: number
+    peopleHelped?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    location: LocationCreateNestedOneWithoutVolunteersInput
+    tasks?: TaskCreateNestedManyWithoutVolunteerInput
+    healthReportOthers?: HealthReportOthersCreateNestedManyWithoutReporterInput
+    waterQualityReports?: WaterQualityReportCreateNestedManyWithoutVolunteerInput
+  }
+
+  export type VolunteerUncheckedCreateWithoutReportsInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    locationId: number
+    activeAssignments?: number
+    tasksCompleted?: number
+    peopleHelped?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tasks?: TaskUncheckedCreateNestedManyWithoutVolunteerInput
+    healthReportOthers?: HealthReportOthersUncheckedCreateNestedManyWithoutReporterInput
+    waterQualityReports?: WaterQualityReportUncheckedCreateNestedManyWithoutVolunteerInput
+  }
+
+  export type VolunteerCreateOrConnectWithoutReportsInput = {
+    where: VolunteerWhereUniqueInput
+    create: XOR<VolunteerCreateWithoutReportsInput, VolunteerUncheckedCreateWithoutReportsInput>
+  }
+
+  export type CommunityUserCreateWithoutReportsInput = {
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    location: LocationCreateNestedOneWithoutCommunityUsersInput
+    waterQualityReports?: WaterQualityReportCreateNestedManyWithoutCommunityUserInput
+  }
+
+  export type CommunityUserUncheckedCreateWithoutReportsInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    locationId: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    waterQualityReports?: WaterQualityReportUncheckedCreateNestedManyWithoutCommunityUserInput
+  }
+
+  export type CommunityUserCreateOrConnectWithoutReportsInput = {
+    where: CommunityUserWhereUniqueInput
+    create: XOR<CommunityUserCreateWithoutReportsInput, CommunityUserUncheckedCreateWithoutReportsInput>
+  }
+
+  export type HealthOfficialUpsertWithoutReportsInput = {
+    update: XOR<HealthOfficialUpdateWithoutReportsInput, HealthOfficialUncheckedUpdateWithoutReportsInput>
+    create: XOR<HealthOfficialCreateWithoutReportsInput, HealthOfficialUncheckedCreateWithoutReportsInput>
+    where?: HealthOfficialWhereInput
+  }
+
+  export type HealthOfficialUpdateToOneWithWhereWithoutReportsInput = {
+    where?: HealthOfficialWhereInput
+    data: XOR<HealthOfficialUpdateWithoutReportsInput, HealthOfficialUncheckedUpdateWithoutReportsInput>
+  }
+
+  export type HealthOfficialUpdateWithoutReportsInput = {
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    hospitalName?: NullableStringFieldUpdateOperationsInput | string | null
+    bedsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    specialization?: HealthOfficialUpdatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyWardsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: LocationUpdateOneRequiredWithoutHealthOfficialsNestedInput
+    hospitalLocation?: LocationUpdateOneWithoutHospitalHealthOfficialsNestedInput
+    tasks?: TaskUpdateManyWithoutHealthOfficialNestedInput
+    waterQualityReports?: WaterQualityReportUpdateManyWithoutHealthOfficialNestedInput
+  }
+
+  export type HealthOfficialUncheckedUpdateWithoutReportsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    locationId?: IntFieldUpdateOperationsInput | number
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    hospitalName?: NullableStringFieldUpdateOperationsInput | string | null
+    hospitalLocationId?: NullableIntFieldUpdateOperationsInput | number | null
+    bedsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    specialization?: HealthOfficialUpdatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyWardsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tasks?: TaskUncheckedUpdateManyWithoutHealthOfficialNestedInput
+    waterQualityReports?: WaterQualityReportUncheckedUpdateManyWithoutHealthOfficialNestedInput
+  }
+
+  export type VolunteerUpsertWithoutReportsInput = {
+    update: XOR<VolunteerUpdateWithoutReportsInput, VolunteerUncheckedUpdateWithoutReportsInput>
+    create: XOR<VolunteerCreateWithoutReportsInput, VolunteerUncheckedCreateWithoutReportsInput>
+    where?: VolunteerWhereInput
+  }
+
+  export type VolunteerUpdateToOneWithWhereWithoutReportsInput = {
+    where?: VolunteerWhereInput
+    data: XOR<VolunteerUpdateWithoutReportsInput, VolunteerUncheckedUpdateWithoutReportsInput>
+  }
+
+  export type VolunteerUpdateWithoutReportsInput = {
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    activeAssignments?: IntFieldUpdateOperationsInput | number
+    tasksCompleted?: IntFieldUpdateOperationsInput | number
+    peopleHelped?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: LocationUpdateOneRequiredWithoutVolunteersNestedInput
+    tasks?: TaskUpdateManyWithoutVolunteerNestedInput
+    healthReportOthers?: HealthReportOthersUpdateManyWithoutReporterNestedInput
+    waterQualityReports?: WaterQualityReportUpdateManyWithoutVolunteerNestedInput
+  }
+
+  export type VolunteerUncheckedUpdateWithoutReportsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    locationId?: IntFieldUpdateOperationsInput | number
+    activeAssignments?: IntFieldUpdateOperationsInput | number
+    tasksCompleted?: IntFieldUpdateOperationsInput | number
+    peopleHelped?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tasks?: TaskUncheckedUpdateManyWithoutVolunteerNestedInput
+    healthReportOthers?: HealthReportOthersUncheckedUpdateManyWithoutReporterNestedInput
+    waterQualityReports?: WaterQualityReportUncheckedUpdateManyWithoutVolunteerNestedInput
+  }
+
+  export type CommunityUserUpsertWithoutReportsInput = {
+    update: XOR<CommunityUserUpdateWithoutReportsInput, CommunityUserUncheckedUpdateWithoutReportsInput>
+    create: XOR<CommunityUserCreateWithoutReportsInput, CommunityUserUncheckedCreateWithoutReportsInput>
+    where?: CommunityUserWhereInput
+  }
+
+  export type CommunityUserUpdateToOneWithWhereWithoutReportsInput = {
+    where?: CommunityUserWhereInput
+    data: XOR<CommunityUserUpdateWithoutReportsInput, CommunityUserUncheckedUpdateWithoutReportsInput>
+  }
+
+  export type CommunityUserUpdateWithoutReportsInput = {
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: LocationUpdateOneRequiredWithoutCommunityUsersNestedInput
+    waterQualityReports?: WaterQualityReportUpdateManyWithoutCommunityUserNestedInput
+  }
+
+  export type CommunityUserUncheckedUpdateWithoutReportsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    locationId?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    waterQualityReports?: WaterQualityReportUncheckedUpdateManyWithoutCommunityUserNestedInput
+  }
+
+  export type VolunteerCreateWithoutHealthReportOthersInput = {
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    activeAssignments?: number
+    tasksCompleted?: number
+    peopleHelped?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    location: LocationCreateNestedOneWithoutVolunteersInput
+    tasks?: TaskCreateNestedManyWithoutVolunteerInput
+    reports?: HealthReportSelfCreateNestedManyWithoutVolunteerInput
+    waterQualityReports?: WaterQualityReportCreateNestedManyWithoutVolunteerInput
+  }
+
+  export type VolunteerUncheckedCreateWithoutHealthReportOthersInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    locationId: number
+    activeAssignments?: number
+    tasksCompleted?: number
+    peopleHelped?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tasks?: TaskUncheckedCreateNestedManyWithoutVolunteerInput
+    reports?: HealthReportSelfUncheckedCreateNestedManyWithoutVolunteerInput
+    waterQualityReports?: WaterQualityReportUncheckedCreateNestedManyWithoutVolunteerInput
+  }
+
+  export type VolunteerCreateOrConnectWithoutHealthReportOthersInput = {
+    where: VolunteerWhereUniqueInput
+    create: XOR<VolunteerCreateWithoutHealthReportOthersInput, VolunteerUncheckedCreateWithoutHealthReportOthersInput>
+  }
+
+  export type VolunteerUpsertWithoutHealthReportOthersInput = {
+    update: XOR<VolunteerUpdateWithoutHealthReportOthersInput, VolunteerUncheckedUpdateWithoutHealthReportOthersInput>
+    create: XOR<VolunteerCreateWithoutHealthReportOthersInput, VolunteerUncheckedCreateWithoutHealthReportOthersInput>
+    where?: VolunteerWhereInput
+  }
+
+  export type VolunteerUpdateToOneWithWhereWithoutHealthReportOthersInput = {
+    where?: VolunteerWhereInput
+    data: XOR<VolunteerUpdateWithoutHealthReportOthersInput, VolunteerUncheckedUpdateWithoutHealthReportOthersInput>
+  }
+
+  export type VolunteerUpdateWithoutHealthReportOthersInput = {
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    activeAssignments?: IntFieldUpdateOperationsInput | number
+    tasksCompleted?: IntFieldUpdateOperationsInput | number
+    peopleHelped?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: LocationUpdateOneRequiredWithoutVolunteersNestedInput
+    tasks?: TaskUpdateManyWithoutVolunteerNestedInput
+    reports?: HealthReportSelfUpdateManyWithoutVolunteerNestedInput
+    waterQualityReports?: WaterQualityReportUpdateManyWithoutVolunteerNestedInput
+  }
+
+  export type VolunteerUncheckedUpdateWithoutHealthReportOthersInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    locationId?: IntFieldUpdateOperationsInput | number
+    activeAssignments?: IntFieldUpdateOperationsInput | number
+    tasksCompleted?: IntFieldUpdateOperationsInput | number
+    peopleHelped?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tasks?: TaskUncheckedUpdateManyWithoutVolunteerNestedInput
+    reports?: HealthReportSelfUncheckedUpdateManyWithoutVolunteerNestedInput
+    waterQualityReports?: WaterQualityReportUncheckedUpdateManyWithoutVolunteerNestedInput
+  }
+
+  export type LocationUpdateToOneWithWhereWithoutHealthReportOthersInput = {
+    where?: LocationWhereInput
+    data: XOR<LocationUpdateWithoutHealthReportOthersInput, LocationUncheckedUpdateWithoutHealthReportOthersInput>
+  }
+
+  export type LocationUpdateWithoutHealthReportOthersInput = {
+    address?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    country?: StringFieldUpdateOperationsInput | string
+    postalCode?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    WaterQualityReport?: WaterQualityReportUpdateManyWithoutLocationNestedInput
+    cluster?: LocationClusterUpdateOneWithoutLocationsNestedInput
+    healthOfficials?: HealthOfficialUpdateManyWithoutLocationNestedInput
+    hospitalHealthOfficials?: HealthOfficialUpdateManyWithoutHospitalLocationNestedInput
+    volunteers?: VolunteerUpdateManyWithoutLocationNestedInput
+    communityUsers?: CommunityUserUpdateManyWithoutLocationNestedInput
+    admins?: AdminUpdateManyWithoutLocationNestedInput
+    tasks?: TaskUpdateManyWithoutLocationNestedInput
+  }
+
+  export type LocationUncheckedUpdateWithoutHealthReportOthersInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    address?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    country?: StringFieldUpdateOperationsInput | string
+    postalCode?: StringFieldUpdateOperationsInput | string
+    clusterId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    WaterQualityReport?: WaterQualityReportUncheckedUpdateManyWithoutLocationNestedInput
+    healthOfficials?: HealthOfficialUncheckedUpdateManyWithoutLocationNestedInput
+    hospitalHealthOfficials?: HealthOfficialUncheckedUpdateManyWithoutHospitalLocationNestedInput
+    volunteers?: VolunteerUncheckedUpdateManyWithoutLocationNestedInput
+    communityUsers?: CommunityUserUncheckedUpdateManyWithoutLocationNestedInput
+    admins?: AdminUncheckedUpdateManyWithoutLocationNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutLocationNestedInput
+  }
+
+  export type VolunteerCreateWithoutTasksInput = {
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    activeAssignments?: number
+    tasksCompleted?: number
+    peopleHelped?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    location: LocationCreateNestedOneWithoutVolunteersInput
+    reports?: HealthReportSelfCreateNestedManyWithoutVolunteerInput
+    healthReportOthers?: HealthReportOthersCreateNestedManyWithoutReporterInput
+    waterQualityReports?: WaterQualityReportCreateNestedManyWithoutVolunteerInput
+  }
+
+  export type VolunteerUncheckedCreateWithoutTasksInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    locationId: number
+    activeAssignments?: number
+    tasksCompleted?: number
+    peopleHelped?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    reports?: HealthReportSelfUncheckedCreateNestedManyWithoutVolunteerInput
+    healthReportOthers?: HealthReportOthersUncheckedCreateNestedManyWithoutReporterInput
+    waterQualityReports?: WaterQualityReportUncheckedCreateNestedManyWithoutVolunteerInput
+  }
+
+  export type VolunteerCreateOrConnectWithoutTasksInput = {
+    where: VolunteerWhereUniqueInput
+    create: XOR<VolunteerCreateWithoutTasksInput, VolunteerUncheckedCreateWithoutTasksInput>
+  }
+
+  export type HealthOfficialCreateWithoutTasksInput = {
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    abhaId?: string | null
+    age?: number | null
+    licenseNumber?: string | null
+    hospitalName?: string | null
+    bedsAvailable?: number | null
+    specialization?: HealthOfficialCreatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: number | null
+    emergencyContact?: string | null
+    emergencyWardsAvailable?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    location: LocationCreateNestedOneWithoutHealthOfficialsInput
+    hospitalLocation?: LocationCreateNestedOneWithoutHospitalHealthOfficialsInput
+    reports?: HealthReportSelfCreateNestedManyWithoutHealthOfficialInput
+    waterQualityReports?: WaterQualityReportCreateNestedManyWithoutHealthOfficialInput
+  }
+
+  export type HealthOfficialUncheckedCreateWithoutTasksInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    abhaId?: string | null
+    age?: number | null
+    locationId: number
+    licenseNumber?: string | null
+    hospitalName?: string | null
+    hospitalLocationId?: number | null
+    bedsAvailable?: number | null
+    specialization?: HealthOfficialCreatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: number | null
+    emergencyContact?: string | null
+    emergencyWardsAvailable?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    reports?: HealthReportSelfUncheckedCreateNestedManyWithoutHealthOfficialInput
+    waterQualityReports?: WaterQualityReportUncheckedCreateNestedManyWithoutHealthOfficialInput
+  }
+
+  export type HealthOfficialCreateOrConnectWithoutTasksInput = {
+    where: HealthOfficialWhereUniqueInput
+    create: XOR<HealthOfficialCreateWithoutTasksInput, HealthOfficialUncheckedCreateWithoutTasksInput>
+  }
+
+  export type LocationUpdateToOneWithWhereWithoutTasksInput = {
+    where?: LocationWhereInput
+    data: XOR<LocationUpdateWithoutTasksInput, LocationUncheckedUpdateWithoutTasksInput>
+  }
+
+  export type LocationUpdateWithoutTasksInput = {
+    address?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    country?: StringFieldUpdateOperationsInput | string
+    postalCode?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    WaterQualityReport?: WaterQualityReportUpdateManyWithoutLocationNestedInput
+    cluster?: LocationClusterUpdateOneWithoutLocationsNestedInput
+    healthOfficials?: HealthOfficialUpdateManyWithoutLocationNestedInput
+    hospitalHealthOfficials?: HealthOfficialUpdateManyWithoutHospitalLocationNestedInput
+    volunteers?: VolunteerUpdateManyWithoutLocationNestedInput
+    communityUsers?: CommunityUserUpdateManyWithoutLocationNestedInput
+    admins?: AdminUpdateManyWithoutLocationNestedInput
+    healthReportOthers?: HealthReportOthersUpdateManyWithoutPatientLocationNestedInput
+  }
+
+  export type LocationUncheckedUpdateWithoutTasksInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    address?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    country?: StringFieldUpdateOperationsInput | string
+    postalCode?: StringFieldUpdateOperationsInput | string
+    clusterId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    WaterQualityReport?: WaterQualityReportUncheckedUpdateManyWithoutLocationNestedInput
+    healthOfficials?: HealthOfficialUncheckedUpdateManyWithoutLocationNestedInput
+    hospitalHealthOfficials?: HealthOfficialUncheckedUpdateManyWithoutHospitalLocationNestedInput
+    volunteers?: VolunteerUncheckedUpdateManyWithoutLocationNestedInput
+    communityUsers?: CommunityUserUncheckedUpdateManyWithoutLocationNestedInput
+    admins?: AdminUncheckedUpdateManyWithoutLocationNestedInput
+    healthReportOthers?: HealthReportOthersUncheckedUpdateManyWithoutPatientLocationNestedInput
+  }
+
+  export type VolunteerUpsertWithoutTasksInput = {
+    update: XOR<VolunteerUpdateWithoutTasksInput, VolunteerUncheckedUpdateWithoutTasksInput>
+    create: XOR<VolunteerCreateWithoutTasksInput, VolunteerUncheckedCreateWithoutTasksInput>
+    where?: VolunteerWhereInput
+  }
+
+  export type VolunteerUpdateToOneWithWhereWithoutTasksInput = {
+    where?: VolunteerWhereInput
+    data: XOR<VolunteerUpdateWithoutTasksInput, VolunteerUncheckedUpdateWithoutTasksInput>
+  }
+
+  export type VolunteerUpdateWithoutTasksInput = {
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    activeAssignments?: IntFieldUpdateOperationsInput | number
+    tasksCompleted?: IntFieldUpdateOperationsInput | number
+    peopleHelped?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: LocationUpdateOneRequiredWithoutVolunteersNestedInput
+    reports?: HealthReportSelfUpdateManyWithoutVolunteerNestedInput
+    healthReportOthers?: HealthReportOthersUpdateManyWithoutReporterNestedInput
+    waterQualityReports?: WaterQualityReportUpdateManyWithoutVolunteerNestedInput
+  }
+
+  export type VolunteerUncheckedUpdateWithoutTasksInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    locationId?: IntFieldUpdateOperationsInput | number
+    activeAssignments?: IntFieldUpdateOperationsInput | number
+    tasksCompleted?: IntFieldUpdateOperationsInput | number
+    peopleHelped?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reports?: HealthReportSelfUncheckedUpdateManyWithoutVolunteerNestedInput
+    healthReportOthers?: HealthReportOthersUncheckedUpdateManyWithoutReporterNestedInput
+    waterQualityReports?: WaterQualityReportUncheckedUpdateManyWithoutVolunteerNestedInput
+  }
+
+  export type HealthOfficialUpsertWithoutTasksInput = {
+    update: XOR<HealthOfficialUpdateWithoutTasksInput, HealthOfficialUncheckedUpdateWithoutTasksInput>
+    create: XOR<HealthOfficialCreateWithoutTasksInput, HealthOfficialUncheckedCreateWithoutTasksInput>
+    where?: HealthOfficialWhereInput
+  }
+
+  export type HealthOfficialUpdateToOneWithWhereWithoutTasksInput = {
+    where?: HealthOfficialWhereInput
+    data: XOR<HealthOfficialUpdateWithoutTasksInput, HealthOfficialUncheckedUpdateWithoutTasksInput>
+  }
+
+  export type HealthOfficialUpdateWithoutTasksInput = {
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    hospitalName?: NullableStringFieldUpdateOperationsInput | string | null
+    bedsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    specialization?: HealthOfficialUpdatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyWardsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: LocationUpdateOneRequiredWithoutHealthOfficialsNestedInput
+    hospitalLocation?: LocationUpdateOneWithoutHospitalHealthOfficialsNestedInput
+    reports?: HealthReportSelfUpdateManyWithoutHealthOfficialNestedInput
+    waterQualityReports?: WaterQualityReportUpdateManyWithoutHealthOfficialNestedInput
+  }
+
+  export type HealthOfficialUncheckedUpdateWithoutTasksInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    locationId?: IntFieldUpdateOperationsInput | number
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    hospitalName?: NullableStringFieldUpdateOperationsInput | string | null
+    hospitalLocationId?: NullableIntFieldUpdateOperationsInput | number | null
+    bedsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    specialization?: HealthOfficialUpdatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyWardsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reports?: HealthReportSelfUncheckedUpdateManyWithoutHealthOfficialNestedInput
+    waterQualityReports?: WaterQualityReportUncheckedUpdateManyWithoutHealthOfficialNestedInput
+  }
+
+  export type WaterQualityReportCreateWithoutLocationInput = {
+    userType: $Enums.Role
+    turbidity: number
+    phLevel: number
+    hardness: number
+    tds: number
+    chloramines: number
+    suflates: number
+    conductivity: number
+    organicCarbon: number
+    trihalomethanes: number
+    waterTaste: $Enums.WaterTaste
+    waterLooks: $Enums.WaterLooks
+    waterSource: $Enums.WaterSource
+    qualityPredicted: number
+    deviceId: number
+    status: $Enums.ReportStatus
+    createdAt?: Date | string
+    volunteer?: VolunteerCreateNestedOneWithoutWaterQualityReportsInput
+    healthOfficial?: HealthOfficialCreateNestedOneWithoutWaterQualityReportsInput
+    communityUser?: CommunityUserCreateNestedOneWithoutWaterQualityReportsInput
   }
 
   export type WaterQualityReportUncheckedCreateWithoutLocationInput = {
     id?: number
-    userId: number
+    communityUserId?: string | null
+    healthOfficialId?: string | null
+    volunteerId?: string | null
+    userType: $Enums.Role
     turbidity: number
-    pHlevel: number
+    phLevel: number
     hardness: number
     tds: number
     chloramines: number
@@ -11364,8 +22778,12 @@ export namespace Prisma {
     conductivity: number
     organicCarbon: number
     trihalomethanes: number
-    qualityPred: number
+    waterTaste: $Enums.WaterTaste
+    waterLooks: $Enums.WaterLooks
+    waterSource: $Enums.WaterSource
+    qualityPredicted: number
     deviceId: number
+    status: $Enums.ReportStatus
     createdAt?: Date | string
   }
 
@@ -11399,6 +22817,7 @@ export namespace Prisma {
     name: string
     description: string
     createdAt?: Date | string
+    updatedAt?: Date | string
     alerts?: AlertCreateNestedManyWithoutClusterInput
   }
 
@@ -11407,6 +22826,7 @@ export namespace Prisma {
     name: string
     description: string
     createdAt?: Date | string
+    updatedAt?: Date | string
     alerts?: AlertUncheckedCreateNestedManyWithoutClusterInput
   }
 
@@ -11430,6 +22850,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     alerts?: AlertUpdateManyWithoutClusterNestedInput
   }
 
@@ -11438,189 +22859,631 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     alerts?: AlertUncheckedUpdateManyWithoutClusterNestedInput
   }
 
-  export type UserCreateWithoutReportsInput = {
-    userCognitoId: string
+  export type HealthOfficialCreateWithoutLocationInput = {
+    cognitoId: string
     name: string
     email: string
-    role: $Enums.Role
+    role?: $Enums.Role
     phone: string
     abhaId?: string | null
-    age: number
+    age?: number | null
+    licenseNumber?: string | null
+    hospitalName?: string | null
+    bedsAvailable?: number | null
+    specialization?: HealthOfficialCreatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: number | null
+    emergencyContact?: string | null
+    emergencyWardsAvailable?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    waterReports?: WaterQualityReportCreateNestedManyWithoutUserInput
-    location?: LocationCreateNestedOneWithoutUserInput
-    alerts?: AlertCreateNestedManyWithoutNotifiedUsersInput
+    hospitalLocation?: LocationCreateNestedOneWithoutHospitalHealthOfficialsInput
+    reports?: HealthReportSelfCreateNestedManyWithoutHealthOfficialInput
+    tasks?: TaskCreateNestedManyWithoutHealthOfficialInput
+    waterQualityReports?: WaterQualityReportCreateNestedManyWithoutHealthOfficialInput
   }
 
-  export type UserUncheckedCreateWithoutReportsInput = {
+  export type HealthOfficialUncheckedCreateWithoutLocationInput = {
     id?: number
-    userCognitoId: string
+    cognitoId: string
     name: string
     email: string
-    role: $Enums.Role
+    role?: $Enums.Role
     phone: string
     abhaId?: string | null
-    age: number
+    age?: number | null
+    licenseNumber?: string | null
+    hospitalName?: string | null
+    hospitalLocationId?: number | null
+    bedsAvailable?: number | null
+    specialization?: HealthOfficialCreatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: number | null
+    emergencyContact?: string | null
+    emergencyWardsAvailable?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    reports?: HealthReportSelfUncheckedCreateNestedManyWithoutHealthOfficialInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutHealthOfficialInput
+    waterQualityReports?: WaterQualityReportUncheckedCreateNestedManyWithoutHealthOfficialInput
+  }
+
+  export type HealthOfficialCreateOrConnectWithoutLocationInput = {
+    where: HealthOfficialWhereUniqueInput
+    create: XOR<HealthOfficialCreateWithoutLocationInput, HealthOfficialUncheckedCreateWithoutLocationInput>
+  }
+
+  export type HealthOfficialUpsertWithWhereUniqueWithoutLocationInput = {
+    where: HealthOfficialWhereUniqueInput
+    update: XOR<HealthOfficialUpdateWithoutLocationInput, HealthOfficialUncheckedUpdateWithoutLocationInput>
+    create: XOR<HealthOfficialCreateWithoutLocationInput, HealthOfficialUncheckedCreateWithoutLocationInput>
+  }
+
+  export type HealthOfficialCreateManyLocationInputEnvelope = {
+    data: HealthOfficialCreateManyLocationInput | HealthOfficialCreateManyLocationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type HealthOfficialUpdateWithWhereUniqueWithoutLocationInput = {
+    where: HealthOfficialWhereUniqueInput
+    data: XOR<HealthOfficialUpdateWithoutLocationInput, HealthOfficialUncheckedUpdateWithoutLocationInput>
+  }
+
+  export type HealthOfficialUpdateManyWithWhereWithoutLocationInput = {
+    where: HealthOfficialScalarWhereInput
+    data: XOR<HealthOfficialUpdateManyMutationInput, HealthOfficialUncheckedUpdateManyWithoutLocationInput>
+  }
+
+  export type HealthOfficialScalarWhereInput = {
+    AND?: HealthOfficialScalarWhereInput | HealthOfficialScalarWhereInput[]
+    OR?: HealthOfficialScalarWhereInput[]
+    NOT?: HealthOfficialScalarWhereInput | HealthOfficialScalarWhereInput[]
+    id?: IntFilter<"HealthOfficial"> | number
+    cognitoId?: StringFilter<"HealthOfficial"> | string
+    name?: StringFilter<"HealthOfficial"> | string
+    email?: StringFilter<"HealthOfficial"> | string
+    role?: EnumRoleFilter<"HealthOfficial"> | $Enums.Role
+    phone?: StringFilter<"HealthOfficial"> | string
+    abhaId?: StringNullableFilter<"HealthOfficial"> | string | null
+    age?: IntNullableFilter<"HealthOfficial"> | number | null
+    locationId?: IntFilter<"HealthOfficial"> | number
+    licenseNumber?: StringNullableFilter<"HealthOfficial"> | string | null
+    hospitalName?: StringNullableFilter<"HealthOfficial"> | string | null
+    hospitalLocationId?: IntNullableFilter<"HealthOfficial"> | number | null
+    bedsAvailable?: IntNullableFilter<"HealthOfficial"> | number | null
+    specialization?: EnumSpecializationNullableListFilter<"HealthOfficial">
+    doctorsAvailable?: IntNullableFilter<"HealthOfficial"> | number | null
+    emergencyContact?: StringNullableFilter<"HealthOfficial"> | string | null
+    emergencyWardsAvailable?: IntNullableFilter<"HealthOfficial"> | number | null
+    createdAt?: DateTimeFilter<"HealthOfficial"> | Date | string
+    updatedAt?: DateTimeFilter<"HealthOfficial"> | Date | string
+  }
+
+  export type HealthOfficialCreateWithoutHospitalLocationInput = {
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    abhaId?: string | null
+    age?: number | null
+    licenseNumber?: string | null
+    hospitalName?: string | null
+    bedsAvailable?: number | null
+    specialization?: HealthOfficialCreatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: number | null
+    emergencyContact?: string | null
+    emergencyWardsAvailable?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    location: LocationCreateNestedOneWithoutHealthOfficialsInput
+    reports?: HealthReportSelfCreateNestedManyWithoutHealthOfficialInput
+    tasks?: TaskCreateNestedManyWithoutHealthOfficialInput
+    waterQualityReports?: WaterQualityReportCreateNestedManyWithoutHealthOfficialInput
+  }
+
+  export type HealthOfficialUncheckedCreateWithoutHospitalLocationInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    abhaId?: string | null
+    age?: number | null
+    locationId: number
+    licenseNumber?: string | null
+    hospitalName?: string | null
+    bedsAvailable?: number | null
+    specialization?: HealthOfficialCreatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: number | null
+    emergencyContact?: string | null
+    emergencyWardsAvailable?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    reports?: HealthReportSelfUncheckedCreateNestedManyWithoutHealthOfficialInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutHealthOfficialInput
+    waterQualityReports?: WaterQualityReportUncheckedCreateNestedManyWithoutHealthOfficialInput
+  }
+
+  export type HealthOfficialCreateOrConnectWithoutHospitalLocationInput = {
+    where: HealthOfficialWhereUniqueInput
+    create: XOR<HealthOfficialCreateWithoutHospitalLocationInput, HealthOfficialUncheckedCreateWithoutHospitalLocationInput>
+  }
+
+  export type HealthOfficialUpsertWithWhereUniqueWithoutHospitalLocationInput = {
+    where: HealthOfficialWhereUniqueInput
+    update: XOR<HealthOfficialUpdateWithoutHospitalLocationInput, HealthOfficialUncheckedUpdateWithoutHospitalLocationInput>
+    create: XOR<HealthOfficialCreateWithoutHospitalLocationInput, HealthOfficialUncheckedCreateWithoutHospitalLocationInput>
+  }
+
+  export type HealthOfficialCreateManyHospitalLocationInputEnvelope = {
+    data: HealthOfficialCreateManyHospitalLocationInput | HealthOfficialCreateManyHospitalLocationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type HealthOfficialUpdateWithWhereUniqueWithoutHospitalLocationInput = {
+    where: HealthOfficialWhereUniqueInput
+    data: XOR<HealthOfficialUpdateWithoutHospitalLocationInput, HealthOfficialUncheckedUpdateWithoutHospitalLocationInput>
+  }
+
+  export type HealthOfficialUpdateManyWithWhereWithoutHospitalLocationInput = {
+    where: HealthOfficialScalarWhereInput
+    data: XOR<HealthOfficialUpdateManyMutationInput, HealthOfficialUncheckedUpdateManyWithoutHospitalLocationInput>
+  }
+
+  export type VolunteerCreateWithoutLocationInput = {
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    activeAssignments?: number
+    tasksCompleted?: number
+    peopleHelped?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tasks?: TaskCreateNestedManyWithoutVolunteerInput
+    reports?: HealthReportSelfCreateNestedManyWithoutVolunteerInput
+    healthReportOthers?: HealthReportOthersCreateNestedManyWithoutReporterInput
+    waterQualityReports?: WaterQualityReportCreateNestedManyWithoutVolunteerInput
+  }
+
+  export type VolunteerUncheckedCreateWithoutLocationInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    activeAssignments?: number
+    tasksCompleted?: number
+    peopleHelped?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tasks?: TaskUncheckedCreateNestedManyWithoutVolunteerInput
+    reports?: HealthReportSelfUncheckedCreateNestedManyWithoutVolunteerInput
+    healthReportOthers?: HealthReportOthersUncheckedCreateNestedManyWithoutReporterInput
+    waterQualityReports?: WaterQualityReportUncheckedCreateNestedManyWithoutVolunteerInput
+  }
+
+  export type VolunteerCreateOrConnectWithoutLocationInput = {
+    where: VolunteerWhereUniqueInput
+    create: XOR<VolunteerCreateWithoutLocationInput, VolunteerUncheckedCreateWithoutLocationInput>
+  }
+
+  export type VolunteerUpsertWithWhereUniqueWithoutLocationInput = {
+    where: VolunteerWhereUniqueInput
+    update: XOR<VolunteerUpdateWithoutLocationInput, VolunteerUncheckedUpdateWithoutLocationInput>
+    create: XOR<VolunteerCreateWithoutLocationInput, VolunteerUncheckedCreateWithoutLocationInput>
+  }
+
+  export type VolunteerCreateManyLocationInputEnvelope = {
+    data: VolunteerCreateManyLocationInput | VolunteerCreateManyLocationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type VolunteerUpdateWithWhereUniqueWithoutLocationInput = {
+    where: VolunteerWhereUniqueInput
+    data: XOR<VolunteerUpdateWithoutLocationInput, VolunteerUncheckedUpdateWithoutLocationInput>
+  }
+
+  export type VolunteerUpdateManyWithWhereWithoutLocationInput = {
+    where: VolunteerScalarWhereInput
+    data: XOR<VolunteerUpdateManyMutationInput, VolunteerUncheckedUpdateManyWithoutLocationInput>
+  }
+
+  export type VolunteerScalarWhereInput = {
+    AND?: VolunteerScalarWhereInput | VolunteerScalarWhereInput[]
+    OR?: VolunteerScalarWhereInput[]
+    NOT?: VolunteerScalarWhereInput | VolunteerScalarWhereInput[]
+    id?: IntFilter<"Volunteer"> | number
+    cognitoId?: StringFilter<"Volunteer"> | string
+    name?: StringFilter<"Volunteer"> | string
+    email?: StringFilter<"Volunteer"> | string
+    role?: EnumRoleFilter<"Volunteer"> | $Enums.Role
+    phone?: StringFilter<"Volunteer"> | string
+    age?: IntNullableFilter<"Volunteer"> | number | null
+    locationId?: IntFilter<"Volunteer"> | number
+    activeAssignments?: IntFilter<"Volunteer"> | number
+    tasksCompleted?: IntFilter<"Volunteer"> | number
+    peopleHelped?: IntFilter<"Volunteer"> | number
+    createdAt?: DateTimeFilter<"Volunteer"> | Date | string
+    updatedAt?: DateTimeFilter<"Volunteer"> | Date | string
+  }
+
+  export type CommunityUserCreateWithoutLocationInput = {
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    reports?: HealthReportSelfCreateNestedManyWithoutCommunityUserInput
+    waterQualityReports?: WaterQualityReportCreateNestedManyWithoutCommunityUserInput
+  }
+
+  export type CommunityUserUncheckedCreateWithoutLocationInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    reports?: HealthReportSelfUncheckedCreateNestedManyWithoutCommunityUserInput
+    waterQualityReports?: WaterQualityReportUncheckedCreateNestedManyWithoutCommunityUserInput
+  }
+
+  export type CommunityUserCreateOrConnectWithoutLocationInput = {
+    where: CommunityUserWhereUniqueInput
+    create: XOR<CommunityUserCreateWithoutLocationInput, CommunityUserUncheckedCreateWithoutLocationInput>
+  }
+
+  export type CommunityUserUpsertWithWhereUniqueWithoutLocationInput = {
+    where: CommunityUserWhereUniqueInput
+    update: XOR<CommunityUserUpdateWithoutLocationInput, CommunityUserUncheckedUpdateWithoutLocationInput>
+    create: XOR<CommunityUserCreateWithoutLocationInput, CommunityUserUncheckedCreateWithoutLocationInput>
+  }
+
+  export type CommunityUserCreateManyLocationInputEnvelope = {
+    data: CommunityUserCreateManyLocationInput | CommunityUserCreateManyLocationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CommunityUserUpdateWithWhereUniqueWithoutLocationInput = {
+    where: CommunityUserWhereUniqueInput
+    data: XOR<CommunityUserUpdateWithoutLocationInput, CommunityUserUncheckedUpdateWithoutLocationInput>
+  }
+
+  export type CommunityUserUpdateManyWithWhereWithoutLocationInput = {
+    where: CommunityUserScalarWhereInput
+    data: XOR<CommunityUserUpdateManyMutationInput, CommunityUserUncheckedUpdateManyWithoutLocationInput>
+  }
+
+  export type CommunityUserScalarWhereInput = {
+    AND?: CommunityUserScalarWhereInput | CommunityUserScalarWhereInput[]
+    OR?: CommunityUserScalarWhereInput[]
+    NOT?: CommunityUserScalarWhereInput | CommunityUserScalarWhereInput[]
+    id?: IntFilter<"CommunityUser"> | number
+    cognitoId?: StringFilter<"CommunityUser"> | string
+    name?: StringFilter<"CommunityUser"> | string
+    email?: StringFilter<"CommunityUser"> | string
+    role?: EnumRoleFilter<"CommunityUser"> | $Enums.Role
+    phone?: StringFilter<"CommunityUser"> | string
+    age?: IntNullableFilter<"CommunityUser"> | number | null
+    locationId?: IntFilter<"CommunityUser"> | number
+    createdAt?: DateTimeFilter<"CommunityUser"> | Date | string
+    updatedAt?: DateTimeFilter<"CommunityUser"> | Date | string
+  }
+
+  export type AdminCreateWithoutLocationInput = {
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AdminUncheckedCreateWithoutLocationInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AdminCreateOrConnectWithoutLocationInput = {
+    where: AdminWhereUniqueInput
+    create: XOR<AdminCreateWithoutLocationInput, AdminUncheckedCreateWithoutLocationInput>
+  }
+
+  export type AdminUpsertWithWhereUniqueWithoutLocationInput = {
+    where: AdminWhereUniqueInput
+    update: XOR<AdminUpdateWithoutLocationInput, AdminUncheckedUpdateWithoutLocationInput>
+    create: XOR<AdminCreateWithoutLocationInput, AdminUncheckedCreateWithoutLocationInput>
+  }
+
+  export type AdminCreateManyLocationInputEnvelope = {
+    data: AdminCreateManyLocationInput | AdminCreateManyLocationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AdminUpdateWithWhereUniqueWithoutLocationInput = {
+    where: AdminWhereUniqueInput
+    data: XOR<AdminUpdateWithoutLocationInput, AdminUncheckedUpdateWithoutLocationInput>
+  }
+
+  export type AdminUpdateManyWithWhereWithoutLocationInput = {
+    where: AdminScalarWhereInput
+    data: XOR<AdminUpdateManyMutationInput, AdminUncheckedUpdateManyWithoutLocationInput>
+  }
+
+  export type AdminScalarWhereInput = {
+    AND?: AdminScalarWhereInput | AdminScalarWhereInput[]
+    OR?: AdminScalarWhereInput[]
+    NOT?: AdminScalarWhereInput | AdminScalarWhereInput[]
+    id?: IntFilter<"Admin"> | number
+    cognitoId?: StringFilter<"Admin"> | string
+    name?: StringFilter<"Admin"> | string
+    email?: StringFilter<"Admin"> | string
+    role?: EnumRoleFilter<"Admin"> | $Enums.Role
+    phone?: StringFilter<"Admin"> | string
+    age?: IntNullableFilter<"Admin"> | number | null
+    locationId?: IntFilter<"Admin"> | number
+    createdAt?: DateTimeFilter<"Admin"> | Date | string
+    updatedAt?: DateTimeFilter<"Admin"> | Date | string
+  }
+
+  export type TaskCreateWithoutLocationInput = {
+    name?: string | null
+    description?: string | null
+    type: $Enums.TaskType
+    priority?: $Enums.TaskPriority
+    dateCompleted?: Date | string | null
+    status?: $Enums.TaskStatus
+    volunteerRequired: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    volunteer?: VolunteerCreateNestedOneWithoutTasksInput
+    healthOfficial: HealthOfficialCreateNestedOneWithoutTasksInput
+  }
+
+  export type TaskUncheckedCreateWithoutLocationInput = {
+    id?: number
+    name?: string | null
+    description?: string | null
+    type: $Enums.TaskType
+    priority?: $Enums.TaskPriority
+    dateCompleted?: Date | string | null
+    status?: $Enums.TaskStatus
+    volunteerId?: string | null
+    healthOfficialId: string
+    volunteerRequired: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TaskCreateOrConnectWithoutLocationInput = {
+    where: TaskWhereUniqueInput
+    create: XOR<TaskCreateWithoutLocationInput, TaskUncheckedCreateWithoutLocationInput>
+  }
+
+  export type TaskUpsertWithWhereUniqueWithoutLocationInput = {
+    where: TaskWhereUniqueInput
+    update: XOR<TaskUpdateWithoutLocationInput, TaskUncheckedUpdateWithoutLocationInput>
+    create: XOR<TaskCreateWithoutLocationInput, TaskUncheckedCreateWithoutLocationInput>
+  }
+
+  export type TaskCreateManyLocationInputEnvelope = {
+    data: TaskCreateManyLocationInput | TaskCreateManyLocationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TaskUpdateWithWhereUniqueWithoutLocationInput = {
+    where: TaskWhereUniqueInput
+    data: XOR<TaskUpdateWithoutLocationInput, TaskUncheckedUpdateWithoutLocationInput>
+  }
+
+  export type TaskUpdateManyWithWhereWithoutLocationInput = {
+    where: TaskScalarWhereInput
+    data: XOR<TaskUpdateManyMutationInput, TaskUncheckedUpdateManyWithoutLocationInput>
+  }
+
+  export type HealthReportOthersCreateWithoutPatientLocationInput = {
+    patientName: string
+    patientAge: number
+    patientGender: $Enums.Gender
+    patientPhone: string
+    symptoms?: HealthReportOthersCreatesymptomsInput | string[]
+    diseasePredicted: $Enums.Disease
+    severity: number
+    status: $Enums.ReportStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    reporter: VolunteerCreateNestedOneWithoutHealthReportOthersInput
+  }
+
+  export type HealthReportOthersUncheckedCreateWithoutPatientLocationInput = {
+    id?: number
+    reporterId: string
+    patientName: string
+    patientAge: number
+    patientGender: $Enums.Gender
+    patientPhone: string
+    symptoms?: HealthReportOthersCreatesymptomsInput | string[]
+    diseasePredicted: $Enums.Disease
+    severity: number
+    status: $Enums.ReportStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HealthReportOthersCreateOrConnectWithoutPatientLocationInput = {
+    where: HealthReportOthersWhereUniqueInput
+    create: XOR<HealthReportOthersCreateWithoutPatientLocationInput, HealthReportOthersUncheckedCreateWithoutPatientLocationInput>
+  }
+
+  export type HealthReportOthersUpsertWithWhereUniqueWithoutPatientLocationInput = {
+    where: HealthReportOthersWhereUniqueInput
+    update: XOR<HealthReportOthersUpdateWithoutPatientLocationInput, HealthReportOthersUncheckedUpdateWithoutPatientLocationInput>
+    create: XOR<HealthReportOthersCreateWithoutPatientLocationInput, HealthReportOthersUncheckedCreateWithoutPatientLocationInput>
+  }
+
+  export type HealthReportOthersCreateManyPatientLocationInputEnvelope = {
+    data: HealthReportOthersCreateManyPatientLocationInput | HealthReportOthersCreateManyPatientLocationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type HealthReportOthersUpdateWithWhereUniqueWithoutPatientLocationInput = {
+    where: HealthReportOthersWhereUniqueInput
+    data: XOR<HealthReportOthersUpdateWithoutPatientLocationInput, HealthReportOthersUncheckedUpdateWithoutPatientLocationInput>
+  }
+
+  export type HealthReportOthersUpdateManyWithWhereWithoutPatientLocationInput = {
+    where: HealthReportOthersScalarWhereInput
+    data: XOR<HealthReportOthersUpdateManyMutationInput, HealthReportOthersUncheckedUpdateManyWithoutPatientLocationInput>
+  }
+
+  export type VolunteerCreateWithoutWaterQualityReportsInput = {
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    activeAssignments?: number
+    tasksCompleted?: number
+    peopleHelped?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    location: LocationCreateNestedOneWithoutVolunteersInput
+    tasks?: TaskCreateNestedManyWithoutVolunteerInput
+    reports?: HealthReportSelfCreateNestedManyWithoutVolunteerInput
+    healthReportOthers?: HealthReportOthersCreateNestedManyWithoutReporterInput
+  }
+
+  export type VolunteerUncheckedCreateWithoutWaterQualityReportsInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    locationId: number
+    activeAssignments?: number
+    tasksCompleted?: number
+    peopleHelped?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tasks?: TaskUncheckedCreateNestedManyWithoutVolunteerInput
+    reports?: HealthReportSelfUncheckedCreateNestedManyWithoutVolunteerInput
+    healthReportOthers?: HealthReportOthersUncheckedCreateNestedManyWithoutReporterInput
+  }
+
+  export type VolunteerCreateOrConnectWithoutWaterQualityReportsInput = {
+    where: VolunteerWhereUniqueInput
+    create: XOR<VolunteerCreateWithoutWaterQualityReportsInput, VolunteerUncheckedCreateWithoutWaterQualityReportsInput>
+  }
+
+  export type HealthOfficialCreateWithoutWaterQualityReportsInput = {
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    abhaId?: string | null
+    age?: number | null
+    licenseNumber?: string | null
+    hospitalName?: string | null
+    bedsAvailable?: number | null
+    specialization?: HealthOfficialCreatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: number | null
+    emergencyContact?: string | null
+    emergencyWardsAvailable?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    location: LocationCreateNestedOneWithoutHealthOfficialsInput
+    hospitalLocation?: LocationCreateNestedOneWithoutHospitalHealthOfficialsInput
+    reports?: HealthReportSelfCreateNestedManyWithoutHealthOfficialInput
+    tasks?: TaskCreateNestedManyWithoutHealthOfficialInput
+  }
+
+  export type HealthOfficialUncheckedCreateWithoutWaterQualityReportsInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    abhaId?: string | null
+    age?: number | null
+    locationId: number
+    licenseNumber?: string | null
+    hospitalName?: string | null
+    hospitalLocationId?: number | null
+    bedsAvailable?: number | null
+    specialization?: HealthOfficialCreatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: number | null
+    emergencyContact?: string | null
+    emergencyWardsAvailable?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    reports?: HealthReportSelfUncheckedCreateNestedManyWithoutHealthOfficialInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutHealthOfficialInput
+  }
+
+  export type HealthOfficialCreateOrConnectWithoutWaterQualityReportsInput = {
+    where: HealthOfficialWhereUniqueInput
+    create: XOR<HealthOfficialCreateWithoutWaterQualityReportsInput, HealthOfficialUncheckedCreateWithoutWaterQualityReportsInput>
+  }
+
+  export type CommunityUserCreateWithoutWaterQualityReportsInput = {
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    location: LocationCreateNestedOneWithoutCommunityUsersInput
+    reports?: HealthReportSelfCreateNestedManyWithoutCommunityUserInput
+  }
+
+  export type CommunityUserUncheckedCreateWithoutWaterQualityReportsInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
     locationId: number
     createdAt?: Date | string
     updatedAt?: Date | string
-    waterReports?: WaterQualityReportUncheckedCreateNestedManyWithoutUserInput
-    alerts?: AlertUncheckedCreateNestedManyWithoutNotifiedUsersInput
+    reports?: HealthReportSelfUncheckedCreateNestedManyWithoutCommunityUserInput
   }
 
-  export type UserCreateOrConnectWithoutReportsInput = {
-    where: UserWhereUniqueInput
-    create: XOR<UserCreateWithoutReportsInput, UserUncheckedCreateWithoutReportsInput>
-  }
-
-  export type UserUpsertWithoutReportsInput = {
-    update: XOR<UserUpdateWithoutReportsInput, UserUncheckedUpdateWithoutReportsInput>
-    create: XOR<UserCreateWithoutReportsInput, UserUncheckedCreateWithoutReportsInput>
-    where?: UserWhereInput
-  }
-
-  export type UserUpdateToOneWithWhereWithoutReportsInput = {
-    where?: UserWhereInput
-    data: XOR<UserUpdateWithoutReportsInput, UserUncheckedUpdateWithoutReportsInput>
-  }
-
-  export type UserUpdateWithoutReportsInput = {
-    userCognitoId?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
-    phone?: StringFieldUpdateOperationsInput | string
-    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
-    age?: IntFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    waterReports?: WaterQualityReportUpdateManyWithoutUserNestedInput
-    location?: LocationUpdateOneWithoutUserNestedInput
-    alerts?: AlertUpdateManyWithoutNotifiedUsersNestedInput
-  }
-
-  export type UserUncheckedUpdateWithoutReportsInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    userCognitoId?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
-    phone?: StringFieldUpdateOperationsInput | string
-    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
-    age?: IntFieldUpdateOperationsInput | number
-    locationId?: IntFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    waterReports?: WaterQualityReportUncheckedUpdateManyWithoutUserNestedInput
-    alerts?: AlertUncheckedUpdateManyWithoutNotifiedUsersNestedInput
-  }
-
-  export type LocationUpdateToOneWithWhereWithoutHealthReportInput = {
-    where?: LocationWhereInput
-    data: XOR<LocationUpdateWithoutHealthReportInput, LocationUncheckedUpdateWithoutHealthReportInput>
-  }
-
-  export type LocationUpdateWithoutHealthReportInput = {
-    address?: StringFieldUpdateOperationsInput | string
-    city?: StringFieldUpdateOperationsInput | string
-    state?: StringFieldUpdateOperationsInput | string
-    country?: StringFieldUpdateOperationsInput | string
-    User?: UserUpdateManyWithoutLocationNestedInput
-    WaterQualityReport?: WaterQualityReportUpdateManyWithoutLocationNestedInput
-    cluster?: LocationClusterUpdateOneWithoutLocationsNestedInput
-  }
-
-  export type LocationUncheckedUpdateWithoutHealthReportInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    address?: StringFieldUpdateOperationsInput | string
-    city?: StringFieldUpdateOperationsInput | string
-    state?: StringFieldUpdateOperationsInput | string
-    country?: StringFieldUpdateOperationsInput | string
-    clusterId?: NullableIntFieldUpdateOperationsInput | number | null
-    User?: UserUncheckedUpdateManyWithoutLocationNestedInput
-    WaterQualityReport?: WaterQualityReportUncheckedUpdateManyWithoutLocationNestedInput
-  }
-
-  export type UserCreateWithoutWaterReportsInput = {
-    userCognitoId: string
-    name: string
-    email: string
-    role: $Enums.Role
-    phone: string
-    abhaId?: string | null
-    age: number
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    reports?: HealthReportCreateNestedManyWithoutUserInput
-    location?: LocationCreateNestedOneWithoutUserInput
-    alerts?: AlertCreateNestedManyWithoutNotifiedUsersInput
-  }
-
-  export type UserUncheckedCreateWithoutWaterReportsInput = {
-    id?: number
-    userCognitoId: string
-    name: string
-    email: string
-    role: $Enums.Role
-    phone: string
-    abhaId?: string | null
-    age: number
-    locationId: number
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    reports?: HealthReportUncheckedCreateNestedManyWithoutUserInput
-    alerts?: AlertUncheckedCreateNestedManyWithoutNotifiedUsersInput
-  }
-
-  export type UserCreateOrConnectWithoutWaterReportsInput = {
-    where: UserWhereUniqueInput
-    create: XOR<UserCreateWithoutWaterReportsInput, UserUncheckedCreateWithoutWaterReportsInput>
-  }
-
-  export type UserUpsertWithoutWaterReportsInput = {
-    update: XOR<UserUpdateWithoutWaterReportsInput, UserUncheckedUpdateWithoutWaterReportsInput>
-    create: XOR<UserCreateWithoutWaterReportsInput, UserUncheckedCreateWithoutWaterReportsInput>
-    where?: UserWhereInput
-  }
-
-  export type UserUpdateToOneWithWhereWithoutWaterReportsInput = {
-    where?: UserWhereInput
-    data: XOR<UserUpdateWithoutWaterReportsInput, UserUncheckedUpdateWithoutWaterReportsInput>
-  }
-
-  export type UserUpdateWithoutWaterReportsInput = {
-    userCognitoId?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
-    phone?: StringFieldUpdateOperationsInput | string
-    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
-    age?: IntFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    reports?: HealthReportUpdateManyWithoutUserNestedInput
-    location?: LocationUpdateOneWithoutUserNestedInput
-    alerts?: AlertUpdateManyWithoutNotifiedUsersNestedInput
-  }
-
-  export type UserUncheckedUpdateWithoutWaterReportsInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    userCognitoId?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
-    phone?: StringFieldUpdateOperationsInput | string
-    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
-    age?: IntFieldUpdateOperationsInput | number
-    locationId?: IntFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    reports?: HealthReportUncheckedUpdateManyWithoutUserNestedInput
-    alerts?: AlertUncheckedUpdateManyWithoutNotifiedUsersNestedInput
+  export type CommunityUserCreateOrConnectWithoutWaterQualityReportsInput = {
+    where: CommunityUserWhereUniqueInput
+    create: XOR<CommunityUserCreateWithoutWaterQualityReportsInput, CommunityUserUncheckedCreateWithoutWaterQualityReportsInput>
   }
 
   export type LocationUpdateToOneWithWhereWithoutWaterQualityReportInput = {
@@ -11633,9 +23496,17 @@ export namespace Prisma {
     city?: StringFieldUpdateOperationsInput | string
     state?: StringFieldUpdateOperationsInput | string
     country?: StringFieldUpdateOperationsInput | string
-    HealthReport?: HealthReportUpdateManyWithoutLocationNestedInput
-    User?: UserUpdateManyWithoutLocationNestedInput
+    postalCode?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     cluster?: LocationClusterUpdateOneWithoutLocationsNestedInput
+    healthOfficials?: HealthOfficialUpdateManyWithoutLocationNestedInput
+    hospitalHealthOfficials?: HealthOfficialUpdateManyWithoutHospitalLocationNestedInput
+    volunteers?: VolunteerUpdateManyWithoutLocationNestedInput
+    communityUsers?: CommunityUserUpdateManyWithoutLocationNestedInput
+    admins?: AdminUpdateManyWithoutLocationNestedInput
+    tasks?: TaskUpdateManyWithoutLocationNestedInput
+    healthReportOthers?: HealthReportOthersUpdateManyWithoutPatientLocationNestedInput
   }
 
   export type LocationUncheckedUpdateWithoutWaterQualityReportInput = {
@@ -11644,24 +23515,180 @@ export namespace Prisma {
     city?: StringFieldUpdateOperationsInput | string
     state?: StringFieldUpdateOperationsInput | string
     country?: StringFieldUpdateOperationsInput | string
+    postalCode?: StringFieldUpdateOperationsInput | string
     clusterId?: NullableIntFieldUpdateOperationsInput | number | null
-    HealthReport?: HealthReportUncheckedUpdateManyWithoutLocationNestedInput
-    User?: UserUncheckedUpdateManyWithoutLocationNestedInput
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    healthOfficials?: HealthOfficialUncheckedUpdateManyWithoutLocationNestedInput
+    hospitalHealthOfficials?: HealthOfficialUncheckedUpdateManyWithoutHospitalLocationNestedInput
+    volunteers?: VolunteerUncheckedUpdateManyWithoutLocationNestedInput
+    communityUsers?: CommunityUserUncheckedUpdateManyWithoutLocationNestedInput
+    admins?: AdminUncheckedUpdateManyWithoutLocationNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutLocationNestedInput
+    healthReportOthers?: HealthReportOthersUncheckedUpdateManyWithoutPatientLocationNestedInput
+  }
+
+  export type VolunteerUpsertWithoutWaterQualityReportsInput = {
+    update: XOR<VolunteerUpdateWithoutWaterQualityReportsInput, VolunteerUncheckedUpdateWithoutWaterQualityReportsInput>
+    create: XOR<VolunteerCreateWithoutWaterQualityReportsInput, VolunteerUncheckedCreateWithoutWaterQualityReportsInput>
+    where?: VolunteerWhereInput
+  }
+
+  export type VolunteerUpdateToOneWithWhereWithoutWaterQualityReportsInput = {
+    where?: VolunteerWhereInput
+    data: XOR<VolunteerUpdateWithoutWaterQualityReportsInput, VolunteerUncheckedUpdateWithoutWaterQualityReportsInput>
+  }
+
+  export type VolunteerUpdateWithoutWaterQualityReportsInput = {
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    activeAssignments?: IntFieldUpdateOperationsInput | number
+    tasksCompleted?: IntFieldUpdateOperationsInput | number
+    peopleHelped?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: LocationUpdateOneRequiredWithoutVolunteersNestedInput
+    tasks?: TaskUpdateManyWithoutVolunteerNestedInput
+    reports?: HealthReportSelfUpdateManyWithoutVolunteerNestedInput
+    healthReportOthers?: HealthReportOthersUpdateManyWithoutReporterNestedInput
+  }
+
+  export type VolunteerUncheckedUpdateWithoutWaterQualityReportsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    locationId?: IntFieldUpdateOperationsInput | number
+    activeAssignments?: IntFieldUpdateOperationsInput | number
+    tasksCompleted?: IntFieldUpdateOperationsInput | number
+    peopleHelped?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tasks?: TaskUncheckedUpdateManyWithoutVolunteerNestedInput
+    reports?: HealthReportSelfUncheckedUpdateManyWithoutVolunteerNestedInput
+    healthReportOthers?: HealthReportOthersUncheckedUpdateManyWithoutReporterNestedInput
+  }
+
+  export type HealthOfficialUpsertWithoutWaterQualityReportsInput = {
+    update: XOR<HealthOfficialUpdateWithoutWaterQualityReportsInput, HealthOfficialUncheckedUpdateWithoutWaterQualityReportsInput>
+    create: XOR<HealthOfficialCreateWithoutWaterQualityReportsInput, HealthOfficialUncheckedCreateWithoutWaterQualityReportsInput>
+    where?: HealthOfficialWhereInput
+  }
+
+  export type HealthOfficialUpdateToOneWithWhereWithoutWaterQualityReportsInput = {
+    where?: HealthOfficialWhereInput
+    data: XOR<HealthOfficialUpdateWithoutWaterQualityReportsInput, HealthOfficialUncheckedUpdateWithoutWaterQualityReportsInput>
+  }
+
+  export type HealthOfficialUpdateWithoutWaterQualityReportsInput = {
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    hospitalName?: NullableStringFieldUpdateOperationsInput | string | null
+    bedsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    specialization?: HealthOfficialUpdatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyWardsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: LocationUpdateOneRequiredWithoutHealthOfficialsNestedInput
+    hospitalLocation?: LocationUpdateOneWithoutHospitalHealthOfficialsNestedInput
+    reports?: HealthReportSelfUpdateManyWithoutHealthOfficialNestedInput
+    tasks?: TaskUpdateManyWithoutHealthOfficialNestedInput
+  }
+
+  export type HealthOfficialUncheckedUpdateWithoutWaterQualityReportsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    locationId?: IntFieldUpdateOperationsInput | number
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    hospitalName?: NullableStringFieldUpdateOperationsInput | string | null
+    hospitalLocationId?: NullableIntFieldUpdateOperationsInput | number | null
+    bedsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    specialization?: HealthOfficialUpdatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyWardsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reports?: HealthReportSelfUncheckedUpdateManyWithoutHealthOfficialNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutHealthOfficialNestedInput
+  }
+
+  export type CommunityUserUpsertWithoutWaterQualityReportsInput = {
+    update: XOR<CommunityUserUpdateWithoutWaterQualityReportsInput, CommunityUserUncheckedUpdateWithoutWaterQualityReportsInput>
+    create: XOR<CommunityUserCreateWithoutWaterQualityReportsInput, CommunityUserUncheckedCreateWithoutWaterQualityReportsInput>
+    where?: CommunityUserWhereInput
+  }
+
+  export type CommunityUserUpdateToOneWithWhereWithoutWaterQualityReportsInput = {
+    where?: CommunityUserWhereInput
+    data: XOR<CommunityUserUpdateWithoutWaterQualityReportsInput, CommunityUserUncheckedUpdateWithoutWaterQualityReportsInput>
+  }
+
+  export type CommunityUserUpdateWithoutWaterQualityReportsInput = {
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: LocationUpdateOneRequiredWithoutCommunityUsersNestedInput
+    reports?: HealthReportSelfUpdateManyWithoutCommunityUserNestedInput
+  }
+
+  export type CommunityUserUncheckedUpdateWithoutWaterQualityReportsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    locationId?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reports?: HealthReportSelfUncheckedUpdateManyWithoutCommunityUserNestedInput
   }
 
   export type AlertCreateWithoutClusterInput = {
     message: string
+    description: string
+    disease: $Enums.Disease
     severity: $Enums.Severity
     createdAt?: Date | string
-    notifiedUsers?: UserCreateNestedManyWithoutAlertsInput
+    updatedAt?: Date | string
   }
 
   export type AlertUncheckedCreateWithoutClusterInput = {
     id?: number
     message: string
+    description: string
+    disease: $Enums.Disease
     severity: $Enums.Severity
     createdAt?: Date | string
-    notifiedUsers?: UserUncheckedCreateNestedManyWithoutAlertsInput
+    updatedAt?: Date | string
   }
 
   export type AlertCreateOrConnectWithoutClusterInput = {
@@ -11693,7 +23720,10 @@ export namespace Prisma {
     city?: StringFilter<"Location"> | string
     state?: StringFilter<"Location"> | string
     country?: StringFilter<"Location"> | string
+    postalCode?: StringFilter<"Location"> | string
     clusterId?: IntNullableFilter<"Location"> | number | null
+    createdAt?: DateTimeFilter<"Location"> | Date | string
+    updatedAt?: DateTimeFilter<"Location"> | Date | string
   }
 
   export type AlertUpsertWithWhereUniqueWithoutClusterInput = {
@@ -11712,10 +23742,25 @@ export namespace Prisma {
     data: XOR<AlertUpdateManyMutationInput, AlertUncheckedUpdateManyWithoutClusterInput>
   }
 
+  export type AlertScalarWhereInput = {
+    AND?: AlertScalarWhereInput | AlertScalarWhereInput[]
+    OR?: AlertScalarWhereInput[]
+    NOT?: AlertScalarWhereInput | AlertScalarWhereInput[]
+    id?: IntFilter<"Alert"> | number
+    message?: StringFilter<"Alert"> | string
+    description?: StringFilter<"Alert"> | string
+    disease?: EnumDiseaseFilter<"Alert"> | $Enums.Disease
+    severity?: EnumSeverityFilter<"Alert"> | $Enums.Severity
+    clusterId?: IntFilter<"Alert"> | number
+    createdAt?: DateTimeFilter<"Alert"> | Date | string
+    updatedAt?: DateTimeFilter<"Alert"> | Date | string
+  }
+
   export type LocationClusterCreateWithoutAlertsInput = {
     name: string
     description: string
     createdAt?: Date | string
+    updatedAt?: Date | string
     locations?: LocationCreateNestedManyWithoutClusterInput
   }
 
@@ -11724,48 +23769,13 @@ export namespace Prisma {
     name: string
     description: string
     createdAt?: Date | string
+    updatedAt?: Date | string
     locations?: LocationUncheckedCreateNestedManyWithoutClusterInput
   }
 
   export type LocationClusterCreateOrConnectWithoutAlertsInput = {
     where: LocationClusterWhereUniqueInput
     create: XOR<LocationClusterCreateWithoutAlertsInput, LocationClusterUncheckedCreateWithoutAlertsInput>
-  }
-
-  export type UserCreateWithoutAlertsInput = {
-    userCognitoId: string
-    name: string
-    email: string
-    role: $Enums.Role
-    phone: string
-    abhaId?: string | null
-    age: number
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    reports?: HealthReportCreateNestedManyWithoutUserInput
-    waterReports?: WaterQualityReportCreateNestedManyWithoutUserInput
-    location?: LocationCreateNestedOneWithoutUserInput
-  }
-
-  export type UserUncheckedCreateWithoutAlertsInput = {
-    id?: number
-    userCognitoId: string
-    name: string
-    email: string
-    role: $Enums.Role
-    phone: string
-    abhaId?: string | null
-    age: number
-    locationId: number
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    reports?: HealthReportUncheckedCreateNestedManyWithoutUserInput
-    waterReports?: WaterQualityReportUncheckedCreateNestedManyWithoutUserInput
-  }
-
-  export type UserCreateOrConnectWithoutAlertsInput = {
-    where: UserWhereUniqueInput
-    create: XOR<UserCreateWithoutAlertsInput, UserUncheckedCreateWithoutAlertsInput>
   }
 
   export type LocationClusterUpsertWithoutAlertsInput = {
@@ -11783,6 +23793,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     locations?: LocationUpdateManyWithoutClusterNestedInput
   }
 
@@ -11791,41 +23802,44 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     locations?: LocationUncheckedUpdateManyWithoutClusterNestedInput
   }
 
-  export type UserUpsertWithWhereUniqueWithoutAlertsInput = {
-    where: UserWhereUniqueInput
-    update: XOR<UserUpdateWithoutAlertsInput, UserUncheckedUpdateWithoutAlertsInput>
-    create: XOR<UserCreateWithoutAlertsInput, UserUncheckedCreateWithoutAlertsInput>
-  }
-
-  export type UserUpdateWithWhereUniqueWithoutAlertsInput = {
-    where: UserWhereUniqueInput
-    data: XOR<UserUpdateWithoutAlertsInput, UserUncheckedUpdateWithoutAlertsInput>
-  }
-
-  export type UserUpdateManyWithWhereWithoutAlertsInput = {
-    where: UserScalarWhereInput
-    data: XOR<UserUpdateManyMutationInput, UserUncheckedUpdateManyWithoutAlertsInput>
-  }
-
-  export type HealthReportCreateManyUserInput = {
+  export type HealthReportSelfCreateManyHealthOfficialInput = {
     id?: number
-    symptoms?: HealthReportCreatesymptomsInput | string[]
+    communityUserId?: string | null
+    volunteerId?: string | null
+    userType: $Enums.Role
+    symptoms?: HealthReportSelfCreatesymptomsInput | string[]
+    diseasePredicted: $Enums.Disease
     severity: number
-    diseasePred: $Enums.Disease
-    taste: string
-    looks: string
-    source: string
-    locationId: number
     createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
-  export type WaterQualityReportCreateManyUserInput = {
+  export type TaskCreateManyHealthOfficialInput = {
     id?: number
+    name?: string | null
+    description?: string | null
+    type: $Enums.TaskType
+    priority?: $Enums.TaskPriority
+    dateCompleted?: Date | string | null
+    status?: $Enums.TaskStatus
+    locationId: number
+    volunteerId?: string | null
+    volunteerRequired: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WaterQualityReportCreateManyHealthOfficialInput = {
+    id?: number
+    communityUserId?: string | null
+    volunteerId?: string | null
+    userType: $Enums.Role
     turbidity: number
-    pHlevel: number
+    phLevel: number
     hardness: number
     tds: number
     chloramines: number
@@ -11833,50 +23847,99 @@ export namespace Prisma {
     conductivity: number
     organicCarbon: number
     trihalomethanes: number
-    qualityPred: number
+    waterTaste: $Enums.WaterTaste
+    waterLooks: $Enums.WaterLooks
+    waterSource: $Enums.WaterSource
+    qualityPredicted: number
     deviceId: number
     locationId: number
+    status: $Enums.ReportStatus
     createdAt?: Date | string
   }
 
-  export type HealthReportUpdateWithoutUserInput = {
-    symptoms?: HealthReportUpdatesymptomsInput | string[]
+  export type HealthReportSelfUpdateWithoutHealthOfficialInput = {
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
+    diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: FloatFieldUpdateOperationsInput | number
-    diseasePred?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
-    taste?: StringFieldUpdateOperationsInput | string
-    looks?: StringFieldUpdateOperationsInput | string
-    source?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    location?: LocationUpdateOneRequiredWithoutHealthReportNestedInput
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    volunteer?: VolunteerUpdateOneWithoutReportsNestedInput
+    communityUser?: CommunityUserUpdateOneWithoutReportsNestedInput
   }
 
-  export type HealthReportUncheckedUpdateWithoutUserInput = {
+  export type HealthReportSelfUncheckedUpdateWithoutHealthOfficialInput = {
     id?: IntFieldUpdateOperationsInput | number
-    symptoms?: HealthReportUpdatesymptomsInput | string[]
+    communityUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    volunteerId?: NullableStringFieldUpdateOperationsInput | string | null
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
+    diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: FloatFieldUpdateOperationsInput | number
-    diseasePred?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
-    taste?: StringFieldUpdateOperationsInput | string
-    looks?: StringFieldUpdateOperationsInput | string
-    source?: StringFieldUpdateOperationsInput | string
-    locationId?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type HealthReportUncheckedUpdateManyWithoutUserInput = {
+  export type HealthReportSelfUncheckedUpdateManyWithoutHealthOfficialInput = {
     id?: IntFieldUpdateOperationsInput | number
-    symptoms?: HealthReportUpdatesymptomsInput | string[]
+    communityUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    volunteerId?: NullableStringFieldUpdateOperationsInput | string | null
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
+    diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: FloatFieldUpdateOperationsInput | number
-    diseasePred?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
-    taste?: StringFieldUpdateOperationsInput | string
-    looks?: StringFieldUpdateOperationsInput | string
-    source?: StringFieldUpdateOperationsInput | string
-    locationId?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type WaterQualityReportUpdateWithoutUserInput = {
+  export type TaskUpdateWithoutHealthOfficialInput = {
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTaskTypeFieldUpdateOperationsInput | $Enums.TaskType
+    priority?: EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+    dateCompleted?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    volunteerRequired?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: LocationUpdateOneRequiredWithoutTasksNestedInput
+    volunteer?: VolunteerUpdateOneWithoutTasksNestedInput
+  }
+
+  export type TaskUncheckedUpdateWithoutHealthOfficialInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTaskTypeFieldUpdateOperationsInput | $Enums.TaskType
+    priority?: EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+    dateCompleted?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    locationId?: IntFieldUpdateOperationsInput | number
+    volunteerId?: NullableStringFieldUpdateOperationsInput | string | null
+    volunteerRequired?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaskUncheckedUpdateManyWithoutHealthOfficialInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTaskTypeFieldUpdateOperationsInput | $Enums.TaskType
+    priority?: EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+    dateCompleted?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    locationId?: IntFieldUpdateOperationsInput | number
+    volunteerId?: NullableStringFieldUpdateOperationsInput | string | null
+    volunteerRequired?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WaterQualityReportUpdateWithoutHealthOfficialInput = {
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     turbidity?: FloatFieldUpdateOperationsInput | number
-    pHlevel?: FloatFieldUpdateOperationsInput | number
+    phLevel?: FloatFieldUpdateOperationsInput | number
     hardness?: FloatFieldUpdateOperationsInput | number
     tds?: FloatFieldUpdateOperationsInput | number
     chloramines?: FloatFieldUpdateOperationsInput | number
@@ -11884,16 +23947,25 @@ export namespace Prisma {
     conductivity?: FloatFieldUpdateOperationsInput | number
     organicCarbon?: FloatFieldUpdateOperationsInput | number
     trihalomethanes?: FloatFieldUpdateOperationsInput | number
-    qualityPred?: FloatFieldUpdateOperationsInput | number
+    waterTaste?: EnumWaterTasteFieldUpdateOperationsInput | $Enums.WaterTaste
+    waterLooks?: EnumWaterLooksFieldUpdateOperationsInput | $Enums.WaterLooks
+    waterSource?: EnumWaterSourceFieldUpdateOperationsInput | $Enums.WaterSource
+    qualityPredicted?: FloatFieldUpdateOperationsInput | number
     deviceId?: IntFieldUpdateOperationsInput | number
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     location?: LocationUpdateOneRequiredWithoutWaterQualityReportNestedInput
+    volunteer?: VolunteerUpdateOneWithoutWaterQualityReportsNestedInput
+    communityUser?: CommunityUserUpdateOneWithoutWaterQualityReportsNestedInput
   }
 
-  export type WaterQualityReportUncheckedUpdateWithoutUserInput = {
+  export type WaterQualityReportUncheckedUpdateWithoutHealthOfficialInput = {
     id?: IntFieldUpdateOperationsInput | number
+    communityUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    volunteerId?: NullableStringFieldUpdateOperationsInput | string | null
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     turbidity?: FloatFieldUpdateOperationsInput | number
-    pHlevel?: FloatFieldUpdateOperationsInput | number
+    phLevel?: FloatFieldUpdateOperationsInput | number
     hardness?: FloatFieldUpdateOperationsInput | number
     tds?: FloatFieldUpdateOperationsInput | number
     chloramines?: FloatFieldUpdateOperationsInput | number
@@ -11901,16 +23973,23 @@ export namespace Prisma {
     conductivity?: FloatFieldUpdateOperationsInput | number
     organicCarbon?: FloatFieldUpdateOperationsInput | number
     trihalomethanes?: FloatFieldUpdateOperationsInput | number
-    qualityPred?: FloatFieldUpdateOperationsInput | number
+    waterTaste?: EnumWaterTasteFieldUpdateOperationsInput | $Enums.WaterTaste
+    waterLooks?: EnumWaterLooksFieldUpdateOperationsInput | $Enums.WaterLooks
+    waterSource?: EnumWaterSourceFieldUpdateOperationsInput | $Enums.WaterSource
+    qualityPredicted?: FloatFieldUpdateOperationsInput | number
     deviceId?: IntFieldUpdateOperationsInput | number
     locationId?: IntFieldUpdateOperationsInput | number
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type WaterQualityReportUncheckedUpdateManyWithoutUserInput = {
+  export type WaterQualityReportUncheckedUpdateManyWithoutHealthOfficialInput = {
     id?: IntFieldUpdateOperationsInput | number
+    communityUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    volunteerId?: NullableStringFieldUpdateOperationsInput | string | null
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     turbidity?: FloatFieldUpdateOperationsInput | number
-    pHlevel?: FloatFieldUpdateOperationsInput | number
+    phLevel?: FloatFieldUpdateOperationsInput | number
     hardness?: FloatFieldUpdateOperationsInput | number
     tds?: FloatFieldUpdateOperationsInput | number
     chloramines?: FloatFieldUpdateOperationsInput | number
@@ -11918,142 +23997,209 @@ export namespace Prisma {
     conductivity?: FloatFieldUpdateOperationsInput | number
     organicCarbon?: FloatFieldUpdateOperationsInput | number
     trihalomethanes?: FloatFieldUpdateOperationsInput | number
-    qualityPred?: FloatFieldUpdateOperationsInput | number
+    waterTaste?: EnumWaterTasteFieldUpdateOperationsInput | $Enums.WaterTaste
+    waterLooks?: EnumWaterLooksFieldUpdateOperationsInput | $Enums.WaterLooks
+    waterSource?: EnumWaterSourceFieldUpdateOperationsInput | $Enums.WaterSource
+    qualityPredicted?: FloatFieldUpdateOperationsInput | number
     deviceId?: IntFieldUpdateOperationsInput | number
     locationId?: IntFieldUpdateOperationsInput | number
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type AlertUpdateWithoutNotifiedUsersInput = {
-    message?: StringFieldUpdateOperationsInput | string
-    severity?: EnumSeverityFieldUpdateOperationsInput | $Enums.Severity
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    cluster?: LocationClusterUpdateOneRequiredWithoutAlertsNestedInput
-  }
-
-  export type AlertUncheckedUpdateWithoutNotifiedUsersInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    message?: StringFieldUpdateOperationsInput | string
-    severity?: EnumSeverityFieldUpdateOperationsInput | $Enums.Severity
-    clusterId?: IntFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type AlertUncheckedUpdateManyWithoutNotifiedUsersInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    message?: StringFieldUpdateOperationsInput | string
-    severity?: EnumSeverityFieldUpdateOperationsInput | $Enums.Severity
-    clusterId?: IntFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type HealthReportUpdateWithoutLocationInput = {
-    symptoms?: HealthReportUpdatesymptomsInput | string[]
-    severity?: FloatFieldUpdateOperationsInput | number
-    diseasePred?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
-    taste?: StringFieldUpdateOperationsInput | string
-    looks?: StringFieldUpdateOperationsInput | string
-    source?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    user?: UserUpdateOneRequiredWithoutReportsNestedInput
-  }
-
-  export type HealthReportUncheckedUpdateWithoutLocationInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    userCognitoId?: StringFieldUpdateOperationsInput | string
-    symptoms?: HealthReportUpdatesymptomsInput | string[]
-    severity?: FloatFieldUpdateOperationsInput | number
-    diseasePred?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
-    taste?: StringFieldUpdateOperationsInput | string
-    looks?: StringFieldUpdateOperationsInput | string
-    source?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type HealthReportCreateManyLocationInput = {
+  export type TaskCreateManyVolunteerInput = {
     id?: number
-    userCognitoId: string
-    symptoms?: HealthReportCreatesymptomsInput | string[]
-    severity: number
-    diseasePred: $Enums.Disease
-    taste: string
-    looks: string
-    source: string
-    createdAt?: Date | string
-  }
-
-  export type HealthReportUncheckedUpdateManyWithoutLocationInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    userCognitoId?: StringFieldUpdateOperationsInput | string
-    symptoms?: HealthReportUpdatesymptomsInput | string[]
-    severity?: FloatFieldUpdateOperationsInput | number
-    diseasePred?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
-    taste?: StringFieldUpdateOperationsInput | string
-    looks?: StringFieldUpdateOperationsInput | string
-    source?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type UserUpdateWithoutLocationInput = {
-    userCognitoId?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
-    phone?: StringFieldUpdateOperationsInput | string
-    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
-    age?: IntFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    reports?: HealthReportUpdateManyWithoutUserNestedInput
-    waterReports?: WaterQualityReportUpdateManyWithoutUserNestedInput
-    alerts?: AlertUpdateManyWithoutNotifiedUsersNestedInput
-  }
-
-  export type UserUncheckedUpdateWithoutLocationInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    userCognitoId?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
-    phone?: StringFieldUpdateOperationsInput | string
-    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
-    age?: IntFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    reports?: HealthReportUncheckedUpdateManyWithoutUserNestedInput
-    waterReports?: WaterQualityReportUncheckedUpdateManyWithoutUserNestedInput
-    alerts?: AlertUncheckedUpdateManyWithoutNotifiedUsersNestedInput
-  }
-
-  export type UserCreateManyLocationInput = {
-    id?: number
-    userCognitoId: string
-    name: string
-    email: string
-    role: $Enums.Role
-    phone: string
-    abhaId?: string | null
-    age: number
+    name?: string | null
+    description?: string | null
+    type: $Enums.TaskType
+    priority?: $Enums.TaskPriority
+    dateCompleted?: Date | string | null
+    status?: $Enums.TaskStatus
+    locationId: number
+    healthOfficialId: string
+    volunteerRequired: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
-  export type UserUncheckedUpdateManyWithoutLocationInput = {
+  export type HealthReportSelfCreateManyVolunteerInput = {
+    id?: number
+    communityUserId?: string | null
+    healthOfficialId?: string | null
+    userType: $Enums.Role
+    symptoms?: HealthReportSelfCreatesymptomsInput | string[]
+    diseasePredicted: $Enums.Disease
+    severity: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HealthReportOthersCreateManyReporterInput = {
+    id?: number
+    patientName: string
+    patientAge: number
+    patientGender: $Enums.Gender
+    patientPhone: string
+    patientLocationId: number
+    symptoms?: HealthReportOthersCreatesymptomsInput | string[]
+    diseasePredicted: $Enums.Disease
+    severity: number
+    status: $Enums.ReportStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WaterQualityReportCreateManyVolunteerInput = {
+    id?: number
+    communityUserId?: string | null
+    healthOfficialId?: string | null
+    userType: $Enums.Role
+    turbidity: number
+    phLevel: number
+    hardness: number
+    tds: number
+    chloramines: number
+    suflates: number
+    conductivity: number
+    organicCarbon: number
+    trihalomethanes: number
+    waterTaste: $Enums.WaterTaste
+    waterLooks: $Enums.WaterLooks
+    waterSource: $Enums.WaterSource
+    qualityPredicted: number
+    deviceId: number
+    locationId: number
+    status: $Enums.ReportStatus
+    createdAt?: Date | string
+  }
+
+  export type TaskUpdateWithoutVolunteerInput = {
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTaskTypeFieldUpdateOperationsInput | $Enums.TaskType
+    priority?: EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+    dateCompleted?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    volunteerRequired?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: LocationUpdateOneRequiredWithoutTasksNestedInput
+    healthOfficial?: HealthOfficialUpdateOneRequiredWithoutTasksNestedInput
+  }
+
+  export type TaskUncheckedUpdateWithoutVolunteerInput = {
     id?: IntFieldUpdateOperationsInput | number
-    userCognitoId?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
-    phone?: StringFieldUpdateOperationsInput | string
-    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
-    age?: IntFieldUpdateOperationsInput | number
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTaskTypeFieldUpdateOperationsInput | $Enums.TaskType
+    priority?: EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+    dateCompleted?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    locationId?: IntFieldUpdateOperationsInput | number
+    healthOfficialId?: StringFieldUpdateOperationsInput | string
+    volunteerRequired?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type WaterQualityReportUpdateWithoutLocationInput = {
+  export type TaskUncheckedUpdateManyWithoutVolunteerInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTaskTypeFieldUpdateOperationsInput | $Enums.TaskType
+    priority?: EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+    dateCompleted?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    locationId?: IntFieldUpdateOperationsInput | number
+    healthOfficialId?: StringFieldUpdateOperationsInput | string
+    volunteerRequired?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HealthReportSelfUpdateWithoutVolunteerInput = {
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
+    diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
+    severity?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    healthOfficial?: HealthOfficialUpdateOneWithoutReportsNestedInput
+    communityUser?: CommunityUserUpdateOneWithoutReportsNestedInput
+  }
+
+  export type HealthReportSelfUncheckedUpdateWithoutVolunteerInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    communityUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    healthOfficialId?: NullableStringFieldUpdateOperationsInput | string | null
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
+    diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
+    severity?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HealthReportSelfUncheckedUpdateManyWithoutVolunteerInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    communityUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    healthOfficialId?: NullableStringFieldUpdateOperationsInput | string | null
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
+    diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
+    severity?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HealthReportOthersUpdateWithoutReporterInput = {
+    patientName?: StringFieldUpdateOperationsInput | string
+    patientAge?: IntFieldUpdateOperationsInput | number
+    patientGender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    patientPhone?: StringFieldUpdateOperationsInput | string
+    symptoms?: HealthReportOthersUpdatesymptomsInput | string[]
+    diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
+    severity?: FloatFieldUpdateOperationsInput | number
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    patientLocation?: LocationUpdateOneRequiredWithoutHealthReportOthersNestedInput
+  }
+
+  export type HealthReportOthersUncheckedUpdateWithoutReporterInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    patientName?: StringFieldUpdateOperationsInput | string
+    patientAge?: IntFieldUpdateOperationsInput | number
+    patientGender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    patientPhone?: StringFieldUpdateOperationsInput | string
+    patientLocationId?: IntFieldUpdateOperationsInput | number
+    symptoms?: HealthReportOthersUpdatesymptomsInput | string[]
+    diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
+    severity?: FloatFieldUpdateOperationsInput | number
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HealthReportOthersUncheckedUpdateManyWithoutReporterInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    patientName?: StringFieldUpdateOperationsInput | string
+    patientAge?: IntFieldUpdateOperationsInput | number
+    patientGender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    patientPhone?: StringFieldUpdateOperationsInput | string
+    patientLocationId?: IntFieldUpdateOperationsInput | number
+    symptoms?: HealthReportOthersUpdatesymptomsInput | string[]
+    diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
+    severity?: FloatFieldUpdateOperationsInput | number
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WaterQualityReportUpdateWithoutVolunteerInput = {
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     turbidity?: FloatFieldUpdateOperationsInput | number
-    pHlevel?: FloatFieldUpdateOperationsInput | number
+    phLevel?: FloatFieldUpdateOperationsInput | number
     hardness?: FloatFieldUpdateOperationsInput | number
     tds?: FloatFieldUpdateOperationsInput | number
     chloramines?: FloatFieldUpdateOperationsInput | number
@@ -12061,17 +24207,239 @@ export namespace Prisma {
     conductivity?: FloatFieldUpdateOperationsInput | number
     organicCarbon?: FloatFieldUpdateOperationsInput | number
     trihalomethanes?: FloatFieldUpdateOperationsInput | number
-    qualityPred?: FloatFieldUpdateOperationsInput | number
+    waterTaste?: EnumWaterTasteFieldUpdateOperationsInput | $Enums.WaterTaste
+    waterLooks?: EnumWaterLooksFieldUpdateOperationsInput | $Enums.WaterLooks
+    waterSource?: EnumWaterSourceFieldUpdateOperationsInput | $Enums.WaterSource
+    qualityPredicted?: FloatFieldUpdateOperationsInput | number
     deviceId?: IntFieldUpdateOperationsInput | number
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    user?: UserUpdateOneRequiredWithoutWaterReportsNestedInput
+    location?: LocationUpdateOneRequiredWithoutWaterQualityReportNestedInput
+    healthOfficial?: HealthOfficialUpdateOneWithoutWaterQualityReportsNestedInput
+    communityUser?: CommunityUserUpdateOneWithoutWaterQualityReportsNestedInput
+  }
+
+  export type WaterQualityReportUncheckedUpdateWithoutVolunteerInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    communityUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    healthOfficialId?: NullableStringFieldUpdateOperationsInput | string | null
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    turbidity?: FloatFieldUpdateOperationsInput | number
+    phLevel?: FloatFieldUpdateOperationsInput | number
+    hardness?: FloatFieldUpdateOperationsInput | number
+    tds?: FloatFieldUpdateOperationsInput | number
+    chloramines?: FloatFieldUpdateOperationsInput | number
+    suflates?: FloatFieldUpdateOperationsInput | number
+    conductivity?: FloatFieldUpdateOperationsInput | number
+    organicCarbon?: FloatFieldUpdateOperationsInput | number
+    trihalomethanes?: FloatFieldUpdateOperationsInput | number
+    waterTaste?: EnumWaterTasteFieldUpdateOperationsInput | $Enums.WaterTaste
+    waterLooks?: EnumWaterLooksFieldUpdateOperationsInput | $Enums.WaterLooks
+    waterSource?: EnumWaterSourceFieldUpdateOperationsInput | $Enums.WaterSource
+    qualityPredicted?: FloatFieldUpdateOperationsInput | number
+    deviceId?: IntFieldUpdateOperationsInput | number
+    locationId?: IntFieldUpdateOperationsInput | number
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WaterQualityReportUncheckedUpdateManyWithoutVolunteerInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    communityUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    healthOfficialId?: NullableStringFieldUpdateOperationsInput | string | null
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    turbidity?: FloatFieldUpdateOperationsInput | number
+    phLevel?: FloatFieldUpdateOperationsInput | number
+    hardness?: FloatFieldUpdateOperationsInput | number
+    tds?: FloatFieldUpdateOperationsInput | number
+    chloramines?: FloatFieldUpdateOperationsInput | number
+    suflates?: FloatFieldUpdateOperationsInput | number
+    conductivity?: FloatFieldUpdateOperationsInput | number
+    organicCarbon?: FloatFieldUpdateOperationsInput | number
+    trihalomethanes?: FloatFieldUpdateOperationsInput | number
+    waterTaste?: EnumWaterTasteFieldUpdateOperationsInput | $Enums.WaterTaste
+    waterLooks?: EnumWaterLooksFieldUpdateOperationsInput | $Enums.WaterLooks
+    waterSource?: EnumWaterSourceFieldUpdateOperationsInput | $Enums.WaterSource
+    qualityPredicted?: FloatFieldUpdateOperationsInput | number
+    deviceId?: IntFieldUpdateOperationsInput | number
+    locationId?: IntFieldUpdateOperationsInput | number
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HealthReportSelfCreateManyCommunityUserInput = {
+    id?: number
+    healthOfficialId?: string | null
+    volunteerId?: string | null
+    userType: $Enums.Role
+    symptoms?: HealthReportSelfCreatesymptomsInput | string[]
+    diseasePredicted: $Enums.Disease
+    severity: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WaterQualityReportCreateManyCommunityUserInput = {
+    id?: number
+    healthOfficialId?: string | null
+    volunteerId?: string | null
+    userType: $Enums.Role
+    turbidity: number
+    phLevel: number
+    hardness: number
+    tds: number
+    chloramines: number
+    suflates: number
+    conductivity: number
+    organicCarbon: number
+    trihalomethanes: number
+    waterTaste: $Enums.WaterTaste
+    waterLooks: $Enums.WaterLooks
+    waterSource: $Enums.WaterSource
+    qualityPredicted: number
+    deviceId: number
+    locationId: number
+    status: $Enums.ReportStatus
+    createdAt?: Date | string
+  }
+
+  export type HealthReportSelfUpdateWithoutCommunityUserInput = {
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
+    diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
+    severity?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    healthOfficial?: HealthOfficialUpdateOneWithoutReportsNestedInput
+    volunteer?: VolunteerUpdateOneWithoutReportsNestedInput
+  }
+
+  export type HealthReportSelfUncheckedUpdateWithoutCommunityUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    healthOfficialId?: NullableStringFieldUpdateOperationsInput | string | null
+    volunteerId?: NullableStringFieldUpdateOperationsInput | string | null
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
+    diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
+    severity?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HealthReportSelfUncheckedUpdateManyWithoutCommunityUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    healthOfficialId?: NullableStringFieldUpdateOperationsInput | string | null
+    volunteerId?: NullableStringFieldUpdateOperationsInput | string | null
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
+    diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
+    severity?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WaterQualityReportUpdateWithoutCommunityUserInput = {
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    turbidity?: FloatFieldUpdateOperationsInput | number
+    phLevel?: FloatFieldUpdateOperationsInput | number
+    hardness?: FloatFieldUpdateOperationsInput | number
+    tds?: FloatFieldUpdateOperationsInput | number
+    chloramines?: FloatFieldUpdateOperationsInput | number
+    suflates?: FloatFieldUpdateOperationsInput | number
+    conductivity?: FloatFieldUpdateOperationsInput | number
+    organicCarbon?: FloatFieldUpdateOperationsInput | number
+    trihalomethanes?: FloatFieldUpdateOperationsInput | number
+    waterTaste?: EnumWaterTasteFieldUpdateOperationsInput | $Enums.WaterTaste
+    waterLooks?: EnumWaterLooksFieldUpdateOperationsInput | $Enums.WaterLooks
+    waterSource?: EnumWaterSourceFieldUpdateOperationsInput | $Enums.WaterSource
+    qualityPredicted?: FloatFieldUpdateOperationsInput | number
+    deviceId?: IntFieldUpdateOperationsInput | number
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: LocationUpdateOneRequiredWithoutWaterQualityReportNestedInput
+    volunteer?: VolunteerUpdateOneWithoutWaterQualityReportsNestedInput
+    healthOfficial?: HealthOfficialUpdateOneWithoutWaterQualityReportsNestedInput
+  }
+
+  export type WaterQualityReportUncheckedUpdateWithoutCommunityUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    healthOfficialId?: NullableStringFieldUpdateOperationsInput | string | null
+    volunteerId?: NullableStringFieldUpdateOperationsInput | string | null
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    turbidity?: FloatFieldUpdateOperationsInput | number
+    phLevel?: FloatFieldUpdateOperationsInput | number
+    hardness?: FloatFieldUpdateOperationsInput | number
+    tds?: FloatFieldUpdateOperationsInput | number
+    chloramines?: FloatFieldUpdateOperationsInput | number
+    suflates?: FloatFieldUpdateOperationsInput | number
+    conductivity?: FloatFieldUpdateOperationsInput | number
+    organicCarbon?: FloatFieldUpdateOperationsInput | number
+    trihalomethanes?: FloatFieldUpdateOperationsInput | number
+    waterTaste?: EnumWaterTasteFieldUpdateOperationsInput | $Enums.WaterTaste
+    waterLooks?: EnumWaterLooksFieldUpdateOperationsInput | $Enums.WaterLooks
+    waterSource?: EnumWaterSourceFieldUpdateOperationsInput | $Enums.WaterSource
+    qualityPredicted?: FloatFieldUpdateOperationsInput | number
+    deviceId?: IntFieldUpdateOperationsInput | number
+    locationId?: IntFieldUpdateOperationsInput | number
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WaterQualityReportUncheckedUpdateManyWithoutCommunityUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    healthOfficialId?: NullableStringFieldUpdateOperationsInput | string | null
+    volunteerId?: NullableStringFieldUpdateOperationsInput | string | null
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    turbidity?: FloatFieldUpdateOperationsInput | number
+    phLevel?: FloatFieldUpdateOperationsInput | number
+    hardness?: FloatFieldUpdateOperationsInput | number
+    tds?: FloatFieldUpdateOperationsInput | number
+    chloramines?: FloatFieldUpdateOperationsInput | number
+    suflates?: FloatFieldUpdateOperationsInput | number
+    conductivity?: FloatFieldUpdateOperationsInput | number
+    organicCarbon?: FloatFieldUpdateOperationsInput | number
+    trihalomethanes?: FloatFieldUpdateOperationsInput | number
+    waterTaste?: EnumWaterTasteFieldUpdateOperationsInput | $Enums.WaterTaste
+    waterLooks?: EnumWaterLooksFieldUpdateOperationsInput | $Enums.WaterLooks
+    waterSource?: EnumWaterSourceFieldUpdateOperationsInput | $Enums.WaterSource
+    qualityPredicted?: FloatFieldUpdateOperationsInput | number
+    deviceId?: IntFieldUpdateOperationsInput | number
+    locationId?: IntFieldUpdateOperationsInput | number
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WaterQualityReportUpdateWithoutLocationInput = {
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    turbidity?: FloatFieldUpdateOperationsInput | number
+    phLevel?: FloatFieldUpdateOperationsInput | number
+    hardness?: FloatFieldUpdateOperationsInput | number
+    tds?: FloatFieldUpdateOperationsInput | number
+    chloramines?: FloatFieldUpdateOperationsInput | number
+    suflates?: FloatFieldUpdateOperationsInput | number
+    conductivity?: FloatFieldUpdateOperationsInput | number
+    organicCarbon?: FloatFieldUpdateOperationsInput | number
+    trihalomethanes?: FloatFieldUpdateOperationsInput | number
+    waterTaste?: EnumWaterTasteFieldUpdateOperationsInput | $Enums.WaterTaste
+    waterLooks?: EnumWaterLooksFieldUpdateOperationsInput | $Enums.WaterLooks
+    waterSource?: EnumWaterSourceFieldUpdateOperationsInput | $Enums.WaterSource
+    qualityPredicted?: FloatFieldUpdateOperationsInput | number
+    deviceId?: IntFieldUpdateOperationsInput | number
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    volunteer?: VolunteerUpdateOneWithoutWaterQualityReportsNestedInput
+    healthOfficial?: HealthOfficialUpdateOneWithoutWaterQualityReportsNestedInput
+    communityUser?: CommunityUserUpdateOneWithoutWaterQualityReportsNestedInput
   }
 
   export type WaterQualityReportUncheckedUpdateWithoutLocationInput = {
     id?: IntFieldUpdateOperationsInput | number
-    userId?: IntFieldUpdateOperationsInput | number
+    communityUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    healthOfficialId?: NullableStringFieldUpdateOperationsInput | string | null
+    volunteerId?: NullableStringFieldUpdateOperationsInput | string | null
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     turbidity?: FloatFieldUpdateOperationsInput | number
-    pHlevel?: FloatFieldUpdateOperationsInput | number
+    phLevel?: FloatFieldUpdateOperationsInput | number
     hardness?: FloatFieldUpdateOperationsInput | number
     tds?: FloatFieldUpdateOperationsInput | number
     chloramines?: FloatFieldUpdateOperationsInput | number
@@ -12079,16 +24447,23 @@ export namespace Prisma {
     conductivity?: FloatFieldUpdateOperationsInput | number
     organicCarbon?: FloatFieldUpdateOperationsInput | number
     trihalomethanes?: FloatFieldUpdateOperationsInput | number
-    qualityPred?: FloatFieldUpdateOperationsInput | number
+    waterTaste?: EnumWaterTasteFieldUpdateOperationsInput | $Enums.WaterTaste
+    waterLooks?: EnumWaterLooksFieldUpdateOperationsInput | $Enums.WaterLooks
+    waterSource?: EnumWaterSourceFieldUpdateOperationsInput | $Enums.WaterSource
+    qualityPredicted?: FloatFieldUpdateOperationsInput | number
     deviceId?: IntFieldUpdateOperationsInput | number
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type WaterQualityReportCreateManyLocationInput = {
     id?: number
-    userId: number
+    communityUserId?: string | null
+    healthOfficialId?: string | null
+    volunteerId?: string | null
+    userType: $Enums.Role
     turbidity: number
-    pHlevel: number
+    phLevel: number
     hardness: number
     tds: number
     chloramines: number
@@ -12096,16 +24471,23 @@ export namespace Prisma {
     conductivity: number
     organicCarbon: number
     trihalomethanes: number
-    qualityPred: number
+    waterTaste: $Enums.WaterTaste
+    waterLooks: $Enums.WaterLooks
+    waterSource: $Enums.WaterSource
+    qualityPredicted: number
     deviceId: number
+    status: $Enums.ReportStatus
     createdAt?: Date | string
   }
 
   export type WaterQualityReportUncheckedUpdateManyWithoutLocationInput = {
     id?: IntFieldUpdateOperationsInput | number
-    userId?: IntFieldUpdateOperationsInput | number
+    communityUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    healthOfficialId?: NullableStringFieldUpdateOperationsInput | string | null
+    volunteerId?: NullableStringFieldUpdateOperationsInput | string | null
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     turbidity?: FloatFieldUpdateOperationsInput | number
-    pHlevel?: FloatFieldUpdateOperationsInput | number
+    phLevel?: FloatFieldUpdateOperationsInput | number
     hardness?: FloatFieldUpdateOperationsInput | number
     tds?: FloatFieldUpdateOperationsInput | number
     chloramines?: FloatFieldUpdateOperationsInput | number
@@ -12113,16 +24495,484 @@ export namespace Prisma {
     conductivity?: FloatFieldUpdateOperationsInput | number
     organicCarbon?: FloatFieldUpdateOperationsInput | number
     trihalomethanes?: FloatFieldUpdateOperationsInput | number
-    qualityPred?: FloatFieldUpdateOperationsInput | number
+    waterTaste?: EnumWaterTasteFieldUpdateOperationsInput | $Enums.WaterTaste
+    waterLooks?: EnumWaterLooksFieldUpdateOperationsInput | $Enums.WaterLooks
+    waterSource?: EnumWaterSourceFieldUpdateOperationsInput | $Enums.WaterSource
+    qualityPredicted?: FloatFieldUpdateOperationsInput | number
     deviceId?: IntFieldUpdateOperationsInput | number
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HealthOfficialUpdateWithoutLocationInput = {
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    hospitalName?: NullableStringFieldUpdateOperationsInput | string | null
+    bedsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    specialization?: HealthOfficialUpdatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyWardsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    hospitalLocation?: LocationUpdateOneWithoutHospitalHealthOfficialsNestedInput
+    reports?: HealthReportSelfUpdateManyWithoutHealthOfficialNestedInput
+    tasks?: TaskUpdateManyWithoutHealthOfficialNestedInput
+    waterQualityReports?: WaterQualityReportUpdateManyWithoutHealthOfficialNestedInput
+  }
+
+  export type HealthOfficialUncheckedUpdateWithoutLocationInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    hospitalName?: NullableStringFieldUpdateOperationsInput | string | null
+    hospitalLocationId?: NullableIntFieldUpdateOperationsInput | number | null
+    bedsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    specialization?: HealthOfficialUpdatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyWardsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reports?: HealthReportSelfUncheckedUpdateManyWithoutHealthOfficialNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutHealthOfficialNestedInput
+    waterQualityReports?: WaterQualityReportUncheckedUpdateManyWithoutHealthOfficialNestedInput
+  }
+
+  export type HealthOfficialCreateManyLocationInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    abhaId?: string | null
+    age?: number | null
+    licenseNumber?: string | null
+    hospitalName?: string | null
+    hospitalLocationId?: number | null
+    bedsAvailable?: number | null
+    specialization?: HealthOfficialCreatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: number | null
+    emergencyContact?: string | null
+    emergencyWardsAvailable?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HealthOfficialUncheckedUpdateManyWithoutLocationInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    hospitalName?: NullableStringFieldUpdateOperationsInput | string | null
+    hospitalLocationId?: NullableIntFieldUpdateOperationsInput | number | null
+    bedsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    specialization?: HealthOfficialUpdatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyWardsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HealthOfficialUpdateWithoutHospitalLocationInput = {
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    hospitalName?: NullableStringFieldUpdateOperationsInput | string | null
+    bedsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    specialization?: HealthOfficialUpdatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyWardsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: LocationUpdateOneRequiredWithoutHealthOfficialsNestedInput
+    reports?: HealthReportSelfUpdateManyWithoutHealthOfficialNestedInput
+    tasks?: TaskUpdateManyWithoutHealthOfficialNestedInput
+    waterQualityReports?: WaterQualityReportUpdateManyWithoutHealthOfficialNestedInput
+  }
+
+  export type HealthOfficialUncheckedUpdateWithoutHospitalLocationInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    locationId?: IntFieldUpdateOperationsInput | number
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    hospitalName?: NullableStringFieldUpdateOperationsInput | string | null
+    bedsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    specialization?: HealthOfficialUpdatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyWardsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reports?: HealthReportSelfUncheckedUpdateManyWithoutHealthOfficialNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutHealthOfficialNestedInput
+    waterQualityReports?: WaterQualityReportUncheckedUpdateManyWithoutHealthOfficialNestedInput
+  }
+
+  export type HealthOfficialCreateManyHospitalLocationInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    abhaId?: string | null
+    age?: number | null
+    locationId: number
+    licenseNumber?: string | null
+    hospitalName?: string | null
+    bedsAvailable?: number | null
+    specialization?: HealthOfficialCreatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: number | null
+    emergencyContact?: string | null
+    emergencyWardsAvailable?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HealthOfficialUncheckedUpdateManyWithoutHospitalLocationInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    locationId?: IntFieldUpdateOperationsInput | number
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    hospitalName?: NullableStringFieldUpdateOperationsInput | string | null
+    bedsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    specialization?: HealthOfficialUpdatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyWardsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VolunteerUpdateWithoutLocationInput = {
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    activeAssignments?: IntFieldUpdateOperationsInput | number
+    tasksCompleted?: IntFieldUpdateOperationsInput | number
+    peopleHelped?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tasks?: TaskUpdateManyWithoutVolunteerNestedInput
+    reports?: HealthReportSelfUpdateManyWithoutVolunteerNestedInput
+    healthReportOthers?: HealthReportOthersUpdateManyWithoutReporterNestedInput
+    waterQualityReports?: WaterQualityReportUpdateManyWithoutVolunteerNestedInput
+  }
+
+  export type VolunteerUncheckedUpdateWithoutLocationInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    activeAssignments?: IntFieldUpdateOperationsInput | number
+    tasksCompleted?: IntFieldUpdateOperationsInput | number
+    peopleHelped?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tasks?: TaskUncheckedUpdateManyWithoutVolunteerNestedInput
+    reports?: HealthReportSelfUncheckedUpdateManyWithoutVolunteerNestedInput
+    healthReportOthers?: HealthReportOthersUncheckedUpdateManyWithoutReporterNestedInput
+    waterQualityReports?: WaterQualityReportUncheckedUpdateManyWithoutVolunteerNestedInput
+  }
+
+  export type VolunteerCreateManyLocationInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    activeAssignments?: number
+    tasksCompleted?: number
+    peopleHelped?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type VolunteerUncheckedUpdateManyWithoutLocationInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    activeAssignments?: IntFieldUpdateOperationsInput | number
+    tasksCompleted?: IntFieldUpdateOperationsInput | number
+    peopleHelped?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityUserUpdateWithoutLocationInput = {
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reports?: HealthReportSelfUpdateManyWithoutCommunityUserNestedInput
+    waterQualityReports?: WaterQualityReportUpdateManyWithoutCommunityUserNestedInput
+  }
+
+  export type CommunityUserUncheckedUpdateWithoutLocationInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reports?: HealthReportSelfUncheckedUpdateManyWithoutCommunityUserNestedInput
+    waterQualityReports?: WaterQualityReportUncheckedUpdateManyWithoutCommunityUserNestedInput
+  }
+
+  export type CommunityUserCreateManyLocationInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CommunityUserUncheckedUpdateManyWithoutLocationInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AdminUpdateWithoutLocationInput = {
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AdminUncheckedUpdateWithoutLocationInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AdminCreateManyLocationInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AdminUncheckedUpdateManyWithoutLocationInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaskUpdateWithoutLocationInput = {
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTaskTypeFieldUpdateOperationsInput | $Enums.TaskType
+    priority?: EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+    dateCompleted?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    volunteerRequired?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    volunteer?: VolunteerUpdateOneWithoutTasksNestedInput
+    healthOfficial?: HealthOfficialUpdateOneRequiredWithoutTasksNestedInput
+  }
+
+  export type TaskUncheckedUpdateWithoutLocationInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTaskTypeFieldUpdateOperationsInput | $Enums.TaskType
+    priority?: EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+    dateCompleted?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    volunteerId?: NullableStringFieldUpdateOperationsInput | string | null
+    healthOfficialId?: StringFieldUpdateOperationsInput | string
+    volunteerRequired?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaskCreateManyLocationInput = {
+    id?: number
+    name?: string | null
+    description?: string | null
+    type: $Enums.TaskType
+    priority?: $Enums.TaskPriority
+    dateCompleted?: Date | string | null
+    status?: $Enums.TaskStatus
+    volunteerId?: string | null
+    healthOfficialId: string
+    volunteerRequired: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TaskUncheckedUpdateManyWithoutLocationInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumTaskTypeFieldUpdateOperationsInput | $Enums.TaskType
+    priority?: EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+    dateCompleted?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    volunteerId?: NullableStringFieldUpdateOperationsInput | string | null
+    healthOfficialId?: StringFieldUpdateOperationsInput | string
+    volunteerRequired?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HealthReportOthersUpdateWithoutPatientLocationInput = {
+    patientName?: StringFieldUpdateOperationsInput | string
+    patientAge?: IntFieldUpdateOperationsInput | number
+    patientGender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    patientPhone?: StringFieldUpdateOperationsInput | string
+    symptoms?: HealthReportOthersUpdatesymptomsInput | string[]
+    diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
+    severity?: FloatFieldUpdateOperationsInput | number
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reporter?: VolunteerUpdateOneRequiredWithoutHealthReportOthersNestedInput
+  }
+
+  export type HealthReportOthersUncheckedUpdateWithoutPatientLocationInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    reporterId?: StringFieldUpdateOperationsInput | string
+    patientName?: StringFieldUpdateOperationsInput | string
+    patientAge?: IntFieldUpdateOperationsInput | number
+    patientGender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    patientPhone?: StringFieldUpdateOperationsInput | string
+    symptoms?: HealthReportOthersUpdatesymptomsInput | string[]
+    diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
+    severity?: FloatFieldUpdateOperationsInput | number
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HealthReportOthersCreateManyPatientLocationInput = {
+    id?: number
+    reporterId: string
+    patientName: string
+    patientAge: number
+    patientGender: $Enums.Gender
+    patientPhone: string
+    symptoms?: HealthReportOthersCreatesymptomsInput | string[]
+    diseasePredicted: $Enums.Disease
+    severity: number
+    status: $Enums.ReportStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HealthReportOthersUncheckedUpdateManyWithoutPatientLocationInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    reporterId?: StringFieldUpdateOperationsInput | string
+    patientName?: StringFieldUpdateOperationsInput | string
+    patientAge?: IntFieldUpdateOperationsInput | number
+    patientGender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    patientPhone?: StringFieldUpdateOperationsInput | string
+    symptoms?: HealthReportOthersUpdatesymptomsInput | string[]
+    diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
+    severity?: FloatFieldUpdateOperationsInput | number
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AlertCreateManyClusterInput = {
     id?: number
     message: string
+    description: string
+    disease: $Enums.Disease
     severity: $Enums.Severity
     createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type LocationUpdateWithoutClusterInput = {
@@ -12130,9 +24980,17 @@ export namespace Prisma {
     city?: StringFieldUpdateOperationsInput | string
     state?: StringFieldUpdateOperationsInput | string
     country?: StringFieldUpdateOperationsInput | string
-    HealthReport?: HealthReportUpdateManyWithoutLocationNestedInput
-    User?: UserUpdateManyWithoutLocationNestedInput
+    postalCode?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     WaterQualityReport?: WaterQualityReportUpdateManyWithoutLocationNestedInput
+    healthOfficials?: HealthOfficialUpdateManyWithoutLocationNestedInput
+    hospitalHealthOfficials?: HealthOfficialUpdateManyWithoutHospitalLocationNestedInput
+    volunteers?: VolunteerUpdateManyWithoutLocationNestedInput
+    communityUsers?: CommunityUserUpdateManyWithoutLocationNestedInput
+    admins?: AdminUpdateManyWithoutLocationNestedInput
+    tasks?: TaskUpdateManyWithoutLocationNestedInput
+    healthReportOthers?: HealthReportOthersUpdateManyWithoutPatientLocationNestedInput
   }
 
   export type LocationUncheckedUpdateWithoutClusterInput = {
@@ -12141,9 +24999,17 @@ export namespace Prisma {
     city?: StringFieldUpdateOperationsInput | string
     state?: StringFieldUpdateOperationsInput | string
     country?: StringFieldUpdateOperationsInput | string
-    HealthReport?: HealthReportUncheckedUpdateManyWithoutLocationNestedInput
-    User?: UserUncheckedUpdateManyWithoutLocationNestedInput
+    postalCode?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     WaterQualityReport?: WaterQualityReportUncheckedUpdateManyWithoutLocationNestedInput
+    healthOfficials?: HealthOfficialUncheckedUpdateManyWithoutLocationNestedInput
+    hospitalHealthOfficials?: HealthOfficialUncheckedUpdateManyWithoutHospitalLocationNestedInput
+    volunteers?: VolunteerUncheckedUpdateManyWithoutLocationNestedInput
+    communityUsers?: CommunityUserUncheckedUpdateManyWithoutLocationNestedInput
+    admins?: AdminUncheckedUpdateManyWithoutLocationNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutLocationNestedInput
+    healthReportOthers?: HealthReportOthersUncheckedUpdateManyWithoutPatientLocationNestedInput
   }
 
   export type LocationUncheckedUpdateManyWithoutClusterInput = {
@@ -12152,71 +25018,36 @@ export namespace Prisma {
     city?: StringFieldUpdateOperationsInput | string
     state?: StringFieldUpdateOperationsInput | string
     country?: StringFieldUpdateOperationsInput | string
+    postalCode?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AlertUpdateWithoutClusterInput = {
     message?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    disease?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: EnumSeverityFieldUpdateOperationsInput | $Enums.Severity
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    notifiedUsers?: UserUpdateManyWithoutAlertsNestedInput
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AlertUncheckedUpdateWithoutClusterInput = {
     id?: IntFieldUpdateOperationsInput | number
     message?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    disease?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: EnumSeverityFieldUpdateOperationsInput | $Enums.Severity
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    notifiedUsers?: UserUncheckedUpdateManyWithoutAlertsNestedInput
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AlertUncheckedUpdateManyWithoutClusterInput = {
     id?: IntFieldUpdateOperationsInput | number
     message?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    disease?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: EnumSeverityFieldUpdateOperationsInput | $Enums.Severity
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type UserUpdateWithoutAlertsInput = {
-    userCognitoId?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
-    phone?: StringFieldUpdateOperationsInput | string
-    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
-    age?: IntFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    reports?: HealthReportUpdateManyWithoutUserNestedInput
-    waterReports?: WaterQualityReportUpdateManyWithoutUserNestedInput
-    location?: LocationUpdateOneWithoutUserNestedInput
-  }
-
-  export type UserUncheckedUpdateWithoutAlertsInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    userCognitoId?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
-    phone?: StringFieldUpdateOperationsInput | string
-    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
-    age?: IntFieldUpdateOperationsInput | number
-    locationId?: IntFieldUpdateOperationsInput | number
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    reports?: HealthReportUncheckedUpdateManyWithoutUserNestedInput
-    waterReports?: WaterQualityReportUncheckedUpdateManyWithoutUserNestedInput
-  }
-
-  export type UserUncheckedUpdateManyWithoutAlertsInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    userCognitoId?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
-    phone?: StringFieldUpdateOperationsInput | string
-    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
-    age?: IntFieldUpdateOperationsInput | number
-    locationId?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

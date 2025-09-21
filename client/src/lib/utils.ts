@@ -54,14 +54,23 @@ export const createNewUserInDatabase = async (
   fetchWithBQ: any,
   idToken: any
 ) => {
-  let userTemp: string;
-  if (userRole === "communityUser") userTemp = "COMMUNITY_USER";
-  else if (userRole === "volunteer") userTemp = "VOLUNTEER";
-  else if (userRole === "healthOfficial") userTemp = "HEALTH_OFFICIAL";
-  else userTemp = "ADMIN";
+  let userTemp: string, endpoint: string;
+  if (userRole === "communityUser") {
+    userTemp = "COMMUNITY_USER";
+    endpoint = "/communityUser";
+  } else if (userRole === "volunteer") {
+    userTemp = "VOLUNTEER";
+    endpoint = "/volunteer";
+  } else if (userRole === "healthOfficial") {
+    userTemp = "HEALTH_OFFICIAL";
+    endpoint = "/healthOfficial";
+  } else {
+    userTemp = "ADMIN";
+    endpoint = "/admin";
+  }
 
   const createUserResponse = await fetchWithBQ({
-    url: "/users",
+    url: endpoint,
     method: "POST",
     body: {
       userCognitoId: user.userId,
