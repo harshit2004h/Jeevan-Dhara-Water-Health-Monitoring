@@ -1,4 +1,4 @@
-export const NAVBAR_HEIGHT = 52.5; // in pixels
+export const NAVBAR_HEIGHT = 64; // in pixels
 
 // Health Official Specializations
 export const SPECIALIZATION_OPTIONS = [

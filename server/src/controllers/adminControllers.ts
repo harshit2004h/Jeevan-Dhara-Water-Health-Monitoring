@@ -37,16 +37,14 @@ export const createAdmin = async (req: Request, res: Response) => {
     // Check if user already exists
     const existingUser = await prisma.admin.findFirst({
       where: {
-        OR: [{ email }, { phone: phoneNumber }],
+        email: email,
       },
     });
 
     if (existingUser) {
-      return res
-        .status(409)
-        .json({
-          message: "Admin with same email or phone number already exists.",
-        });
+      return res.status(409).json({
+        message: "Admin with same email or phone number already exists.",
+      });
     }
 
     const country = "India";
@@ -140,9 +138,9 @@ export const createAdmin = async (req: Request, res: Response) => {
     let location;
     try {
       const locationResult = await prisma.$queryRaw<any[]>`
-						INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates)
+						INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates, "createdAt", "updatedAt")
 						VALUES (${address}, ${city}, ${state}, ${country}, ${postalCode}, 
-								ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326))
+								ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326), NOW(), NOW())
 						RETURNING id, address, city, state, country, "postalCode";
 					  `;
       location = locationResult[0];
@@ -180,18 +178,20 @@ export const getAdminById = async (req: Request, res: Response) => {
     }
 
     const admin = await prisma.admin.findUnique({
-	  where: { cognitoId: String(cognitoId) },
-	  include: { location: true }
-	});
+      where: { cognitoId: String(cognitoId) },
+      include: { location: true },
+    });
 
-	if (!admin) {
-	  return res.status(404).json({ message: "Admin not found." });
-	}
+    if (!admin) {
+      return res.status(404).json({ message: "Admin not found." });
+    }
 
-	return res.status(200).json(admin);
+    return res.status(200).json(admin);
   } catch (error) {
-	const errorMessage = error instanceof Error ? error.message : String(error);
-	return res.status(500).json({ message: "Failed to fetch admin.", error: errorMessage });
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    return res
+      .status(500)
+      .json({ message: "Failed to fetch admin.", error: errorMessage });
   }
 };
 

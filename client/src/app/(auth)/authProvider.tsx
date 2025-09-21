@@ -211,15 +211,31 @@ const Auth = ({ children }: { children: React.ReactNode }) => {
     pathname.startsWith("/healthOfficial");
 
   useEffect(() => {
-    if (user && isAuthPage) {
-      // Check if user is a health official and route to onboarding
-      const userRole = (user as any)?.attributes?.["custom:role"];
-      if (userRole === "healthOfficial") {
-        router.push("/onboarding");
-      } else {
-        router.push("/");
+    const handleRedirectAfterAuth = async () => {
+      if (user && isAuthPage) {
+        try {
+          // Get user role from auth session
+          const { fetchAuthSession } = await import("aws-amplify/auth");
+          const session = await fetchAuthSession();
+          const userRole = session.tokens?.idToken?.payload?.[
+            "custom:role"
+          ] as string;
+
+          // If user is a health official, redirect to onboarding
+          if (userRole === "healthOfficial") {
+            router.push("/onboarding");
+          } else {
+            router.push("/");
+          }
+        } catch (error) {
+          console.error("Error getting user role:", error);
+          // Fallback to home page
+          router.push("/");
+        }
       }
-    }
+    };
+
+    handleRedirectAfterAuth();
   }, [user, isAuthPage, router]);
 
   //Allow access to public pages without authentication

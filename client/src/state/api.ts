@@ -111,20 +111,6 @@ export const api = createApi({
       },
     }),
 
-    //get User by ID
-    getUserById: build.query<User, { id: string }>({
-      query: ({ id }) => ({
-        url: `/users/${id}`,
-        method: "GET",
-      }),
-      providesTags: ["User"],
-      async onQueryStarted(_, { queryFulfilled }) {
-        await withToast(queryFulfilled, {
-          error: "Could not fetch user",
-        });
-      },
-    }),
-
     // getUserByFilter: build.query<User[], Partial<FiltersState>>({
     //   query: (filters) => {
     //     const params = cleanParams({
@@ -132,7 +118,6 @@ export const api = createApi({
     //       latitude: filters.coordinates?.[1],
     //       longitude: filters.coordinates?.[0],
     //     });
-
     //     return { url: "users", params };
     //   },
     //   providesTags: (result) =>
@@ -151,15 +136,15 @@ export const api = createApi({
 
     // Health Official Onboarding
     updateHealthOfficialOnboarding: build.mutation<
-      any,
-      HealthOfficialOnboardingForm
+      {cognitoId: string} & Partial<HealthOfficial>,
+      HealthOfficialOnboardingForm & {cognitoId: string}
     >({
-      query: (data) => ({
-        url: `/health-officials/onboarding`,
-        method: "POST",
-        body: data,
+      query: ({cognitoId, ...updatedForm}) => ({
+        url: `/healthOfficial/${cognitoId}/onboarding`,
+        method: "PATCH",
+        body: updatedForm,
       }),
-      invalidatesTags: ["User"],
+      invalidatesTags: ["HealthOfficial"],
       async onQueryStarted(_, { queryFulfilled }) {
         await withToast(queryFulfilled, {
           success: "Health official profile created successfully!",
@@ -167,12 +152,12 @@ export const api = createApi({
         });
       },
     }),
+
+
   }),
 });
 
 export const {
   useGetAuthUserQuery,
-  useGetUserByIdQuery,
-  useGetUserByFilterQuery,
   useUpdateHealthOfficialOnboardingMutation,
 } = api;

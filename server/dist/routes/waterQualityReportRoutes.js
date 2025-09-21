@@ -1,9 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
-const waterQualityReportControllers_1 = require("../controllers/waterQualityReportControllers");
+// import {
+//   getWaterQualityReports,
+//   getWaterQualityReportsByUser,
+//   createWaterQualityReport,
+// } from "../controllers/waterQualityReportControllers";
 const router = (0, express_1.Router)();
-router.get("/", waterQualityReportControllers_1.getWaterQualityReports);
-router.get("/user/:userId", waterQualityReportControllers_1.getWaterQualityReportsByUser);
-router.post("/", waterQualityReportControllers_1.createWaterQualityReport);
+// router.get("/", getWaterQualityReports);
+// router.get("/user/:userId", getWaterQualityReportsByUser);
+// router.post("/", createWaterQualityReport);
 exports.default = router;

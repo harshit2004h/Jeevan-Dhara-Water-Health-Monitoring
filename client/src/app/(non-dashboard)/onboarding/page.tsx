@@ -12,7 +12,6 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -24,25 +23,23 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import {
   healthOfficialOnboardingSchema,
   type HealthOfficialOnboardingForm,
 } from "@/lib/schemas";
 import { SPECIALIZATION_OPTIONS } from "@/lib/constants";
-import { useUpdateHealthOfficialOnboardingMutation } from "@/state/api";
+import {
+  useGetAuthUserQuery,
+  useUpdateHealthOfficialOnboardingMutation,
+} from "@/state/api";
 
 export default function HealthOfficialOnboardingPage() {
   const router = useRouter();
 
-  // TODO: Replace with actual mutation hook when implemented
+  // Get current user data
+  const { data: authUser, isLoading: isLoadingAuth } = useGetAuthUserQuery();
+
   const [updateHealthOfficialOnboarding, { isLoading: isSubmitting }] =
     useUpdateHealthOfficialOnboardingMutation();
 
@@ -57,17 +54,25 @@ export default function HealthOfficialOnboardingPage() {
       licenseNumber: "",
       hospitalName: "",
       hospitalLocationId: "",
-      bedsAvailable: "0",
-      doctorsAvailable: "0",
+      bedsAvailable: "",
+      doctorsAvailable: "",
       emergencyContact: "",
-      emergencyWardsAvailable: "0",
+      emergencyWardsAvailable: "",
       abhaId: "",
     },
   });
 
   const onSubmit = async (data: HealthOfficialOnboardingForm) => {
     try {
-      const result = await updateHealthOfficialOnboarding(data).unwrap();
+      if (!authUser?.cognitoInfo?.userId) {
+        console.error("User not authenticated");
+        return;
+      }
+
+      const result = await updateHealthOfficialOnboarding({
+        ...data,
+        cognitoId: authUser.cognitoInfo.userId,
+      }).unwrap();
 
       // Redirect to home page after successful profile completion
       console.log("Health Official Onboarding Success:", result);
@@ -77,6 +82,18 @@ export default function HealthOfficialOnboardingPage() {
       // Error toast is handled by RTK Query mutation
     }
   };
+
+  // Show loading while authenticating
+  if (isLoadingAuth) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600 mx-auto"></div>
+          <p className="mt-4 text-lg text-gray-600">Loading...</p>
+        </div>
+      </div>
+    );
+  }
 
   const handleSpecializationChange = (value: string, checked: boolean) => {
     const currentSpecializations = form.getValues("specialization") || [];
@@ -399,7 +416,7 @@ export default function HealthOfficialOnboardingPage() {
                   <Button
                     type="submit"
                     size="lg"
-                    disabled={isSubmitting}
+                    disabled={isSubmitting || !authUser?.cognitoInfo?.userId}
                     className="w-full md:w-auto min-w-[200px] bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700"
                   >
                     {isSubmitting ? "Updating Profile..." : "Complete Profile"}

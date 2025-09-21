@@ -7,7 +7,7 @@ const prisma = new PrismaClient();
 export const createHealthOfficial = async (req: Request, res: Response) => {
   try {
     const {
-      userCognitoId,
+      cognitoId,
       name,
       email,
       role,
@@ -19,7 +19,7 @@ export const createHealthOfficial = async (req: Request, res: Response) => {
     } = req.body;
 
     if (
-      !userCognitoId ||
+      !cognitoId ||
       !name ||
       !email ||
       !phoneNumber ||
@@ -34,13 +34,14 @@ export const createHealthOfficial = async (req: Request, res: Response) => {
     // Check if user with same email or phone number already exists
     const existingUser = await prisma.healthOfficial.findFirst({
       where: {
-        OR: [{ email }, { phone: phoneNumber }],
+        email: email,
       },
     });
 
     if (existingUser) {
       return res.status(409).json({
-        message: "Health Official with same email or phone number already exists.",
+        message:
+          "Health Official with same email or phone number already exists.",
       });
     }
 
@@ -135,11 +136,11 @@ export const createHealthOfficial = async (req: Request, res: Response) => {
     let location;
     try {
       const locationResult = await prisma.$queryRaw<any[]>`
-				INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates)
-				VALUES (${address}, ${city}, ${state}, ${country}, ${postalCode}, 
-						ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326))
-				RETURNING id, address, city, state, country, "postalCode";
-			  `;
+						INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates, "createdAt", "updatedAt")
+						VALUES (${address}, ${city}, ${state}, ${country}, ${postalCode}, 
+								ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326), NOW(), NOW())
+						RETURNING id, address, city, state, country, "postalCode";
+					  `;
       location = locationResult[0];
       console.log("Location created successfully:", location);
     } catch (locationError: any) {
@@ -150,7 +151,7 @@ export const createHealthOfficial = async (req: Request, res: Response) => {
     // Create new health official
     const newHealthOfficial = await prisma.healthOfficial.create({
       data: {
-        cognitoId: userCognitoId,
+        cognitoId: cognitoId,
         name,
         email,
         phone: phoneNumber,
@@ -204,21 +205,11 @@ export const updateHealthOfficialOnboarding = async (
       emergencyWardsAvailable,
     } = req.body;
 
-    if (
-      !abhaId ||
-      !licenseNumber ||
-      !hospitalName ||
-      !address ||
-      !state ||
-      !city ||
-      !postalCode ||
-      !bedsAvailable ||
-      !specialization ||
-      !doctorsAvailable ||
-      !emergencyContact ||
-      !emergencyWardsAvailable
-    ) {
-      return res.status(400).json({ message: "All fields are required." });
+    // Only validate required fields (address fields are required)
+    if (!address || !state || !city || !postalCode) {
+      return res.status(400).json({
+        message: "Address, state, city, and postal code are required.",
+      });
     }
 
     const country = "India";
@@ -312,10 +303,10 @@ export const updateHealthOfficialOnboarding = async (
     let location;
     try {
       const locationResult = await prisma.$queryRaw<any[]>`
-				INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates)
-				VALUES (${address}, ${city}, ${state}, ${country}, ${postalCode}, 
-						ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326))
-				RETURNING id, address, city, state, country, "postalCode";
+						INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates, "createdAt", "updatedAt")
+						VALUES (${address}, ${city}, ${state}, ${country}, ${postalCode}, 
+								ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326), NOW(), NOW())
+						RETURNING id, address, city, state, country, "postalCode";
 			  `;
       location = locationResult[0];
       console.log("Location created successfully:", location);
@@ -324,31 +315,41 @@ export const updateHealthOfficialOnboarding = async (
       throw new Error(`Failed to create location: ${locationError.message}`);
     }
 
+    // Helper function to safely parse integers
+    const safeParseInt = (value: any): number | undefined => {
+      if (!value || value === "") return undefined;
+      const parsed = parseInt(value);
+      return isNaN(parsed) ? undefined : parsed;
+    };
 
     const updatedHealthOfficial = await prisma.healthOfficial.update({
       where: { cognitoId: String(cognitoId) },
       data: {
-        abhaId,
-        licenseNumber,
-        hospitalName,
-        bedsAvailable,
-        specialization,
-        doctorsAvailable,
-        emergencyContact,
-        emergencyWardsAvailable,
-        hospitalLocationId: location.id
+        ...(abhaId && { abhaId }),
+        ...(licenseNumber && { licenseNumber }),
+        ...(hospitalName && { hospitalName }),
+        ...(safeParseInt(bedsAvailable) !== undefined && {
+          bedsAvailable: safeParseInt(bedsAvailable),
+        }),
+        ...(specialization && { specialization }),
+        ...(safeParseInt(doctorsAvailable) !== undefined && {
+          doctorsAvailable: safeParseInt(doctorsAvailable),
+        }),
+        ...(emergencyContact && { emergencyContact }),
+        ...(safeParseInt(emergencyWardsAvailable) !== undefined && {
+          emergencyWardsAvailable: safeParseInt(emergencyWardsAvailable),
+        }),
+        hospitalLocationId: location.id,
       },
     });
 
     res.status(200).json(updatedHealthOfficial);
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
-    res
-      .status(500)
-      .json({
-        message: "Failed to update health official.",
-        error: errorMessage,
-      });
+    res.status(500).json({
+      message: "Failed to update health official.",
+      error: errorMessage,
+    });
   }
 };
 
@@ -357,27 +358,29 @@ export const getHealthOfficialById = async (req: Request, res: Response) => {
     const { cognitoId } = req.params;
 
     if (!cognitoId) {
-      return res.status(400).json({ message: "Health official ID is required." });
+      return res
+        .status(400)
+        .json({ message: "Health official ID is required." });
     }
 
     const healthOfficial = await prisma.healthOfficial.findUnique({
       where: { cognitoId: String(cognitoId) },
-      include: { location: true, hospitalLocation: true}
+      include: { location: true, hospitalLocation: true },
     });
+
+    if (!healthOfficial) {
+      return res.status(404).json({ message: "Health official not found." });
+    }
 
     return res.status(200).json(healthOfficial);
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
-    res
-      .status(500)
-      .json({
-        message: "Failed to fetch health official.",
-        error: errorMessage,
-      });
+    res.status(500).json({
+      message: "Failed to fetch health official.",
+      error: errorMessage,
+    });
   }
-
-}
-
+};
 
 //Previous work on health officials (commented out)
 

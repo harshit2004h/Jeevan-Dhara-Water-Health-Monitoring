@@ -73,7 +73,7 @@ export const createNewUserInDatabase = async (
     url: endpoint,
     method: "POST",
     body: {
-      userCognitoId: user.userId,
+      cognitoId: user.userId,
       name: userFullName || user.username || "",
       email: idToken?.payload?.email || "",
       role: userTemp || "COMMUNITY_USER",

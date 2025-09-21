@@ -11,7 +11,6 @@ const helmet_1 = __importDefault(require("helmet"));
 const morgan_1 = __importDefault(require("morgan"));
 /*ROUTE IMPORTS*/
 const waterQualityReportRoutes_1 = __importDefault(require("./routes/waterQualityReportRoutes"));
-const userRoutes_1 = __importDefault(require("./routes/userRoutes"));
 const alertRoutes_1 = __importDefault(require("./routes/alertRoutes"));
 const healthReportRoutes_1 = __importDefault(require("./routes/healthReportRoutes"));
 const adminRoutes_1 = __importDefault(require("./routes/adminRoutes"));
@@ -34,13 +33,12 @@ app.get("/", (req, res) => {
 });
 // API Routes
 app.use("/api/water-quality-reports", waterQualityReportRoutes_1.default);
-app.use("/api/users", userRoutes_1.default);
 app.use("/api/alerts", alertRoutes_1.default);
 app.use("/api/health-reports", healthReportRoutes_1.default);
 app.use("/api/admin", adminRoutes_1.default);
-app.use("/api/community-users", communityUserRoutes_1.default);
-app.use("/api/health-officials", healthOfficialRoutes_1.default);
-app.use("/api/volunteers", volunteerRoutes_1.default);
+app.use("/api/communityUser", communityUserRoutes_1.default);
+app.use("/api/healthOfficial", healthOfficialRoutes_1.default);
+app.use("/api/volunteer", volunteerRoutes_1.default);
 /*SERVER*/
 const PORT = Number(process.env.PORT) || 3002;
 app.listen(PORT, "0.0.0.0", () => {
