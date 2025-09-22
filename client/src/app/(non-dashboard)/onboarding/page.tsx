@@ -76,7 +76,7 @@ export default function HealthOfficialOnboardingPage() {
 
       // Redirect to home page after successful profile completion
       console.log("Health Official Onboarding Success:", result);
-      router.push("/");
+      router.push("/healthOfficial/home");
     } catch (error) {
       console.error("Error creating health official profile:", error);
       // Error toast is handled by RTK Query mutation

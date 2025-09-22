@@ -15,6 +15,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.updateVolunteerById = exports.deleteVolunteerById = exports.updateHealthOfficialById = exports.deleteHealthOfficialById = exports.updateCommunityUserById = exports.deleteCommunityUserById = exports.sendAlertByClusterId = exports.showAllCommunityUsers = exports.showAllVolunteers = exports.showAllHealthOfficials = exports.showAllUsers = exports.updateAdminById = exports.deleteAdminById = exports.getAdminById = exports.createAdmin = void 0;
 const client_1 = require("@prisma/client");
 const axios_1 = __importDefault(require("axios"));
+const constituencyService_1 = require("../services/constituencyService");
 const prisma = new client_1.PrismaClient();
 const createAdmin = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
@@ -107,18 +108,40 @@ const createAdmin = (req, res) => __awaiter(void 0, void 0, void 0, function* ()
             longitude > 180) {
             throw new Error("Invalid coordinates returned from geocoding service");
         }
+        //Get cluster
+        const clusterDetails = (0, constituencyService_1.getConstituencyByCoordinates)(latitude, longitude);
+        console.log("Cluster details:", clusterDetails);
+        //search for LocationCluster in db and link with location
+        let locationCluster = null;
+        if (clusterDetails && clusterDetails.constituency) {
+            locationCluster = yield prisma.locationCluster.findFirst({
+                where: { name: clusterDetails.constituency },
+            });
+        }
         // Create location with better error handling
         console.log("Creating location...");
         let location;
         try {
+            const clusterId = locationCluster ? locationCluster.id : null;
             const locationResult = yield prisma.$queryRaw `
-						INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates, "createdAt", "updatedAt")
-						VALUES (${address}, ${city}, ${state}, ${country}, ${postalCode}, 
-								ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326), NOW(), NOW())
-						RETURNING id, address, city, state, country, "postalCode";
-					  `;
+            INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates, "clusterId", "createdAt", "updatedAt")
+            VALUES (${address}, ${city}, ${state}, ${country}, ${postalCode}, 
+                ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326), ${clusterId}, NOW(), NOW())
+            RETURNING id, address, city, state, country, "postalCode", "clusterId";
+            `;
             location = locationResult[0];
             console.log("Location created successfully:", location);
+            const newCount = locationCluster
+                ? locationCluster.count + 1
+                : 1;
+            // Update cluster count if applicable
+            if (locationCluster) {
+                yield prisma.locationCluster.update({
+                    where: { id: locationCluster.id },
+                    data: { count: newCount },
+                });
+                console.log(`Updated cluster ${locationCluster.name} count to ${newCount}`);
+            }
         }
         catch (locationError) {
             console.error("Location creation error:", locationError);
@@ -173,7 +196,9 @@ const deleteAdminById = (req, res) => __awaiter(void 0, void 0, void 0, function
     }
     catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);
-        return res.status(500).json({ message: "Failed to delete admin.", error: errorMessage });
+        return res
+            .status(500)
+            .json({ message: "Failed to delete admin.", error: errorMessage });
     }
 });
 exports.deleteAdminById = deleteAdminById;
@@ -183,7 +208,9 @@ const updateAdminById = (req, res) => __awaiter(void 0, void 0, void 0, function
     }
     catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);
-        return res.status(500).json({ message: "Failed to update admin.", error: errorMessage });
+        return res
+            .status(500)
+            .json({ message: "Failed to update admin.", error: errorMessage });
     }
 });
 exports.updateAdminById = updateAdminById;
@@ -193,7 +220,9 @@ const showAllUsers = (req, res) => __awaiter(void 0, void 0, void 0, function* (
     }
     catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);
-        return res.status(500).json({ message: "Failed to fetch users.", error: errorMessage });
+        return res
+            .status(500)
+            .json({ message: "Failed to fetch users.", error: errorMessage });
     }
 });
 exports.showAllUsers = showAllUsers;
@@ -203,7 +232,10 @@ const showAllHealthOfficials = (req, res) => __awaiter(void 0, void 0, void 0, f
     }
     catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);
-        return res.status(500).json({ message: "Failed to fetch health officials.", error: errorMessage });
+        return res.status(500).json({
+            message: "Failed to fetch health officials.",
+            error: errorMessage,
+        });
     }
 });
 exports.showAllHealthOfficials = showAllHealthOfficials;
@@ -213,7 +245,9 @@ const showAllVolunteers = (req, res) => __awaiter(void 0, void 0, void 0, functi
     }
     catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);
-        return res.status(500).json({ message: "Failed to fetch volunteers.", error: errorMessage });
+        return res
+            .status(500)
+            .json({ message: "Failed to fetch volunteers.", error: errorMessage });
     }
 });
 exports.showAllVolunteers = showAllVolunteers;
@@ -223,7 +257,10 @@ const showAllCommunityUsers = (req, res) => __awaiter(void 0, void 0, void 0, fu
     }
     catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);
-        return res.status(500).json({ message: "Failed to fetch community users.", error: errorMessage });
+        return res.status(500).json({
+            message: "Failed to fetch community users.",
+            error: errorMessage,
+        });
     }
 });
 exports.showAllCommunityUsers = showAllCommunityUsers;
@@ -233,7 +270,10 @@ const sendAlertByClusterId = (req, res) => __awaiter(void 0, void 0, void 0, fun
     }
     catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);
-        return res.status(500).json({ message: "Failed to send alert by cluster ID.", error: errorMessage });
+        return res.status(500).json({
+            message: "Failed to send alert by cluster ID.",
+            error: errorMessage,
+        });
     }
 });
 exports.sendAlertByClusterId = sendAlertByClusterId;
@@ -243,7 +283,10 @@ const deleteCommunityUserById = (req, res) => __awaiter(void 0, void 0, void 0, 
     }
     catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);
-        res.status(500).json({ message: "Failed to delete community user.", error: errorMessage });
+        res.status(500).json({
+            message: "Failed to delete community user.",
+            error: errorMessage,
+        });
     }
 });
 exports.deleteCommunityUserById = deleteCommunityUserById;
@@ -253,7 +296,10 @@ const updateCommunityUserById = (req, res) => __awaiter(void 0, void 0, void 0, 
     }
     catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);
-        res.status(500).json({ message: "Failed to update community user.", error: errorMessage });
+        res.status(500).json({
+            message: "Failed to update community user.",
+            error: errorMessage,
+        });
     }
 });
 exports.updateCommunityUserById = updateCommunityUserById;
@@ -263,9 +309,7 @@ const deleteHealthOfficialById = (req, res) => __awaiter(void 0, void 0, void 0,
     }
     catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);
-        res
-            .status(500)
-            .json({
+        res.status(500).json({
             message: "Failed to delete health official.",
             error: errorMessage,
         });
@@ -278,9 +322,7 @@ const updateHealthOfficialById = (req, res) => __awaiter(void 0, void 0, void 0,
     }
     catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);
-        res
-            .status(500)
-            .json({
+        res.status(500).json({
             message: "Failed to update health official.",
             error: errorMessage,
         });

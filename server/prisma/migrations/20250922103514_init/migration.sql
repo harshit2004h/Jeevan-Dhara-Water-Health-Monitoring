@@ -216,8 +216,12 @@ CREATE TABLE "public"."LocationCluster" (
     "id" SERIAL NOT NULL,
     "name" TEXT NOT NULL,
     "description" TEXT NOT NULL,
+    "coordinates" geography(Point, 4326) NOT NULL,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
+    "count" INTEGER NOT NULL DEFAULT 0,
+    "city" TEXT NOT NULL,
+    "state" TEXT NOT NULL,
 
     CONSTRAINT "LocationCluster_pkey" PRIMARY KEY ("id")
 );

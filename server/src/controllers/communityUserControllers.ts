@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { PrismaClient } from "@prisma/client";
 import axios from "axios";
+import { getConstituencyByCoordinates } from "../services/constituencyService";
 const prisma = new PrismaClient();
 
 export const createCommunityUser = async (req: Request, res: Response) => {
@@ -133,18 +134,45 @@ export const createCommunityUser = async (req: Request, res: Response) => {
       throw new Error("Invalid coordinates returned from geocoding service");
     }
 
+    //Get cluster
+    const clusterDetails = getConstituencyByCoordinates(latitude, longitude);
+    console.log("Cluster details:", clusterDetails);
+
+    //search for LocationCluster in db and link with location
+    let locationCluster = null;
+    if (clusterDetails && clusterDetails.constituency) {
+      locationCluster = await prisma.locationCluster.findFirst({
+        where: { name: clusterDetails.constituency },
+      });
+    }
+
     // Create location with better error handling
     console.log("Creating location...");
     let location;
     try {
+      const clusterId = locationCluster ? locationCluster.id : null;
       const locationResult = await prisma.$queryRaw<any[]>`
-						INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates, "createdAt", "updatedAt")
+						INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates, "clusterId", "createdAt", "updatedAt")
 						VALUES (${address}, ${city}, ${state}, ${country}, ${postalCode}, 
-								ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326), NOW(), NOW())
-						RETURNING id, address, city, state, country, "postalCode";
+								ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326), ${clusterId}, NOW(), NOW())
+						RETURNING id, address, city, state, country, "postalCode", "clusterId";
 					  `;
       location = locationResult[0];
       console.log("Location created successfully:", location);
+      const newCount = locationCluster
+        ? locationCluster.count + 1
+        : 1;
+
+      // Update cluster count if applicable
+      if (locationCluster) {
+        await prisma.locationCluster.update({
+          where: { id: locationCluster.id },
+          data: { count: newCount },
+        });
+        console.log(
+          `Updated cluster ${locationCluster.name} count to ${newCount}`
+        );
+      }
     } catch (locationError: any) {
       console.error("Location creation error:", locationError);
       throw new Error(`Failed to create location: ${locationError.message}`);
@@ -197,33 +225,44 @@ export const getCommunityUserById = async (req: Request, res: Response) => {
   }
 };
 
-
-export const fetchHealthOfficialsByClusterId = async (req: Request, res: Response) => {
-	try {
-		//
-	} catch (error) {
-		const errorMessage = error instanceof Error ? error.message : String(error);
-		res.status(500).json({ message: "Failed to fetch health officials by cluster ID.", error: errorMessage });
-	}
-}
+export const fetchHealthOfficialsByClusterId = async (
+  req: Request,
+  res: Response
+) => {
+  try {
+    //
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    res.status(500).json({
+      message: "Failed to fetch health officials by cluster ID.",
+      error: errorMessage,
+    });
+  }
+};
 
 export const deleteCommunityUserById = async (req: Request, res: Response) => {
-	try {
-		//
-	} catch (error) {
-		const errorMessage = error instanceof Error ? error.message : String(error);
-		res.status(500).json({ message: "Failed to delete community user.", error: errorMessage });
-	}
-}
+  try {
+    //
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    res.status(500).json({
+      message: "Failed to delete community user.",
+      error: errorMessage,
+    });
+  }
+};
 
 export const updateCommunityUserById = async (req: Request, res: Response) => {
-	try {
-		//
-	} catch (error) {
-		const errorMessage = error instanceof Error ? error.message : String(error);
-		res.status(500).json({ message: "Failed to update community user.", error: errorMessage });
-	}
-}
+  try {
+    //
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    res.status(500).json({
+      message: "Failed to update community user.",
+      error: errorMessage,
+    });
+  }
+};
 // Old controllers
 
 // // Get all community users

@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { PrismaClient } from "@prisma/client";
 import axios from "axios";
+import { getConstituencyByCoordinates } from "../services/constituencyService";
 
 const prisma = new PrismaClient();
 
@@ -131,18 +132,45 @@ export const createHealthOfficial = async (req: Request, res: Response) => {
       throw new Error("Invalid coordinates returned from geocoding service");
     }
 
+    //Get cluster
+    const clusterDetails = getConstituencyByCoordinates(latitude, longitude);
+    console.log("Cluster details:", clusterDetails);
+
+    //search for LocationCluster in db and link with location
+    let locationCluster = null;
+    if (clusterDetails && clusterDetails.constituency) {
+      locationCluster = await prisma.locationCluster.findFirst({
+        where: { name: clusterDetails.constituency },
+      });
+    }
+
     // Create location with better error handling
     console.log("Creating location...");
     let location;
     try {
+      const clusterId = locationCluster ? locationCluster.id : null;
       const locationResult = await prisma.$queryRaw<any[]>`
-						INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates, "createdAt", "updatedAt")
-						VALUES (${address}, ${city}, ${state}, ${country}, ${postalCode}, 
-								ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326), NOW(), NOW())
-						RETURNING id, address, city, state, country, "postalCode";
-					  `;
+            INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates, "clusterId", "createdAt", "updatedAt")
+            VALUES (${address}, ${city}, ${state}, ${country}, ${postalCode}, 
+                ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326), ${clusterId}, NOW(), NOW())
+            RETURNING id, address, city, state, country, "postalCode", "clusterId";
+            `;
       location = locationResult[0];
       console.log("Location created successfully:", location);
+      const newCount = locationCluster
+        ? locationCluster.count + 1
+        : 1;
+
+      // Update cluster count if applicable
+      if (locationCluster) {
+        await prisma.locationCluster.update({
+          where: { id: locationCluster.id },
+          data: { count: newCount },
+        });
+        console.log(
+          `Updated cluster ${locationCluster.name} count to ${newCount}`
+        );
+      }
     } catch (locationError: any) {
       console.error("Location creation error:", locationError);
       throw new Error(`Failed to create location: ${locationError.message}`);
@@ -382,147 +410,128 @@ export const getHealthOfficialById = async (req: Request, res: Response) => {
   }
 };
 
-
 export const deleteHealthOfficialById = async (req: Request, res: Response) => {
   try {
     //
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
-    res
-      .status(500)
-      .json({
-        message: "Failed to delete health official.",
-        error: errorMessage,
-      });
+    res.status(500).json({
+      message: "Failed to delete health official.",
+      error: errorMessage,
+    });
   }
-}
+};
 
 export const updateHealthOfficialById = async (req: Request, res: Response) => {
   try {
     //
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
-    res
-      .status(500)
-      .json({
-        message: "Failed to update health official.",
-        error: errorMessage,
-      });
+    res.status(500).json({
+      message: "Failed to update health official.",
+      error: errorMessage,
+    });
   }
-
-}
+};
 
 export const getTotalCasesByState = async (req: Request, res: Response) => {
   try {
     //
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
-    res
-      .status(500)
-      .json({
-        message: "Failed to fetch total cases by state.",
-        error: errorMessage,
-      });
+    res.status(500).json({
+      message: "Failed to fetch total cases by state.",
+      error: errorMessage,
+    });
   }
-}
+};
 
 export const getTotalCasesByCity = async (req: Request, res: Response) => {
   try {
     //
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
-    res
-      .status(500)
-      .json({
-        message: "Failed to fetch total cases by city.",
-        error: errorMessage,
-      });
+    res.status(500).json({
+      message: "Failed to fetch total cases by city.",
+      error: errorMessage,
+    });
   }
-}
+};
 
 export const getUsersByDisease = async (req: Request, res: Response) => {
   try {
     //
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
-    res
-      .status(500)
-      .json({
-        message: "Failed to fetch users by disease.",
-        error: errorMessage,
-      });
+    res.status(500).json({
+      message: "Failed to fetch users by disease.",
+      error: errorMessage,
+    });
   }
-}
+};
 
 export const getHealthReportsOfUser = async (req: Request, res: Response) => {
   try {
     //
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
-    res
-      .status(500)
-      .json({
-        message: "Failed to fetch health reports of user.",
-        error: errorMessage,
-      });
+    res.status(500).json({
+      message: "Failed to fetch health reports of user.",
+      error: errorMessage,
+    });
   }
-}
+};
 
 export const getTotalCasesByCluster = async (req: Request, res: Response) => {
   try {
     //
   } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : String(error);    
-    res
-      .status(500)
-      .json({
-        message: "Failed to fetch total cases by cluster.",
-        error: errorMessage,
-      });
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    res.status(500).json({
+      message: "Failed to fetch total cases by cluster.",
+      error: errorMessage,
+    });
   }
-}
+};
 
 export const createTask = async (req: Request, res: Response) => {
   try {
     //
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
-    res
-      .status(500)
-      .json({
-        message: "Failed to create task.",
-        error: errorMessage,
-      });
+    res.status(500).json({
+      message: "Failed to create task.",
+      error: errorMessage,
+    });
   }
-}
+};
 
 export const getVolunteerByTaskId = async (req: Request, res: Response) => {
   try {
     //
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
-    res
-      .status(500)
-      .json({
-        message: "Failed to fetch volunteer by task ID.",
-        error: errorMessage,
-      });
+    res.status(500).json({
+      message: "Failed to fetch volunteer by task ID.",
+      error: errorMessage,
+    });
   }
-} 
+};
 
-export const getTaskCreatedByHealthOfficial = async (req: Request, res: Response) => {
+export const getTaskCreatedByHealthOfficial = async (
+  req: Request,
+  res: Response
+) => {
   try {
     //
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
-    res
-      .status(500)
-      .json({
-        message: "Failed to fetch tasks created by health official.",
-        error: errorMessage,
-      });
+    res.status(500).json({
+      message: "Failed to fetch tasks created by health official.",
+      error: errorMessage,
+    });
   }
-}
+};
 
 //Previous work on health officials (commented out)
 

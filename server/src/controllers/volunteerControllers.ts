@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { PrismaClient } from "@prisma/client";
 import axios from "axios";
+import { getConstituencyByCoordinates } from "../services/constituencyService";
 const prisma = new PrismaClient();
 
 export const createVolunteer = async (req: Request, res: Response) => {
@@ -133,18 +134,43 @@ export const createVolunteer = async (req: Request, res: Response) => {
       throw new Error("Invalid coordinates returned from geocoding service");
     }
 
+    //Get cluster
+    const clusterDetails = getConstituencyByCoordinates(latitude, longitude);
+    console.log("Cluster details:", clusterDetails);
+
+    //search for LocationCluster in db and link with location
+    let locationCluster = null;
+    if (clusterDetails && clusterDetails.constituency) {
+      locationCluster = await prisma.locationCluster.findFirst({
+        where: { name: clusterDetails.constituency },
+      });
+    }
+
     // Create location with better error handling
     console.log("Creating location...");
     let location;
     try {
+      const clusterId = locationCluster ? locationCluster.id : null;
       const locationResult = await prisma.$queryRaw<any[]>`
-						INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates, "createdAt", "updatedAt")
-						VALUES (${address}, ${city}, ${state}, ${country}, ${postalCode}, 
-								ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326), NOW(), NOW())
-						RETURNING id, address, city, state, country, "postalCode";
-						  `;
+            INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates, "clusterId", "createdAt", "updatedAt")
+            VALUES (${address}, ${city}, ${state}, ${country}, ${postalCode}, 
+                ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326), ${clusterId}, NOW(), NOW())
+            RETURNING id, address, city, state, country, "postalCode", "clusterId";
+            `;
       location = locationResult[0];
       console.log("Location created successfully:", location);
+      const newCount = locationCluster ? locationCluster.count + 1 : 1;
+
+      // Update cluster count if applicable
+      if (locationCluster) {
+        await prisma.locationCluster.update({
+          where: { id: locationCluster.id },
+          data: { count: newCount },
+        });
+        console.log(
+          `Updated cluster ${locationCluster.name} count to ${newCount}`
+        );
+      }
     } catch (locationError: any) {
       console.error("Location creation error:", locationError);
       throw new Error(`Failed to create location: ${locationError.message}`);
@@ -194,83 +220,89 @@ export const getVolunteerById = async (req: Request, res: Response) => {
   }
 };
 
-
 export const deleteVolunteerById = async (req: Request, res: Response) => {
-	try {
-		//
-	} catch (error) {
-		const errorMessage = error instanceof Error ? error.message : String(error);
-		return res
-			.status(500)
-			.json({ message: "Failed to delete Volunteer.", error: errorMessage });
-	}
-}
+  try {
+    //
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    return res
+      .status(500)
+      .json({ message: "Failed to delete Volunteer.", error: errorMessage });
+  }
+};
 
 export const updateVolunteerById = async (req: Request, res: Response) => {
-	try {
-		//
-	} catch (error) {
-		const errorMessage = error instanceof Error ? error.message : String(error);
-		return res
-			.status(500)
-			.json({ message: "Failed to update Volunteer.", error: errorMessage });
-	}
-}
+  try {
+    //
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    return res
+      .status(500)
+      .json({ message: "Failed to update Volunteer.", error: errorMessage });
+  }
+};
 
 export const changeTaskStatus = async (req: Request, res: Response) => {
-	try {
-		
-	} catch (error) {
-		const errorMessage = error instanceof Error ? error.message : String(error);
-		return res
-			.status(500)
-			.json({ message: "Failed to change task status.", error: errorMessage });
-	}
-}
+  try {
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    return res
+      .status(500)
+      .json({ message: "Failed to change task status.", error: errorMessage });
+  }
+};
 
 export const acceptTaskByVolunteerId = async (req: Request, res: Response) => {
-	try {
-		//
-	} catch (error) {
-		const errorMessage = error instanceof Error ? error.message : String(error);
-		return res
-			.status(500)
-			.json({ message: "Failed to accept task.", error: errorMessage });
-	}
-}
+  try {
+    //
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    return res
+      .status(500)
+      .json({ message: "Failed to accept task.", error: errorMessage });
+  }
+};
 
 export const getTasksByVolunteerId = async (req: Request, res: Response) => {
-	try {
-		//
-	} catch (error) {
-		const errorMessage = error instanceof Error ? error.message : String(error);
-		return res
-			.status(500)
-			.json({ message: "Failed to fetch tasks.", error: errorMessage });
-	}
-}
+  try {
+    //
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    return res
+      .status(500)
+      .json({ message: "Failed to fetch tasks.", error: errorMessage });
+  }
+};
 
-export const createHealthReportForOthers = async (req: Request, res: Response) => {
-	try {
-		//
-	} catch (error) {
-		const errorMessage = error instanceof Error ? error.message : String(error);
-		return res
-			.status(500)
-			.json({ message: "Failed to create health report.", error: errorMessage });
-	}
-}
+export const createHealthReportForOthers = async (
+  req: Request,
+  res: Response
+) => {
+  try {
+    //
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    return res.status(500).json({
+      message: "Failed to create health report.",
+      error: errorMessage,
+    });
+  }
+};
 
-export const getPeopleSurveyedByVolunteerId = async (req: Request, res: Response) => {
-	try {
-		//
-	} catch (error) {
-		const errorMessage = error instanceof Error ? error.message : String(error);
-		return res
-			.status(500)
-			.json({ message: "Failed to fetch surveyed people.", error: errorMessage });
-	}
-}
+export const getPeopleSurveyedByVolunteerId = async (
+  req: Request,
+  res: Response
+) => {
+  try {
+    //
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    return res.status(500).json({
+      message: "Failed to fetch surveyed people.",
+      error: errorMessage,
+    });
+  }
+};
 
 // Old controllers
 

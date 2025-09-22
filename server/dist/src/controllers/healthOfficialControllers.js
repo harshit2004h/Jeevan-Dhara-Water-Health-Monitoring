@@ -15,6 +15,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.getTaskCreatedByHealthOfficial = exports.getVolunteerByTaskId = exports.createTask = exports.getTotalCasesByCluster = exports.getHealthReportsOfUser = exports.getUsersByDisease = exports.getTotalCasesByCity = exports.getTotalCasesByState = exports.updateHealthOfficialById = exports.deleteHealthOfficialById = exports.getHealthOfficialById = exports.updateHealthOfficialOnboarding = exports.createHealthOfficial = void 0;
 const client_1 = require("@prisma/client");
 const axios_1 = __importDefault(require("axios"));
+const constituencyService_1 = require("../services/constituencyService");
 const prisma = new client_1.PrismaClient();
 const createHealthOfficial = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
@@ -105,18 +106,40 @@ const createHealthOfficial = (req, res) => __awaiter(void 0, void 0, void 0, fun
             longitude > 180) {
             throw new Error("Invalid coordinates returned from geocoding service");
         }
+        //Get cluster
+        const clusterDetails = (0, constituencyService_1.getConstituencyByCoordinates)(latitude, longitude);
+        console.log("Cluster details:", clusterDetails);
+        //search for LocationCluster in db and link with location
+        let locationCluster = null;
+        if (clusterDetails && clusterDetails.constituency) {
+            locationCluster = yield prisma.locationCluster.findFirst({
+                where: { name: clusterDetails.constituency },
+            });
+        }
         // Create location with better error handling
         console.log("Creating location...");
         let location;
         try {
+            const clusterId = locationCluster ? locationCluster.id : null;
             const locationResult = yield prisma.$queryRaw `
-						INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates, "createdAt", "updatedAt")
-						VALUES (${address}, ${city}, ${state}, ${country}, ${postalCode}, 
-								ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326), NOW(), NOW())
-						RETURNING id, address, city, state, country, "postalCode";
-					  `;
+            INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates, "clusterId", "createdAt", "updatedAt")
+            VALUES (${address}, ${city}, ${state}, ${country}, ${postalCode}, 
+                ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326), ${clusterId}, NOW(), NOW())
+            RETURNING id, address, city, state, country, "postalCode", "clusterId";
+            `;
             location = locationResult[0];
             console.log("Location created successfully:", location);
+            const newCount = locationCluster
+                ? locationCluster.count + 1
+                : 1;
+            // Update cluster count if applicable
+            if (locationCluster) {
+                yield prisma.locationCluster.update({
+                    where: { id: locationCluster.id },
+                    data: { count: newCount },
+                });
+                console.log(`Updated cluster ${locationCluster.name} count to ${newCount}`);
+            }
         }
         catch (locationError) {
             console.error("Location creation error:", locationError);
@@ -305,9 +328,7 @@ const deleteHealthOfficialById = (req, res) => __awaiter(void 0, void 0, void 0,
     }
     catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);
-        res
-            .status(500)
-            .json({
+        res.status(500).json({
             message: "Failed to delete health official.",
             error: errorMessage,
         });
@@ -320,9 +341,7 @@ const updateHealthOfficialById = (req, res) => __awaiter(void 0, void 0, void 0,
     }
     catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);
-        res
-            .status(500)
-            .json({
+        res.status(500).json({
             message: "Failed to update health official.",
             error: errorMessage,
         });
@@ -335,9 +354,7 @@ const getTotalCasesByState = (req, res) => __awaiter(void 0, void 0, void 0, fun
     }
     catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);
-        res
-            .status(500)
-            .json({
+        res.status(500).json({
             message: "Failed to fetch total cases by state.",
             error: errorMessage,
         });
@@ -350,9 +367,7 @@ const getTotalCasesByCity = (req, res) => __awaiter(void 0, void 0, void 0, func
     }
     catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);
-        res
-            .status(500)
-            .json({
+        res.status(500).json({
             message: "Failed to fetch total cases by city.",
             error: errorMessage,
         });
@@ -365,9 +380,7 @@ const getUsersByDisease = (req, res) => __awaiter(void 0, void 0, void 0, functi
     }
     catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);
-        res
-            .status(500)
-            .json({
+        res.status(500).json({
             message: "Failed to fetch users by disease.",
             error: errorMessage,
         });
@@ -380,9 +393,7 @@ const getHealthReportsOfUser = (req, res) => __awaiter(void 0, void 0, void 0, f
     }
     catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);
-        res
-            .status(500)
-            .json({
+        res.status(500).json({
             message: "Failed to fetch health reports of user.",
             error: errorMessage,
         });
@@ -395,9 +406,7 @@ const getTotalCasesByCluster = (req, res) => __awaiter(void 0, void 0, void 0, f
     }
     catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);
-        res
-            .status(500)
-            .json({
+        res.status(500).json({
             message: "Failed to fetch total cases by cluster.",
             error: errorMessage,
         });
@@ -410,9 +419,7 @@ const createTask = (req, res) => __awaiter(void 0, void 0, void 0, function* () 
     }
     catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);
-        res
-            .status(500)
-            .json({
+        res.status(500).json({
             message: "Failed to create task.",
             error: errorMessage,
         });
@@ -425,9 +432,7 @@ const getVolunteerByTaskId = (req, res) => __awaiter(void 0, void 0, void 0, fun
     }
     catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);
-        res
-            .status(500)
-            .json({
+        res.status(500).json({
             message: "Failed to fetch volunteer by task ID.",
             error: errorMessage,
         });
@@ -440,9 +445,7 @@ const getTaskCreatedByHealthOfficial = (req, res) => __awaiter(void 0, void 0, v
     }
     catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);
-        res
-            .status(500)
-            .json({
+        res.status(500).json({
             message: "Failed to fetch tasks created by health official.",
             error: errorMessage,
         });

@@ -319,14 +319,17 @@ model WaterQualityReport {
 }
 
 model LocationCluster {
-  id          Int      @id @default(autoincrement())
+  id          Int                                   @id @default(autoincrement())
   name        String
   description String
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-
-  locations Location[]
-  alerts    Alert[]
+  coordinates Unsupported("geography(Point, 4326)")
+  createdAt   DateTime                              @default(now())
+  updatedAt   DateTime                              @updatedAt
+  count       Int                                   @default(0)
+  city        String
+  state       String
+  locations   Location[]
+  alerts      Alert[]
 }
 
 model Alert {

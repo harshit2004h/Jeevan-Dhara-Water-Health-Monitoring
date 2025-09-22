@@ -15,6 +15,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.updateCommunityUserById = exports.deleteCommunityUserById = exports.fetchHealthOfficialsByClusterId = exports.getCommunityUserById = exports.createCommunityUser = void 0;
 const client_1 = require("@prisma/client");
 const axios_1 = __importDefault(require("axios"));
+const constituencyService_1 = require("../services/constituencyService");
 const prisma = new client_1.PrismaClient();
 const createCommunityUser = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
@@ -107,18 +108,40 @@ const createCommunityUser = (req, res) => __awaiter(void 0, void 0, void 0, func
             longitude > 180) {
             throw new Error("Invalid coordinates returned from geocoding service");
         }
+        //Get cluster
+        const clusterDetails = (0, constituencyService_1.getConstituencyByCoordinates)(latitude, longitude);
+        console.log("Cluster details:", clusterDetails);
+        //search for LocationCluster in db and link with location
+        let locationCluster = null;
+        if (clusterDetails && clusterDetails.constituency) {
+            locationCluster = yield prisma.locationCluster.findFirst({
+                where: { name: clusterDetails.constituency },
+            });
+        }
         // Create location with better error handling
         console.log("Creating location...");
         let location;
         try {
+            const clusterId = locationCluster ? locationCluster.id : null;
             const locationResult = yield prisma.$queryRaw `
-						INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates, "createdAt", "updatedAt")
+						INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates, "clusterId", "createdAt", "updatedAt")
 						VALUES (${address}, ${city}, ${state}, ${country}, ${postalCode}, 
-								ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326), NOW(), NOW())
-						RETURNING id, address, city, state, country, "postalCode";
+								ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326), ${clusterId}, NOW(), NOW())
+						RETURNING id, address, city, state, country, "postalCode", "clusterId";
 					  `;
             location = locationResult[0];
             console.log("Location created successfully:", location);
+            const newCount = locationCluster
+                ? locationCluster.count + 1
+                : 1;
+            // Update cluster count if applicable
+            if (locationCluster) {
+                yield prisma.locationCluster.update({
+                    where: { id: locationCluster.id },
+                    data: { count: newCount },
+                });
+                console.log(`Updated cluster ${locationCluster.name} count to ${newCount}`);
+            }
         }
         catch (locationError) {
             console.error("Location creation error:", locationError);
@@ -174,7 +197,10 @@ const fetchHealthOfficialsByClusterId = (req, res) => __awaiter(void 0, void 0, 
     }
     catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);
-        res.status(500).json({ message: "Failed to fetch health officials by cluster ID.", error: errorMessage });
+        res.status(500).json({
+            message: "Failed to fetch health officials by cluster ID.",
+            error: errorMessage,
+        });
     }
 });
 exports.fetchHealthOfficialsByClusterId = fetchHealthOfficialsByClusterId;
@@ -184,7 +210,10 @@ const deleteCommunityUserById = (req, res) => __awaiter(void 0, void 0, void 0, 
     }
     catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);
-        res.status(500).json({ message: "Failed to delete community user.", error: errorMessage });
+        res.status(500).json({
+            message: "Failed to delete community user.",
+            error: errorMessage,
+        });
     }
 });
 exports.deleteCommunityUserById = deleteCommunityUserById;
@@ -194,7 +223,10 @@ const updateCommunityUserById = (req, res) => __awaiter(void 0, void 0, void 0, 
     }
     catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);
-        res.status(500).json({ message: "Failed to update community user.", error: errorMessage });
+        res.status(500).json({
+            message: "Failed to update community user.",
+            error: errorMessage,
+        });
     }
 });
 exports.updateCommunityUserById = updateCommunityUserById;

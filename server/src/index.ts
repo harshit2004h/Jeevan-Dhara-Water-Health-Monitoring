@@ -15,7 +15,6 @@ import communityUserRoutes from "./routes/communityUserRoutes";
 import healthOfficialRoutes from "./routes/healthOfficialRoutes";
 import volunteerRoutes from "./routes/volunteerRoutes";
 
-
 /*CONFIGURATION*/
 dotenv.config();
 const app = express();
@@ -40,7 +39,6 @@ app.use("/api/admin", adminRoutes);
 app.use("/api/communityUser", communityUserRoutes);
 app.use("/api/healthOfficial", healthOfficialRoutes);
 app.use("/api/volunteer", volunteerRoutes);
-
 
 /*SERVER*/
 const PORT = Number(process.env.PORT) || 3002;

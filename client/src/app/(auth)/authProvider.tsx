@@ -224,8 +224,12 @@ const Auth = ({ children }: { children: React.ReactNode }) => {
           // If user is a health official, redirect to onboarding
           if (userRole === "healthOfficial") {
             router.push("/onboarding");
+          } else if (userRole === "admin") {
+            router.push("/admin/home");
+          } else if (userRole === "volunteer") {
+            router.push("/volunteer/home");
           } else {
-            router.push("/");
+            router.push("/communityUser/home");
           }
         } catch (error) {
           console.error("Error getting user role:", error);
