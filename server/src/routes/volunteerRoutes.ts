@@ -1,12 +1,27 @@
 import { Router } from "express";
 import { 
 	createVolunteer,
-	getVolunteerById
+	getVolunteerById,
+	deleteVolunteerById,
+	updateVolunteerById,
+	changeTaskStatus,
+	acceptTaskByVolunteerId,
+	getTasksByVolunteerId,
+	createHealthReportForOthers,
+	getPeopleSurveyedByVolunteerId
 } from "../controllers/volunteerControllers";
 
 const router = Router();
 
 router.post("/", createVolunteer);
 router.get("/:cognitoId", getVolunteerById);
+router.delete("/:cognitoId", deleteVolunteerById);
+router.post("/:cognitoId", updateVolunteerById);
+
+router.post("/:cognitoId/accept-task/:taskId", acceptTaskByVolunteerId);
+router.post("/:cognitoId/change-task-status/:taskId", changeTaskStatus);
+router.get("/:cognitoId/tasks", getTasksByVolunteerId);
+router.post("/:cognitoId/health-report", createHealthReportForOthers);
+router.get("/:cognitoId/people-surveyed", getPeopleSurveyedByVolunteerId);
 
 export default router;
