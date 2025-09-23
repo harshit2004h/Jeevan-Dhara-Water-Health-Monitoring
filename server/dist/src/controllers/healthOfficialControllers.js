@@ -12,7 +12,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.getTaskCreatedByHealthOfficial = exports.getVolunteerByTaskId = exports.createTask = exports.getTotalCasesByCluster = exports.getHealthReportsOfUser = exports.getUsersByDisease = exports.getTotalCasesByCity = exports.getTotalCasesByState = exports.updateHealthOfficialById = exports.deleteHealthOfficialById = exports.getHealthOfficialById = exports.updateHealthOfficialOnboarding = exports.createHealthOfficial = void 0;
+exports.getTaskCreatedByHealthOfficial = exports.getVolunteerByTaskId = exports.createTask = exports.getTotalCasesByCluster = exports.getHealthReportsOfUser = exports.getUsersByDisease = exports.getTotalCasesByCity = exports.getTotalCasesByState = exports.updateHealthOfficialById = exports.deleteHealthOfficialById = exports.getHealthOfficialByFilter = exports.getHealthOfficialById = exports.updateHealthOfficialOnboarding = exports.createHealthOfficial = void 0;
 const client_1 = require("@prisma/client");
 const axios_1 = __importDefault(require("axios"));
 const constituencyService_1 = require("../services/constituencyService");
@@ -129,9 +129,7 @@ const createHealthOfficial = (req, res) => __awaiter(void 0, void 0, void 0, fun
             `;
             location = locationResult[0];
             console.log("Location created successfully:", location);
-            const newCount = locationCluster
-                ? locationCluster.count + 1
-                : 1;
+            const newCount = locationCluster ? locationCluster.count + 1 : 1;
             // Update cluster count if applicable
             if (locationCluster) {
                 yield prisma.locationCluster.update({
@@ -322,6 +320,58 @@ const getHealthOfficialById = (req, res) => __awaiter(void 0, void 0, void 0, fu
     }
 });
 exports.getHealthOfficialById = getHealthOfficialById;
+const getHealthOfficialByFilter = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        const { latitude, longitude } = req.query;
+        if (!latitude || !longitude) {
+            return res
+                .status(400)
+                .json({ message: "Latitude and Longitude are required." });
+        }
+        let whereConditions = [];
+        if (latitude && longitude) {
+            const lat = parseFloat(latitude);
+            const lng = parseFloat(longitude);
+            const radiusInKilometers = 1000;
+            const degrees = radiusInKilometers / 111; // Converts kilometers to degrees
+            whereConditions.push(client_1.Prisma.sql `ST_DWithin(
+          l.coordinates::geometry,
+          ST_SetSRID(ST_MakePoint(${lng}, ${lat}), 4326),
+          ${degrees}
+        )`);
+        }
+        const completeQuery = client_1.Prisma.sql `
+      SELECT 
+        u.*,
+        json_build_object(
+          'id', l.id,
+          'address', l.address,
+          'city', l.city,
+          'state', l.state,
+          'country', l.country,
+          'postalCode', l."postalCode",
+          'coordinates', json_build_object(
+            'longitude', ST_X(l."coordinates"::geometry),
+            'latitude', ST_Y(l."coordinates"::geometry)
+          )
+        ) as location
+      FROM "HealthOfficial" u
+      JOIN "Location" l ON u."locationId" = l.id
+      ${whereConditions.length > 0
+            ? client_1.Prisma.sql `WHERE ${client_1.Prisma.join(whereConditions, " AND ")}`
+            : client_1.Prisma.empty}
+    `;
+        const users = yield prisma.$queryRaw(completeQuery);
+        res.status(200).json(users);
+    }
+    catch (error) {
+        console.error("Error fetching health officials by filter:", error);
+        res.status(500).json({
+            message: "Failed to fetch health officials by filter.",
+        });
+    }
+});
+exports.getHealthOfficialByFilter = getHealthOfficialByFilter;
 const deleteHealthOfficialById = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
         //

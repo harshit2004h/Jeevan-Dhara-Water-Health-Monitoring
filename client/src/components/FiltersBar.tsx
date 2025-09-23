@@ -1,14 +1,11 @@
 "/* eslint-disable @typescript-eslint/no-explicit-any */";
-import {
-  setFilters,
-} from "@/state";
+import { setFilters } from "@/state";
 import { useAppSelector } from "@/state/redux";
 import React, { useState } from "react";
 import { useDispatch } from "react-redux";
 import { Button } from "./ui/button";
 import { Search } from "lucide-react";
 import { Input } from "./ui/input";
-
 
 const FiltersBar = () => {
   const dispatch = useDispatch();
@@ -23,7 +20,7 @@ const FiltersBar = () => {
         )}&limit=1`,
         {
           headers: {
-            "User-Agent": "RealEstateRental (testdesk.personal@gmail.com)",
+            "User-Agent": "JeevanDhara (testdesk.personal@gmail.com)",
             "Accept-Language": "en",
           },
         }

@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { PrismaClient } from "@prisma/client";
+import { Prisma, PrismaClient } from "@prisma/client";
 import axios from "axios";
 import { getConstituencyByCoordinates } from "../services/constituencyService";
 const prisma = new PrismaClient();
@@ -159,9 +159,7 @@ export const createCommunityUser = async (req: Request, res: Response) => {
 					  `;
       location = locationResult[0];
       console.log("Location created successfully:", location);
-      const newCount = locationCluster
-        ? locationCluster.count + 1
-        : 1;
+      const newCount = locationCluster ? locationCluster.count + 1 : 1;
 
       // Update cluster count if applicable
       if (locationCluster) {
@@ -221,6 +219,66 @@ export const getCommunityUserById = async (req: Request, res: Response) => {
     res.status(500).json({
       message: "Failed to fetch community user.",
       error: error.message,
+    });
+  }
+};
+
+export const getCommunityUserByFilter = async (req: Request, res: Response) => {
+  try {
+    const { latitude, longitude } = req.query;
+    if (!latitude || !longitude) {
+      return res
+        .status(400)
+        .json({ message: "Latitude and Longitude are required." });
+    }
+
+    let whereConditions: Prisma.Sql[] = [];
+
+    if (latitude && longitude) {
+      const lat = parseFloat(latitude as string);
+      const lng = parseFloat(longitude as string);
+      const radiusInKilometers = 1000;
+      const degrees = radiusInKilometers / 111; // Converts kilometers to degrees
+
+      whereConditions.push(
+        Prisma.sql`ST_DWithin(
+          l.coordinates::geometry,
+          ST_SetSRID(ST_MakePoint(${lng}, ${lat}), 4326),
+          ${degrees}
+        )`
+      );
+    }
+
+    const completeQuery = Prisma.sql`
+      SELECT 
+        u.*,
+        json_build_object(
+          'id', l.id,
+          'address', l.address,
+          'city', l.city,
+          'state', l.state,
+          'country', l.country,
+          'postalCode', l."postalCode",
+          'coordinates', json_build_object(
+            'longitude', ST_X(l."coordinates"::geometry),
+            'latitude', ST_Y(l."coordinates"::geometry)
+          )
+        ) as location
+      FROM "CommunityUser" u
+      JOIN "Location" l ON u."locationId" = l.id
+      ${
+        whereConditions.length > 0
+          ? Prisma.sql`WHERE ${Prisma.join(whereConditions, " AND ")}`
+          : Prisma.empty
+      }
+    `;
+
+    const users = await prisma.$queryRaw(completeQuery);
+    res.status(200).json(users);
+  } catch (error) {
+    console.error("Error fetching community users by filter:", error);
+    res.status(500).json({
+      message: "Failed to fetch community users by filter.",
     });
   }
 };

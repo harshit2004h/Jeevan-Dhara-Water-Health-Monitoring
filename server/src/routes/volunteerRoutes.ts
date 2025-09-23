@@ -1,19 +1,21 @@
 import { Router } from "express";
-import { 
-	createVolunteer,
-	getVolunteerById,
-	deleteVolunteerById,
-	updateVolunteerById,
-	changeTaskStatus,
-	acceptTaskByVolunteerId,
-	getTasksByVolunteerId,
-	createHealthReportForOthers,
-	getPeopleSurveyedByVolunteerId
+import {
+  createVolunteer,
+  getVolunteerById,
+  deleteVolunteerById,
+  updateVolunteerById,
+  changeTaskStatus,
+  acceptTaskByVolunteerId,
+  getTasksByVolunteerId,
+  createHealthReportForOthers,
+  getPeopleSurveyedByVolunteerId,
+  getVolunteerByFilter,
 } from "../controllers/volunteerControllers";
 
 const router = Router();
 
 router.post("/", createVolunteer);
+router.get("/", getVolunteerByFilter);
 router.get("/:cognitoId", getVolunteerById);
 router.delete("/:cognitoId", deleteVolunteerById);
 router.post("/:cognitoId", updateVolunteerById);

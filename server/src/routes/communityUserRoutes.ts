@@ -5,12 +5,14 @@ import {
 	fetchHealthOfficialsByClusterId,
 	deleteCommunityUserById,
 	updateCommunityUserById,
+	getCommunityUserByFilter,
 } from "../controllers/communityUserControllers";
 
 const router = Router();
 
 // Basic community user routes
 router.post("/", createCommunityUser);
+router.get("/", getCommunityUserByFilter);
 router.get("/:cognitoId", getCommunityUserById);
 router.delete("/:cognitoId", deleteCommunityUserById);
 router.post("/:cognitoId", updateCommunityUserById);

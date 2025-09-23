@@ -111,35 +111,96 @@ export const api = createApi({
       },
     }),
 
-    // getUserByFilter: build.query<User[], Partial<FiltersState>>({
-    //   query: (filters) => {
-    //     const params = cleanParams({
-    //       location: filters.location,
-    //       latitude: filters.coordinates?.[1],
-    //       longitude: filters.coordinates?.[0],
-    //     });
-    //     return { url: "users", params };
-    //   },
-    //   providesTags: (result) =>
-    //     result
-    //       ? [
-    //           ...result.map(({ id }) => ({ type: "User" as const, id })),
-    //           { type: "User", id: "LIST" },
-    //         ]
-    //       : [{ type: "User", id: "LIST" }],
-    //   async onQueryStarted(_, { queryFulfilled }) {
-    //     await withToast(queryFulfilled, {
-    //       error: "Could not fetch users",
-    //     });
-    //   },
-    // }),
+    getHealthOfficialByFilter: build.query<
+      HealthOfficial[],
+      Partial<FiltersState>
+    >({
+      query: (filters) => {
+        const params = cleanParams({
+          location: filters.location,
+          latitude: filters.coordinates?.[1],
+          longitude: filters.coordinates?.[0],
+        });
+        return { url: "healthOfficial", params };
+      },
+      providesTags: (result) =>
+        result
+          ? [
+              ...result.map(({ id }) => ({
+                type: "HealthOfficial" as const,
+                id,
+              })),
+              { type: "HealthOfficial", id: "LIST" },
+            ]
+          : [{ type: "HealthOfficial", id: "LIST" }],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch users",
+        });
+      },
+    }),
+
+    getVolunteerByFilter: build.query<Volunteer[], Partial<FiltersState>>({
+      query: (filters) => {
+        const params = cleanParams({
+          location: filters.location,
+          latitude: filters.coordinates?.[1],
+          longitude: filters.coordinates?.[0],
+        });
+        return { url: "volunteer", params };
+      },
+      providesTags: (result) =>
+        result
+          ? [
+              ...result.map(({ id }) => ({
+                type: "Volunteer" as const,
+                id,
+              })),
+              { type: "Volunteer", id: "LIST" },
+            ]
+          : [{ type: "Volunteer", id: "LIST" }],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch users",
+        });
+      },
+    }),
+
+    getCommunityUserByFilter: build.query<
+      CommunityUser[],
+      Partial<FiltersState>
+    >({
+      query: (filters) => {
+        const params = cleanParams({
+          location: filters.location,
+          latitude: filters.coordinates?.[1],
+          longitude: filters.coordinates?.[0],
+        });
+        return { url: "communityUser", params };
+      },
+      providesTags: (result) =>
+        result
+          ? [
+              ...result.map(({ id }) => ({
+                type: "CommunityUser" as const,
+                id,
+              })),
+              { type: "CommunityUser", id: "LIST" },
+            ]
+          : [{ type: "CommunityUser", id: "LIST" }],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch users",
+        });
+      },
+    }),
 
     // Health Official Onboarding
     updateHealthOfficialOnboarding: build.mutation<
-      {cognitoId: string} & Partial<HealthOfficial>,
-      HealthOfficialOnboardingForm & {cognitoId: string}
+      { cognitoId: string } & Partial<HealthOfficial>,
+      HealthOfficialOnboardingForm & { cognitoId: string }
     >({
-      query: ({cognitoId, ...updatedForm}) => ({
+      query: ({ cognitoId, ...updatedForm }) => ({
         url: `/healthOfficial/${cognitoId}/onboarding`,
         method: "PATCH",
         body: updatedForm,
@@ -152,12 +213,13 @@ export const api = createApi({
         });
       },
     }),
-
-
   }),
 });
 
 export const {
   useGetAuthUserQuery,
   useUpdateHealthOfficialOnboardingMutation,
+  useGetHealthOfficialByFilterQuery,
+  useGetVolunteerByFilterQuery,
+  useGetCommunityUserByFilterQuery,
 } = api;

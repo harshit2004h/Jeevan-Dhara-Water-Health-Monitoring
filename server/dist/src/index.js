@@ -17,6 +17,7 @@ const adminRoutes_1 = __importDefault(require("./routes/adminRoutes"));
 const communityUserRoutes_1 = __importDefault(require("./routes/communityUserRoutes"));
 const healthOfficialRoutes_1 = __importDefault(require("./routes/healthOfficialRoutes"));
 const volunteerRoutes_1 = __importDefault(require("./routes/volunteerRoutes"));
+const locationClusterRoutes_1 = __importDefault(require("./routes/locationClusterRoutes"));
 /*CONFIGURATION*/
 dotenv_1.default.config();
 const app = (0, express_1.default)();
@@ -39,6 +40,7 @@ app.use("/api/admin", adminRoutes_1.default);
 app.use("/api/communityUser", communityUserRoutes_1.default);
 app.use("/api/healthOfficial", healthOfficialRoutes_1.default);
 app.use("/api/volunteer", volunteerRoutes_1.default);
+app.use("/api/locationCluster", locationClusterRoutes_1.default);
 /*SERVER*/
 const PORT = Number(process.env.PORT) || 3002;
 app.listen(PORT, "0.0.0.0", () => {
