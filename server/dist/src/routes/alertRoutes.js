@@ -1,13 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
-// import {
-//   getPhoneNumbersFromCluster,
-//   broadcastSmsToCluster,
-//   broadcastCallsToCluster,
-// } from "../controllers/alertControllers";
+const alertControllers_1 = require("../controllers/alertControllers");
 const router = (0, express_1.Router)();
-// router.post("/phone-numbers", getPhoneNumbersFromCluster);
-// router.post("/sms", broadcastSmsToCluster);
-// router.post("/calls", broadcastCallsToCluster);
+router.post("/send-alert/:clusterId", alertControllers_1.sendAlertByClusterId);
+router.post("/send-alert", alertControllers_1.sendAlertByClusterIdsByAdmin);
 exports.default = router;

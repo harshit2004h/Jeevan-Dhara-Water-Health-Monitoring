@@ -8,7 +8,6 @@ import {
 	showAllHealthOfficials,
 	showAllVolunteers,
 	showAllCommunityUsers,
-	sendAlertByClusterId,
 	deleteCommunityUserById,
 	updateCommunityUserById,
 	deleteHealthOfficialById,
@@ -31,10 +30,6 @@ router.get("/", showAllUsers);
 router.get("/health-officials", showAllHealthOfficials);
 router.get("/volunteers", showAllVolunteers);
 router.get("/community-users", showAllCommunityUsers);
-
-
-//send alert to a cluster
-router.post("/send-alert/:clusterId", sendAlertByClusterId);
 
 //manage different types of users
 router.delete("/community-user/:cognitoId", deleteCommunityUserById);

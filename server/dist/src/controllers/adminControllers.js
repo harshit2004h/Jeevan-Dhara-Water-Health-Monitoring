@@ -12,7 +12,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.updateVolunteerById = exports.deleteVolunteerById = exports.updateHealthOfficialById = exports.deleteHealthOfficialById = exports.updateCommunityUserById = exports.deleteCommunityUserById = exports.sendAlertByClusterId = exports.showAllCommunityUsers = exports.showAllVolunteers = exports.showAllHealthOfficials = exports.showAllUsers = exports.updateAdminById = exports.deleteAdminById = exports.getAdminById = exports.createAdmin = void 0;
+exports.updateVolunteerById = exports.deleteVolunteerById = exports.updateHealthOfficialById = exports.deleteHealthOfficialById = exports.updateCommunityUserById = exports.deleteCommunityUserById = exports.showAllCommunityUsers = exports.showAllVolunteers = exports.showAllHealthOfficials = exports.showAllUsers = exports.updateAdminById = exports.deleteAdminById = exports.getAdminById = exports.createAdmin = void 0;
 const client_1 = require("@prisma/client");
 const axios_1 = __importDefault(require("axios"));
 const constituencyService_1 = require("../services/constituencyService");
@@ -66,7 +66,7 @@ const createAdmin = (req, res) => __awaiter(void 0, void 0, void 0, function* ()
         console.log("Starting geocoding...");
         let geocodingResponse = yield axios_1.default.get(geocodingUrl1, {
             headers: {
-                "User-Agent": "RealEstateRental (testdesk.personal@gmail.com)",
+                "User-Agent": "JeevanDhara (testdesk.personal@gmail.com)",
                 "Accept-Language": "en",
             },
         });
@@ -74,7 +74,7 @@ const createAdmin = (req, res) => __awaiter(void 0, void 0, void 0, function* ()
             console.log("Trying structured query...");
             geocodingResponse = yield axios_1.default.get(geocodingUrl2, {
                 headers: {
-                    "User-Agent": "RealEstateRental (testdesk.personal@gmail.com)",
+                    "User-Agent": "JeevanDhara (testdesk.personal@gmail.com)",
                     "Accept-Language": "en",
                 },
             });
@@ -88,7 +88,7 @@ const createAdmin = (req, res) => __awaiter(void 0, void 0, void 0, function* ()
             }).toString()}`;
             geocodingResponse = yield axios_1.default.get(fallbackUrl, {
                 headers: {
-                    "User-Agent": "RealEstateRental (testdesk.personal@gmail.com)",
+                    "User-Agent": "JeevanDhara (testdesk.personal@gmail.com)",
                     "Accept-Language": "en",
                 },
             });
@@ -118,30 +118,30 @@ const createAdmin = (req, res) => __awaiter(void 0, void 0, void 0, function* ()
                 where: { name: clusterDetails.constituency },
             });
         }
+        // If no cluster found, create a default one or throw error
+        if (!locationCluster) {
+            throw new Error(`No location cluster found for constituency: ${(clusterDetails === null || clusterDetails === void 0 ? void 0 : clusterDetails.constituency) || "unknown"}. Please ensure a valid cluster exists.`);
+        }
         // Create location with better error handling
         console.log("Creating location...");
         let location;
         try {
-            const clusterId = locationCluster ? locationCluster.id : null;
+            const clusterId = locationCluster.id;
             const locationResult = yield prisma.$queryRaw `
-            INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates, "clusterId", "createdAt", "updatedAt")
+            INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates, "createdAt", "updatedAt")
             VALUES (${address}, ${city}, ${state}, ${country}, ${postalCode}, 
-                ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326), ${clusterId}, NOW(), NOW())
-            RETURNING id, address, city, state, country, "postalCode", "clusterId";
+                ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326), NOW(), NOW())
+            RETURNING id, address, city, state, country, "postalCode";
             `;
             location = locationResult[0];
             console.log("Location created successfully:", location);
-            const newCount = locationCluster
-                ? locationCluster.count + 1
-                : 1;
-            // Update cluster count if applicable
-            if (locationCluster) {
-                yield prisma.locationCluster.update({
-                    where: { id: locationCluster.id },
-                    data: { count: newCount },
-                });
-                console.log(`Updated cluster ${locationCluster.name} count to ${newCount}`);
-            }
+            const newCount = locationCluster.count + 1;
+            // Update cluster count
+            yield prisma.locationCluster.update({
+                where: { id: locationCluster.id },
+                data: { count: newCount },
+            });
+            console.log(`Updated cluster ${locationCluster.name} count to ${newCount}`);
         }
         catch (locationError) {
             console.error("Location creation error:", locationError);
@@ -154,6 +154,7 @@ const createAdmin = (req, res) => __awaiter(void 0, void 0, void 0, function* ()
                 role,
                 phone: phoneNumber,
                 cognitoId,
+                clusterId: locationCluster.id,
                 locationId: location.id,
             },
         });
@@ -264,19 +265,6 @@ const showAllCommunityUsers = (req, res) => __awaiter(void 0, void 0, void 0, fu
     }
 });
 exports.showAllCommunityUsers = showAllCommunityUsers;
-const sendAlertByClusterId = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
-    try {
-        //
-    }
-    catch (error) {
-        const errorMessage = error instanceof Error ? error.message : String(error);
-        return res.status(500).json({
-            message: "Failed to send alert by cluster ID.",
-            error: errorMessage,
-        });
-    }
-});
-exports.sendAlertByClusterId = sendAlertByClusterId;
 const deleteCommunityUserById = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
         //

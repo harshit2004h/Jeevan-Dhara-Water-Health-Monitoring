@@ -64,7 +64,7 @@ const createHealthOfficial = (req, res) => __awaiter(void 0, void 0, void 0, fun
         console.log("Starting geocoding...");
         let geocodingResponse = yield axios_1.default.get(geocodingUrl1, {
             headers: {
-                "User-Agent": "RealEstateRental (testdesk.personal@gmail.com)",
+                "User-Agent": "JeevanDhara (testdesk.personal@gmail.com)",
                 "Accept-Language": "en",
             },
         });
@@ -72,7 +72,7 @@ const createHealthOfficial = (req, res) => __awaiter(void 0, void 0, void 0, fun
             console.log("Trying structured query...");
             geocodingResponse = yield axios_1.default.get(geocodingUrl2, {
                 headers: {
-                    "User-Agent": "RealEstateRental (testdesk.personal@gmail.com)",
+                    "User-Agent": "JeevanDhara (testdesk.personal@gmail.com)",
                     "Accept-Language": "en",
                 },
             });
@@ -86,7 +86,7 @@ const createHealthOfficial = (req, res) => __awaiter(void 0, void 0, void 0, fun
             }).toString()}`;
             geocodingResponse = yield axios_1.default.get(fallbackUrl, {
                 headers: {
-                    "User-Agent": "RealEstateRental (testdesk.personal@gmail.com)",
+                    "User-Agent": "JeevanDhara (testdesk.personal@gmail.com)",
                     "Accept-Language": "en",
                 },
             });
@@ -116,20 +116,23 @@ const createHealthOfficial = (req, res) => __awaiter(void 0, void 0, void 0, fun
                 where: { name: clusterDetails.constituency },
             });
         }
+        if (!locationCluster) {
+            throw new Error(`No location cluster found for constituency: ${(clusterDetails === null || clusterDetails === void 0 ? void 0 : clusterDetails.constituency) || "unknown"}. Proceeding without cluster association.`);
+        }
         // Create location with better error handling
         console.log("Creating location...");
         let location;
         try {
-            const clusterId = locationCluster ? locationCluster.id : null;
+            const clusterId = locationCluster.id;
             const locationResult = yield prisma.$queryRaw `
-            INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates, "clusterId", "createdAt", "updatedAt")
+            INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates, "createdAt", "updatedAt")
             VALUES (${address}, ${city}, ${state}, ${country}, ${postalCode}, 
-                ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326), ${clusterId}, NOW(), NOW())
-            RETURNING id, address, city, state, country, "postalCode", "clusterId";
+                ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326),  NOW(), NOW())
+            RETURNING id, address, city, state, country, "postalCode";
             `;
             location = locationResult[0];
             console.log("Location created successfully:", location);
-            const newCount = locationCluster ? locationCluster.count + 1 : 1;
+            const newCount = locationCluster.count + 1;
             // Update cluster count if applicable
             if (locationCluster) {
                 yield prisma.locationCluster.update({
@@ -151,6 +154,7 @@ const createHealthOfficial = (req, res) => __awaiter(void 0, void 0, void 0, fun
                 email,
                 phone: phoneNumber,
                 role,
+                clusterId: locationCluster.id,
                 locationId: location.id,
             },
         });
@@ -207,7 +211,7 @@ const updateHealthOfficialOnboarding = (req, res) => __awaiter(void 0, void 0, v
         console.log("Starting geocoding...");
         let geocodingResponse = yield axios_1.default.get(geocodingUrl1, {
             headers: {
-                "User-Agent": "RealEstateRental (testdesk.personal@gmail.com)",
+                "User-Agent": "JeevanDhara (testdesk.personal@gmail.com)",
                 "Accept-Language": "en",
             },
         });
@@ -215,7 +219,7 @@ const updateHealthOfficialOnboarding = (req, res) => __awaiter(void 0, void 0, v
             console.log("Trying structured query...");
             geocodingResponse = yield axios_1.default.get(geocodingUrl2, {
                 headers: {
-                    "User-Agent": "RealEstateRental (testdesk.personal@gmail.com)",
+                    "User-Agent": "JeevanDhara (testdesk.personal@gmail.com)",
                     "Accept-Language": "en",
                 },
             });
@@ -229,7 +233,7 @@ const updateHealthOfficialOnboarding = (req, res) => __awaiter(void 0, void 0, v
             }).toString()}`;
             geocodingResponse = yield axios_1.default.get(fallbackUrl, {
                 headers: {
-                    "User-Agent": "RealEstateRental (testdesk.personal@gmail.com)",
+                    "User-Agent": "JeevanDhara (testdesk.personal@gmail.com)",
                     "Accept-Language": "en",
                 },
             });
@@ -374,7 +378,19 @@ const getHealthOfficialByFilter = (req, res) => __awaiter(void 0, void 0, void 0
 exports.getHealthOfficialByFilter = getHealthOfficialByFilter;
 const deleteHealthOfficialById = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
-        //
+        const { id } = req.params;
+        if (!id) {
+            return res
+                .status(400)
+                .json({ message: "Health official ID is required." });
+        }
+        const healthOfficial = yield prisma.healthOfficial.delete({
+            where: { id: Number(id) },
+        });
+        res.status(200).json({
+            message: "Health official deleted successfully.",
+            healthOfficial,
+        });
     }
     catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);
@@ -400,7 +416,10 @@ const updateHealthOfficialById = (req, res) => __awaiter(void 0, void 0, void 0,
 exports.updateHealthOfficialById = updateHealthOfficialById;
 const getTotalCasesByState = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
-        //
+        const { state } = req.query;
+        if (!state) {
+            return res.status(400).json({ message: "State is required" });
+        }
     }
     catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);

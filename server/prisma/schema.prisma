@@ -126,6 +126,20 @@ enum WaterSource {
   OTHER
 }
 
+enum SymptomsSeverity {
+  LOW
+  VERY_MILD
+  MILD
+  MODERATE
+  SEVERE
+  VERY_SEVERE
+}
+
+enum SymptomsOnset {
+  SUDDEN
+  GRADUAL
+}
+
 model HealthOfficial {
   id                      Int              @id @default(autoincrement())
   cognitoId               String           @unique
@@ -136,6 +150,7 @@ model HealthOfficial {
   abhaId                  String?          @unique
   age                     Int?
   locationId              Int
+  clusterId               Int
   licenseNumber           String?          @unique
   hospitalName            String?
   hospitalLocationId      Int?
@@ -149,6 +164,7 @@ model HealthOfficial {
 
   location            Location             @relation("UserLocation", fields: [locationId], references: [id], onDelete: Restrict)
   hospitalLocation    Location?            @relation("HospitalLocation", fields: [hospitalLocationId], references: [id], onDelete: SetNull)
+  cluster             LocationCluster      @relation(fields: [clusterId], references: [id], onDelete: Restrict)
   reports             HealthReportSelf[]
   tasks               Task[]
   waterQualityReports WaterQualityReport[]
@@ -163,6 +179,7 @@ model Volunteer {
   phone             String
   age               Int?
   locationId        Int
+  clusterId         Int
   activeAssignments Int      @default(0)
   tasksCompleted    Int      @default(0)
   peopleHelped      Int      @default(0)
@@ -170,6 +187,7 @@ model Volunteer {
   updatedAt         DateTime @updatedAt
 
   location            Location             @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  cluster             LocationCluster      @relation(fields: [clusterId], references: [id], onDelete: Restrict)
   tasks               Task[]
   reports             HealthReportSelf[]
   healthReportOthers  HealthReportOthers[]
@@ -185,9 +203,11 @@ model CommunityUser {
   phone      String
   age        Int?
   locationId Int
+  clusterId  Int
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
+  cluster             LocationCluster      @relation(fields: [clusterId], references: [id], onDelete: Restrict)
   location            Location             @relation(fields: [locationId], references: [id], onDelete: Restrict)
   reports             HealthReportSelf[]
   waterQualityReports WaterQualityReport[]
@@ -202,23 +222,34 @@ model Admin {
   phone      String
   age        Int?
   locationId Int
+  clusterId  Int
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
-  location Location @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  location Location        @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  cluster  LocationCluster @relation(fields: [clusterId], references: [id], onDelete: Restrict)
 }
 
 model HealthReportSelf {
-  id               Int      @id @default(autoincrement())
-  communityUserId  String?
-  healthOfficialId String?
-  volunteerId      String?
-  userType         Role
-  symptoms         String[]
-  diseasePredicted Disease
-  severity         Float
-  createdAt        DateTime @default(now())
-  updatedAt        DateTime @updatedAt
+  id                Int                @id @default(autoincrement())
+  communityUserId   String?
+  healthOfficialId  String?
+  volunteerId       String?
+  age               Int
+  gender            Int
+  userType          Role
+  symptoms          String[]
+  diseasePredicted  Disease
+  severity          Float
+  symptomsSeverity  SymptomsSeverity[]
+  symptomsDuration  Int
+  symptomsOnset     SymptomsOnset
+  currentMedication String?
+  cronicConditions  String[]
+  additionalNotes   String?
+  status            ReportStatus
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
 
   healthOfficial HealthOfficial? @relation(fields: [healthOfficialId], references: [cognitoId], onDelete: Cascade)
   volunteer      Volunteer?      @relation(fields: [volunteerId], references: [cognitoId], onDelete: Cascade)
@@ -226,7 +257,7 @@ model HealthReportSelf {
 }
 
 model HealthReportOthers {
-  id                Int          @id @default(autoincrement())
+  id                Int                @id @default(autoincrement())
   reporterId        String
   patientName       String
   patientAge        Int
@@ -234,11 +265,17 @@ model HealthReportOthers {
   patientPhone      String
   patientLocationId Int
   symptoms          String[]
+  symptomsSeverity  SymptomsSeverity[]
+  symptomsDuration  Int
+  symptomsOnset     SymptomsOnset
+  currentMedication String?
+  cronicConditions  String[]
+  additionalNotes   String?
   diseasePredicted  Disease
   severity          Float
   status            ReportStatus
-  createdAt         DateTime     @default(now())
-  updatedAt         DateTime     @updatedAt
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
 
   reporter        Volunteer @relation(fields: [reporterId], references: [cognitoId], onDelete: Cascade)
   patientLocation Location  @relation(fields: [patientLocationId], references: [id])
@@ -272,12 +309,8 @@ model Location {
   country     String
   postalCode  String
   coordinates Unsupported("geography(Point, 4326)")
-  clusterId   Int?
   createdAt   DateTime                              @default(now())
   updatedAt   DateTime                              @updatedAt
-
-  WaterQualityReport WaterQualityReport[]
-  cluster            LocationCluster?     @relation(fields: [clusterId], references: [id], onDelete: SetNull)
 
   healthOfficials         HealthOfficial[]     @relation("UserLocation")
   hospitalHealthOfficials HealthOfficial[]     @relation("HospitalLocation")
@@ -286,6 +319,8 @@ model Location {
   admins                  Admin[]
   tasks                   Task[]
   healthReportOthers      HealthReportOthers[]
+  LocationCluster         LocationCluster?     @relation(fields: [locationClusterId], references: [id])
+  locationClusterId       Int?
 }
 
 model WaterQualityReport {
@@ -308,11 +343,11 @@ model WaterQualityReport {
   waterSource      WaterSource
   qualityPredicted Float
   deviceId         Int
-  locationId       Int
+  clusterId        Int
   status           ReportStatus
   createdAt        DateTime     @default(now())
 
-  location       Location        @relation(fields: [locationId], references: [id])
+  cluster        LocationCluster @relation(fields: [clusterId], references: [id], onDelete: Cascade)
   volunteer      Volunteer?      @relation(fields: [volunteerId], references: [cognitoId], onDelete: Cascade)
   healthOfficial HealthOfficial? @relation(fields: [healthOfficialId], references: [cognitoId], onDelete: Cascade)
   communityUser  CommunityUser?  @relation(fields: [communityUserId], references: [cognitoId], onDelete: Cascade)
@@ -326,10 +361,17 @@ model LocationCluster {
   createdAt   DateTime                              @default(now())
   updatedAt   DateTime                              @updatedAt
   count       Int                                   @default(0)
+  affected    Int                                   @default(0)
   city        String
   state       String
   locations   Location[]
   alerts      Alert[]
+
+  WaterQualityReport WaterQualityReport[]
+  HealthOfficial     HealthOfficial[]
+  Volunteer          Volunteer[]
+  CommunityUser      CommunityUser[]
+  Admin              Admin[]
 }
 
 model Alert {

@@ -8,60 +8,185 @@ export const getLocationClustersByFilter = async (
   res: Response
 ) => {
   try {
-    const { latitude, longitude } = req.query;
-    if (!latitude || !longitude) {
+    const { latitude, longitude, location } = req.query;
+    
+    // At minimum, we need either location name or coordinates
+    if ((!latitude || !longitude) && !location) {
       return res
         .status(400)
-        .json({ message: "Latitude and Longitude are required." });
+        .json({ message: "Either location name or latitude/longitude coordinates are required." });
     }
 
     let whereConditions: Prisma.Sql[] = [];
 
+    // First priority: Search by location name (city or state)
+    if (location && typeof location === 'string') {
+      const locationStr = location.toLowerCase().trim();
+      whereConditions.push(
+        Prisma.sql`(
+          LOWER(lc.city) LIKE ${'%' + locationStr + '%'} OR
+          LOWER(lc.state) LIKE ${'%' + locationStr + '%'} OR
+          LOWER(lc.name) LIKE ${'%' + locationStr + '%'}
+        )`
+      );
+    }
+    
+    // Second priority: If coordinates are provided, add geographic proximity filter
     if (latitude && longitude) {
       const lat = parseFloat(latitude as string);
       const lng = parseFloat(longitude as string);
-      const radiusInKilometers = 50;
+      
+      // Validate coordinates
+      if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+        return res.status(400).json({ message: "Invalid latitude or longitude values." });
+      }
+
+      const radiusInKilometers = 100;
       const degrees = radiusInKilometers / 111; // Converts kilometers to degrees
 
-      whereConditions.push(
-        Prisma.sql`ST_DWithin(
-                  l.coordinates::geometry,
-                  ST_SetSRID(ST_MakePoint(${lng}, ${lat}), 4326),
-                  ${degrees}
-                )`
-      );
+      // If we already have location-based conditions, use OR to combine them
+      // Otherwise, use the geographic condition
+      if (whereConditions.length > 0) {
+        whereConditions.push(
+          Prisma.sql`OR ST_DWithin(
+                    lc.coordinates::geometry,
+                    ST_SetSRID(ST_MakePoint(${lng}, ${lat}), 4326),
+                    ${degrees}
+                  )`
+        );
+      } else {
+        whereConditions.push(
+          Prisma.sql`ST_DWithin(
+                    lc.coordinates::geometry,
+                    ST_SetSRID(ST_MakePoint(${lng}, ${lat}), 4326),
+                    ${degrees}
+                  )`
+        );
+      }
+    }
+
+    // If no location name and no valid coordinates, return error
+    if (whereConditions.length === 0) {
+      return res.status(400).json({ 
+        message: "Please provide either a valid location name or valid coordinates." 
+      });
     }
 
     const completeQuery = Prisma.sql`
           SELECT 
-            u.*,
+            lc.id,
+            lc.name,
+            lc.description,
+            lc."createdAt",
+            lc."updatedAt",
+            lc.count,
+            lc.city,
+            lc.state,
             json_build_object(
-              'id', l.id,
-              'address', l.address,
-              'city', l.city,
-              'state', l.state,
-              'country', l.country,
-              'postalCode', l."postalCode",
               'coordinates', json_build_object(
-                'longitude', ST_X(l."coordinates"::geometry),
-                'latitude', ST_Y(l."coordinates"::geometry)
+                'longitude', ST_X(lc.coordinates::geometry),
+                'latitude', ST_Y(lc.coordinates::geometry)
               )
-            ) as location
-          FROM "LocationClusters" u
-          JOIN "Location" l ON u."locationId" = l.id
-          ${
-            whereConditions.length > 0
-              ? Prisma.sql`WHERE ${Prisma.join(whereConditions, " AND ")}`
-              : Prisma.empty
-          }
+            ) as location,
+            CASE 
+              WHEN ${location ? Prisma.sql`(LOWER(lc.city) LIKE ${'%' + (location as string).toLowerCase().trim() + '%'} OR
+                     LOWER(lc.state) LIKE ${'%' + (location as string).toLowerCase().trim() + '%'} OR
+                     LOWER(lc.name) LIKE ${'%' + (location as string).toLowerCase().trim() + '%'})` : Prisma.sql`false`} 
+              THEN 1 
+              ELSE 2 
+            END as priority
+          FROM "LocationCluster" lc
+          WHERE ${Prisma.join(whereConditions, " ")}
+          ORDER BY priority ASC, lc.count DESC
+          LIMIT 50
         `;
 
     const locationClusters = await prisma.$queryRaw(completeQuery);
-    res.status(200).json(locationClusters);
+    
+    res.status(200).json({
+      data: locationClusters,
+      total: Array.isArray(locationClusters) ? locationClusters.length : 0,
+      message: Array.isArray(locationClusters) && locationClusters.length === 0 
+        ? "No location clusters found for the given criteria." 
+        : "Location clusters retrieved successfully."
+    });
+    
   } catch (error) {
     console.error("Error fetching location clusters by filter:", error);
     res.status(500).json({
       message: "Failed to fetch location clusters by filter.",
+      error: process.env.NODE_ENV === 'development' 
+        ? (error instanceof Error ? error.message : String(error))
+        : undefined
+    });
+  }
+};
+
+export const getAllLocationClusters = async (
+  req: Request,
+  res: Response
+) => {
+  try {
+    const { limit = '50', offset = '0' } = req.query;
+    const limitNum = parseInt(limit as string);
+    const offsetNum = parseInt(offset as string);
+
+    if (isNaN(limitNum) || isNaN(offsetNum) || limitNum < 0 || offsetNum < 0) {
+      return res.status(400).json({ 
+        message: "Invalid limit or offset values." 
+      });
+    }
+
+    const completeQuery = Prisma.sql`
+          SELECT 
+            lc.id,
+            lc.name,
+            lc.description,
+            lc."createdAt",
+            lc."updatedAt",
+            lc.count,
+            lc.city,
+            lc.state,
+            json_build_object(
+              'coordinates', json_build_object(
+                'longitude', ST_X(lc.coordinates::geometry),
+                'latitude', ST_Y(lc.coordinates::geometry)
+              )
+            ) as location
+          FROM "LocationCluster" lc
+          ORDER BY lc.count DESC
+          LIMIT ${limitNum}
+          OFFSET ${offsetNum}
+        `;
+
+    const countQuery = Prisma.sql`
+          SELECT COUNT(*) as total
+          FROM "LocationCluster"
+        `;
+
+    const [locationClusters, countResult] = await Promise.all([
+      prisma.$queryRaw(completeQuery),
+      prisma.$queryRaw(countQuery) as Promise<[{ total: bigint }]>
+    ]);
+
+    const total = Number(countResult[0].total);
+    
+    res.status(200).json({
+      data: locationClusters,
+      total: Array.isArray(locationClusters) ? locationClusters.length : 0,
+      totalCount: total,
+      limit: limitNum,
+      offset: offsetNum,
+      message: "Location clusters retrieved successfully."
+    });
+    
+  } catch (error) {
+    console.error("Error fetching all location clusters:", error);
+    res.status(500).json({
+      message: "Failed to fetch location clusters.",
+      error: process.env.NODE_ENV === 'development' 
+        ? (error instanceof Error ? error.message : String(error))
+        : undefined
     });
   }
 };

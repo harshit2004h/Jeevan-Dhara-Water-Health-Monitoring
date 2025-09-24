@@ -77,7 +77,7 @@ export const createAdmin = async (req: Request, res: Response) => {
     console.log("Starting geocoding...");
     let geocodingResponse = await axios.get(geocodingUrl1, {
       headers: {
-        "User-Agent": "RealEstateRental (testdesk.personal@gmail.com)",
+        "User-Agent": "JeevanDhara (testdesk.personal@gmail.com)",
         "Accept-Language": "en",
       },
     });
@@ -86,7 +86,7 @@ export const createAdmin = async (req: Request, res: Response) => {
       console.log("Trying structured query...");
       geocodingResponse = await axios.get(geocodingUrl2, {
         headers: {
-          "User-Agent": "RealEstateRental (testdesk.personal@gmail.com)",
+          "User-Agent": "JeevanDhara (testdesk.personal@gmail.com)",
           "Accept-Language": "en",
         },
       });
@@ -104,7 +104,7 @@ export const createAdmin = async (req: Request, res: Response) => {
 
       geocodingResponse = await axios.get(fallbackUrl, {
         headers: {
-          "User-Agent": "RealEstateRental (testdesk.personal@gmail.com)",
+          "User-Agent": "JeevanDhara (testdesk.personal@gmail.com)",
           "Accept-Language": "en",
         },
       });
@@ -146,33 +146,38 @@ export const createAdmin = async (req: Request, res: Response) => {
       });
     }
 
+    // If no cluster found, create a default one or throw error
+    if (!locationCluster) {
+      throw new Error(
+        `No location cluster found for constituency: ${
+          clusterDetails?.constituency || "unknown"
+        }. Please ensure a valid cluster exists.`
+      );
+    }
+
     // Create location with better error handling
     console.log("Creating location...");
     let location;
     try {
-      const clusterId = locationCluster ? locationCluster.id : null;
+      const clusterId = locationCluster.id;
       const locationResult = await prisma.$queryRaw<any[]>`
-            INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates, "clusterId", "createdAt", "updatedAt")
+            INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates, "createdAt", "updatedAt")
             VALUES (${address}, ${city}, ${state}, ${country}, ${postalCode}, 
-                ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326), ${clusterId}, NOW(), NOW())
-            RETURNING id, address, city, state, country, "postalCode", "clusterId";
+                ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326), NOW(), NOW())
+            RETURNING id, address, city, state, country, "postalCode";
             `;
       location = locationResult[0];
       console.log("Location created successfully:", location);
-      const newCount = locationCluster
-        ? locationCluster.count + 1
-        : 1;
+      const newCount = locationCluster.count + 1;
 
-      // Update cluster count if applicable
-      if (locationCluster) {
-        await prisma.locationCluster.update({
-          where: { id: locationCluster.id },
-          data: { count: newCount },
-        });
-        console.log(
-          `Updated cluster ${locationCluster.name} count to ${newCount}`
-        );
-      }
+      // Update cluster count
+      await prisma.locationCluster.update({
+        where: { id: locationCluster.id },
+        data: { count: newCount },
+      });
+      console.log(
+        `Updated cluster ${locationCluster.name} count to ${newCount}`
+      );
     } catch (locationError: any) {
       console.error("Location creation error:", locationError);
       throw new Error(`Failed to create location: ${locationError.message}`);
@@ -185,6 +190,7 @@ export const createAdmin = async (req: Request, res: Response) => {
         role,
         phone: phoneNumber,
         cognitoId,
+        clusterId: locationCluster.id,
         locationId: location.id,
       },
     });
@@ -286,18 +292,6 @@ export const showAllCommunityUsers = async (req: Request, res: Response) => {
     const errorMessage = error instanceof Error ? error.message : String(error);
     return res.status(500).json({
       message: "Failed to fetch community users.",
-      error: errorMessage,
-    });
-  }
-};
-
-export const sendAlertByClusterId = async (req: Request, res: Response) => {
-  try {
-    //
-  } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : String(error);
-    return res.status(500).json({
-      message: "Failed to send alert by cluster ID.",
       error: errorMessage,
     });
   }

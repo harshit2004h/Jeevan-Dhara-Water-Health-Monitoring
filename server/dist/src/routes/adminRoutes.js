@@ -13,8 +13,6 @@ router.get("/", adminControllers_1.showAllUsers);
 router.get("/health-officials", adminControllers_1.showAllHealthOfficials);
 router.get("/volunteers", adminControllers_1.showAllVolunteers);
 router.get("/community-users", adminControllers_1.showAllCommunityUsers);
-//send alert to a cluster
-router.post("/send-alert/:clusterId", adminControllers_1.sendAlertByClusterId);
 //manage different types of users
 router.delete("/community-user/:cognitoId", adminControllers_1.deleteCommunityUserById);
 router.post("/community-user/:cognitoId", adminControllers_1.updateCommunityUserById);

@@ -1,5 +1,9 @@
 import { cleanParams, createNewUserInDatabase, withToast } from "@/lib/utils";
-import { HealthOfficialOnboardingForm } from "@/lib/schemas";
+import {
+  HealthOfficialOnboardingForm,
+  HealthReportSelfForm,
+  WaterQualityReportForm,
+} from "@/lib/schemas";
 import {
   Location,
   HealthReportSelf,
@@ -14,6 +18,7 @@ import {
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { fetchAuthSession, getCurrentUser } from "aws-amplify/auth";
 import { FiltersState } from ".";
+import { get } from "lodash";
 
 export const api = createApi({
   baseQuery: fetchBaseQuery({
@@ -213,6 +218,199 @@ export const api = createApi({
         });
       },
     }),
+
+    getAllHealthReports: build.query<HealthReportSelf[], void>({
+      query: () => ({
+        url: `/health-reports`,
+        method: "GET",
+      }),
+      providesTags: ["HealthReport"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch health reports",
+        });
+      },
+    }),
+
+    getHealthReportsByUser: build.query<HealthReportSelf[], string>({
+      query: (cognitoId) => ({
+        url: `/health-reports/user/${cognitoId}`,
+        method: "GET",
+      }),
+      providesTags: ["HealthReport"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch health reports",
+        });
+      },
+    }),
+
+    getHealthReportById: build.query<HealthReportSelf, number>({
+      query: (id) => ({
+        url: `/health-reports/${id}`,
+        method: "GET",
+      }),
+      providesTags: ["HealthReport"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch health report",
+        });
+      },
+    }),
+
+    createHealthReportSelf: build.mutation<
+      { cognitoId: string } & Partial<HealthReportSelf>,
+      { cognitoId: string } & HealthReportSelfForm
+    >({
+      query: ({ cognitoId, ...newReports }) => ({
+        url: `/health-reports`,
+        method: "POST",
+        body: { cognitoId, ...newReports },
+      }),
+      invalidatesTags: ["HealthReport"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          success: "Health report submitted successfully!",
+          error: "Failed to submit health report",
+        });
+      },
+    }),
+
+    createWaterReport: build.mutation<
+      { cognitoId: string } & Partial<WaterQualityReport>,
+      { cognitoId: string } & WaterQualityReportForm
+    >({
+      query: ({ cognitoId, ...newReport }) => ({
+        url: `/water-quality-reports`,
+        method: "POST",
+        body: { cognitoId, ...newReport },
+      }),
+      invalidatesTags: ["WaterQualityReport"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          success: "Water quality report submitted successfully!",
+          error: "Failed to submit water quality report",
+        });
+      },
+    }),
+
+    getWaterReportsByUser: build.query<WaterQualityReport[], string>({
+      query: (cognitoId) => ({
+        url: `/water-quality-reports/user/${cognitoId}`,
+        method: "GET",
+      }),
+      providesTags: ["WaterQualityReport"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch water quality reports",
+        });
+      },
+    }),
+
+    getAllWaterReports: build.query<WaterQualityReport[], void>({
+      query: () => ({
+        url: `/water-quality-reports`,
+        method: "GET",
+      }),
+      providesTags: ["WaterQualityReport"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch water quality reports",
+        });
+      },
+    }),
+
+    getWaterReportbyId: build.query<WaterQualityReport, number>({
+      query: (id) => ({
+        url: `/water-quality-reports/${id}`,
+        method: "GET",
+      }),
+      providesTags: ["WaterQualityReport"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch water quality report",
+        });
+      },
+    }),
+
+    getLocationClustersByFilter: build.query<
+      LocationCluster[],
+      Partial<FiltersState>
+    >({
+      query: (filters) => {
+        const params = cleanParams({
+          location: filters.location,
+          latitude: filters.coordinates?.[1],
+          longitude: filters.coordinates?.[0],
+        });
+        return { url: "locationCluster", params };
+      },
+      transformResponse: (response: {
+        data: LocationCluster[];
+        total: number;
+        message: string;
+      }) => {
+        // Handle both old format (direct array) and new format (wrapped object)
+        if (Array.isArray(response)) {
+          return response;
+        }
+        return response.data || [];
+      },
+      providesTags: (result) =>
+        result
+          ? [
+              ...result.map(({ id }) => ({
+                type: "LocationCluster" as const,
+                id,
+              })),
+              { type: "LocationCluster", id: "LIST" },
+            ]
+          : [{ type: "LocationCluster", id: "LIST" }],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch location clusters",
+        });
+      },
+    }),
+
+    getAllLocationClusters: build.query<
+      LocationCluster[],
+      { limit?: number; offset?: number }
+    >({
+      query: ({ limit = 50, offset = 0 } = {}) => ({
+        url: "locationCluster/all",
+        params: { limit, offset },
+      }),
+      transformResponse: (response: {
+        data: LocationCluster[];
+        total: number;
+        totalCount: number;
+        limit: number;
+        offset: number;
+        message: string;
+      }) => {
+        // Handle both old format (direct array) and new format (wrapped object)
+        if (Array.isArray(response)) {
+          return response;
+        }
+        return response.data || [];
+      },
+      providesTags: (result) =>
+        result
+          ? [
+              ...result.map(({ id }) => ({
+                type: "LocationCluster" as const,
+                id,
+              })),
+              { type: "LocationCluster", id: "LIST" },
+            ]
+          : [{ type: "LocationCluster", id: "LIST" }],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch location clusters",
+        });
+      },
+    }),
   }),
 });
 
@@ -222,4 +420,14 @@ export const {
   useGetHealthOfficialByFilterQuery,
   useGetVolunteerByFilterQuery,
   useGetCommunityUserByFilterQuery,
+  useGetAllHealthReportsQuery,
+  useGetHealthReportsByUserQuery,
+  useGetHealthReportByIdQuery,
+  useCreateHealthReportSelfMutation,
+  useCreateWaterReportMutation,
+  useGetWaterReportsByUserQuery,
+  useGetAllWaterReportsQuery,
+  useGetWaterReportbyIdQuery,
+  useGetLocationClustersByFilterQuery,
+  useGetAllLocationClustersQuery,
 } = api;

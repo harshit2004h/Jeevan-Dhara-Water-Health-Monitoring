@@ -224,6 +224,26 @@ export const WaterSource: {
 
 export type WaterSource = (typeof WaterSource)[keyof typeof WaterSource]
 
+
+export const SymptomsSeverity: {
+  LOW: 'LOW',
+  VERY_MILD: 'VERY_MILD',
+  MILD: 'MILD',
+  MODERATE: 'MODERATE',
+  SEVERE: 'SEVERE',
+  VERY_SEVERE: 'VERY_SEVERE'
+};
+
+export type SymptomsSeverity = (typeof SymptomsSeverity)[keyof typeof SymptomsSeverity]
+
+
+export const SymptomsOnset: {
+  SUDDEN: 'SUDDEN',
+  GRADUAL: 'GRADUAL'
+};
+
+export type SymptomsOnset = (typeof SymptomsOnset)[keyof typeof SymptomsOnset]
+
 }
 
 export type Role = $Enums.Role
@@ -273,6 +293,14 @@ export const WaterLooks: typeof $Enums.WaterLooks
 export type WaterSource = $Enums.WaterSource
 
 export const WaterSource: typeof $Enums.WaterSource
+
+export type SymptomsSeverity = $Enums.SymptomsSeverity
+
+export const SymptomsSeverity: typeof $Enums.SymptomsSeverity
+
+export type SymptomsOnset = $Enums.SymptomsOnset
+
+export const SymptomsOnset: typeof $Enums.SymptomsOnset
 
 /**
  * ##  Prisma Client ʲˢ
@@ -1648,18 +1676,6 @@ export namespace Prisma {
             args: Prisma.LocationClusterFindManyArgs<ExtArgs>
             result: $Utils.PayloadToResult<Prisma.$LocationClusterPayload>[]
           }
-          create: {
-            args: Prisma.LocationClusterCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$LocationClusterPayload>
-          }
-          createMany: {
-            args: Prisma.LocationClusterCreateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          createManyAndReturn: {
-            args: Prisma.LocationClusterCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$LocationClusterPayload>[]
-          }
           delete: {
             args: Prisma.LocationClusterDeleteArgs<ExtArgs>
             result: $Utils.PayloadToResult<Prisma.$LocationClusterPayload>
@@ -1679,10 +1695,6 @@ export namespace Prisma {
           updateManyAndReturn: {
             args: Prisma.LocationClusterUpdateManyAndReturnArgs<ExtArgs>
             result: $Utils.PayloadToResult<Prisma.$LocationClusterPayload>[]
-          }
-          upsert: {
-            args: Prisma.LocationClusterUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$LocationClusterPayload>
           }
           aggregate: {
             args: Prisma.LocationClusterAggregateArgs<ExtArgs>
@@ -2106,7 +2118,6 @@ export namespace Prisma {
    */
 
   export type LocationCountOutputType = {
-    WaterQualityReport: number
     healthOfficials: number
     hospitalHealthOfficials: number
     volunteers: number
@@ -2117,7 +2128,6 @@ export namespace Prisma {
   }
 
   export type LocationCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    WaterQualityReport?: boolean | LocationCountOutputTypeCountWaterQualityReportArgs
     healthOfficials?: boolean | LocationCountOutputTypeCountHealthOfficialsArgs
     hospitalHealthOfficials?: boolean | LocationCountOutputTypeCountHospitalHealthOfficialsArgs
     volunteers?: boolean | LocationCountOutputTypeCountVolunteersArgs
@@ -2136,13 +2146,6 @@ export namespace Prisma {
      * Select specific fields to fetch from the LocationCountOutputType
      */
     select?: LocationCountOutputTypeSelect<ExtArgs> | null
-  }
-
-  /**
-   * LocationCountOutputType without action
-   */
-  export type LocationCountOutputTypeCountWaterQualityReportArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: WaterQualityReportWhereInput
   }
 
   /**
@@ -2202,11 +2205,21 @@ export namespace Prisma {
   export type LocationClusterCountOutputType = {
     locations: number
     alerts: number
+    WaterQualityReport: number
+    HealthOfficial: number
+    Volunteer: number
+    CommunityUser: number
+    Admin: number
   }
 
   export type LocationClusterCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     locations?: boolean | LocationClusterCountOutputTypeCountLocationsArgs
     alerts?: boolean | LocationClusterCountOutputTypeCountAlertsArgs
+    WaterQualityReport?: boolean | LocationClusterCountOutputTypeCountWaterQualityReportArgs
+    HealthOfficial?: boolean | LocationClusterCountOutputTypeCountHealthOfficialArgs
+    Volunteer?: boolean | LocationClusterCountOutputTypeCountVolunteerArgs
+    CommunityUser?: boolean | LocationClusterCountOutputTypeCountCommunityUserArgs
+    Admin?: boolean | LocationClusterCountOutputTypeCountAdminArgs
   }
 
   // Custom InputTypes
@@ -2234,6 +2247,41 @@ export namespace Prisma {
     where?: AlertWhereInput
   }
 
+  /**
+   * LocationClusterCountOutputType without action
+   */
+  export type LocationClusterCountOutputTypeCountWaterQualityReportArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WaterQualityReportWhereInput
+  }
+
+  /**
+   * LocationClusterCountOutputType without action
+   */
+  export type LocationClusterCountOutputTypeCountHealthOfficialArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: HealthOfficialWhereInput
+  }
+
+  /**
+   * LocationClusterCountOutputType without action
+   */
+  export type LocationClusterCountOutputTypeCountVolunteerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: VolunteerWhereInput
+  }
+
+  /**
+   * LocationClusterCountOutputType without action
+   */
+  export type LocationClusterCountOutputTypeCountCommunityUserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommunityUserWhereInput
+  }
+
+  /**
+   * LocationClusterCountOutputType without action
+   */
+  export type LocationClusterCountOutputTypeCountAdminArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AdminWhereInput
+  }
+
 
   /**
    * Models
@@ -2255,6 +2303,7 @@ export namespace Prisma {
     id: number | null
     age: number | null
     locationId: number | null
+    clusterId: number | null
     hospitalLocationId: number | null
     bedsAvailable: number | null
     doctorsAvailable: number | null
@@ -2265,6 +2314,7 @@ export namespace Prisma {
     id: number | null
     age: number | null
     locationId: number | null
+    clusterId: number | null
     hospitalLocationId: number | null
     bedsAvailable: number | null
     doctorsAvailable: number | null
@@ -2281,6 +2331,7 @@ export namespace Prisma {
     abhaId: string | null
     age: number | null
     locationId: number | null
+    clusterId: number | null
     licenseNumber: string | null
     hospitalName: string | null
     hospitalLocationId: number | null
@@ -2302,6 +2353,7 @@ export namespace Prisma {
     abhaId: string | null
     age: number | null
     locationId: number | null
+    clusterId: number | null
     licenseNumber: string | null
     hospitalName: string | null
     hospitalLocationId: number | null
@@ -2323,6 +2375,7 @@ export namespace Prisma {
     abhaId: number
     age: number
     locationId: number
+    clusterId: number
     licenseNumber: number
     hospitalName: number
     hospitalLocationId: number
@@ -2341,6 +2394,7 @@ export namespace Prisma {
     id?: true
     age?: true
     locationId?: true
+    clusterId?: true
     hospitalLocationId?: true
     bedsAvailable?: true
     doctorsAvailable?: true
@@ -2351,6 +2405,7 @@ export namespace Prisma {
     id?: true
     age?: true
     locationId?: true
+    clusterId?: true
     hospitalLocationId?: true
     bedsAvailable?: true
     doctorsAvailable?: true
@@ -2367,6 +2422,7 @@ export namespace Prisma {
     abhaId?: true
     age?: true
     locationId?: true
+    clusterId?: true
     licenseNumber?: true
     hospitalName?: true
     hospitalLocationId?: true
@@ -2388,6 +2444,7 @@ export namespace Prisma {
     abhaId?: true
     age?: true
     locationId?: true
+    clusterId?: true
     licenseNumber?: true
     hospitalName?: true
     hospitalLocationId?: true
@@ -2409,6 +2466,7 @@ export namespace Prisma {
     abhaId?: true
     age?: true
     locationId?: true
+    clusterId?: true
     licenseNumber?: true
     hospitalName?: true
     hospitalLocationId?: true
@@ -2518,6 +2576,7 @@ export namespace Prisma {
     abhaId: string | null
     age: number | null
     locationId: number
+    clusterId: number
     licenseNumber: string | null
     hospitalName: string | null
     hospitalLocationId: number | null
@@ -2559,6 +2618,7 @@ export namespace Prisma {
     abhaId?: boolean
     age?: boolean
     locationId?: boolean
+    clusterId?: boolean
     licenseNumber?: boolean
     hospitalName?: boolean
     hospitalLocationId?: boolean
@@ -2571,6 +2631,7 @@ export namespace Prisma {
     updatedAt?: boolean
     location?: boolean | LocationDefaultArgs<ExtArgs>
     hospitalLocation?: boolean | HealthOfficial$hospitalLocationArgs<ExtArgs>
+    cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
     reports?: boolean | HealthOfficial$reportsArgs<ExtArgs>
     tasks?: boolean | HealthOfficial$tasksArgs<ExtArgs>
     waterQualityReports?: boolean | HealthOfficial$waterQualityReportsArgs<ExtArgs>
@@ -2587,6 +2648,7 @@ export namespace Prisma {
     abhaId?: boolean
     age?: boolean
     locationId?: boolean
+    clusterId?: boolean
     licenseNumber?: boolean
     hospitalName?: boolean
     hospitalLocationId?: boolean
@@ -2599,6 +2661,7 @@ export namespace Prisma {
     updatedAt?: boolean
     location?: boolean | LocationDefaultArgs<ExtArgs>
     hospitalLocation?: boolean | HealthOfficial$hospitalLocationArgs<ExtArgs>
+    cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["healthOfficial"]>
 
   export type HealthOfficialSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -2611,6 +2674,7 @@ export namespace Prisma {
     abhaId?: boolean
     age?: boolean
     locationId?: boolean
+    clusterId?: boolean
     licenseNumber?: boolean
     hospitalName?: boolean
     hospitalLocationId?: boolean
@@ -2623,6 +2687,7 @@ export namespace Prisma {
     updatedAt?: boolean
     location?: boolean | LocationDefaultArgs<ExtArgs>
     hospitalLocation?: boolean | HealthOfficial$hospitalLocationArgs<ExtArgs>
+    cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["healthOfficial"]>
 
   export type HealthOfficialSelectScalar = {
@@ -2635,6 +2700,7 @@ export namespace Prisma {
     abhaId?: boolean
     age?: boolean
     locationId?: boolean
+    clusterId?: boolean
     licenseNumber?: boolean
     hospitalName?: boolean
     hospitalLocationId?: boolean
@@ -2647,10 +2713,11 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type HealthOfficialOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "cognitoId" | "name" | "email" | "role" | "phone" | "abhaId" | "age" | "locationId" | "licenseNumber" | "hospitalName" | "hospitalLocationId" | "bedsAvailable" | "specialization" | "doctorsAvailable" | "emergencyContact" | "emergencyWardsAvailable" | "createdAt" | "updatedAt", ExtArgs["result"]["healthOfficial"]>
+  export type HealthOfficialOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "cognitoId" | "name" | "email" | "role" | "phone" | "abhaId" | "age" | "locationId" | "clusterId" | "licenseNumber" | "hospitalName" | "hospitalLocationId" | "bedsAvailable" | "specialization" | "doctorsAvailable" | "emergencyContact" | "emergencyWardsAvailable" | "createdAt" | "updatedAt", ExtArgs["result"]["healthOfficial"]>
   export type HealthOfficialInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     location?: boolean | LocationDefaultArgs<ExtArgs>
     hospitalLocation?: boolean | HealthOfficial$hospitalLocationArgs<ExtArgs>
+    cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
     reports?: boolean | HealthOfficial$reportsArgs<ExtArgs>
     tasks?: boolean | HealthOfficial$tasksArgs<ExtArgs>
     waterQualityReports?: boolean | HealthOfficial$waterQualityReportsArgs<ExtArgs>
@@ -2659,10 +2726,12 @@ export namespace Prisma {
   export type HealthOfficialIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     location?: boolean | LocationDefaultArgs<ExtArgs>
     hospitalLocation?: boolean | HealthOfficial$hospitalLocationArgs<ExtArgs>
+    cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
   }
   export type HealthOfficialIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     location?: boolean | LocationDefaultArgs<ExtArgs>
     hospitalLocation?: boolean | HealthOfficial$hospitalLocationArgs<ExtArgs>
+    cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
   }
 
   export type $HealthOfficialPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2670,6 +2739,7 @@ export namespace Prisma {
     objects: {
       location: Prisma.$LocationPayload<ExtArgs>
       hospitalLocation: Prisma.$LocationPayload<ExtArgs> | null
+      cluster: Prisma.$LocationClusterPayload<ExtArgs>
       reports: Prisma.$HealthReportSelfPayload<ExtArgs>[]
       tasks: Prisma.$TaskPayload<ExtArgs>[]
       waterQualityReports: Prisma.$WaterQualityReportPayload<ExtArgs>[]
@@ -2684,6 +2754,7 @@ export namespace Prisma {
       abhaId: string | null
       age: number | null
       locationId: number
+      clusterId: number
       licenseNumber: string | null
       hospitalName: string | null
       hospitalLocationId: number | null
@@ -3090,6 +3161,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     location<T extends LocationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LocationDefaultArgs<ExtArgs>>): Prisma__LocationClient<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     hospitalLocation<T extends HealthOfficial$hospitalLocationArgs<ExtArgs> = {}>(args?: Subset<T, HealthOfficial$hospitalLocationArgs<ExtArgs>>): Prisma__LocationClient<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    cluster<T extends LocationClusterDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LocationClusterDefaultArgs<ExtArgs>>): Prisma__LocationClusterClient<$Result.GetResult<Prisma.$LocationClusterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     reports<T extends HealthOfficial$reportsArgs<ExtArgs> = {}>(args?: Subset<T, HealthOfficial$reportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HealthReportSelfPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     tasks<T extends HealthOfficial$tasksArgs<ExtArgs> = {}>(args?: Subset<T, HealthOfficial$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     waterQualityReports<T extends HealthOfficial$waterQualityReportsArgs<ExtArgs> = {}>(args?: Subset<T, HealthOfficial$waterQualityReportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WaterQualityReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3131,6 +3203,7 @@ export namespace Prisma {
     readonly abhaId: FieldRef<"HealthOfficial", 'String'>
     readonly age: FieldRef<"HealthOfficial", 'Int'>
     readonly locationId: FieldRef<"HealthOfficial", 'Int'>
+    readonly clusterId: FieldRef<"HealthOfficial", 'Int'>
     readonly licenseNumber: FieldRef<"HealthOfficial", 'String'>
     readonly hospitalName: FieldRef<"HealthOfficial", 'String'>
     readonly hospitalLocationId: FieldRef<"HealthOfficial", 'Int'>
@@ -3662,6 +3735,7 @@ export namespace Prisma {
     id: number | null
     age: number | null
     locationId: number | null
+    clusterId: number | null
     activeAssignments: number | null
     tasksCompleted: number | null
     peopleHelped: number | null
@@ -3671,6 +3745,7 @@ export namespace Prisma {
     id: number | null
     age: number | null
     locationId: number | null
+    clusterId: number | null
     activeAssignments: number | null
     tasksCompleted: number | null
     peopleHelped: number | null
@@ -3685,6 +3760,7 @@ export namespace Prisma {
     phone: string | null
     age: number | null
     locationId: number | null
+    clusterId: number | null
     activeAssignments: number | null
     tasksCompleted: number | null
     peopleHelped: number | null
@@ -3701,6 +3777,7 @@ export namespace Prisma {
     phone: string | null
     age: number | null
     locationId: number | null
+    clusterId: number | null
     activeAssignments: number | null
     tasksCompleted: number | null
     peopleHelped: number | null
@@ -3717,6 +3794,7 @@ export namespace Prisma {
     phone: number
     age: number
     locationId: number
+    clusterId: number
     activeAssignments: number
     tasksCompleted: number
     peopleHelped: number
@@ -3730,6 +3808,7 @@ export namespace Prisma {
     id?: true
     age?: true
     locationId?: true
+    clusterId?: true
     activeAssignments?: true
     tasksCompleted?: true
     peopleHelped?: true
@@ -3739,6 +3818,7 @@ export namespace Prisma {
     id?: true
     age?: true
     locationId?: true
+    clusterId?: true
     activeAssignments?: true
     tasksCompleted?: true
     peopleHelped?: true
@@ -3753,6 +3833,7 @@ export namespace Prisma {
     phone?: true
     age?: true
     locationId?: true
+    clusterId?: true
     activeAssignments?: true
     tasksCompleted?: true
     peopleHelped?: true
@@ -3769,6 +3850,7 @@ export namespace Prisma {
     phone?: true
     age?: true
     locationId?: true
+    clusterId?: true
     activeAssignments?: true
     tasksCompleted?: true
     peopleHelped?: true
@@ -3785,6 +3867,7 @@ export namespace Prisma {
     phone?: true
     age?: true
     locationId?: true
+    clusterId?: true
     activeAssignments?: true
     tasksCompleted?: true
     peopleHelped?: true
@@ -3888,6 +3971,7 @@ export namespace Prisma {
     phone: string
     age: number | null
     locationId: number
+    clusterId: number
     activeAssignments: number
     tasksCompleted: number
     peopleHelped: number
@@ -3923,12 +4007,14 @@ export namespace Prisma {
     phone?: boolean
     age?: boolean
     locationId?: boolean
+    clusterId?: boolean
     activeAssignments?: boolean
     tasksCompleted?: boolean
     peopleHelped?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     location?: boolean | LocationDefaultArgs<ExtArgs>
+    cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
     tasks?: boolean | Volunteer$tasksArgs<ExtArgs>
     reports?: boolean | Volunteer$reportsArgs<ExtArgs>
     healthReportOthers?: boolean | Volunteer$healthReportOthersArgs<ExtArgs>
@@ -3945,12 +4031,14 @@ export namespace Prisma {
     phone?: boolean
     age?: boolean
     locationId?: boolean
+    clusterId?: boolean
     activeAssignments?: boolean
     tasksCompleted?: boolean
     peopleHelped?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     location?: boolean | LocationDefaultArgs<ExtArgs>
+    cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["volunteer"]>
 
   export type VolunteerSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -3962,12 +4050,14 @@ export namespace Prisma {
     phone?: boolean
     age?: boolean
     locationId?: boolean
+    clusterId?: boolean
     activeAssignments?: boolean
     tasksCompleted?: boolean
     peopleHelped?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     location?: boolean | LocationDefaultArgs<ExtArgs>
+    cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["volunteer"]>
 
   export type VolunteerSelectScalar = {
@@ -3979,6 +4069,7 @@ export namespace Prisma {
     phone?: boolean
     age?: boolean
     locationId?: boolean
+    clusterId?: boolean
     activeAssignments?: boolean
     tasksCompleted?: boolean
     peopleHelped?: boolean
@@ -3986,9 +4077,10 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type VolunteerOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "cognitoId" | "name" | "email" | "role" | "phone" | "age" | "locationId" | "activeAssignments" | "tasksCompleted" | "peopleHelped" | "createdAt" | "updatedAt", ExtArgs["result"]["volunteer"]>
+  export type VolunteerOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "cognitoId" | "name" | "email" | "role" | "phone" | "age" | "locationId" | "clusterId" | "activeAssignments" | "tasksCompleted" | "peopleHelped" | "createdAt" | "updatedAt", ExtArgs["result"]["volunteer"]>
   export type VolunteerInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     location?: boolean | LocationDefaultArgs<ExtArgs>
+    cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
     tasks?: boolean | Volunteer$tasksArgs<ExtArgs>
     reports?: boolean | Volunteer$reportsArgs<ExtArgs>
     healthReportOthers?: boolean | Volunteer$healthReportOthersArgs<ExtArgs>
@@ -3997,15 +4089,18 @@ export namespace Prisma {
   }
   export type VolunteerIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     location?: boolean | LocationDefaultArgs<ExtArgs>
+    cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
   }
   export type VolunteerIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     location?: boolean | LocationDefaultArgs<ExtArgs>
+    cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
   }
 
   export type $VolunteerPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Volunteer"
     objects: {
       location: Prisma.$LocationPayload<ExtArgs>
+      cluster: Prisma.$LocationClusterPayload<ExtArgs>
       tasks: Prisma.$TaskPayload<ExtArgs>[]
       reports: Prisma.$HealthReportSelfPayload<ExtArgs>[]
       healthReportOthers: Prisma.$HealthReportOthersPayload<ExtArgs>[]
@@ -4020,6 +4115,7 @@ export namespace Prisma {
       phone: string
       age: number | null
       locationId: number
+      clusterId: number
       activeAssignments: number
       tasksCompleted: number
       peopleHelped: number
@@ -4420,6 +4516,7 @@ export namespace Prisma {
   export interface Prisma__VolunteerClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     location<T extends LocationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LocationDefaultArgs<ExtArgs>>): Prisma__LocationClient<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    cluster<T extends LocationClusterDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LocationClusterDefaultArgs<ExtArgs>>): Prisma__LocationClusterClient<$Result.GetResult<Prisma.$LocationClusterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     tasks<T extends Volunteer$tasksArgs<ExtArgs> = {}>(args?: Subset<T, Volunteer$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     reports<T extends Volunteer$reportsArgs<ExtArgs> = {}>(args?: Subset<T, Volunteer$reportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HealthReportSelfPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     healthReportOthers<T extends Volunteer$healthReportOthersArgs<ExtArgs> = {}>(args?: Subset<T, Volunteer$healthReportOthersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HealthReportOthersPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -4461,6 +4558,7 @@ export namespace Prisma {
     readonly phone: FieldRef<"Volunteer", 'String'>
     readonly age: FieldRef<"Volunteer", 'Int'>
     readonly locationId: FieldRef<"Volunteer", 'Int'>
+    readonly clusterId: FieldRef<"Volunteer", 'Int'>
     readonly activeAssignments: FieldRef<"Volunteer", 'Int'>
     readonly tasksCompleted: FieldRef<"Volunteer", 'Int'>
     readonly peopleHelped: FieldRef<"Volunteer", 'Int'>
@@ -4992,12 +5090,14 @@ export namespace Prisma {
     id: number | null
     age: number | null
     locationId: number | null
+    clusterId: number | null
   }
 
   export type CommunityUserSumAggregateOutputType = {
     id: number | null
     age: number | null
     locationId: number | null
+    clusterId: number | null
   }
 
   export type CommunityUserMinAggregateOutputType = {
@@ -5009,6 +5109,7 @@ export namespace Prisma {
     phone: string | null
     age: number | null
     locationId: number | null
+    clusterId: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -5022,6 +5123,7 @@ export namespace Prisma {
     phone: string | null
     age: number | null
     locationId: number | null
+    clusterId: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -5035,6 +5137,7 @@ export namespace Prisma {
     phone: number
     age: number
     locationId: number
+    clusterId: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -5045,12 +5148,14 @@ export namespace Prisma {
     id?: true
     age?: true
     locationId?: true
+    clusterId?: true
   }
 
   export type CommunityUserSumAggregateInputType = {
     id?: true
     age?: true
     locationId?: true
+    clusterId?: true
   }
 
   export type CommunityUserMinAggregateInputType = {
@@ -5062,6 +5167,7 @@ export namespace Prisma {
     phone?: true
     age?: true
     locationId?: true
+    clusterId?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -5075,6 +5181,7 @@ export namespace Prisma {
     phone?: true
     age?: true
     locationId?: true
+    clusterId?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -5088,6 +5195,7 @@ export namespace Prisma {
     phone?: true
     age?: true
     locationId?: true
+    clusterId?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -5188,6 +5296,7 @@ export namespace Prisma {
     phone: string
     age: number | null
     locationId: number
+    clusterId: number
     createdAt: Date
     updatedAt: Date
     _count: CommunityUserCountAggregateOutputType | null
@@ -5220,8 +5329,10 @@ export namespace Prisma {
     phone?: boolean
     age?: boolean
     locationId?: boolean
+    clusterId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
     location?: boolean | LocationDefaultArgs<ExtArgs>
     reports?: boolean | CommunityUser$reportsArgs<ExtArgs>
     waterQualityReports?: boolean | CommunityUser$waterQualityReportsArgs<ExtArgs>
@@ -5237,8 +5348,10 @@ export namespace Prisma {
     phone?: boolean
     age?: boolean
     locationId?: boolean
+    clusterId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
     location?: boolean | LocationDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["communityUser"]>
 
@@ -5251,8 +5364,10 @@ export namespace Prisma {
     phone?: boolean
     age?: boolean
     locationId?: boolean
+    clusterId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
     location?: boolean | LocationDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["communityUser"]>
 
@@ -5265,27 +5380,32 @@ export namespace Prisma {
     phone?: boolean
     age?: boolean
     locationId?: boolean
+    clusterId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type CommunityUserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "cognitoId" | "name" | "email" | "role" | "phone" | "age" | "locationId" | "createdAt" | "updatedAt", ExtArgs["result"]["communityUser"]>
+  export type CommunityUserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "cognitoId" | "name" | "email" | "role" | "phone" | "age" | "locationId" | "clusterId" | "createdAt" | "updatedAt", ExtArgs["result"]["communityUser"]>
   export type CommunityUserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
     location?: boolean | LocationDefaultArgs<ExtArgs>
     reports?: boolean | CommunityUser$reportsArgs<ExtArgs>
     waterQualityReports?: boolean | CommunityUser$waterQualityReportsArgs<ExtArgs>
     _count?: boolean | CommunityUserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type CommunityUserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
     location?: boolean | LocationDefaultArgs<ExtArgs>
   }
   export type CommunityUserIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
     location?: boolean | LocationDefaultArgs<ExtArgs>
   }
 
   export type $CommunityUserPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "CommunityUser"
     objects: {
+      cluster: Prisma.$LocationClusterPayload<ExtArgs>
       location: Prisma.$LocationPayload<ExtArgs>
       reports: Prisma.$HealthReportSelfPayload<ExtArgs>[]
       waterQualityReports: Prisma.$WaterQualityReportPayload<ExtArgs>[]
@@ -5299,6 +5419,7 @@ export namespace Prisma {
       phone: string
       age: number | null
       locationId: number
+      clusterId: number
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["communityUser"]>
@@ -5695,6 +5816,7 @@ export namespace Prisma {
    */
   export interface Prisma__CommunityUserClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    cluster<T extends LocationClusterDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LocationClusterDefaultArgs<ExtArgs>>): Prisma__LocationClusterClient<$Result.GetResult<Prisma.$LocationClusterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     location<T extends LocationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LocationDefaultArgs<ExtArgs>>): Prisma__LocationClient<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     reports<T extends CommunityUser$reportsArgs<ExtArgs> = {}>(args?: Subset<T, CommunityUser$reportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HealthReportSelfPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     waterQualityReports<T extends CommunityUser$waterQualityReportsArgs<ExtArgs> = {}>(args?: Subset<T, CommunityUser$waterQualityReportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WaterQualityReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5735,6 +5857,7 @@ export namespace Prisma {
     readonly phone: FieldRef<"CommunityUser", 'String'>
     readonly age: FieldRef<"CommunityUser", 'Int'>
     readonly locationId: FieldRef<"CommunityUser", 'Int'>
+    readonly clusterId: FieldRef<"CommunityUser", 'Int'>
     readonly createdAt: FieldRef<"CommunityUser", 'DateTime'>
     readonly updatedAt: FieldRef<"CommunityUser", 'DateTime'>
   }
@@ -6215,12 +6338,14 @@ export namespace Prisma {
     id: number | null
     age: number | null
     locationId: number | null
+    clusterId: number | null
   }
 
   export type AdminSumAggregateOutputType = {
     id: number | null
     age: number | null
     locationId: number | null
+    clusterId: number | null
   }
 
   export type AdminMinAggregateOutputType = {
@@ -6232,6 +6357,7 @@ export namespace Prisma {
     phone: string | null
     age: number | null
     locationId: number | null
+    clusterId: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -6245,6 +6371,7 @@ export namespace Prisma {
     phone: string | null
     age: number | null
     locationId: number | null
+    clusterId: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -6258,6 +6385,7 @@ export namespace Prisma {
     phone: number
     age: number
     locationId: number
+    clusterId: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -6268,12 +6396,14 @@ export namespace Prisma {
     id?: true
     age?: true
     locationId?: true
+    clusterId?: true
   }
 
   export type AdminSumAggregateInputType = {
     id?: true
     age?: true
     locationId?: true
+    clusterId?: true
   }
 
   export type AdminMinAggregateInputType = {
@@ -6285,6 +6415,7 @@ export namespace Prisma {
     phone?: true
     age?: true
     locationId?: true
+    clusterId?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -6298,6 +6429,7 @@ export namespace Prisma {
     phone?: true
     age?: true
     locationId?: true
+    clusterId?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -6311,6 +6443,7 @@ export namespace Prisma {
     phone?: true
     age?: true
     locationId?: true
+    clusterId?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -6411,6 +6544,7 @@ export namespace Prisma {
     phone: string
     age: number | null
     locationId: number
+    clusterId: number
     createdAt: Date
     updatedAt: Date
     _count: AdminCountAggregateOutputType | null
@@ -6443,9 +6577,11 @@ export namespace Prisma {
     phone?: boolean
     age?: boolean
     locationId?: boolean
+    clusterId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     location?: boolean | LocationDefaultArgs<ExtArgs>
+    cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["admin"]>
 
   export type AdminSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -6457,9 +6593,11 @@ export namespace Prisma {
     phone?: boolean
     age?: boolean
     locationId?: boolean
+    clusterId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     location?: boolean | LocationDefaultArgs<ExtArgs>
+    cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["admin"]>
 
   export type AdminSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -6471,9 +6609,11 @@ export namespace Prisma {
     phone?: boolean
     age?: boolean
     locationId?: boolean
+    clusterId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     location?: boolean | LocationDefaultArgs<ExtArgs>
+    cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["admin"]>
 
   export type AdminSelectScalar = {
@@ -6485,25 +6625,30 @@ export namespace Prisma {
     phone?: boolean
     age?: boolean
     locationId?: boolean
+    clusterId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type AdminOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "cognitoId" | "name" | "email" | "role" | "phone" | "age" | "locationId" | "createdAt" | "updatedAt", ExtArgs["result"]["admin"]>
+  export type AdminOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "cognitoId" | "name" | "email" | "role" | "phone" | "age" | "locationId" | "clusterId" | "createdAt" | "updatedAt", ExtArgs["result"]["admin"]>
   export type AdminInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     location?: boolean | LocationDefaultArgs<ExtArgs>
+    cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
   }
   export type AdminIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     location?: boolean | LocationDefaultArgs<ExtArgs>
+    cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
   }
   export type AdminIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     location?: boolean | LocationDefaultArgs<ExtArgs>
+    cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
   }
 
   export type $AdminPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Admin"
     objects: {
       location: Prisma.$LocationPayload<ExtArgs>
+      cluster: Prisma.$LocationClusterPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -6514,6 +6659,7 @@ export namespace Prisma {
       phone: string
       age: number | null
       locationId: number
+      clusterId: number
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["admin"]>
@@ -6911,6 +7057,7 @@ export namespace Prisma {
   export interface Prisma__AdminClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     location<T extends LocationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LocationDefaultArgs<ExtArgs>>): Prisma__LocationClient<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    cluster<T extends LocationClusterDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LocationClusterDefaultArgs<ExtArgs>>): Prisma__LocationClusterClient<$Result.GetResult<Prisma.$LocationClusterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6948,6 +7095,7 @@ export namespace Prisma {
     readonly phone: FieldRef<"Admin", 'String'>
     readonly age: FieldRef<"Admin", 'Int'>
     readonly locationId: FieldRef<"Admin", 'Int'>
+    readonly clusterId: FieldRef<"Admin", 'Int'>
     readonly createdAt: FieldRef<"Admin", 'DateTime'>
     readonly updatedAt: FieldRef<"Admin", 'DateTime'>
   }
@@ -7379,11 +7527,13 @@ export namespace Prisma {
   export type HealthReportSelfAvgAggregateOutputType = {
     id: number | null
     severity: number | null
+    symptomsDuration: number | null
   }
 
   export type HealthReportSelfSumAggregateOutputType = {
     id: number | null
     severity: number | null
+    symptomsDuration: number | null
   }
 
   export type HealthReportSelfMinAggregateOutputType = {
@@ -7394,6 +7544,11 @@ export namespace Prisma {
     userType: $Enums.Role | null
     diseasePredicted: $Enums.Disease | null
     severity: number | null
+    symptomsDuration: number | null
+    symptomsOnset: $Enums.SymptomsOnset | null
+    currentMedication: string | null
+    additionalNotes: string | null
+    status: $Enums.ReportStatus | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -7406,6 +7561,11 @@ export namespace Prisma {
     userType: $Enums.Role | null
     diseasePredicted: $Enums.Disease | null
     severity: number | null
+    symptomsDuration: number | null
+    symptomsOnset: $Enums.SymptomsOnset | null
+    currentMedication: string | null
+    additionalNotes: string | null
+    status: $Enums.ReportStatus | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -7419,6 +7579,13 @@ export namespace Prisma {
     symptoms: number
     diseasePredicted: number
     severity: number
+    symptomsSeverity: number
+    symptomsDuration: number
+    symptomsOnset: number
+    currentMedication: number
+    cronicConditions: number
+    additionalNotes: number
+    status: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -7428,11 +7595,13 @@ export namespace Prisma {
   export type HealthReportSelfAvgAggregateInputType = {
     id?: true
     severity?: true
+    symptomsDuration?: true
   }
 
   export type HealthReportSelfSumAggregateInputType = {
     id?: true
     severity?: true
+    symptomsDuration?: true
   }
 
   export type HealthReportSelfMinAggregateInputType = {
@@ -7443,6 +7612,11 @@ export namespace Prisma {
     userType?: true
     diseasePredicted?: true
     severity?: true
+    symptomsDuration?: true
+    symptomsOnset?: true
+    currentMedication?: true
+    additionalNotes?: true
+    status?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -7455,6 +7629,11 @@ export namespace Prisma {
     userType?: true
     diseasePredicted?: true
     severity?: true
+    symptomsDuration?: true
+    symptomsOnset?: true
+    currentMedication?: true
+    additionalNotes?: true
+    status?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -7468,6 +7647,13 @@ export namespace Prisma {
     symptoms?: true
     diseasePredicted?: true
     severity?: true
+    symptomsSeverity?: true
+    symptomsDuration?: true
+    symptomsOnset?: true
+    currentMedication?: true
+    cronicConditions?: true
+    additionalNotes?: true
+    status?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -7568,6 +7754,13 @@ export namespace Prisma {
     symptoms: string[]
     diseasePredicted: $Enums.Disease
     severity: number
+    symptomsSeverity: $Enums.SymptomsSeverity[]
+    symptomsDuration: number
+    symptomsOnset: $Enums.SymptomsOnset
+    currentMedication: string | null
+    cronicConditions: string[]
+    additionalNotes: string | null
+    status: $Enums.ReportStatus
     createdAt: Date
     updatedAt: Date
     _count: HealthReportSelfCountAggregateOutputType | null
@@ -7600,6 +7793,13 @@ export namespace Prisma {
     symptoms?: boolean
     diseasePredicted?: boolean
     severity?: boolean
+    symptomsSeverity?: boolean
+    symptomsDuration?: boolean
+    symptomsOnset?: boolean
+    currentMedication?: boolean
+    cronicConditions?: boolean
+    additionalNotes?: boolean
+    status?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     healthOfficial?: boolean | HealthReportSelf$healthOfficialArgs<ExtArgs>
@@ -7616,6 +7816,13 @@ export namespace Prisma {
     symptoms?: boolean
     diseasePredicted?: boolean
     severity?: boolean
+    symptomsSeverity?: boolean
+    symptomsDuration?: boolean
+    symptomsOnset?: boolean
+    currentMedication?: boolean
+    cronicConditions?: boolean
+    additionalNotes?: boolean
+    status?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     healthOfficial?: boolean | HealthReportSelf$healthOfficialArgs<ExtArgs>
@@ -7632,6 +7839,13 @@ export namespace Prisma {
     symptoms?: boolean
     diseasePredicted?: boolean
     severity?: boolean
+    symptomsSeverity?: boolean
+    symptomsDuration?: boolean
+    symptomsOnset?: boolean
+    currentMedication?: boolean
+    cronicConditions?: boolean
+    additionalNotes?: boolean
+    status?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     healthOfficial?: boolean | HealthReportSelf$healthOfficialArgs<ExtArgs>
@@ -7648,11 +7862,18 @@ export namespace Prisma {
     symptoms?: boolean
     diseasePredicted?: boolean
     severity?: boolean
+    symptomsSeverity?: boolean
+    symptomsDuration?: boolean
+    symptomsOnset?: boolean
+    currentMedication?: boolean
+    cronicConditions?: boolean
+    additionalNotes?: boolean
+    status?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type HealthReportSelfOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "communityUserId" | "healthOfficialId" | "volunteerId" | "userType" | "symptoms" | "diseasePredicted" | "severity" | "createdAt" | "updatedAt", ExtArgs["result"]["healthReportSelf"]>
+  export type HealthReportSelfOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "communityUserId" | "healthOfficialId" | "volunteerId" | "userType" | "symptoms" | "diseasePredicted" | "severity" | "symptomsSeverity" | "symptomsDuration" | "symptomsOnset" | "currentMedication" | "cronicConditions" | "additionalNotes" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["healthReportSelf"]>
   export type HealthReportSelfInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     healthOfficial?: boolean | HealthReportSelf$healthOfficialArgs<ExtArgs>
     volunteer?: boolean | HealthReportSelf$volunteerArgs<ExtArgs>
@@ -7685,6 +7906,13 @@ export namespace Prisma {
       symptoms: string[]
       diseasePredicted: $Enums.Disease
       severity: number
+      symptomsSeverity: $Enums.SymptomsSeverity[]
+      symptomsDuration: number
+      symptomsOnset: $Enums.SymptomsOnset
+      currentMedication: string | null
+      cronicConditions: string[]
+      additionalNotes: string | null
+      status: $Enums.ReportStatus
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["healthReportSelf"]>
@@ -8121,6 +8349,13 @@ export namespace Prisma {
     readonly symptoms: FieldRef<"HealthReportSelf", 'String[]'>
     readonly diseasePredicted: FieldRef<"HealthReportSelf", 'Disease'>
     readonly severity: FieldRef<"HealthReportSelf", 'Float'>
+    readonly symptomsSeverity: FieldRef<"HealthReportSelf", 'SymptomsSeverity[]'>
+    readonly symptomsDuration: FieldRef<"HealthReportSelf", 'Int'>
+    readonly symptomsOnset: FieldRef<"HealthReportSelf", 'SymptomsOnset'>
+    readonly currentMedication: FieldRef<"HealthReportSelf", 'String'>
+    readonly cronicConditions: FieldRef<"HealthReportSelf", 'String[]'>
+    readonly additionalNotes: FieldRef<"HealthReportSelf", 'String'>
+    readonly status: FieldRef<"HealthReportSelf", 'ReportStatus'>
     readonly createdAt: FieldRef<"HealthReportSelf", 'DateTime'>
     readonly updatedAt: FieldRef<"HealthReportSelf", 'DateTime'>
   }
@@ -8610,6 +8845,7 @@ export namespace Prisma {
     id: number | null
     patientAge: number | null
     patientLocationId: number | null
+    symptomsDuration: number | null
     severity: number | null
   }
 
@@ -8617,6 +8853,7 @@ export namespace Prisma {
     id: number | null
     patientAge: number | null
     patientLocationId: number | null
+    symptomsDuration: number | null
     severity: number | null
   }
 
@@ -8628,6 +8865,10 @@ export namespace Prisma {
     patientGender: $Enums.Gender | null
     patientPhone: string | null
     patientLocationId: number | null
+    symptomsDuration: number | null
+    symptomsOnset: $Enums.SymptomsOnset | null
+    currentMedication: string | null
+    additionalNotes: string | null
     diseasePredicted: $Enums.Disease | null
     severity: number | null
     status: $Enums.ReportStatus | null
@@ -8643,6 +8884,10 @@ export namespace Prisma {
     patientGender: $Enums.Gender | null
     patientPhone: string | null
     patientLocationId: number | null
+    symptomsDuration: number | null
+    symptomsOnset: $Enums.SymptomsOnset | null
+    currentMedication: string | null
+    additionalNotes: string | null
     diseasePredicted: $Enums.Disease | null
     severity: number | null
     status: $Enums.ReportStatus | null
@@ -8659,6 +8904,12 @@ export namespace Prisma {
     patientPhone: number
     patientLocationId: number
     symptoms: number
+    symptomsSeverity: number
+    symptomsDuration: number
+    symptomsOnset: number
+    currentMedication: number
+    cronicConditions: number
+    additionalNotes: number
     diseasePredicted: number
     severity: number
     status: number
@@ -8672,6 +8923,7 @@ export namespace Prisma {
     id?: true
     patientAge?: true
     patientLocationId?: true
+    symptomsDuration?: true
     severity?: true
   }
 
@@ -8679,6 +8931,7 @@ export namespace Prisma {
     id?: true
     patientAge?: true
     patientLocationId?: true
+    symptomsDuration?: true
     severity?: true
   }
 
@@ -8690,6 +8943,10 @@ export namespace Prisma {
     patientGender?: true
     patientPhone?: true
     patientLocationId?: true
+    symptomsDuration?: true
+    symptomsOnset?: true
+    currentMedication?: true
+    additionalNotes?: true
     diseasePredicted?: true
     severity?: true
     status?: true
@@ -8705,6 +8962,10 @@ export namespace Prisma {
     patientGender?: true
     patientPhone?: true
     patientLocationId?: true
+    symptomsDuration?: true
+    symptomsOnset?: true
+    currentMedication?: true
+    additionalNotes?: true
     diseasePredicted?: true
     severity?: true
     status?: true
@@ -8721,6 +8982,12 @@ export namespace Prisma {
     patientPhone?: true
     patientLocationId?: true
     symptoms?: true
+    symptomsSeverity?: true
+    symptomsDuration?: true
+    symptomsOnset?: true
+    currentMedication?: true
+    cronicConditions?: true
+    additionalNotes?: true
     diseasePredicted?: true
     severity?: true
     status?: true
@@ -8824,6 +9091,12 @@ export namespace Prisma {
     patientPhone: string
     patientLocationId: number
     symptoms: string[]
+    symptomsSeverity: $Enums.SymptomsSeverity[]
+    symptomsDuration: number
+    symptomsOnset: $Enums.SymptomsOnset
+    currentMedication: string | null
+    cronicConditions: string[]
+    additionalNotes: string | null
     diseasePredicted: $Enums.Disease
     severity: number
     status: $Enums.ReportStatus
@@ -8859,6 +9132,12 @@ export namespace Prisma {
     patientPhone?: boolean
     patientLocationId?: boolean
     symptoms?: boolean
+    symptomsSeverity?: boolean
+    symptomsDuration?: boolean
+    symptomsOnset?: boolean
+    currentMedication?: boolean
+    cronicConditions?: boolean
+    additionalNotes?: boolean
     diseasePredicted?: boolean
     severity?: boolean
     status?: boolean
@@ -8877,6 +9156,12 @@ export namespace Prisma {
     patientPhone?: boolean
     patientLocationId?: boolean
     symptoms?: boolean
+    symptomsSeverity?: boolean
+    symptomsDuration?: boolean
+    symptomsOnset?: boolean
+    currentMedication?: boolean
+    cronicConditions?: boolean
+    additionalNotes?: boolean
     diseasePredicted?: boolean
     severity?: boolean
     status?: boolean
@@ -8895,6 +9180,12 @@ export namespace Prisma {
     patientPhone?: boolean
     patientLocationId?: boolean
     symptoms?: boolean
+    symptomsSeverity?: boolean
+    symptomsDuration?: boolean
+    symptomsOnset?: boolean
+    currentMedication?: boolean
+    cronicConditions?: boolean
+    additionalNotes?: boolean
     diseasePredicted?: boolean
     severity?: boolean
     status?: boolean
@@ -8913,6 +9204,12 @@ export namespace Prisma {
     patientPhone?: boolean
     patientLocationId?: boolean
     symptoms?: boolean
+    symptomsSeverity?: boolean
+    symptomsDuration?: boolean
+    symptomsOnset?: boolean
+    currentMedication?: boolean
+    cronicConditions?: boolean
+    additionalNotes?: boolean
     diseasePredicted?: boolean
     severity?: boolean
     status?: boolean
@@ -8920,7 +9217,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type HealthReportOthersOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "reporterId" | "patientName" | "patientAge" | "patientGender" | "patientPhone" | "patientLocationId" | "symptoms" | "diseasePredicted" | "severity" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["healthReportOthers"]>
+  export type HealthReportOthersOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "reporterId" | "patientName" | "patientAge" | "patientGender" | "patientPhone" | "patientLocationId" | "symptoms" | "symptomsSeverity" | "symptomsDuration" | "symptomsOnset" | "currentMedication" | "cronicConditions" | "additionalNotes" | "diseasePredicted" | "severity" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["healthReportOthers"]>
   export type HealthReportOthersInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     reporter?: boolean | VolunteerDefaultArgs<ExtArgs>
     patientLocation?: boolean | LocationDefaultArgs<ExtArgs>
@@ -8949,6 +9246,12 @@ export namespace Prisma {
       patientPhone: string
       patientLocationId: number
       symptoms: string[]
+      symptomsSeverity: $Enums.SymptomsSeverity[]
+      symptomsDuration: number
+      symptomsOnset: $Enums.SymptomsOnset
+      currentMedication: string | null
+      cronicConditions: string[]
+      additionalNotes: string | null
       diseasePredicted: $Enums.Disease
       severity: number
       status: $Enums.ReportStatus
@@ -9387,6 +9690,12 @@ export namespace Prisma {
     readonly patientPhone: FieldRef<"HealthReportOthers", 'String'>
     readonly patientLocationId: FieldRef<"HealthReportOthers", 'Int'>
     readonly symptoms: FieldRef<"HealthReportOthers", 'String[]'>
+    readonly symptomsSeverity: FieldRef<"HealthReportOthers", 'SymptomsSeverity[]'>
+    readonly symptomsDuration: FieldRef<"HealthReportOthers", 'Int'>
+    readonly symptomsOnset: FieldRef<"HealthReportOthers", 'SymptomsOnset'>
+    readonly currentMedication: FieldRef<"HealthReportOthers", 'String'>
+    readonly cronicConditions: FieldRef<"HealthReportOthers", 'String[]'>
+    readonly additionalNotes: FieldRef<"HealthReportOthers", 'String'>
     readonly diseasePredicted: FieldRef<"HealthReportOthers", 'Disease'>
     readonly severity: FieldRef<"HealthReportOthers", 'Float'>
     readonly status: FieldRef<"HealthReportOthers", 'ReportStatus'>
@@ -11059,12 +11368,12 @@ export namespace Prisma {
 
   export type LocationAvgAggregateOutputType = {
     id: number | null
-    clusterId: number | null
+    locationClusterId: number | null
   }
 
   export type LocationSumAggregateOutputType = {
     id: number | null
-    clusterId: number | null
+    locationClusterId: number | null
   }
 
   export type LocationMinAggregateOutputType = {
@@ -11074,9 +11383,9 @@ export namespace Prisma {
     state: string | null
     country: string | null
     postalCode: string | null
-    clusterId: number | null
     createdAt: Date | null
     updatedAt: Date | null
+    locationClusterId: number | null
   }
 
   export type LocationMaxAggregateOutputType = {
@@ -11086,9 +11395,9 @@ export namespace Prisma {
     state: string | null
     country: string | null
     postalCode: string | null
-    clusterId: number | null
     createdAt: Date | null
     updatedAt: Date | null
+    locationClusterId: number | null
   }
 
   export type LocationCountAggregateOutputType = {
@@ -11098,21 +11407,21 @@ export namespace Prisma {
     state: number
     country: number
     postalCode: number
-    clusterId: number
     createdAt: number
     updatedAt: number
+    locationClusterId: number
     _all: number
   }
 
 
   export type LocationAvgAggregateInputType = {
     id?: true
-    clusterId?: true
+    locationClusterId?: true
   }
 
   export type LocationSumAggregateInputType = {
     id?: true
-    clusterId?: true
+    locationClusterId?: true
   }
 
   export type LocationMinAggregateInputType = {
@@ -11122,9 +11431,9 @@ export namespace Prisma {
     state?: true
     country?: true
     postalCode?: true
-    clusterId?: true
     createdAt?: true
     updatedAt?: true
+    locationClusterId?: true
   }
 
   export type LocationMaxAggregateInputType = {
@@ -11134,9 +11443,9 @@ export namespace Prisma {
     state?: true
     country?: true
     postalCode?: true
-    clusterId?: true
     createdAt?: true
     updatedAt?: true
+    locationClusterId?: true
   }
 
   export type LocationCountAggregateInputType = {
@@ -11146,9 +11455,9 @@ export namespace Prisma {
     state?: true
     country?: true
     postalCode?: true
-    clusterId?: true
     createdAt?: true
     updatedAt?: true
+    locationClusterId?: true
     _all?: true
   }
 
@@ -11245,9 +11554,9 @@ export namespace Prisma {
     state: string
     country: string
     postalCode: string
-    clusterId: number | null
     createdAt: Date
     updatedAt: Date
+    locationClusterId: number | null
     _count: LocationCountAggregateOutputType | null
     _avg: LocationAvgAggregateOutputType | null
     _sum: LocationSumAggregateOutputType | null
@@ -11276,11 +11585,9 @@ export namespace Prisma {
     state?: boolean
     country?: boolean
     postalCode?: boolean
-    clusterId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-    WaterQualityReport?: boolean | Location$WaterQualityReportArgs<ExtArgs>
-    cluster?: boolean | Location$clusterArgs<ExtArgs>
+    locationClusterId?: boolean
     healthOfficials?: boolean | Location$healthOfficialsArgs<ExtArgs>
     hospitalHealthOfficials?: boolean | Location$hospitalHealthOfficialsArgs<ExtArgs>
     volunteers?: boolean | Location$volunteersArgs<ExtArgs>
@@ -11288,6 +11595,7 @@ export namespace Prisma {
     admins?: boolean | Location$adminsArgs<ExtArgs>
     tasks?: boolean | Location$tasksArgs<ExtArgs>
     healthReportOthers?: boolean | Location$healthReportOthersArgs<ExtArgs>
+    LocationCluster?: boolean | Location$LocationClusterArgs<ExtArgs>
     _count?: boolean | LocationCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["location"]>
 
@@ -11299,10 +11607,10 @@ export namespace Prisma {
     state?: boolean
     country?: boolean
     postalCode?: boolean
-    clusterId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-    cluster?: boolean | Location$clusterArgs<ExtArgs>
+    locationClusterId?: boolean
+    LocationCluster?: boolean | Location$LocationClusterArgs<ExtArgs>
   }, ExtArgs["result"]["location"]>
 
   export type LocationSelectScalar = {
@@ -11312,15 +11620,13 @@ export namespace Prisma {
     state?: boolean
     country?: boolean
     postalCode?: boolean
-    clusterId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    locationClusterId?: boolean
   }
 
-  export type LocationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "address" | "city" | "state" | "country" | "postalCode" | "clusterId" | "createdAt" | "updatedAt", ExtArgs["result"]["location"]>
+  export type LocationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "address" | "city" | "state" | "country" | "postalCode" | "createdAt" | "updatedAt" | "locationClusterId", ExtArgs["result"]["location"]>
   export type LocationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    WaterQualityReport?: boolean | Location$WaterQualityReportArgs<ExtArgs>
-    cluster?: boolean | Location$clusterArgs<ExtArgs>
     healthOfficials?: boolean | Location$healthOfficialsArgs<ExtArgs>
     hospitalHealthOfficials?: boolean | Location$hospitalHealthOfficialsArgs<ExtArgs>
     volunteers?: boolean | Location$volunteersArgs<ExtArgs>
@@ -11328,17 +11634,16 @@ export namespace Prisma {
     admins?: boolean | Location$adminsArgs<ExtArgs>
     tasks?: boolean | Location$tasksArgs<ExtArgs>
     healthReportOthers?: boolean | Location$healthReportOthersArgs<ExtArgs>
+    LocationCluster?: boolean | Location$LocationClusterArgs<ExtArgs>
     _count?: boolean | LocationCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type LocationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    cluster?: boolean | Location$clusterArgs<ExtArgs>
+    LocationCluster?: boolean | Location$LocationClusterArgs<ExtArgs>
   }
 
   export type $LocationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Location"
     objects: {
-      WaterQualityReport: Prisma.$WaterQualityReportPayload<ExtArgs>[]
-      cluster: Prisma.$LocationClusterPayload<ExtArgs> | null
       healthOfficials: Prisma.$HealthOfficialPayload<ExtArgs>[]
       hospitalHealthOfficials: Prisma.$HealthOfficialPayload<ExtArgs>[]
       volunteers: Prisma.$VolunteerPayload<ExtArgs>[]
@@ -11346,6 +11651,7 @@ export namespace Prisma {
       admins: Prisma.$AdminPayload<ExtArgs>[]
       tasks: Prisma.$TaskPayload<ExtArgs>[]
       healthReportOthers: Prisma.$HealthReportOthersPayload<ExtArgs>[]
+      LocationCluster: Prisma.$LocationClusterPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -11354,9 +11660,9 @@ export namespace Prisma {
       state: string
       country: string
       postalCode: string
-      clusterId: number | null
       createdAt: Date
       updatedAt: Date
+      locationClusterId: number | null
     }, ExtArgs["result"]["location"]>
     composites: {}
   }
@@ -11680,8 +11986,6 @@ export namespace Prisma {
    */
   export interface Prisma__LocationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    WaterQualityReport<T extends Location$WaterQualityReportArgs<ExtArgs> = {}>(args?: Subset<T, Location$WaterQualityReportArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WaterQualityReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    cluster<T extends Location$clusterArgs<ExtArgs> = {}>(args?: Subset<T, Location$clusterArgs<ExtArgs>>): Prisma__LocationClusterClient<$Result.GetResult<Prisma.$LocationClusterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     healthOfficials<T extends Location$healthOfficialsArgs<ExtArgs> = {}>(args?: Subset<T, Location$healthOfficialsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HealthOfficialPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     hospitalHealthOfficials<T extends Location$hospitalHealthOfficialsArgs<ExtArgs> = {}>(args?: Subset<T, Location$hospitalHealthOfficialsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HealthOfficialPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     volunteers<T extends Location$volunteersArgs<ExtArgs> = {}>(args?: Subset<T, Location$volunteersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VolunteerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -11689,6 +11993,7 @@ export namespace Prisma {
     admins<T extends Location$adminsArgs<ExtArgs> = {}>(args?: Subset<T, Location$adminsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AdminPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     tasks<T extends Location$tasksArgs<ExtArgs> = {}>(args?: Subset<T, Location$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     healthReportOthers<T extends Location$healthReportOthersArgs<ExtArgs> = {}>(args?: Subset<T, Location$healthReportOthersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HealthReportOthersPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    LocationCluster<T extends Location$LocationClusterArgs<ExtArgs> = {}>(args?: Subset<T, Location$LocationClusterArgs<ExtArgs>>): Prisma__LocationClusterClient<$Result.GetResult<Prisma.$LocationClusterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -11724,9 +12029,9 @@ export namespace Prisma {
     readonly state: FieldRef<"Location", 'String'>
     readonly country: FieldRef<"Location", 'String'>
     readonly postalCode: FieldRef<"Location", 'String'>
-    readonly clusterId: FieldRef<"Location", 'Int'>
     readonly createdAt: FieldRef<"Location", 'DateTime'>
     readonly updatedAt: FieldRef<"Location", 'DateTime'>
+    readonly locationClusterId: FieldRef<"Location", 'Int'>
   }
     
 
@@ -12037,49 +12342,6 @@ export namespace Prisma {
   }
 
   /**
-   * Location.WaterQualityReport
-   */
-  export type Location$WaterQualityReportArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the WaterQualityReport
-     */
-    select?: WaterQualityReportSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the WaterQualityReport
-     */
-    omit?: WaterQualityReportOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: WaterQualityReportInclude<ExtArgs> | null
-    where?: WaterQualityReportWhereInput
-    orderBy?: WaterQualityReportOrderByWithRelationInput | WaterQualityReportOrderByWithRelationInput[]
-    cursor?: WaterQualityReportWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: WaterQualityReportScalarFieldEnum | WaterQualityReportScalarFieldEnum[]
-  }
-
-  /**
-   * Location.cluster
-   */
-  export type Location$clusterArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the LocationCluster
-     */
-    select?: LocationClusterSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the LocationCluster
-     */
-    omit?: LocationClusterOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: LocationClusterInclude<ExtArgs> | null
-    where?: LocationClusterWhereInput
-  }
-
-  /**
    * Location.healthOfficials
    */
   export type Location$healthOfficialsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -12248,6 +12510,25 @@ export namespace Prisma {
   }
 
   /**
+   * Location.LocationCluster
+   */
+  export type Location$LocationClusterArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LocationCluster
+     */
+    select?: LocationClusterSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LocationCluster
+     */
+    omit?: LocationClusterOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LocationClusterInclude<ExtArgs> | null
+    where?: LocationClusterWhereInput
+  }
+
+  /**
    * Location without action
    */
   export type LocationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -12291,7 +12572,7 @@ export namespace Prisma {
     trihalomethanes: number | null
     qualityPredicted: number | null
     deviceId: number | null
-    locationId: number | null
+    clusterId: number | null
   }
 
   export type WaterQualityReportSumAggregateOutputType = {
@@ -12307,7 +12588,7 @@ export namespace Prisma {
     trihalomethanes: number | null
     qualityPredicted: number | null
     deviceId: number | null
-    locationId: number | null
+    clusterId: number | null
   }
 
   export type WaterQualityReportMinAggregateOutputType = {
@@ -12330,7 +12611,7 @@ export namespace Prisma {
     waterSource: $Enums.WaterSource | null
     qualityPredicted: number | null
     deviceId: number | null
-    locationId: number | null
+    clusterId: number | null
     status: $Enums.ReportStatus | null
     createdAt: Date | null
   }
@@ -12355,7 +12636,7 @@ export namespace Prisma {
     waterSource: $Enums.WaterSource | null
     qualityPredicted: number | null
     deviceId: number | null
-    locationId: number | null
+    clusterId: number | null
     status: $Enums.ReportStatus | null
     createdAt: Date | null
   }
@@ -12380,7 +12661,7 @@ export namespace Prisma {
     waterSource: number
     qualityPredicted: number
     deviceId: number
-    locationId: number
+    clusterId: number
     status: number
     createdAt: number
     _all: number
@@ -12400,7 +12681,7 @@ export namespace Prisma {
     trihalomethanes?: true
     qualityPredicted?: true
     deviceId?: true
-    locationId?: true
+    clusterId?: true
   }
 
   export type WaterQualityReportSumAggregateInputType = {
@@ -12416,7 +12697,7 @@ export namespace Prisma {
     trihalomethanes?: true
     qualityPredicted?: true
     deviceId?: true
-    locationId?: true
+    clusterId?: true
   }
 
   export type WaterQualityReportMinAggregateInputType = {
@@ -12439,7 +12720,7 @@ export namespace Prisma {
     waterSource?: true
     qualityPredicted?: true
     deviceId?: true
-    locationId?: true
+    clusterId?: true
     status?: true
     createdAt?: true
   }
@@ -12464,7 +12745,7 @@ export namespace Prisma {
     waterSource?: true
     qualityPredicted?: true
     deviceId?: true
-    locationId?: true
+    clusterId?: true
     status?: true
     createdAt?: true
   }
@@ -12489,7 +12770,7 @@ export namespace Prisma {
     waterSource?: true
     qualityPredicted?: true
     deviceId?: true
-    locationId?: true
+    clusterId?: true
     status?: true
     createdAt?: true
     _all?: true
@@ -12601,7 +12882,7 @@ export namespace Prisma {
     waterSource: $Enums.WaterSource
     qualityPredicted: number
     deviceId: number
-    locationId: number
+    clusterId: number
     status: $Enums.ReportStatus
     createdAt: Date
     _count: WaterQualityReportCountAggregateOutputType | null
@@ -12645,10 +12926,10 @@ export namespace Prisma {
     waterSource?: boolean
     qualityPredicted?: boolean
     deviceId?: boolean
-    locationId?: boolean
+    clusterId?: boolean
     status?: boolean
     createdAt?: boolean
-    location?: boolean | LocationDefaultArgs<ExtArgs>
+    cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
     volunteer?: boolean | WaterQualityReport$volunteerArgs<ExtArgs>
     healthOfficial?: boolean | WaterQualityReport$healthOfficialArgs<ExtArgs>
     communityUser?: boolean | WaterQualityReport$communityUserArgs<ExtArgs>
@@ -12674,10 +12955,10 @@ export namespace Prisma {
     waterSource?: boolean
     qualityPredicted?: boolean
     deviceId?: boolean
-    locationId?: boolean
+    clusterId?: boolean
     status?: boolean
     createdAt?: boolean
-    location?: boolean | LocationDefaultArgs<ExtArgs>
+    cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
     volunteer?: boolean | WaterQualityReport$volunteerArgs<ExtArgs>
     healthOfficial?: boolean | WaterQualityReport$healthOfficialArgs<ExtArgs>
     communityUser?: boolean | WaterQualityReport$communityUserArgs<ExtArgs>
@@ -12703,10 +12984,10 @@ export namespace Prisma {
     waterSource?: boolean
     qualityPredicted?: boolean
     deviceId?: boolean
-    locationId?: boolean
+    clusterId?: boolean
     status?: boolean
     createdAt?: boolean
-    location?: boolean | LocationDefaultArgs<ExtArgs>
+    cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
     volunteer?: boolean | WaterQualityReport$volunteerArgs<ExtArgs>
     healthOfficial?: boolean | WaterQualityReport$healthOfficialArgs<ExtArgs>
     communityUser?: boolean | WaterQualityReport$communityUserArgs<ExtArgs>
@@ -12732,26 +13013,26 @@ export namespace Prisma {
     waterSource?: boolean
     qualityPredicted?: boolean
     deviceId?: boolean
-    locationId?: boolean
+    clusterId?: boolean
     status?: boolean
     createdAt?: boolean
   }
 
-  export type WaterQualityReportOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "communityUserId" | "healthOfficialId" | "volunteerId" | "userType" | "turbidity" | "phLevel" | "hardness" | "tds" | "chloramines" | "suflates" | "conductivity" | "organicCarbon" | "trihalomethanes" | "waterTaste" | "waterLooks" | "waterSource" | "qualityPredicted" | "deviceId" | "locationId" | "status" | "createdAt", ExtArgs["result"]["waterQualityReport"]>
+  export type WaterQualityReportOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "communityUserId" | "healthOfficialId" | "volunteerId" | "userType" | "turbidity" | "phLevel" | "hardness" | "tds" | "chloramines" | "suflates" | "conductivity" | "organicCarbon" | "trihalomethanes" | "waterTaste" | "waterLooks" | "waterSource" | "qualityPredicted" | "deviceId" | "clusterId" | "status" | "createdAt", ExtArgs["result"]["waterQualityReport"]>
   export type WaterQualityReportInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    location?: boolean | LocationDefaultArgs<ExtArgs>
+    cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
     volunteer?: boolean | WaterQualityReport$volunteerArgs<ExtArgs>
     healthOfficial?: boolean | WaterQualityReport$healthOfficialArgs<ExtArgs>
     communityUser?: boolean | WaterQualityReport$communityUserArgs<ExtArgs>
   }
   export type WaterQualityReportIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    location?: boolean | LocationDefaultArgs<ExtArgs>
+    cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
     volunteer?: boolean | WaterQualityReport$volunteerArgs<ExtArgs>
     healthOfficial?: boolean | WaterQualityReport$healthOfficialArgs<ExtArgs>
     communityUser?: boolean | WaterQualityReport$communityUserArgs<ExtArgs>
   }
   export type WaterQualityReportIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    location?: boolean | LocationDefaultArgs<ExtArgs>
+    cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
     volunteer?: boolean | WaterQualityReport$volunteerArgs<ExtArgs>
     healthOfficial?: boolean | WaterQualityReport$healthOfficialArgs<ExtArgs>
     communityUser?: boolean | WaterQualityReport$communityUserArgs<ExtArgs>
@@ -12760,7 +13041,7 @@ export namespace Prisma {
   export type $WaterQualityReportPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "WaterQualityReport"
     objects: {
-      location: Prisma.$LocationPayload<ExtArgs>
+      cluster: Prisma.$LocationClusterPayload<ExtArgs>
       volunteer: Prisma.$VolunteerPayload<ExtArgs> | null
       healthOfficial: Prisma.$HealthOfficialPayload<ExtArgs> | null
       communityUser: Prisma.$CommunityUserPayload<ExtArgs> | null
@@ -12785,7 +13066,7 @@ export namespace Prisma {
       waterSource: $Enums.WaterSource
       qualityPredicted: number
       deviceId: number
-      locationId: number
+      clusterId: number
       status: $Enums.ReportStatus
       createdAt: Date
     }, ExtArgs["result"]["waterQualityReport"]>
@@ -13182,7 +13463,7 @@ export namespace Prisma {
    */
   export interface Prisma__WaterQualityReportClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    location<T extends LocationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LocationDefaultArgs<ExtArgs>>): Prisma__LocationClient<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    cluster<T extends LocationClusterDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LocationClusterDefaultArgs<ExtArgs>>): Prisma__LocationClusterClient<$Result.GetResult<Prisma.$LocationClusterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     volunteer<T extends WaterQualityReport$volunteerArgs<ExtArgs> = {}>(args?: Subset<T, WaterQualityReport$volunteerArgs<ExtArgs>>): Prisma__VolunteerClient<$Result.GetResult<Prisma.$VolunteerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     healthOfficial<T extends WaterQualityReport$healthOfficialArgs<ExtArgs> = {}>(args?: Subset<T, WaterQualityReport$healthOfficialArgs<ExtArgs>>): Prisma__HealthOfficialClient<$Result.GetResult<Prisma.$HealthOfficialPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     communityUser<T extends WaterQualityReport$communityUserArgs<ExtArgs> = {}>(args?: Subset<T, WaterQualityReport$communityUserArgs<ExtArgs>>): Prisma__CommunityUserClient<$Result.GetResult<Prisma.$CommunityUserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -13234,7 +13515,7 @@ export namespace Prisma {
     readonly waterSource: FieldRef<"WaterQualityReport", 'WaterSource'>
     readonly qualityPredicted: FieldRef<"WaterQualityReport", 'Float'>
     readonly deviceId: FieldRef<"WaterQualityReport", 'Int'>
-    readonly locationId: FieldRef<"WaterQualityReport", 'Int'>
+    readonly clusterId: FieldRef<"WaterQualityReport", 'Int'>
     readonly status: FieldRef<"WaterQualityReport", 'ReportStatus'>
     readonly createdAt: FieldRef<"WaterQualityReport", 'DateTime'>
   }
@@ -13722,10 +14003,12 @@ export namespace Prisma {
 
   export type LocationClusterAvgAggregateOutputType = {
     id: number | null
+    count: number | null
   }
 
   export type LocationClusterSumAggregateOutputType = {
     id: number | null
+    count: number | null
   }
 
   export type LocationClusterMinAggregateOutputType = {
@@ -13734,6 +14017,9 @@ export namespace Prisma {
     description: string | null
     createdAt: Date | null
     updatedAt: Date | null
+    count: number | null
+    city: string | null
+    state: string | null
   }
 
   export type LocationClusterMaxAggregateOutputType = {
@@ -13742,6 +14028,9 @@ export namespace Prisma {
     description: string | null
     createdAt: Date | null
     updatedAt: Date | null
+    count: number | null
+    city: string | null
+    state: string | null
   }
 
   export type LocationClusterCountAggregateOutputType = {
@@ -13750,16 +14039,21 @@ export namespace Prisma {
     description: number
     createdAt: number
     updatedAt: number
+    count: number
+    city: number
+    state: number
     _all: number
   }
 
 
   export type LocationClusterAvgAggregateInputType = {
     id?: true
+    count?: true
   }
 
   export type LocationClusterSumAggregateInputType = {
     id?: true
+    count?: true
   }
 
   export type LocationClusterMinAggregateInputType = {
@@ -13768,6 +14062,9 @@ export namespace Prisma {
     description?: true
     createdAt?: true
     updatedAt?: true
+    count?: true
+    city?: true
+    state?: true
   }
 
   export type LocationClusterMaxAggregateInputType = {
@@ -13776,6 +14073,9 @@ export namespace Prisma {
     description?: true
     createdAt?: true
     updatedAt?: true
+    count?: true
+    city?: true
+    state?: true
   }
 
   export type LocationClusterCountAggregateInputType = {
@@ -13784,6 +14084,9 @@ export namespace Prisma {
     description?: true
     createdAt?: true
     updatedAt?: true
+    count?: true
+    city?: true
+    state?: true
     _all?: true
   }
 
@@ -13879,6 +14182,9 @@ export namespace Prisma {
     description: string
     createdAt: Date
     updatedAt: Date
+    count: number
+    city: string
+    state: string
     _count: LocationClusterCountAggregateOutputType | null
     _avg: LocationClusterAvgAggregateOutputType | null
     _sum: LocationClusterSumAggregateOutputType | null
@@ -13906,18 +14212,19 @@ export namespace Prisma {
     description?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    count?: boolean
+    city?: boolean
+    state?: boolean
     locations?: boolean | LocationCluster$locationsArgs<ExtArgs>
     alerts?: boolean | LocationCluster$alertsArgs<ExtArgs>
+    WaterQualityReport?: boolean | LocationCluster$WaterQualityReportArgs<ExtArgs>
+    HealthOfficial?: boolean | LocationCluster$HealthOfficialArgs<ExtArgs>
+    Volunteer?: boolean | LocationCluster$VolunteerArgs<ExtArgs>
+    CommunityUser?: boolean | LocationCluster$CommunityUserArgs<ExtArgs>
+    Admin?: boolean | LocationCluster$AdminArgs<ExtArgs>
     _count?: boolean | LocationClusterCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["locationCluster"]>
 
-  export type LocationClusterSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    name?: boolean
-    description?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-  }, ExtArgs["result"]["locationCluster"]>
 
   export type LocationClusterSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
@@ -13925,6 +14232,9 @@ export namespace Prisma {
     description?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    count?: boolean
+    city?: boolean
+    state?: boolean
   }, ExtArgs["result"]["locationCluster"]>
 
   export type LocationClusterSelectScalar = {
@@ -13933,15 +14243,22 @@ export namespace Prisma {
     description?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    count?: boolean
+    city?: boolean
+    state?: boolean
   }
 
-  export type LocationClusterOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "createdAt" | "updatedAt", ExtArgs["result"]["locationCluster"]>
+  export type LocationClusterOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "createdAt" | "updatedAt" | "count" | "city" | "state", ExtArgs["result"]["locationCluster"]>
   export type LocationClusterInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     locations?: boolean | LocationCluster$locationsArgs<ExtArgs>
     alerts?: boolean | LocationCluster$alertsArgs<ExtArgs>
+    WaterQualityReport?: boolean | LocationCluster$WaterQualityReportArgs<ExtArgs>
+    HealthOfficial?: boolean | LocationCluster$HealthOfficialArgs<ExtArgs>
+    Volunteer?: boolean | LocationCluster$VolunteerArgs<ExtArgs>
+    CommunityUser?: boolean | LocationCluster$CommunityUserArgs<ExtArgs>
+    Admin?: boolean | LocationCluster$AdminArgs<ExtArgs>
     _count?: boolean | LocationClusterCountOutputTypeDefaultArgs<ExtArgs>
   }
-  export type LocationClusterIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
   export type LocationClusterIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
 
   export type $LocationClusterPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -13949,6 +14266,11 @@ export namespace Prisma {
     objects: {
       locations: Prisma.$LocationPayload<ExtArgs>[]
       alerts: Prisma.$AlertPayload<ExtArgs>[]
+      WaterQualityReport: Prisma.$WaterQualityReportPayload<ExtArgs>[]
+      HealthOfficial: Prisma.$HealthOfficialPayload<ExtArgs>[]
+      Volunteer: Prisma.$VolunteerPayload<ExtArgs>[]
+      CommunityUser: Prisma.$CommunityUserPayload<ExtArgs>[]
+      Admin: Prisma.$AdminPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -13956,6 +14278,9 @@ export namespace Prisma {
       description: string
       createdAt: Date
       updatedAt: Date
+      count: number
+      city: string
+      state: string
     }, ExtArgs["result"]["locationCluster"]>
     composites: {}
   }
@@ -14044,58 +14369,6 @@ export namespace Prisma {
      * 
      */
     findMany<T extends LocationClusterFindManyArgs>(args?: SelectSubset<T, LocationClusterFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LocationClusterPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
-
-    /**
-     * Create a LocationCluster.
-     * @param {LocationClusterCreateArgs} args - Arguments to create a LocationCluster.
-     * @example
-     * // Create one LocationCluster
-     * const LocationCluster = await prisma.locationCluster.create({
-     *   data: {
-     *     // ... data to create a LocationCluster
-     *   }
-     * })
-     * 
-     */
-    create<T extends LocationClusterCreateArgs>(args: SelectSubset<T, LocationClusterCreateArgs<ExtArgs>>): Prisma__LocationClusterClient<$Result.GetResult<Prisma.$LocationClusterPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Create many LocationClusters.
-     * @param {LocationClusterCreateManyArgs} args - Arguments to create many LocationClusters.
-     * @example
-     * // Create many LocationClusters
-     * const locationCluster = await prisma.locationCluster.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *     
-     */
-    createMany<T extends LocationClusterCreateManyArgs>(args?: SelectSubset<T, LocationClusterCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create many LocationClusters and returns the data saved in the database.
-     * @param {LocationClusterCreateManyAndReturnArgs} args - Arguments to create many LocationClusters.
-     * @example
-     * // Create many LocationClusters
-     * const locationCluster = await prisma.locationCluster.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many LocationClusters and only return the `id`
-     * const locationClusterWithIdOnly = await prisma.locationCluster.createManyAndReturn({
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends LocationClusterCreateManyAndReturnArgs>(args?: SelectSubset<T, LocationClusterCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LocationClusterPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
     /**
      * Delete a LocationCluster.
@@ -14190,25 +14463,6 @@ export namespace Prisma {
      * 
      */
     updateManyAndReturn<T extends LocationClusterUpdateManyAndReturnArgs>(args: SelectSubset<T, LocationClusterUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LocationClusterPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Create or update one LocationCluster.
-     * @param {LocationClusterUpsertArgs} args - Arguments to update or create a LocationCluster.
-     * @example
-     * // Update or create a LocationCluster
-     * const locationCluster = await prisma.locationCluster.upsert({
-     *   create: {
-     *     // ... data to create a LocationCluster
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the LocationCluster we want to update
-     *   }
-     * })
-     */
-    upsert<T extends LocationClusterUpsertArgs>(args: SelectSubset<T, LocationClusterUpsertArgs<ExtArgs>>): Prisma__LocationClusterClient<$Result.GetResult<Prisma.$LocationClusterPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -14352,6 +14606,11 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     locations<T extends LocationCluster$locationsArgs<ExtArgs> = {}>(args?: Subset<T, LocationCluster$locationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     alerts<T extends LocationCluster$alertsArgs<ExtArgs> = {}>(args?: Subset<T, LocationCluster$alertsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    WaterQualityReport<T extends LocationCluster$WaterQualityReportArgs<ExtArgs> = {}>(args?: Subset<T, LocationCluster$WaterQualityReportArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WaterQualityReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    HealthOfficial<T extends LocationCluster$HealthOfficialArgs<ExtArgs> = {}>(args?: Subset<T, LocationCluster$HealthOfficialArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HealthOfficialPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    Volunteer<T extends LocationCluster$VolunteerArgs<ExtArgs> = {}>(args?: Subset<T, LocationCluster$VolunteerArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VolunteerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    CommunityUser<T extends LocationCluster$CommunityUserArgs<ExtArgs> = {}>(args?: Subset<T, LocationCluster$CommunityUserArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityUserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    Admin<T extends LocationCluster$AdminArgs<ExtArgs> = {}>(args?: Subset<T, LocationCluster$AdminArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AdminPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -14386,6 +14645,9 @@ export namespace Prisma {
     readonly description: FieldRef<"LocationCluster", 'String'>
     readonly createdAt: FieldRef<"LocationCluster", 'DateTime'>
     readonly updatedAt: FieldRef<"LocationCluster", 'DateTime'>
+    readonly count: FieldRef<"LocationCluster", 'Int'>
+    readonly city: FieldRef<"LocationCluster", 'String'>
+    readonly state: FieldRef<"LocationCluster", 'String'>
   }
     
 
@@ -14586,58 +14848,6 @@ export namespace Prisma {
   }
 
   /**
-   * LocationCluster create
-   */
-  export type LocationClusterCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the LocationCluster
-     */
-    select?: LocationClusterSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the LocationCluster
-     */
-    omit?: LocationClusterOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: LocationClusterInclude<ExtArgs> | null
-    /**
-     * The data needed to create a LocationCluster.
-     */
-    data: XOR<LocationClusterCreateInput, LocationClusterUncheckedCreateInput>
-  }
-
-  /**
-   * LocationCluster createMany
-   */
-  export type LocationClusterCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many LocationClusters.
-     */
-    data: LocationClusterCreateManyInput | LocationClusterCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * LocationCluster createManyAndReturn
-   */
-  export type LocationClusterCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the LocationCluster
-     */
-    select?: LocationClusterSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the LocationCluster
-     */
-    omit?: LocationClusterOmit<ExtArgs> | null
-    /**
-     * The data used to create many LocationClusters.
-     */
-    data: LocationClusterCreateManyInput | LocationClusterCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
    * LocationCluster update
    */
   export type LocationClusterUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -14705,36 +14915,6 @@ export namespace Prisma {
      * Limit how many LocationClusters to update.
      */
     limit?: number
-  }
-
-  /**
-   * LocationCluster upsert
-   */
-  export type LocationClusterUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the LocationCluster
-     */
-    select?: LocationClusterSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the LocationCluster
-     */
-    omit?: LocationClusterOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: LocationClusterInclude<ExtArgs> | null
-    /**
-     * The filter to search for the LocationCluster to update in case it exists.
-     */
-    where: LocationClusterWhereUniqueInput
-    /**
-     * In case the LocationCluster found by the `where` argument doesn't exist, create a new LocationCluster with this data.
-     */
-    create: XOR<LocationClusterCreateInput, LocationClusterUncheckedCreateInput>
-    /**
-     * In case the LocationCluster was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<LocationClusterUpdateInput, LocationClusterUncheckedUpdateInput>
   }
 
   /**
@@ -14819,6 +14999,126 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: AlertScalarFieldEnum | AlertScalarFieldEnum[]
+  }
+
+  /**
+   * LocationCluster.WaterQualityReport
+   */
+  export type LocationCluster$WaterQualityReportArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WaterQualityReport
+     */
+    select?: WaterQualityReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WaterQualityReport
+     */
+    omit?: WaterQualityReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WaterQualityReportInclude<ExtArgs> | null
+    where?: WaterQualityReportWhereInput
+    orderBy?: WaterQualityReportOrderByWithRelationInput | WaterQualityReportOrderByWithRelationInput[]
+    cursor?: WaterQualityReportWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: WaterQualityReportScalarFieldEnum | WaterQualityReportScalarFieldEnum[]
+  }
+
+  /**
+   * LocationCluster.HealthOfficial
+   */
+  export type LocationCluster$HealthOfficialArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HealthOfficial
+     */
+    select?: HealthOfficialSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the HealthOfficial
+     */
+    omit?: HealthOfficialOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HealthOfficialInclude<ExtArgs> | null
+    where?: HealthOfficialWhereInput
+    orderBy?: HealthOfficialOrderByWithRelationInput | HealthOfficialOrderByWithRelationInput[]
+    cursor?: HealthOfficialWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: HealthOfficialScalarFieldEnum | HealthOfficialScalarFieldEnum[]
+  }
+
+  /**
+   * LocationCluster.Volunteer
+   */
+  export type LocationCluster$VolunteerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Volunteer
+     */
+    select?: VolunteerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Volunteer
+     */
+    omit?: VolunteerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VolunteerInclude<ExtArgs> | null
+    where?: VolunteerWhereInput
+    orderBy?: VolunteerOrderByWithRelationInput | VolunteerOrderByWithRelationInput[]
+    cursor?: VolunteerWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: VolunteerScalarFieldEnum | VolunteerScalarFieldEnum[]
+  }
+
+  /**
+   * LocationCluster.CommunityUser
+   */
+  export type LocationCluster$CommunityUserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityUser
+     */
+    select?: CommunityUserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityUser
+     */
+    omit?: CommunityUserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityUserInclude<ExtArgs> | null
+    where?: CommunityUserWhereInput
+    orderBy?: CommunityUserOrderByWithRelationInput | CommunityUserOrderByWithRelationInput[]
+    cursor?: CommunityUserWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CommunityUserScalarFieldEnum | CommunityUserScalarFieldEnum[]
+  }
+
+  /**
+   * LocationCluster.Admin
+   */
+  export type LocationCluster$AdminArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Admin
+     */
+    select?: AdminSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Admin
+     */
+    omit?: AdminOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminInclude<ExtArgs> | null
+    where?: AdminWhereInput
+    orderBy?: AdminOrderByWithRelationInput | AdminOrderByWithRelationInput[]
+    cursor?: AdminWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AdminScalarFieldEnum | AdminScalarFieldEnum[]
   }
 
   /**
@@ -15999,6 +16299,7 @@ export namespace Prisma {
     abhaId: 'abhaId',
     age: 'age',
     locationId: 'locationId',
+    clusterId: 'clusterId',
     licenseNumber: 'licenseNumber',
     hospitalName: 'hospitalName',
     hospitalLocationId: 'hospitalLocationId',
@@ -16023,6 +16324,7 @@ export namespace Prisma {
     phone: 'phone',
     age: 'age',
     locationId: 'locationId',
+    clusterId: 'clusterId',
     activeAssignments: 'activeAssignments',
     tasksCompleted: 'tasksCompleted',
     peopleHelped: 'peopleHelped',
@@ -16042,6 +16344,7 @@ export namespace Prisma {
     phone: 'phone',
     age: 'age',
     locationId: 'locationId',
+    clusterId: 'clusterId',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -16058,6 +16361,7 @@ export namespace Prisma {
     phone: 'phone',
     age: 'age',
     locationId: 'locationId',
+    clusterId: 'clusterId',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -16074,6 +16378,13 @@ export namespace Prisma {
     symptoms: 'symptoms',
     diseasePredicted: 'diseasePredicted',
     severity: 'severity',
+    symptomsSeverity: 'symptomsSeverity',
+    symptomsDuration: 'symptomsDuration',
+    symptomsOnset: 'symptomsOnset',
+    currentMedication: 'currentMedication',
+    cronicConditions: 'cronicConditions',
+    additionalNotes: 'additionalNotes',
+    status: 'status',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -16090,6 +16401,12 @@ export namespace Prisma {
     patientPhone: 'patientPhone',
     patientLocationId: 'patientLocationId',
     symptoms: 'symptoms',
+    symptomsSeverity: 'symptomsSeverity',
+    symptomsDuration: 'symptomsDuration',
+    symptomsOnset: 'symptomsOnset',
+    currentMedication: 'currentMedication',
+    cronicConditions: 'cronicConditions',
+    additionalNotes: 'additionalNotes',
     diseasePredicted: 'diseasePredicted',
     severity: 'severity',
     status: 'status',
@@ -16126,9 +16443,9 @@ export namespace Prisma {
     state: 'state',
     country: 'country',
     postalCode: 'postalCode',
-    clusterId: 'clusterId',
     createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    updatedAt: 'updatedAt',
+    locationClusterId: 'locationClusterId'
   };
 
   export type LocationScalarFieldEnum = (typeof LocationScalarFieldEnum)[keyof typeof LocationScalarFieldEnum]
@@ -16154,7 +16471,7 @@ export namespace Prisma {
     waterSource: 'waterSource',
     qualityPredicted: 'qualityPredicted',
     deviceId: 'deviceId',
-    locationId: 'locationId',
+    clusterId: 'clusterId',
     status: 'status',
     createdAt: 'createdAt'
   };
@@ -16167,7 +16484,10 @@ export namespace Prisma {
     name: 'name',
     description: 'description',
     createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    updatedAt: 'updatedAt',
+    count: 'count',
+    city: 'city',
+    state: 'state'
   };
 
   export type LocationClusterScalarFieldEnum = (typeof LocationClusterScalarFieldEnum)[keyof typeof LocationClusterScalarFieldEnum]
@@ -16315,16 +16635,30 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Gender'
+   * Reference to a field of type 'SymptomsSeverity[]'
    */
-  export type EnumGenderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Gender'>
+  export type ListEnumSymptomsSeverityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SymptomsSeverity[]'>
     
 
 
   /**
-   * Reference to a field of type 'Gender[]'
+   * Reference to a field of type 'SymptomsSeverity'
    */
-  export type ListEnumGenderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Gender[]'>
+  export type EnumSymptomsSeverityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SymptomsSeverity'>
+    
+
+
+  /**
+   * Reference to a field of type 'SymptomsOnset'
+   */
+  export type EnumSymptomsOnsetFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SymptomsOnset'>
+    
+
+
+  /**
+   * Reference to a field of type 'SymptomsOnset[]'
+   */
+  export type ListEnumSymptomsOnsetFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SymptomsOnset[]'>
     
 
 
@@ -16339,6 +16673,20 @@ export namespace Prisma {
    * Reference to a field of type 'ReportStatus[]'
    */
   export type ListEnumReportStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReportStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Gender'
+   */
+  export type EnumGenderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Gender'>
+    
+
+
+  /**
+   * Reference to a field of type 'Gender[]'
+   */
+  export type ListEnumGenderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Gender[]'>
     
 
 
@@ -16456,6 +16804,7 @@ export namespace Prisma {
     abhaId?: StringNullableFilter<"HealthOfficial"> | string | null
     age?: IntNullableFilter<"HealthOfficial"> | number | null
     locationId?: IntFilter<"HealthOfficial"> | number
+    clusterId?: IntFilter<"HealthOfficial"> | number
     licenseNumber?: StringNullableFilter<"HealthOfficial"> | string | null
     hospitalName?: StringNullableFilter<"HealthOfficial"> | string | null
     hospitalLocationId?: IntNullableFilter<"HealthOfficial"> | number | null
@@ -16468,6 +16817,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"HealthOfficial"> | Date | string
     location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
     hospitalLocation?: XOR<LocationNullableScalarRelationFilter, LocationWhereInput> | null
+    cluster?: XOR<LocationClusterScalarRelationFilter, LocationClusterWhereInput>
     reports?: HealthReportSelfListRelationFilter
     tasks?: TaskListRelationFilter
     waterQualityReports?: WaterQualityReportListRelationFilter
@@ -16483,6 +16833,7 @@ export namespace Prisma {
     abhaId?: SortOrderInput | SortOrder
     age?: SortOrderInput | SortOrder
     locationId?: SortOrder
+    clusterId?: SortOrder
     licenseNumber?: SortOrderInput | SortOrder
     hospitalName?: SortOrderInput | SortOrder
     hospitalLocationId?: SortOrderInput | SortOrder
@@ -16495,6 +16846,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     location?: LocationOrderByWithRelationInput
     hospitalLocation?: LocationOrderByWithRelationInput
+    cluster?: LocationClusterOrderByWithRelationInput
     reports?: HealthReportSelfOrderByRelationAggregateInput
     tasks?: TaskOrderByRelationAggregateInput
     waterQualityReports?: WaterQualityReportOrderByRelationAggregateInput
@@ -16514,6 +16866,7 @@ export namespace Prisma {
     phone?: StringFilter<"HealthOfficial"> | string
     age?: IntNullableFilter<"HealthOfficial"> | number | null
     locationId?: IntFilter<"HealthOfficial"> | number
+    clusterId?: IntFilter<"HealthOfficial"> | number
     hospitalName?: StringNullableFilter<"HealthOfficial"> | string | null
     hospitalLocationId?: IntNullableFilter<"HealthOfficial"> | number | null
     bedsAvailable?: IntNullableFilter<"HealthOfficial"> | number | null
@@ -16525,6 +16878,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"HealthOfficial"> | Date | string
     location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
     hospitalLocation?: XOR<LocationNullableScalarRelationFilter, LocationWhereInput> | null
+    cluster?: XOR<LocationClusterScalarRelationFilter, LocationClusterWhereInput>
     reports?: HealthReportSelfListRelationFilter
     tasks?: TaskListRelationFilter
     waterQualityReports?: WaterQualityReportListRelationFilter
@@ -16540,6 +16894,7 @@ export namespace Prisma {
     abhaId?: SortOrderInput | SortOrder
     age?: SortOrderInput | SortOrder
     locationId?: SortOrder
+    clusterId?: SortOrder
     licenseNumber?: SortOrderInput | SortOrder
     hospitalName?: SortOrderInput | SortOrder
     hospitalLocationId?: SortOrderInput | SortOrder
@@ -16570,6 +16925,7 @@ export namespace Prisma {
     abhaId?: StringNullableWithAggregatesFilter<"HealthOfficial"> | string | null
     age?: IntNullableWithAggregatesFilter<"HealthOfficial"> | number | null
     locationId?: IntWithAggregatesFilter<"HealthOfficial"> | number
+    clusterId?: IntWithAggregatesFilter<"HealthOfficial"> | number
     licenseNumber?: StringNullableWithAggregatesFilter<"HealthOfficial"> | string | null
     hospitalName?: StringNullableWithAggregatesFilter<"HealthOfficial"> | string | null
     hospitalLocationId?: IntNullableWithAggregatesFilter<"HealthOfficial"> | number | null
@@ -16594,12 +16950,14 @@ export namespace Prisma {
     phone?: StringFilter<"Volunteer"> | string
     age?: IntNullableFilter<"Volunteer"> | number | null
     locationId?: IntFilter<"Volunteer"> | number
+    clusterId?: IntFilter<"Volunteer"> | number
     activeAssignments?: IntFilter<"Volunteer"> | number
     tasksCompleted?: IntFilter<"Volunteer"> | number
     peopleHelped?: IntFilter<"Volunteer"> | number
     createdAt?: DateTimeFilter<"Volunteer"> | Date | string
     updatedAt?: DateTimeFilter<"Volunteer"> | Date | string
     location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
+    cluster?: XOR<LocationClusterScalarRelationFilter, LocationClusterWhereInput>
     tasks?: TaskListRelationFilter
     reports?: HealthReportSelfListRelationFilter
     healthReportOthers?: HealthReportOthersListRelationFilter
@@ -16615,12 +16973,14 @@ export namespace Prisma {
     phone?: SortOrder
     age?: SortOrderInput | SortOrder
     locationId?: SortOrder
+    clusterId?: SortOrder
     activeAssignments?: SortOrder
     tasksCompleted?: SortOrder
     peopleHelped?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     location?: LocationOrderByWithRelationInput
+    cluster?: LocationClusterOrderByWithRelationInput
     tasks?: TaskOrderByRelationAggregateInput
     reports?: HealthReportSelfOrderByRelationAggregateInput
     healthReportOthers?: HealthReportOthersOrderByRelationAggregateInput
@@ -16639,12 +16999,14 @@ export namespace Prisma {
     phone?: StringFilter<"Volunteer"> | string
     age?: IntNullableFilter<"Volunteer"> | number | null
     locationId?: IntFilter<"Volunteer"> | number
+    clusterId?: IntFilter<"Volunteer"> | number
     activeAssignments?: IntFilter<"Volunteer"> | number
     tasksCompleted?: IntFilter<"Volunteer"> | number
     peopleHelped?: IntFilter<"Volunteer"> | number
     createdAt?: DateTimeFilter<"Volunteer"> | Date | string
     updatedAt?: DateTimeFilter<"Volunteer"> | Date | string
     location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
+    cluster?: XOR<LocationClusterScalarRelationFilter, LocationClusterWhereInput>
     tasks?: TaskListRelationFilter
     reports?: HealthReportSelfListRelationFilter
     healthReportOthers?: HealthReportOthersListRelationFilter
@@ -16660,6 +17022,7 @@ export namespace Prisma {
     phone?: SortOrder
     age?: SortOrderInput | SortOrder
     locationId?: SortOrder
+    clusterId?: SortOrder
     activeAssignments?: SortOrder
     tasksCompleted?: SortOrder
     peopleHelped?: SortOrder
@@ -16684,6 +17047,7 @@ export namespace Prisma {
     phone?: StringWithAggregatesFilter<"Volunteer"> | string
     age?: IntNullableWithAggregatesFilter<"Volunteer"> | number | null
     locationId?: IntWithAggregatesFilter<"Volunteer"> | number
+    clusterId?: IntWithAggregatesFilter<"Volunteer"> | number
     activeAssignments?: IntWithAggregatesFilter<"Volunteer"> | number
     tasksCompleted?: IntWithAggregatesFilter<"Volunteer"> | number
     peopleHelped?: IntWithAggregatesFilter<"Volunteer"> | number
@@ -16703,8 +17067,10 @@ export namespace Prisma {
     phone?: StringFilter<"CommunityUser"> | string
     age?: IntNullableFilter<"CommunityUser"> | number | null
     locationId?: IntFilter<"CommunityUser"> | number
+    clusterId?: IntFilter<"CommunityUser"> | number
     createdAt?: DateTimeFilter<"CommunityUser"> | Date | string
     updatedAt?: DateTimeFilter<"CommunityUser"> | Date | string
+    cluster?: XOR<LocationClusterScalarRelationFilter, LocationClusterWhereInput>
     location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
     reports?: HealthReportSelfListRelationFilter
     waterQualityReports?: WaterQualityReportListRelationFilter
@@ -16719,8 +17085,10 @@ export namespace Prisma {
     phone?: SortOrder
     age?: SortOrderInput | SortOrder
     locationId?: SortOrder
+    clusterId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    cluster?: LocationClusterOrderByWithRelationInput
     location?: LocationOrderByWithRelationInput
     reports?: HealthReportSelfOrderByRelationAggregateInput
     waterQualityReports?: WaterQualityReportOrderByRelationAggregateInput
@@ -16738,8 +17106,10 @@ export namespace Prisma {
     phone?: StringFilter<"CommunityUser"> | string
     age?: IntNullableFilter<"CommunityUser"> | number | null
     locationId?: IntFilter<"CommunityUser"> | number
+    clusterId?: IntFilter<"CommunityUser"> | number
     createdAt?: DateTimeFilter<"CommunityUser"> | Date | string
     updatedAt?: DateTimeFilter<"CommunityUser"> | Date | string
+    cluster?: XOR<LocationClusterScalarRelationFilter, LocationClusterWhereInput>
     location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
     reports?: HealthReportSelfListRelationFilter
     waterQualityReports?: WaterQualityReportListRelationFilter
@@ -16754,6 +17124,7 @@ export namespace Prisma {
     phone?: SortOrder
     age?: SortOrderInput | SortOrder
     locationId?: SortOrder
+    clusterId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: CommunityUserCountOrderByAggregateInput
@@ -16775,6 +17146,7 @@ export namespace Prisma {
     phone?: StringWithAggregatesFilter<"CommunityUser"> | string
     age?: IntNullableWithAggregatesFilter<"CommunityUser"> | number | null
     locationId?: IntWithAggregatesFilter<"CommunityUser"> | number
+    clusterId?: IntWithAggregatesFilter<"CommunityUser"> | number
     createdAt?: DateTimeWithAggregatesFilter<"CommunityUser"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"CommunityUser"> | Date | string
   }
@@ -16791,9 +17163,11 @@ export namespace Prisma {
     phone?: StringFilter<"Admin"> | string
     age?: IntNullableFilter<"Admin"> | number | null
     locationId?: IntFilter<"Admin"> | number
+    clusterId?: IntFilter<"Admin"> | number
     createdAt?: DateTimeFilter<"Admin"> | Date | string
     updatedAt?: DateTimeFilter<"Admin"> | Date | string
     location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
+    cluster?: XOR<LocationClusterScalarRelationFilter, LocationClusterWhereInput>
   }
 
   export type AdminOrderByWithRelationInput = {
@@ -16805,9 +17179,11 @@ export namespace Prisma {
     phone?: SortOrder
     age?: SortOrderInput | SortOrder
     locationId?: SortOrder
+    clusterId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     location?: LocationOrderByWithRelationInput
+    cluster?: LocationClusterOrderByWithRelationInput
   }
 
   export type AdminWhereUniqueInput = Prisma.AtLeast<{
@@ -16822,9 +17198,11 @@ export namespace Prisma {
     phone?: StringFilter<"Admin"> | string
     age?: IntNullableFilter<"Admin"> | number | null
     locationId?: IntFilter<"Admin"> | number
+    clusterId?: IntFilter<"Admin"> | number
     createdAt?: DateTimeFilter<"Admin"> | Date | string
     updatedAt?: DateTimeFilter<"Admin"> | Date | string
     location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
+    cluster?: XOR<LocationClusterScalarRelationFilter, LocationClusterWhereInput>
   }, "id" | "cognitoId" | "email">
 
   export type AdminOrderByWithAggregationInput = {
@@ -16836,6 +17214,7 @@ export namespace Prisma {
     phone?: SortOrder
     age?: SortOrderInput | SortOrder
     locationId?: SortOrder
+    clusterId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: AdminCountOrderByAggregateInput
@@ -16857,6 +17236,7 @@ export namespace Prisma {
     phone?: StringWithAggregatesFilter<"Admin"> | string
     age?: IntNullableWithAggregatesFilter<"Admin"> | number | null
     locationId?: IntWithAggregatesFilter<"Admin"> | number
+    clusterId?: IntWithAggregatesFilter<"Admin"> | number
     createdAt?: DateTimeWithAggregatesFilter<"Admin"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Admin"> | Date | string
   }
@@ -16873,6 +17253,13 @@ export namespace Prisma {
     symptoms?: StringNullableListFilter<"HealthReportSelf">
     diseasePredicted?: EnumDiseaseFilter<"HealthReportSelf"> | $Enums.Disease
     severity?: FloatFilter<"HealthReportSelf"> | number
+    symptomsSeverity?: EnumSymptomsSeverityNullableListFilter<"HealthReportSelf">
+    symptomsDuration?: IntFilter<"HealthReportSelf"> | number
+    symptomsOnset?: EnumSymptomsOnsetFilter<"HealthReportSelf"> | $Enums.SymptomsOnset
+    currentMedication?: StringNullableFilter<"HealthReportSelf"> | string | null
+    cronicConditions?: StringNullableListFilter<"HealthReportSelf">
+    additionalNotes?: StringNullableFilter<"HealthReportSelf"> | string | null
+    status?: EnumReportStatusFilter<"HealthReportSelf"> | $Enums.ReportStatus
     createdAt?: DateTimeFilter<"HealthReportSelf"> | Date | string
     updatedAt?: DateTimeFilter<"HealthReportSelf"> | Date | string
     healthOfficial?: XOR<HealthOfficialNullableScalarRelationFilter, HealthOfficialWhereInput> | null
@@ -16889,6 +17276,13 @@ export namespace Prisma {
     symptoms?: SortOrder
     diseasePredicted?: SortOrder
     severity?: SortOrder
+    symptomsSeverity?: SortOrder
+    symptomsDuration?: SortOrder
+    symptomsOnset?: SortOrder
+    currentMedication?: SortOrderInput | SortOrder
+    cronicConditions?: SortOrder
+    additionalNotes?: SortOrderInput | SortOrder
+    status?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     healthOfficial?: HealthOfficialOrderByWithRelationInput
@@ -16908,6 +17302,13 @@ export namespace Prisma {
     symptoms?: StringNullableListFilter<"HealthReportSelf">
     diseasePredicted?: EnumDiseaseFilter<"HealthReportSelf"> | $Enums.Disease
     severity?: FloatFilter<"HealthReportSelf"> | number
+    symptomsSeverity?: EnumSymptomsSeverityNullableListFilter<"HealthReportSelf">
+    symptomsDuration?: IntFilter<"HealthReportSelf"> | number
+    symptomsOnset?: EnumSymptomsOnsetFilter<"HealthReportSelf"> | $Enums.SymptomsOnset
+    currentMedication?: StringNullableFilter<"HealthReportSelf"> | string | null
+    cronicConditions?: StringNullableListFilter<"HealthReportSelf">
+    additionalNotes?: StringNullableFilter<"HealthReportSelf"> | string | null
+    status?: EnumReportStatusFilter<"HealthReportSelf"> | $Enums.ReportStatus
     createdAt?: DateTimeFilter<"HealthReportSelf"> | Date | string
     updatedAt?: DateTimeFilter<"HealthReportSelf"> | Date | string
     healthOfficial?: XOR<HealthOfficialNullableScalarRelationFilter, HealthOfficialWhereInput> | null
@@ -16924,6 +17325,13 @@ export namespace Prisma {
     symptoms?: SortOrder
     diseasePredicted?: SortOrder
     severity?: SortOrder
+    symptomsSeverity?: SortOrder
+    symptomsDuration?: SortOrder
+    symptomsOnset?: SortOrder
+    currentMedication?: SortOrderInput | SortOrder
+    cronicConditions?: SortOrder
+    additionalNotes?: SortOrderInput | SortOrder
+    status?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: HealthReportSelfCountOrderByAggregateInput
@@ -16945,6 +17353,13 @@ export namespace Prisma {
     symptoms?: StringNullableListFilter<"HealthReportSelf">
     diseasePredicted?: EnumDiseaseWithAggregatesFilter<"HealthReportSelf"> | $Enums.Disease
     severity?: FloatWithAggregatesFilter<"HealthReportSelf"> | number
+    symptomsSeverity?: EnumSymptomsSeverityNullableListFilter<"HealthReportSelf">
+    symptomsDuration?: IntWithAggregatesFilter<"HealthReportSelf"> | number
+    symptomsOnset?: EnumSymptomsOnsetWithAggregatesFilter<"HealthReportSelf"> | $Enums.SymptomsOnset
+    currentMedication?: StringNullableWithAggregatesFilter<"HealthReportSelf"> | string | null
+    cronicConditions?: StringNullableListFilter<"HealthReportSelf">
+    additionalNotes?: StringNullableWithAggregatesFilter<"HealthReportSelf"> | string | null
+    status?: EnumReportStatusWithAggregatesFilter<"HealthReportSelf"> | $Enums.ReportStatus
     createdAt?: DateTimeWithAggregatesFilter<"HealthReportSelf"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"HealthReportSelf"> | Date | string
   }
@@ -16961,6 +17376,12 @@ export namespace Prisma {
     patientPhone?: StringFilter<"HealthReportOthers"> | string
     patientLocationId?: IntFilter<"HealthReportOthers"> | number
     symptoms?: StringNullableListFilter<"HealthReportOthers">
+    symptomsSeverity?: EnumSymptomsSeverityNullableListFilter<"HealthReportOthers">
+    symptomsDuration?: IntFilter<"HealthReportOthers"> | number
+    symptomsOnset?: EnumSymptomsOnsetFilter<"HealthReportOthers"> | $Enums.SymptomsOnset
+    currentMedication?: StringNullableFilter<"HealthReportOthers"> | string | null
+    cronicConditions?: StringNullableListFilter<"HealthReportOthers">
+    additionalNotes?: StringNullableFilter<"HealthReportOthers"> | string | null
     diseasePredicted?: EnumDiseaseFilter<"HealthReportOthers"> | $Enums.Disease
     severity?: FloatFilter<"HealthReportOthers"> | number
     status?: EnumReportStatusFilter<"HealthReportOthers"> | $Enums.ReportStatus
@@ -16979,6 +17400,12 @@ export namespace Prisma {
     patientPhone?: SortOrder
     patientLocationId?: SortOrder
     symptoms?: SortOrder
+    symptomsSeverity?: SortOrder
+    symptomsDuration?: SortOrder
+    symptomsOnset?: SortOrder
+    currentMedication?: SortOrderInput | SortOrder
+    cronicConditions?: SortOrder
+    additionalNotes?: SortOrderInput | SortOrder
     diseasePredicted?: SortOrder
     severity?: SortOrder
     status?: SortOrder
@@ -17000,6 +17427,12 @@ export namespace Prisma {
     patientPhone?: StringFilter<"HealthReportOthers"> | string
     patientLocationId?: IntFilter<"HealthReportOthers"> | number
     symptoms?: StringNullableListFilter<"HealthReportOthers">
+    symptomsSeverity?: EnumSymptomsSeverityNullableListFilter<"HealthReportOthers">
+    symptomsDuration?: IntFilter<"HealthReportOthers"> | number
+    symptomsOnset?: EnumSymptomsOnsetFilter<"HealthReportOthers"> | $Enums.SymptomsOnset
+    currentMedication?: StringNullableFilter<"HealthReportOthers"> | string | null
+    cronicConditions?: StringNullableListFilter<"HealthReportOthers">
+    additionalNotes?: StringNullableFilter<"HealthReportOthers"> | string | null
     diseasePredicted?: EnumDiseaseFilter<"HealthReportOthers"> | $Enums.Disease
     severity?: FloatFilter<"HealthReportOthers"> | number
     status?: EnumReportStatusFilter<"HealthReportOthers"> | $Enums.ReportStatus
@@ -17018,6 +17451,12 @@ export namespace Prisma {
     patientPhone?: SortOrder
     patientLocationId?: SortOrder
     symptoms?: SortOrder
+    symptomsSeverity?: SortOrder
+    symptomsDuration?: SortOrder
+    symptomsOnset?: SortOrder
+    currentMedication?: SortOrderInput | SortOrder
+    cronicConditions?: SortOrder
+    additionalNotes?: SortOrderInput | SortOrder
     diseasePredicted?: SortOrder
     severity?: SortOrder
     status?: SortOrder
@@ -17042,6 +17481,12 @@ export namespace Prisma {
     patientPhone?: StringWithAggregatesFilter<"HealthReportOthers"> | string
     patientLocationId?: IntWithAggregatesFilter<"HealthReportOthers"> | number
     symptoms?: StringNullableListFilter<"HealthReportOthers">
+    symptomsSeverity?: EnumSymptomsSeverityNullableListFilter<"HealthReportOthers">
+    symptomsDuration?: IntWithAggregatesFilter<"HealthReportOthers"> | number
+    symptomsOnset?: EnumSymptomsOnsetWithAggregatesFilter<"HealthReportOthers"> | $Enums.SymptomsOnset
+    currentMedication?: StringNullableWithAggregatesFilter<"HealthReportOthers"> | string | null
+    cronicConditions?: StringNullableListFilter<"HealthReportOthers">
+    additionalNotes?: StringNullableWithAggregatesFilter<"HealthReportOthers"> | string | null
     diseasePredicted?: EnumDiseaseWithAggregatesFilter<"HealthReportOthers"> | $Enums.Disease
     severity?: FloatWithAggregatesFilter<"HealthReportOthers"> | number
     status?: EnumReportStatusWithAggregatesFilter<"HealthReportOthers"> | $Enums.ReportStatus
@@ -17162,11 +17607,9 @@ export namespace Prisma {
     state?: StringFilter<"Location"> | string
     country?: StringFilter<"Location"> | string
     postalCode?: StringFilter<"Location"> | string
-    clusterId?: IntNullableFilter<"Location"> | number | null
     createdAt?: DateTimeFilter<"Location"> | Date | string
     updatedAt?: DateTimeFilter<"Location"> | Date | string
-    WaterQualityReport?: WaterQualityReportListRelationFilter
-    cluster?: XOR<LocationClusterNullableScalarRelationFilter, LocationClusterWhereInput> | null
+    locationClusterId?: IntNullableFilter<"Location"> | number | null
     healthOfficials?: HealthOfficialListRelationFilter
     hospitalHealthOfficials?: HealthOfficialListRelationFilter
     volunteers?: VolunteerListRelationFilter
@@ -17174,6 +17617,7 @@ export namespace Prisma {
     admins?: AdminListRelationFilter
     tasks?: TaskListRelationFilter
     healthReportOthers?: HealthReportOthersListRelationFilter
+    LocationCluster?: XOR<LocationClusterNullableScalarRelationFilter, LocationClusterWhereInput> | null
   }
 
   export type LocationOrderByWithRelationInput = {
@@ -17183,11 +17627,9 @@ export namespace Prisma {
     state?: SortOrder
     country?: SortOrder
     postalCode?: SortOrder
-    clusterId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    WaterQualityReport?: WaterQualityReportOrderByRelationAggregateInput
-    cluster?: LocationClusterOrderByWithRelationInput
+    locationClusterId?: SortOrderInput | SortOrder
     healthOfficials?: HealthOfficialOrderByRelationAggregateInput
     hospitalHealthOfficials?: HealthOfficialOrderByRelationAggregateInput
     volunteers?: VolunteerOrderByRelationAggregateInput
@@ -17195,6 +17637,7 @@ export namespace Prisma {
     admins?: AdminOrderByRelationAggregateInput
     tasks?: TaskOrderByRelationAggregateInput
     healthReportOthers?: HealthReportOthersOrderByRelationAggregateInput
+    LocationCluster?: LocationClusterOrderByWithRelationInput
   }
 
   export type LocationWhereUniqueInput = Prisma.AtLeast<{
@@ -17207,11 +17650,9 @@ export namespace Prisma {
     state?: StringFilter<"Location"> | string
     country?: StringFilter<"Location"> | string
     postalCode?: StringFilter<"Location"> | string
-    clusterId?: IntNullableFilter<"Location"> | number | null
     createdAt?: DateTimeFilter<"Location"> | Date | string
     updatedAt?: DateTimeFilter<"Location"> | Date | string
-    WaterQualityReport?: WaterQualityReportListRelationFilter
-    cluster?: XOR<LocationClusterNullableScalarRelationFilter, LocationClusterWhereInput> | null
+    locationClusterId?: IntNullableFilter<"Location"> | number | null
     healthOfficials?: HealthOfficialListRelationFilter
     hospitalHealthOfficials?: HealthOfficialListRelationFilter
     volunteers?: VolunteerListRelationFilter
@@ -17219,6 +17660,7 @@ export namespace Prisma {
     admins?: AdminListRelationFilter
     tasks?: TaskListRelationFilter
     healthReportOthers?: HealthReportOthersListRelationFilter
+    LocationCluster?: XOR<LocationClusterNullableScalarRelationFilter, LocationClusterWhereInput> | null
   }, "id">
 
   export type LocationOrderByWithAggregationInput = {
@@ -17228,9 +17670,9 @@ export namespace Prisma {
     state?: SortOrder
     country?: SortOrder
     postalCode?: SortOrder
-    clusterId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    locationClusterId?: SortOrderInput | SortOrder
     _count?: LocationCountOrderByAggregateInput
     _avg?: LocationAvgOrderByAggregateInput
     _max?: LocationMaxOrderByAggregateInput
@@ -17248,9 +17690,9 @@ export namespace Prisma {
     state?: StringWithAggregatesFilter<"Location"> | string
     country?: StringWithAggregatesFilter<"Location"> | string
     postalCode?: StringWithAggregatesFilter<"Location"> | string
-    clusterId?: IntNullableWithAggregatesFilter<"Location"> | number | null
     createdAt?: DateTimeWithAggregatesFilter<"Location"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Location"> | Date | string
+    locationClusterId?: IntNullableWithAggregatesFilter<"Location"> | number | null
   }
 
   export type WaterQualityReportWhereInput = {
@@ -17276,10 +17718,10 @@ export namespace Prisma {
     waterSource?: EnumWaterSourceFilter<"WaterQualityReport"> | $Enums.WaterSource
     qualityPredicted?: FloatFilter<"WaterQualityReport"> | number
     deviceId?: IntFilter<"WaterQualityReport"> | number
-    locationId?: IntFilter<"WaterQualityReport"> | number
+    clusterId?: IntFilter<"WaterQualityReport"> | number
     status?: EnumReportStatusFilter<"WaterQualityReport"> | $Enums.ReportStatus
     createdAt?: DateTimeFilter<"WaterQualityReport"> | Date | string
-    location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
+    cluster?: XOR<LocationClusterScalarRelationFilter, LocationClusterWhereInput>
     volunteer?: XOR<VolunteerNullableScalarRelationFilter, VolunteerWhereInput> | null
     healthOfficial?: XOR<HealthOfficialNullableScalarRelationFilter, HealthOfficialWhereInput> | null
     communityUser?: XOR<CommunityUserNullableScalarRelationFilter, CommunityUserWhereInput> | null
@@ -17305,10 +17747,10 @@ export namespace Prisma {
     waterSource?: SortOrder
     qualityPredicted?: SortOrder
     deviceId?: SortOrder
-    locationId?: SortOrder
+    clusterId?: SortOrder
     status?: SortOrder
     createdAt?: SortOrder
-    location?: LocationOrderByWithRelationInput
+    cluster?: LocationClusterOrderByWithRelationInput
     volunteer?: VolunteerOrderByWithRelationInput
     healthOfficial?: HealthOfficialOrderByWithRelationInput
     communityUser?: CommunityUserOrderByWithRelationInput
@@ -17337,10 +17779,10 @@ export namespace Prisma {
     waterSource?: EnumWaterSourceFilter<"WaterQualityReport"> | $Enums.WaterSource
     qualityPredicted?: FloatFilter<"WaterQualityReport"> | number
     deviceId?: IntFilter<"WaterQualityReport"> | number
-    locationId?: IntFilter<"WaterQualityReport"> | number
+    clusterId?: IntFilter<"WaterQualityReport"> | number
     status?: EnumReportStatusFilter<"WaterQualityReport"> | $Enums.ReportStatus
     createdAt?: DateTimeFilter<"WaterQualityReport"> | Date | string
-    location?: XOR<LocationScalarRelationFilter, LocationWhereInput>
+    cluster?: XOR<LocationClusterScalarRelationFilter, LocationClusterWhereInput>
     volunteer?: XOR<VolunteerNullableScalarRelationFilter, VolunteerWhereInput> | null
     healthOfficial?: XOR<HealthOfficialNullableScalarRelationFilter, HealthOfficialWhereInput> | null
     communityUser?: XOR<CommunityUserNullableScalarRelationFilter, CommunityUserWhereInput> | null
@@ -17366,7 +17808,7 @@ export namespace Prisma {
     waterSource?: SortOrder
     qualityPredicted?: SortOrder
     deviceId?: SortOrder
-    locationId?: SortOrder
+    clusterId?: SortOrder
     status?: SortOrder
     createdAt?: SortOrder
     _count?: WaterQualityReportCountOrderByAggregateInput
@@ -17399,7 +17841,7 @@ export namespace Prisma {
     waterSource?: EnumWaterSourceWithAggregatesFilter<"WaterQualityReport"> | $Enums.WaterSource
     qualityPredicted?: FloatWithAggregatesFilter<"WaterQualityReport"> | number
     deviceId?: IntWithAggregatesFilter<"WaterQualityReport"> | number
-    locationId?: IntWithAggregatesFilter<"WaterQualityReport"> | number
+    clusterId?: IntWithAggregatesFilter<"WaterQualityReport"> | number
     status?: EnumReportStatusWithAggregatesFilter<"WaterQualityReport"> | $Enums.ReportStatus
     createdAt?: DateTimeWithAggregatesFilter<"WaterQualityReport"> | Date | string
   }
@@ -17413,8 +17855,16 @@ export namespace Prisma {
     description?: StringFilter<"LocationCluster"> | string
     createdAt?: DateTimeFilter<"LocationCluster"> | Date | string
     updatedAt?: DateTimeFilter<"LocationCluster"> | Date | string
+    count?: IntFilter<"LocationCluster"> | number
+    city?: StringFilter<"LocationCluster"> | string
+    state?: StringFilter<"LocationCluster"> | string
     locations?: LocationListRelationFilter
     alerts?: AlertListRelationFilter
+    WaterQualityReport?: WaterQualityReportListRelationFilter
+    HealthOfficial?: HealthOfficialListRelationFilter
+    Volunteer?: VolunteerListRelationFilter
+    CommunityUser?: CommunityUserListRelationFilter
+    Admin?: AdminListRelationFilter
   }
 
   export type LocationClusterOrderByWithRelationInput = {
@@ -17423,8 +17873,16 @@ export namespace Prisma {
     description?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    count?: SortOrder
+    city?: SortOrder
+    state?: SortOrder
     locations?: LocationOrderByRelationAggregateInput
     alerts?: AlertOrderByRelationAggregateInput
+    WaterQualityReport?: WaterQualityReportOrderByRelationAggregateInput
+    HealthOfficial?: HealthOfficialOrderByRelationAggregateInput
+    Volunteer?: VolunteerOrderByRelationAggregateInput
+    CommunityUser?: CommunityUserOrderByRelationAggregateInput
+    Admin?: AdminOrderByRelationAggregateInput
   }
 
   export type LocationClusterWhereUniqueInput = Prisma.AtLeast<{
@@ -17436,8 +17894,16 @@ export namespace Prisma {
     description?: StringFilter<"LocationCluster"> | string
     createdAt?: DateTimeFilter<"LocationCluster"> | Date | string
     updatedAt?: DateTimeFilter<"LocationCluster"> | Date | string
+    count?: IntFilter<"LocationCluster"> | number
+    city?: StringFilter<"LocationCluster"> | string
+    state?: StringFilter<"LocationCluster"> | string
     locations?: LocationListRelationFilter
     alerts?: AlertListRelationFilter
+    WaterQualityReport?: WaterQualityReportListRelationFilter
+    HealthOfficial?: HealthOfficialListRelationFilter
+    Volunteer?: VolunteerListRelationFilter
+    CommunityUser?: CommunityUserListRelationFilter
+    Admin?: AdminListRelationFilter
   }, "id">
 
   export type LocationClusterOrderByWithAggregationInput = {
@@ -17446,6 +17912,9 @@ export namespace Prisma {
     description?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    count?: SortOrder
+    city?: SortOrder
+    state?: SortOrder
     _count?: LocationClusterCountOrderByAggregateInput
     _avg?: LocationClusterAvgOrderByAggregateInput
     _max?: LocationClusterMaxOrderByAggregateInput
@@ -17462,6 +17931,9 @@ export namespace Prisma {
     description?: StringWithAggregatesFilter<"LocationCluster"> | string
     createdAt?: DateTimeWithAggregatesFilter<"LocationCluster"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"LocationCluster"> | Date | string
+    count?: IntWithAggregatesFilter<"LocationCluster"> | number
+    city?: StringWithAggregatesFilter<"LocationCluster"> | string
+    state?: StringWithAggregatesFilter<"LocationCluster"> | string
   }
 
   export type AlertWhereInput = {
@@ -17555,6 +18027,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     location: LocationCreateNestedOneWithoutHealthOfficialsInput
     hospitalLocation?: LocationCreateNestedOneWithoutHospitalHealthOfficialsInput
+    cluster: LocationClusterCreateNestedOneWithoutHealthOfficialInput
     reports?: HealthReportSelfCreateNestedManyWithoutHealthOfficialInput
     tasks?: TaskCreateNestedManyWithoutHealthOfficialInput
     waterQualityReports?: WaterQualityReportCreateNestedManyWithoutHealthOfficialInput
@@ -17570,6 +18043,7 @@ export namespace Prisma {
     abhaId?: string | null
     age?: number | null
     locationId: number
+    clusterId: number
     licenseNumber?: string | null
     hospitalName?: string | null
     hospitalLocationId?: number | null
@@ -17604,6 +18078,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     location?: LocationUpdateOneRequiredWithoutHealthOfficialsNestedInput
     hospitalLocation?: LocationUpdateOneWithoutHospitalHealthOfficialsNestedInput
+    cluster?: LocationClusterUpdateOneRequiredWithoutHealthOfficialNestedInput
     reports?: HealthReportSelfUpdateManyWithoutHealthOfficialNestedInput
     tasks?: TaskUpdateManyWithoutHealthOfficialNestedInput
     waterQualityReports?: WaterQualityReportUpdateManyWithoutHealthOfficialNestedInput
@@ -17619,6 +18094,7 @@ export namespace Prisma {
     abhaId?: NullableStringFieldUpdateOperationsInput | string | null
     age?: NullableIntFieldUpdateOperationsInput | number | null
     locationId?: IntFieldUpdateOperationsInput | number
+    clusterId?: IntFieldUpdateOperationsInput | number
     licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
     hospitalName?: NullableStringFieldUpdateOperationsInput | string | null
     hospitalLocationId?: NullableIntFieldUpdateOperationsInput | number | null
@@ -17644,6 +18120,7 @@ export namespace Prisma {
     abhaId?: string | null
     age?: number | null
     locationId: number
+    clusterId: number
     licenseNumber?: string | null
     hospitalName?: string | null
     hospitalLocationId?: number | null
@@ -17685,6 +18162,7 @@ export namespace Prisma {
     abhaId?: NullableStringFieldUpdateOperationsInput | string | null
     age?: NullableIntFieldUpdateOperationsInput | number | null
     locationId?: IntFieldUpdateOperationsInput | number
+    clusterId?: IntFieldUpdateOperationsInput | number
     licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
     hospitalName?: NullableStringFieldUpdateOperationsInput | string | null
     hospitalLocationId?: NullableIntFieldUpdateOperationsInput | number | null
@@ -17710,6 +18188,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     location: LocationCreateNestedOneWithoutVolunteersInput
+    cluster: LocationClusterCreateNestedOneWithoutVolunteerInput
     tasks?: TaskCreateNestedManyWithoutVolunteerInput
     reports?: HealthReportSelfCreateNestedManyWithoutVolunteerInput
     healthReportOthers?: HealthReportOthersCreateNestedManyWithoutReporterInput
@@ -17725,6 +18204,7 @@ export namespace Prisma {
     phone: string
     age?: number | null
     locationId: number
+    clusterId: number
     activeAssignments?: number
     tasksCompleted?: number
     peopleHelped?: number
@@ -17749,6 +18229,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     location?: LocationUpdateOneRequiredWithoutVolunteersNestedInput
+    cluster?: LocationClusterUpdateOneRequiredWithoutVolunteerNestedInput
     tasks?: TaskUpdateManyWithoutVolunteerNestedInput
     reports?: HealthReportSelfUpdateManyWithoutVolunteerNestedInput
     healthReportOthers?: HealthReportOthersUpdateManyWithoutReporterNestedInput
@@ -17764,6 +18245,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     age?: NullableIntFieldUpdateOperationsInput | number | null
     locationId?: IntFieldUpdateOperationsInput | number
+    clusterId?: IntFieldUpdateOperationsInput | number
     activeAssignments?: IntFieldUpdateOperationsInput | number
     tasksCompleted?: IntFieldUpdateOperationsInput | number
     peopleHelped?: IntFieldUpdateOperationsInput | number
@@ -17784,6 +18266,7 @@ export namespace Prisma {
     phone: string
     age?: number | null
     locationId: number
+    clusterId: number
     activeAssignments?: number
     tasksCompleted?: number
     peopleHelped?: number
@@ -17814,6 +18297,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     age?: NullableIntFieldUpdateOperationsInput | number | null
     locationId?: IntFieldUpdateOperationsInput | number
+    clusterId?: IntFieldUpdateOperationsInput | number
     activeAssignments?: IntFieldUpdateOperationsInput | number
     tasksCompleted?: IntFieldUpdateOperationsInput | number
     peopleHelped?: IntFieldUpdateOperationsInput | number
@@ -17830,6 +18314,7 @@ export namespace Prisma {
     age?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    cluster: LocationClusterCreateNestedOneWithoutCommunityUserInput
     location: LocationCreateNestedOneWithoutCommunityUsersInput
     reports?: HealthReportSelfCreateNestedManyWithoutCommunityUserInput
     waterQualityReports?: WaterQualityReportCreateNestedManyWithoutCommunityUserInput
@@ -17844,6 +18329,7 @@ export namespace Prisma {
     phone: string
     age?: number | null
     locationId: number
+    clusterId: number
     createdAt?: Date | string
     updatedAt?: Date | string
     reports?: HealthReportSelfUncheckedCreateNestedManyWithoutCommunityUserInput
@@ -17859,6 +18345,7 @@ export namespace Prisma {
     age?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    cluster?: LocationClusterUpdateOneRequiredWithoutCommunityUserNestedInput
     location?: LocationUpdateOneRequiredWithoutCommunityUsersNestedInput
     reports?: HealthReportSelfUpdateManyWithoutCommunityUserNestedInput
     waterQualityReports?: WaterQualityReportUpdateManyWithoutCommunityUserNestedInput
@@ -17873,6 +18360,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     age?: NullableIntFieldUpdateOperationsInput | number | null
     locationId?: IntFieldUpdateOperationsInput | number
+    clusterId?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     reports?: HealthReportSelfUncheckedUpdateManyWithoutCommunityUserNestedInput
@@ -17888,6 +18376,7 @@ export namespace Prisma {
     phone: string
     age?: number | null
     locationId: number
+    clusterId: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -17912,6 +18401,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     age?: NullableIntFieldUpdateOperationsInput | number | null
     locationId?: IntFieldUpdateOperationsInput | number
+    clusterId?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -17926,6 +18416,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     location: LocationCreateNestedOneWithoutAdminsInput
+    cluster: LocationClusterCreateNestedOneWithoutAdminInput
   }
 
   export type AdminUncheckedCreateInput = {
@@ -17937,6 +18428,7 @@ export namespace Prisma {
     phone: string
     age?: number | null
     locationId: number
+    clusterId: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -17951,6 +18443,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     location?: LocationUpdateOneRequiredWithoutAdminsNestedInput
+    cluster?: LocationClusterUpdateOneRequiredWithoutAdminNestedInput
   }
 
   export type AdminUncheckedUpdateInput = {
@@ -17962,6 +18455,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     age?: NullableIntFieldUpdateOperationsInput | number | null
     locationId?: IntFieldUpdateOperationsInput | number
+    clusterId?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -17975,6 +18469,7 @@ export namespace Prisma {
     phone: string
     age?: number | null
     locationId: number
+    clusterId: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -17999,6 +18494,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     age?: NullableIntFieldUpdateOperationsInput | number | null
     locationId?: IntFieldUpdateOperationsInput | number
+    clusterId?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -18008,6 +18504,13 @@ export namespace Prisma {
     symptoms?: HealthReportSelfCreatesymptomsInput | string[]
     diseasePredicted: $Enums.Disease
     severity: number
+    symptomsSeverity?: HealthReportSelfCreatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration: number
+    symptomsOnset: $Enums.SymptomsOnset
+    currentMedication?: string | null
+    cronicConditions?: HealthReportSelfCreatecronicConditionsInput | string[]
+    additionalNotes?: string | null
+    status: $Enums.ReportStatus
     createdAt?: Date | string
     updatedAt?: Date | string
     healthOfficial?: HealthOfficialCreateNestedOneWithoutReportsInput
@@ -18024,6 +18527,13 @@ export namespace Prisma {
     symptoms?: HealthReportSelfCreatesymptomsInput | string[]
     diseasePredicted: $Enums.Disease
     severity: number
+    symptomsSeverity?: HealthReportSelfCreatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration: number
+    symptomsOnset: $Enums.SymptomsOnset
+    currentMedication?: string | null
+    cronicConditions?: HealthReportSelfCreatecronicConditionsInput | string[]
+    additionalNotes?: string | null
+    status: $Enums.ReportStatus
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -18033,6 +18543,13 @@ export namespace Prisma {
     symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: FloatFieldUpdateOperationsInput | number
+    symptomsSeverity?: HealthReportSelfUpdatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration?: IntFieldUpdateOperationsInput | number
+    symptomsOnset?: EnumSymptomsOnsetFieldUpdateOperationsInput | $Enums.SymptomsOnset
+    currentMedication?: NullableStringFieldUpdateOperationsInput | string | null
+    cronicConditions?: HealthReportSelfUpdatecronicConditionsInput | string[]
+    additionalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     healthOfficial?: HealthOfficialUpdateOneWithoutReportsNestedInput
@@ -18049,6 +18566,13 @@ export namespace Prisma {
     symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: FloatFieldUpdateOperationsInput | number
+    symptomsSeverity?: HealthReportSelfUpdatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration?: IntFieldUpdateOperationsInput | number
+    symptomsOnset?: EnumSymptomsOnsetFieldUpdateOperationsInput | $Enums.SymptomsOnset
+    currentMedication?: NullableStringFieldUpdateOperationsInput | string | null
+    cronicConditions?: HealthReportSelfUpdatecronicConditionsInput | string[]
+    additionalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -18062,6 +18586,13 @@ export namespace Prisma {
     symptoms?: HealthReportSelfCreatesymptomsInput | string[]
     diseasePredicted: $Enums.Disease
     severity: number
+    symptomsSeverity?: HealthReportSelfCreatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration: number
+    symptomsOnset: $Enums.SymptomsOnset
+    currentMedication?: string | null
+    cronicConditions?: HealthReportSelfCreatecronicConditionsInput | string[]
+    additionalNotes?: string | null
+    status: $Enums.ReportStatus
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -18071,6 +18602,13 @@ export namespace Prisma {
     symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: FloatFieldUpdateOperationsInput | number
+    symptomsSeverity?: HealthReportSelfUpdatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration?: IntFieldUpdateOperationsInput | number
+    symptomsOnset?: EnumSymptomsOnsetFieldUpdateOperationsInput | $Enums.SymptomsOnset
+    currentMedication?: NullableStringFieldUpdateOperationsInput | string | null
+    cronicConditions?: HealthReportSelfUpdatecronicConditionsInput | string[]
+    additionalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -18084,6 +18622,13 @@ export namespace Prisma {
     symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: FloatFieldUpdateOperationsInput | number
+    symptomsSeverity?: HealthReportSelfUpdatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration?: IntFieldUpdateOperationsInput | number
+    symptomsOnset?: EnumSymptomsOnsetFieldUpdateOperationsInput | $Enums.SymptomsOnset
+    currentMedication?: NullableStringFieldUpdateOperationsInput | string | null
+    cronicConditions?: HealthReportSelfUpdatecronicConditionsInput | string[]
+    additionalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -18094,6 +18639,12 @@ export namespace Prisma {
     patientGender: $Enums.Gender
     patientPhone: string
     symptoms?: HealthReportOthersCreatesymptomsInput | string[]
+    symptomsSeverity?: HealthReportOthersCreatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration: number
+    symptomsOnset: $Enums.SymptomsOnset
+    currentMedication?: string | null
+    cronicConditions?: HealthReportOthersCreatecronicConditionsInput | string[]
+    additionalNotes?: string | null
     diseasePredicted: $Enums.Disease
     severity: number
     status: $Enums.ReportStatus
@@ -18112,6 +18663,12 @@ export namespace Prisma {
     patientPhone: string
     patientLocationId: number
     symptoms?: HealthReportOthersCreatesymptomsInput | string[]
+    symptomsSeverity?: HealthReportOthersCreatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration: number
+    symptomsOnset: $Enums.SymptomsOnset
+    currentMedication?: string | null
+    cronicConditions?: HealthReportOthersCreatecronicConditionsInput | string[]
+    additionalNotes?: string | null
     diseasePredicted: $Enums.Disease
     severity: number
     status: $Enums.ReportStatus
@@ -18125,6 +18682,12 @@ export namespace Prisma {
     patientGender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     patientPhone?: StringFieldUpdateOperationsInput | string
     symptoms?: HealthReportOthersUpdatesymptomsInput | string[]
+    symptomsSeverity?: HealthReportOthersUpdatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration?: IntFieldUpdateOperationsInput | number
+    symptomsOnset?: EnumSymptomsOnsetFieldUpdateOperationsInput | $Enums.SymptomsOnset
+    currentMedication?: NullableStringFieldUpdateOperationsInput | string | null
+    cronicConditions?: HealthReportOthersUpdatecronicConditionsInput | string[]
+    additionalNotes?: NullableStringFieldUpdateOperationsInput | string | null
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: FloatFieldUpdateOperationsInput | number
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
@@ -18143,6 +18706,12 @@ export namespace Prisma {
     patientPhone?: StringFieldUpdateOperationsInput | string
     patientLocationId?: IntFieldUpdateOperationsInput | number
     symptoms?: HealthReportOthersUpdatesymptomsInput | string[]
+    symptomsSeverity?: HealthReportOthersUpdatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration?: IntFieldUpdateOperationsInput | number
+    symptomsOnset?: EnumSymptomsOnsetFieldUpdateOperationsInput | $Enums.SymptomsOnset
+    currentMedication?: NullableStringFieldUpdateOperationsInput | string | null
+    cronicConditions?: HealthReportOthersUpdatecronicConditionsInput | string[]
+    additionalNotes?: NullableStringFieldUpdateOperationsInput | string | null
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: FloatFieldUpdateOperationsInput | number
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
@@ -18159,6 +18728,12 @@ export namespace Prisma {
     patientPhone: string
     patientLocationId: number
     symptoms?: HealthReportOthersCreatesymptomsInput | string[]
+    symptomsSeverity?: HealthReportOthersCreatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration: number
+    symptomsOnset: $Enums.SymptomsOnset
+    currentMedication?: string | null
+    cronicConditions?: HealthReportOthersCreatecronicConditionsInput | string[]
+    additionalNotes?: string | null
     diseasePredicted: $Enums.Disease
     severity: number
     status: $Enums.ReportStatus
@@ -18172,6 +18747,12 @@ export namespace Prisma {
     patientGender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     patientPhone?: StringFieldUpdateOperationsInput | string
     symptoms?: HealthReportOthersUpdatesymptomsInput | string[]
+    symptomsSeverity?: HealthReportOthersUpdatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration?: IntFieldUpdateOperationsInput | number
+    symptomsOnset?: EnumSymptomsOnsetFieldUpdateOperationsInput | $Enums.SymptomsOnset
+    currentMedication?: NullableStringFieldUpdateOperationsInput | string | null
+    cronicConditions?: HealthReportOthersUpdatecronicConditionsInput | string[]
+    additionalNotes?: NullableStringFieldUpdateOperationsInput | string | null
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: FloatFieldUpdateOperationsInput | number
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
@@ -18188,6 +18769,12 @@ export namespace Prisma {
     patientPhone?: StringFieldUpdateOperationsInput | string
     patientLocationId?: IntFieldUpdateOperationsInput | number
     symptoms?: HealthReportOthersUpdatesymptomsInput | string[]
+    symptomsSeverity?: HealthReportOthersUpdatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration?: IntFieldUpdateOperationsInput | number
+    symptomsOnset?: EnumSymptomsOnsetFieldUpdateOperationsInput | $Enums.SymptomsOnset
+    currentMedication?: NullableStringFieldUpdateOperationsInput | string | null
+    cronicConditions?: HealthReportOthersUpdatecronicConditionsInput | string[]
+    additionalNotes?: NullableStringFieldUpdateOperationsInput | string | null
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: FloatFieldUpdateOperationsInput | number
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
@@ -18309,8 +18896,6 @@ export namespace Prisma {
     postalCode?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    WaterQualityReport?: WaterQualityReportUpdateManyWithoutLocationNestedInput
-    cluster?: LocationClusterUpdateOneWithoutLocationsNestedInput
     healthOfficials?: HealthOfficialUpdateManyWithoutLocationNestedInput
     hospitalHealthOfficials?: HealthOfficialUpdateManyWithoutHospitalLocationNestedInput
     volunteers?: VolunteerUpdateManyWithoutLocationNestedInput
@@ -18318,6 +18903,7 @@ export namespace Prisma {
     admins?: AdminUpdateManyWithoutLocationNestedInput
     tasks?: TaskUpdateManyWithoutLocationNestedInput
     healthReportOthers?: HealthReportOthersUpdateManyWithoutPatientLocationNestedInput
+    LocationCluster?: LocationClusterUpdateOneWithoutLocationsNestedInput
   }
 
   export type LocationUncheckedUpdateInput = {
@@ -18327,10 +18913,9 @@ export namespace Prisma {
     state?: StringFieldUpdateOperationsInput | string
     country?: StringFieldUpdateOperationsInput | string
     postalCode?: StringFieldUpdateOperationsInput | string
-    clusterId?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    WaterQualityReport?: WaterQualityReportUncheckedUpdateManyWithoutLocationNestedInput
+    locationClusterId?: NullableIntFieldUpdateOperationsInput | number | null
     healthOfficials?: HealthOfficialUncheckedUpdateManyWithoutLocationNestedInput
     hospitalHealthOfficials?: HealthOfficialUncheckedUpdateManyWithoutHospitalLocationNestedInput
     volunteers?: VolunteerUncheckedUpdateManyWithoutLocationNestedInput
@@ -18357,9 +18942,9 @@ export namespace Prisma {
     state?: StringFieldUpdateOperationsInput | string
     country?: StringFieldUpdateOperationsInput | string
     postalCode?: StringFieldUpdateOperationsInput | string
-    clusterId?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    locationClusterId?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type WaterQualityReportCreateInput = {
@@ -18380,7 +18965,7 @@ export namespace Prisma {
     deviceId: number
     status: $Enums.ReportStatus
     createdAt?: Date | string
-    location: LocationCreateNestedOneWithoutWaterQualityReportInput
+    cluster: LocationClusterCreateNestedOneWithoutWaterQualityReportInput
     volunteer?: VolunteerCreateNestedOneWithoutWaterQualityReportsInput
     healthOfficial?: HealthOfficialCreateNestedOneWithoutWaterQualityReportsInput
     communityUser?: CommunityUserCreateNestedOneWithoutWaterQualityReportsInput
@@ -18406,7 +18991,7 @@ export namespace Prisma {
     waterSource: $Enums.WaterSource
     qualityPredicted: number
     deviceId: number
-    locationId: number
+    clusterId: number
     status: $Enums.ReportStatus
     createdAt?: Date | string
   }
@@ -18429,7 +19014,7 @@ export namespace Prisma {
     deviceId?: IntFieldUpdateOperationsInput | number
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    location?: LocationUpdateOneRequiredWithoutWaterQualityReportNestedInput
+    cluster?: LocationClusterUpdateOneRequiredWithoutWaterQualityReportNestedInput
     volunteer?: VolunteerUpdateOneWithoutWaterQualityReportsNestedInput
     healthOfficial?: HealthOfficialUpdateOneWithoutWaterQualityReportsNestedInput
     communityUser?: CommunityUserUpdateOneWithoutWaterQualityReportsNestedInput
@@ -18455,7 +19040,7 @@ export namespace Prisma {
     waterSource?: EnumWaterSourceFieldUpdateOperationsInput | $Enums.WaterSource
     qualityPredicted?: FloatFieldUpdateOperationsInput | number
     deviceId?: IntFieldUpdateOperationsInput | number
-    locationId?: IntFieldUpdateOperationsInput | number
+    clusterId?: IntFieldUpdateOperationsInput | number
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -18480,7 +19065,7 @@ export namespace Prisma {
     waterSource: $Enums.WaterSource
     qualityPredicted: number
     deviceId: number
-    locationId: number
+    clusterId: number
     status: $Enums.ReportStatus
     createdAt?: Date | string
   }
@@ -18525,28 +19110,9 @@ export namespace Prisma {
     waterSource?: EnumWaterSourceFieldUpdateOperationsInput | $Enums.WaterSource
     qualityPredicted?: FloatFieldUpdateOperationsInput | number
     deviceId?: IntFieldUpdateOperationsInput | number
-    locationId?: IntFieldUpdateOperationsInput | number
+    clusterId?: IntFieldUpdateOperationsInput | number
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type LocationClusterCreateInput = {
-    name: string
-    description: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    locations?: LocationCreateNestedManyWithoutClusterInput
-    alerts?: AlertCreateNestedManyWithoutClusterInput
-  }
-
-  export type LocationClusterUncheckedCreateInput = {
-    id?: number
-    name: string
-    description: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    locations?: LocationUncheckedCreateNestedManyWithoutClusterInput
-    alerts?: AlertUncheckedCreateNestedManyWithoutClusterInput
   }
 
   export type LocationClusterUpdateInput = {
@@ -18554,8 +19120,16 @@ export namespace Prisma {
     description?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    locations?: LocationUpdateManyWithoutClusterNestedInput
+    count?: IntFieldUpdateOperationsInput | number
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    locations?: LocationUpdateManyWithoutLocationClusterNestedInput
     alerts?: AlertUpdateManyWithoutClusterNestedInput
+    WaterQualityReport?: WaterQualityReportUpdateManyWithoutClusterNestedInput
+    HealthOfficial?: HealthOfficialUpdateManyWithoutClusterNestedInput
+    Volunteer?: VolunteerUpdateManyWithoutClusterNestedInput
+    CommunityUser?: CommunityUserUpdateManyWithoutClusterNestedInput
+    Admin?: AdminUpdateManyWithoutClusterNestedInput
   }
 
   export type LocationClusterUncheckedUpdateInput = {
@@ -18564,16 +19138,16 @@ export namespace Prisma {
     description?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    locations?: LocationUncheckedUpdateManyWithoutClusterNestedInput
+    count?: IntFieldUpdateOperationsInput | number
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    locations?: LocationUncheckedUpdateManyWithoutLocationClusterNestedInput
     alerts?: AlertUncheckedUpdateManyWithoutClusterNestedInput
-  }
-
-  export type LocationClusterCreateManyInput = {
-    id?: number
-    name: string
-    description: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    WaterQualityReport?: WaterQualityReportUncheckedUpdateManyWithoutClusterNestedInput
+    HealthOfficial?: HealthOfficialUncheckedUpdateManyWithoutClusterNestedInput
+    Volunteer?: VolunteerUncheckedUpdateManyWithoutClusterNestedInput
+    CommunityUser?: CommunityUserUncheckedUpdateManyWithoutClusterNestedInput
+    Admin?: AdminUncheckedUpdateManyWithoutClusterNestedInput
   }
 
   export type LocationClusterUpdateManyMutationInput = {
@@ -18581,6 +19155,9 @@ export namespace Prisma {
     description?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    count?: IntFieldUpdateOperationsInput | number
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
   }
 
   export type LocationClusterUncheckedUpdateManyInput = {
@@ -18589,6 +19166,9 @@ export namespace Prisma {
     description?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    count?: IntFieldUpdateOperationsInput | number
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
   }
 
   export type AlertCreateInput = {
@@ -18752,6 +19332,11 @@ export namespace Prisma {
     isNot?: LocationWhereInput | null
   }
 
+  export type LocationClusterScalarRelationFilter = {
+    is?: LocationClusterWhereInput
+    isNot?: LocationClusterWhereInput
+  }
+
   export type HealthReportSelfListRelationFilter = {
     every?: HealthReportSelfWhereInput
     some?: HealthReportSelfWhereInput
@@ -18797,6 +19382,7 @@ export namespace Prisma {
     abhaId?: SortOrder
     age?: SortOrder
     locationId?: SortOrder
+    clusterId?: SortOrder
     licenseNumber?: SortOrder
     hospitalName?: SortOrder
     hospitalLocationId?: SortOrder
@@ -18813,6 +19399,7 @@ export namespace Prisma {
     id?: SortOrder
     age?: SortOrder
     locationId?: SortOrder
+    clusterId?: SortOrder
     hospitalLocationId?: SortOrder
     bedsAvailable?: SortOrder
     doctorsAvailable?: SortOrder
@@ -18829,6 +19416,7 @@ export namespace Prisma {
     abhaId?: SortOrder
     age?: SortOrder
     locationId?: SortOrder
+    clusterId?: SortOrder
     licenseNumber?: SortOrder
     hospitalName?: SortOrder
     hospitalLocationId?: SortOrder
@@ -18850,6 +19438,7 @@ export namespace Prisma {
     abhaId?: SortOrder
     age?: SortOrder
     locationId?: SortOrder
+    clusterId?: SortOrder
     licenseNumber?: SortOrder
     hospitalName?: SortOrder
     hospitalLocationId?: SortOrder
@@ -18865,6 +19454,7 @@ export namespace Prisma {
     id?: SortOrder
     age?: SortOrder
     locationId?: SortOrder
+    clusterId?: SortOrder
     hospitalLocationId?: SortOrder
     bedsAvailable?: SortOrder
     doctorsAvailable?: SortOrder
@@ -18982,6 +19572,7 @@ export namespace Prisma {
     phone?: SortOrder
     age?: SortOrder
     locationId?: SortOrder
+    clusterId?: SortOrder
     activeAssignments?: SortOrder
     tasksCompleted?: SortOrder
     peopleHelped?: SortOrder
@@ -18993,6 +19584,7 @@ export namespace Prisma {
     id?: SortOrder
     age?: SortOrder
     locationId?: SortOrder
+    clusterId?: SortOrder
     activeAssignments?: SortOrder
     tasksCompleted?: SortOrder
     peopleHelped?: SortOrder
@@ -19007,6 +19599,7 @@ export namespace Prisma {
     phone?: SortOrder
     age?: SortOrder
     locationId?: SortOrder
+    clusterId?: SortOrder
     activeAssignments?: SortOrder
     tasksCompleted?: SortOrder
     peopleHelped?: SortOrder
@@ -19023,6 +19616,7 @@ export namespace Prisma {
     phone?: SortOrder
     age?: SortOrder
     locationId?: SortOrder
+    clusterId?: SortOrder
     activeAssignments?: SortOrder
     tasksCompleted?: SortOrder
     peopleHelped?: SortOrder
@@ -19034,6 +19628,7 @@ export namespace Prisma {
     id?: SortOrder
     age?: SortOrder
     locationId?: SortOrder
+    clusterId?: SortOrder
     activeAssignments?: SortOrder
     tasksCompleted?: SortOrder
     peopleHelped?: SortOrder
@@ -19048,6 +19643,7 @@ export namespace Prisma {
     phone?: SortOrder
     age?: SortOrder
     locationId?: SortOrder
+    clusterId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -19056,6 +19652,7 @@ export namespace Prisma {
     id?: SortOrder
     age?: SortOrder
     locationId?: SortOrder
+    clusterId?: SortOrder
   }
 
   export type CommunityUserMaxOrderByAggregateInput = {
@@ -19067,6 +19664,7 @@ export namespace Prisma {
     phone?: SortOrder
     age?: SortOrder
     locationId?: SortOrder
+    clusterId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -19080,6 +19678,7 @@ export namespace Prisma {
     phone?: SortOrder
     age?: SortOrder
     locationId?: SortOrder
+    clusterId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -19088,6 +19687,7 @@ export namespace Prisma {
     id?: SortOrder
     age?: SortOrder
     locationId?: SortOrder
+    clusterId?: SortOrder
   }
 
   export type AdminCountOrderByAggregateInput = {
@@ -19099,6 +19699,7 @@ export namespace Prisma {
     phone?: SortOrder
     age?: SortOrder
     locationId?: SortOrder
+    clusterId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -19107,6 +19708,7 @@ export namespace Prisma {
     id?: SortOrder
     age?: SortOrder
     locationId?: SortOrder
+    clusterId?: SortOrder
   }
 
   export type AdminMaxOrderByAggregateInput = {
@@ -19118,6 +19720,7 @@ export namespace Prisma {
     phone?: SortOrder
     age?: SortOrder
     locationId?: SortOrder
+    clusterId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -19131,6 +19734,7 @@ export namespace Prisma {
     phone?: SortOrder
     age?: SortOrder
     locationId?: SortOrder
+    clusterId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -19139,6 +19743,7 @@ export namespace Prisma {
     id?: SortOrder
     age?: SortOrder
     locationId?: SortOrder
+    clusterId?: SortOrder
   }
 
   export type StringNullableListFilter<$PrismaModel = never> = {
@@ -19167,6 +19772,28 @@ export namespace Prisma {
     not?: NestedFloatFilter<$PrismaModel> | number
   }
 
+  export type EnumSymptomsSeverityNullableListFilter<$PrismaModel = never> = {
+    equals?: $Enums.SymptomsSeverity[] | ListEnumSymptomsSeverityFieldRefInput<$PrismaModel> | null
+    has?: $Enums.SymptomsSeverity | EnumSymptomsSeverityFieldRefInput<$PrismaModel> | null
+    hasEvery?: $Enums.SymptomsSeverity[] | ListEnumSymptomsSeverityFieldRefInput<$PrismaModel>
+    hasSome?: $Enums.SymptomsSeverity[] | ListEnumSymptomsSeverityFieldRefInput<$PrismaModel>
+    isEmpty?: boolean
+  }
+
+  export type EnumSymptomsOnsetFilter<$PrismaModel = never> = {
+    equals?: $Enums.SymptomsOnset | EnumSymptomsOnsetFieldRefInput<$PrismaModel>
+    in?: $Enums.SymptomsOnset[] | ListEnumSymptomsOnsetFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SymptomsOnset[] | ListEnumSymptomsOnsetFieldRefInput<$PrismaModel>
+    not?: NestedEnumSymptomsOnsetFilter<$PrismaModel> | $Enums.SymptomsOnset
+  }
+
+  export type EnumReportStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReportStatus | EnumReportStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumReportStatusFilter<$PrismaModel> | $Enums.ReportStatus
+  }
+
   export type HealthOfficialNullableScalarRelationFilter = {
     is?: HealthOfficialWhereInput | null
     isNot?: HealthOfficialWhereInput | null
@@ -19191,6 +19818,13 @@ export namespace Prisma {
     symptoms?: SortOrder
     diseasePredicted?: SortOrder
     severity?: SortOrder
+    symptomsSeverity?: SortOrder
+    symptomsDuration?: SortOrder
+    symptomsOnset?: SortOrder
+    currentMedication?: SortOrder
+    cronicConditions?: SortOrder
+    additionalNotes?: SortOrder
+    status?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -19198,6 +19832,7 @@ export namespace Prisma {
   export type HealthReportSelfAvgOrderByAggregateInput = {
     id?: SortOrder
     severity?: SortOrder
+    symptomsDuration?: SortOrder
   }
 
   export type HealthReportSelfMaxOrderByAggregateInput = {
@@ -19208,6 +19843,11 @@ export namespace Prisma {
     userType?: SortOrder
     diseasePredicted?: SortOrder
     severity?: SortOrder
+    symptomsDuration?: SortOrder
+    symptomsOnset?: SortOrder
+    currentMedication?: SortOrder
+    additionalNotes?: SortOrder
+    status?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -19220,6 +19860,11 @@ export namespace Prisma {
     userType?: SortOrder
     diseasePredicted?: SortOrder
     severity?: SortOrder
+    symptomsDuration?: SortOrder
+    symptomsOnset?: SortOrder
+    currentMedication?: SortOrder
+    additionalNotes?: SortOrder
+    status?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -19227,6 +19872,7 @@ export namespace Prisma {
   export type HealthReportSelfSumOrderByAggregateInput = {
     id?: SortOrder
     severity?: SortOrder
+    symptomsDuration?: SortOrder
   }
 
   export type EnumDiseaseWithAggregatesFilter<$PrismaModel = never> = {
@@ -19255,18 +19901,31 @@ export namespace Prisma {
     _max?: NestedFloatFilter<$PrismaModel>
   }
 
+  export type EnumSymptomsOnsetWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SymptomsOnset | EnumSymptomsOnsetFieldRefInput<$PrismaModel>
+    in?: $Enums.SymptomsOnset[] | ListEnumSymptomsOnsetFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SymptomsOnset[] | ListEnumSymptomsOnsetFieldRefInput<$PrismaModel>
+    not?: NestedEnumSymptomsOnsetWithAggregatesFilter<$PrismaModel> | $Enums.SymptomsOnset
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSymptomsOnsetFilter<$PrismaModel>
+    _max?: NestedEnumSymptomsOnsetFilter<$PrismaModel>
+  }
+
+  export type EnumReportStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReportStatus | EnumReportStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumReportStatusWithAggregatesFilter<$PrismaModel> | $Enums.ReportStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumReportStatusFilter<$PrismaModel>
+    _max?: NestedEnumReportStatusFilter<$PrismaModel>
+  }
+
   export type EnumGenderFilter<$PrismaModel = never> = {
     equals?: $Enums.Gender | EnumGenderFieldRefInput<$PrismaModel>
     in?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
     notIn?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
     not?: NestedEnumGenderFilter<$PrismaModel> | $Enums.Gender
-  }
-
-  export type EnumReportStatusFilter<$PrismaModel = never> = {
-    equals?: $Enums.ReportStatus | EnumReportStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumReportStatusFilter<$PrismaModel> | $Enums.ReportStatus
   }
 
   export type VolunteerScalarRelationFilter = {
@@ -19283,6 +19942,12 @@ export namespace Prisma {
     patientPhone?: SortOrder
     patientLocationId?: SortOrder
     symptoms?: SortOrder
+    symptomsSeverity?: SortOrder
+    symptomsDuration?: SortOrder
+    symptomsOnset?: SortOrder
+    currentMedication?: SortOrder
+    cronicConditions?: SortOrder
+    additionalNotes?: SortOrder
     diseasePredicted?: SortOrder
     severity?: SortOrder
     status?: SortOrder
@@ -19294,6 +19959,7 @@ export namespace Prisma {
     id?: SortOrder
     patientAge?: SortOrder
     patientLocationId?: SortOrder
+    symptomsDuration?: SortOrder
     severity?: SortOrder
   }
 
@@ -19305,6 +19971,10 @@ export namespace Prisma {
     patientGender?: SortOrder
     patientPhone?: SortOrder
     patientLocationId?: SortOrder
+    symptomsDuration?: SortOrder
+    symptomsOnset?: SortOrder
+    currentMedication?: SortOrder
+    additionalNotes?: SortOrder
     diseasePredicted?: SortOrder
     severity?: SortOrder
     status?: SortOrder
@@ -19320,6 +19990,10 @@ export namespace Prisma {
     patientGender?: SortOrder
     patientPhone?: SortOrder
     patientLocationId?: SortOrder
+    symptomsDuration?: SortOrder
+    symptomsOnset?: SortOrder
+    currentMedication?: SortOrder
+    additionalNotes?: SortOrder
     diseasePredicted?: SortOrder
     severity?: SortOrder
     status?: SortOrder
@@ -19331,6 +20005,7 @@ export namespace Prisma {
     id?: SortOrder
     patientAge?: SortOrder
     patientLocationId?: SortOrder
+    symptomsDuration?: SortOrder
     severity?: SortOrder
   }
 
@@ -19342,16 +20017,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumGenderFilter<$PrismaModel>
     _max?: NestedEnumGenderFilter<$PrismaModel>
-  }
-
-  export type EnumReportStatusWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.ReportStatus | EnumReportStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumReportStatusWithAggregatesFilter<$PrismaModel> | $Enums.ReportStatus
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumReportStatusFilter<$PrismaModel>
-    _max?: NestedEnumReportStatusFilter<$PrismaModel>
   }
 
   export type EnumTaskTypeFilter<$PrismaModel = never> = {
@@ -19495,11 +20160,6 @@ export namespace Prisma {
     _max?: NestedEnumTaskStatusFilter<$PrismaModel>
   }
 
-  export type LocationClusterNullableScalarRelationFilter = {
-    is?: LocationClusterWhereInput | null
-    isNot?: LocationClusterWhereInput | null
-  }
-
   export type HealthOfficialListRelationFilter = {
     every?: HealthOfficialWhereInput
     some?: HealthOfficialWhereInput
@@ -19522,6 +20182,11 @@ export namespace Prisma {
     every?: AdminWhereInput
     some?: AdminWhereInput
     none?: AdminWhereInput
+  }
+
+  export type LocationClusterNullableScalarRelationFilter = {
+    is?: LocationClusterWhereInput | null
+    isNot?: LocationClusterWhereInput | null
   }
 
   export type HealthOfficialOrderByRelationAggregateInput = {
@@ -19547,14 +20212,14 @@ export namespace Prisma {
     state?: SortOrder
     country?: SortOrder
     postalCode?: SortOrder
-    clusterId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    locationClusterId?: SortOrder
   }
 
   export type LocationAvgOrderByAggregateInput = {
     id?: SortOrder
-    clusterId?: SortOrder
+    locationClusterId?: SortOrder
   }
 
   export type LocationMaxOrderByAggregateInput = {
@@ -19564,9 +20229,9 @@ export namespace Prisma {
     state?: SortOrder
     country?: SortOrder
     postalCode?: SortOrder
-    clusterId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    locationClusterId?: SortOrder
   }
 
   export type LocationMinOrderByAggregateInput = {
@@ -19576,14 +20241,14 @@ export namespace Prisma {
     state?: SortOrder
     country?: SortOrder
     postalCode?: SortOrder
-    clusterId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    locationClusterId?: SortOrder
   }
 
   export type LocationSumOrderByAggregateInput = {
     id?: SortOrder
-    clusterId?: SortOrder
+    locationClusterId?: SortOrder
   }
 
   export type EnumWaterTasteFilter<$PrismaModel = never> = {
@@ -19627,7 +20292,7 @@ export namespace Prisma {
     waterSource?: SortOrder
     qualityPredicted?: SortOrder
     deviceId?: SortOrder
-    locationId?: SortOrder
+    clusterId?: SortOrder
     status?: SortOrder
     createdAt?: SortOrder
   }
@@ -19645,7 +20310,7 @@ export namespace Prisma {
     trihalomethanes?: SortOrder
     qualityPredicted?: SortOrder
     deviceId?: SortOrder
-    locationId?: SortOrder
+    clusterId?: SortOrder
   }
 
   export type WaterQualityReportMaxOrderByAggregateInput = {
@@ -19668,7 +20333,7 @@ export namespace Prisma {
     waterSource?: SortOrder
     qualityPredicted?: SortOrder
     deviceId?: SortOrder
-    locationId?: SortOrder
+    clusterId?: SortOrder
     status?: SortOrder
     createdAt?: SortOrder
   }
@@ -19693,7 +20358,7 @@ export namespace Prisma {
     waterSource?: SortOrder
     qualityPredicted?: SortOrder
     deviceId?: SortOrder
-    locationId?: SortOrder
+    clusterId?: SortOrder
     status?: SortOrder
     createdAt?: SortOrder
   }
@@ -19711,7 +20376,7 @@ export namespace Prisma {
     trihalomethanes?: SortOrder
     qualityPredicted?: SortOrder
     deviceId?: SortOrder
-    locationId?: SortOrder
+    clusterId?: SortOrder
   }
 
   export type EnumWaterTasteWithAggregatesFilter<$PrismaModel = never> = {
@@ -19770,10 +20435,14 @@ export namespace Prisma {
     description?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    count?: SortOrder
+    city?: SortOrder
+    state?: SortOrder
   }
 
   export type LocationClusterAvgOrderByAggregateInput = {
     id?: SortOrder
+    count?: SortOrder
   }
 
   export type LocationClusterMaxOrderByAggregateInput = {
@@ -19782,6 +20451,9 @@ export namespace Prisma {
     description?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    count?: SortOrder
+    city?: SortOrder
+    state?: SortOrder
   }
 
   export type LocationClusterMinOrderByAggregateInput = {
@@ -19790,10 +20462,14 @@ export namespace Prisma {
     description?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    count?: SortOrder
+    city?: SortOrder
+    state?: SortOrder
   }
 
   export type LocationClusterSumOrderByAggregateInput = {
     id?: SortOrder
+    count?: SortOrder
   }
 
   export type EnumSeverityFilter<$PrismaModel = never> = {
@@ -19801,11 +20477,6 @@ export namespace Prisma {
     in?: $Enums.Severity[] | ListEnumSeverityFieldRefInput<$PrismaModel>
     notIn?: $Enums.Severity[] | ListEnumSeverityFieldRefInput<$PrismaModel>
     not?: NestedEnumSeverityFilter<$PrismaModel> | $Enums.Severity
-  }
-
-  export type LocationClusterScalarRelationFilter = {
-    is?: LocationClusterWhereInput
-    isNot?: LocationClusterWhereInput
   }
 
   export type AlertCountOrderByAggregateInput = {
@@ -19871,6 +20542,10 @@ export namespace Prisma {
 
   export type LocationCreateNestedOneWithoutHospitalHealthOfficialsInput = {
     connect?: LocationWhereUniqueInput
+  }
+
+  export type LocationClusterCreateNestedOneWithoutHealthOfficialInput = {
+    connect?: LocationClusterWhereUniqueInput
   }
 
   export type HealthReportSelfCreateNestedManyWithoutHealthOfficialInput = {
@@ -19954,6 +20629,11 @@ export namespace Prisma {
     delete?: LocationWhereInput | boolean
     connect?: LocationWhereUniqueInput
     update?: XOR<XOR<LocationUpdateToOneWithWhereWithoutHospitalHealthOfficialsInput, LocationUpdateWithoutHospitalHealthOfficialsInput>, LocationUncheckedUpdateWithoutHospitalHealthOfficialsInput>
+  }
+
+  export type LocationClusterUpdateOneRequiredWithoutHealthOfficialNestedInput = {
+    connect?: LocationClusterWhereUniqueInput
+    update?: XOR<XOR<LocationClusterUpdateToOneWithWhereWithoutHealthOfficialInput, LocationClusterUpdateWithoutHealthOfficialInput>, LocationClusterUncheckedUpdateWithoutHealthOfficialInput>
   }
 
   export type HealthReportSelfUpdateManyWithoutHealthOfficialNestedInput = {
@@ -20052,6 +20732,10 @@ export namespace Prisma {
     connect?: LocationWhereUniqueInput
   }
 
+  export type LocationClusterCreateNestedOneWithoutVolunteerInput = {
+    connect?: LocationClusterWhereUniqueInput
+  }
+
   export type TaskCreateNestedManyWithoutVolunteerInput = {
     create?: XOR<TaskCreateWithoutVolunteerInput, TaskUncheckedCreateWithoutVolunteerInput> | TaskCreateWithoutVolunteerInput[] | TaskUncheckedCreateWithoutVolunteerInput[]
     connectOrCreate?: TaskCreateOrConnectWithoutVolunteerInput | TaskCreateOrConnectWithoutVolunteerInput[]
@@ -20111,6 +20795,11 @@ export namespace Prisma {
   export type LocationUpdateOneRequiredWithoutVolunteersNestedInput = {
     connect?: LocationWhereUniqueInput
     update?: XOR<XOR<LocationUpdateToOneWithWhereWithoutVolunteersInput, LocationUpdateWithoutVolunteersInput>, LocationUncheckedUpdateWithoutVolunteersInput>
+  }
+
+  export type LocationClusterUpdateOneRequiredWithoutVolunteerNestedInput = {
+    connect?: LocationClusterWhereUniqueInput
+    update?: XOR<XOR<LocationClusterUpdateToOneWithWhereWithoutVolunteerInput, LocationClusterUpdateWithoutVolunteerInput>, LocationClusterUncheckedUpdateWithoutVolunteerInput>
   }
 
   export type TaskUpdateManyWithoutVolunteerNestedInput = {
@@ -20225,6 +20914,10 @@ export namespace Prisma {
     deleteMany?: WaterQualityReportScalarWhereInput | WaterQualityReportScalarWhereInput[]
   }
 
+  export type LocationClusterCreateNestedOneWithoutCommunityUserInput = {
+    connect?: LocationClusterWhereUniqueInput
+  }
+
   export type LocationCreateNestedOneWithoutCommunityUsersInput = {
     connect?: LocationWhereUniqueInput
   }
@@ -20255,6 +20948,11 @@ export namespace Prisma {
     connectOrCreate?: WaterQualityReportCreateOrConnectWithoutCommunityUserInput | WaterQualityReportCreateOrConnectWithoutCommunityUserInput[]
     createMany?: WaterQualityReportCreateManyCommunityUserInputEnvelope
     connect?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
+  }
+
+  export type LocationClusterUpdateOneRequiredWithoutCommunityUserNestedInput = {
+    connect?: LocationClusterWhereUniqueInput
+    update?: XOR<XOR<LocationClusterUpdateToOneWithWhereWithoutCommunityUserInput, LocationClusterUpdateWithoutCommunityUserInput>, LocationClusterUncheckedUpdateWithoutCommunityUserInput>
   }
 
   export type LocationUpdateOneRequiredWithoutCommunityUsersNestedInput = {
@@ -20322,12 +21020,29 @@ export namespace Prisma {
     connect?: LocationWhereUniqueInput
   }
 
+  export type LocationClusterCreateNestedOneWithoutAdminInput = {
+    connect?: LocationClusterWhereUniqueInput
+  }
+
   export type LocationUpdateOneRequiredWithoutAdminsNestedInput = {
     connect?: LocationWhereUniqueInput
     update?: XOR<XOR<LocationUpdateToOneWithWhereWithoutAdminsInput, LocationUpdateWithoutAdminsInput>, LocationUncheckedUpdateWithoutAdminsInput>
   }
 
+  export type LocationClusterUpdateOneRequiredWithoutAdminNestedInput = {
+    connect?: LocationClusterWhereUniqueInput
+    update?: XOR<XOR<LocationClusterUpdateToOneWithWhereWithoutAdminInput, LocationClusterUpdateWithoutAdminInput>, LocationClusterUncheckedUpdateWithoutAdminInput>
+  }
+
   export type HealthReportSelfCreatesymptomsInput = {
+    set: string[]
+  }
+
+  export type HealthReportSelfCreatesymptomsSeverityInput = {
+    set: $Enums.SymptomsSeverity[]
+  }
+
+  export type HealthReportSelfCreatecronicConditionsInput = {
     set: string[]
   }
 
@@ -20366,6 +21081,24 @@ export namespace Prisma {
     divide?: number
   }
 
+  export type HealthReportSelfUpdatesymptomsSeverityInput = {
+    set?: $Enums.SymptomsSeverity[]
+    push?: $Enums.SymptomsSeverity | $Enums.SymptomsSeverity[]
+  }
+
+  export type EnumSymptomsOnsetFieldUpdateOperationsInput = {
+    set?: $Enums.SymptomsOnset
+  }
+
+  export type HealthReportSelfUpdatecronicConditionsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type EnumReportStatusFieldUpdateOperationsInput = {
+    set?: $Enums.ReportStatus
+  }
+
   export type HealthOfficialUpdateOneWithoutReportsNestedInput = {
     create?: XOR<HealthOfficialCreateWithoutReportsInput, HealthOfficialUncheckedCreateWithoutReportsInput>
     connectOrCreate?: HealthOfficialCreateOrConnectWithoutReportsInput
@@ -20400,6 +21133,14 @@ export namespace Prisma {
     set: string[]
   }
 
+  export type HealthReportOthersCreatesymptomsSeverityInput = {
+    set: $Enums.SymptomsSeverity[]
+  }
+
+  export type HealthReportOthersCreatecronicConditionsInput = {
+    set: string[]
+  }
+
   export type VolunteerCreateNestedOneWithoutHealthReportOthersInput = {
     create?: XOR<VolunteerCreateWithoutHealthReportOthersInput, VolunteerUncheckedCreateWithoutHealthReportOthersInput>
     connectOrCreate?: VolunteerCreateOrConnectWithoutHealthReportOthersInput
@@ -20419,8 +21160,14 @@ export namespace Prisma {
     push?: string | string[]
   }
 
-  export type EnumReportStatusFieldUpdateOperationsInput = {
-    set?: $Enums.ReportStatus
+  export type HealthReportOthersUpdatesymptomsSeverityInput = {
+    set?: $Enums.SymptomsSeverity[]
+    push?: $Enums.SymptomsSeverity | $Enums.SymptomsSeverity[]
+  }
+
+  export type HealthReportOthersUpdatecronicConditionsInput = {
+    set?: string[]
+    push?: string | string[]
   }
 
   export type VolunteerUpdateOneRequiredWithoutHealthReportOthersNestedInput = {
@@ -20489,30 +21236,6 @@ export namespace Prisma {
     upsert?: HealthOfficialUpsertWithoutTasksInput
     connect?: HealthOfficialWhereUniqueInput
     update?: XOR<XOR<HealthOfficialUpdateToOneWithWhereWithoutTasksInput, HealthOfficialUpdateWithoutTasksInput>, HealthOfficialUncheckedUpdateWithoutTasksInput>
-  }
-
-  export type WaterQualityReportUpdateManyWithoutLocationNestedInput = {
-    create?: XOR<WaterQualityReportCreateWithoutLocationInput, WaterQualityReportUncheckedCreateWithoutLocationInput> | WaterQualityReportCreateWithoutLocationInput[] | WaterQualityReportUncheckedCreateWithoutLocationInput[]
-    connectOrCreate?: WaterQualityReportCreateOrConnectWithoutLocationInput | WaterQualityReportCreateOrConnectWithoutLocationInput[]
-    upsert?: WaterQualityReportUpsertWithWhereUniqueWithoutLocationInput | WaterQualityReportUpsertWithWhereUniqueWithoutLocationInput[]
-    createMany?: WaterQualityReportCreateManyLocationInputEnvelope
-    set?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
-    disconnect?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
-    delete?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
-    connect?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
-    update?: WaterQualityReportUpdateWithWhereUniqueWithoutLocationInput | WaterQualityReportUpdateWithWhereUniqueWithoutLocationInput[]
-    updateMany?: WaterQualityReportUpdateManyWithWhereWithoutLocationInput | WaterQualityReportUpdateManyWithWhereWithoutLocationInput[]
-    deleteMany?: WaterQualityReportScalarWhereInput | WaterQualityReportScalarWhereInput[]
-  }
-
-  export type LocationClusterUpdateOneWithoutLocationsNestedInput = {
-    create?: XOR<LocationClusterCreateWithoutLocationsInput, LocationClusterUncheckedCreateWithoutLocationsInput>
-    connectOrCreate?: LocationClusterCreateOrConnectWithoutLocationsInput
-    upsert?: LocationClusterUpsertWithoutLocationsInput
-    disconnect?: LocationClusterWhereInput | boolean
-    delete?: LocationClusterWhereInput | boolean
-    connect?: LocationClusterWhereUniqueInput
-    update?: XOR<XOR<LocationClusterUpdateToOneWithWhereWithoutLocationsInput, LocationClusterUpdateWithoutLocationsInput>, LocationClusterUncheckedUpdateWithoutLocationsInput>
   }
 
   export type HealthOfficialUpdateManyWithoutLocationNestedInput = {
@@ -20613,18 +21336,11 @@ export namespace Prisma {
     deleteMany?: HealthReportOthersScalarWhereInput | HealthReportOthersScalarWhereInput[]
   }
 
-  export type WaterQualityReportUncheckedUpdateManyWithoutLocationNestedInput = {
-    create?: XOR<WaterQualityReportCreateWithoutLocationInput, WaterQualityReportUncheckedCreateWithoutLocationInput> | WaterQualityReportCreateWithoutLocationInput[] | WaterQualityReportUncheckedCreateWithoutLocationInput[]
-    connectOrCreate?: WaterQualityReportCreateOrConnectWithoutLocationInput | WaterQualityReportCreateOrConnectWithoutLocationInput[]
-    upsert?: WaterQualityReportUpsertWithWhereUniqueWithoutLocationInput | WaterQualityReportUpsertWithWhereUniqueWithoutLocationInput[]
-    createMany?: WaterQualityReportCreateManyLocationInputEnvelope
-    set?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
-    disconnect?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
-    delete?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
-    connect?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
-    update?: WaterQualityReportUpdateWithWhereUniqueWithoutLocationInput | WaterQualityReportUpdateWithWhereUniqueWithoutLocationInput[]
-    updateMany?: WaterQualityReportUpdateManyWithWhereWithoutLocationInput | WaterQualityReportUpdateManyWithWhereWithoutLocationInput[]
-    deleteMany?: WaterQualityReportScalarWhereInput | WaterQualityReportScalarWhereInput[]
+  export type LocationClusterUpdateOneWithoutLocationsNestedInput = {
+    disconnect?: LocationClusterWhereInput | boolean
+    delete?: LocationClusterWhereInput | boolean
+    connect?: LocationClusterWhereUniqueInput
+    update?: XOR<XOR<LocationClusterUpdateToOneWithWhereWithoutLocationsInput, LocationClusterUpdateWithoutLocationsInput>, LocationClusterUncheckedUpdateWithoutLocationsInput>
   }
 
   export type HealthOfficialUncheckedUpdateManyWithoutLocationNestedInput = {
@@ -20725,8 +21441,8 @@ export namespace Prisma {
     deleteMany?: HealthReportOthersScalarWhereInput | HealthReportOthersScalarWhereInput[]
   }
 
-  export type LocationCreateNestedOneWithoutWaterQualityReportInput = {
-    connect?: LocationWhereUniqueInput
+  export type LocationClusterCreateNestedOneWithoutWaterQualityReportInput = {
+    connect?: LocationClusterWhereUniqueInput
   }
 
   export type VolunteerCreateNestedOneWithoutWaterQualityReportsInput = {
@@ -20759,9 +21475,9 @@ export namespace Prisma {
     set?: $Enums.WaterSource
   }
 
-  export type LocationUpdateOneRequiredWithoutWaterQualityReportNestedInput = {
-    connect?: LocationWhereUniqueInput
-    update?: XOR<XOR<LocationUpdateToOneWithWhereWithoutWaterQualityReportInput, LocationUpdateWithoutWaterQualityReportInput>, LocationUncheckedUpdateWithoutWaterQualityReportInput>
+  export type LocationClusterUpdateOneRequiredWithoutWaterQualityReportNestedInput = {
+    connect?: LocationClusterWhereUniqueInput
+    update?: XOR<XOR<LocationClusterUpdateToOneWithWhereWithoutWaterQualityReportInput, LocationClusterUpdateWithoutWaterQualityReportInput>, LocationClusterUncheckedUpdateWithoutWaterQualityReportInput>
   }
 
   export type VolunteerUpdateOneWithoutWaterQualityReportsNestedInput = {
@@ -20794,35 +21510,13 @@ export namespace Prisma {
     update?: XOR<XOR<CommunityUserUpdateToOneWithWhereWithoutWaterQualityReportsInput, CommunityUserUpdateWithoutWaterQualityReportsInput>, CommunityUserUncheckedUpdateWithoutWaterQualityReportsInput>
   }
 
-  export type LocationCreateNestedManyWithoutClusterInput = {
-    connect?: LocationWhereUniqueInput | LocationWhereUniqueInput[]
-  }
-
-  export type AlertCreateNestedManyWithoutClusterInput = {
-    create?: XOR<AlertCreateWithoutClusterInput, AlertUncheckedCreateWithoutClusterInput> | AlertCreateWithoutClusterInput[] | AlertUncheckedCreateWithoutClusterInput[]
-    connectOrCreate?: AlertCreateOrConnectWithoutClusterInput | AlertCreateOrConnectWithoutClusterInput[]
-    createMany?: AlertCreateManyClusterInputEnvelope
-    connect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
-  }
-
-  export type LocationUncheckedCreateNestedManyWithoutClusterInput = {
-    connect?: LocationWhereUniqueInput | LocationWhereUniqueInput[]
-  }
-
-  export type AlertUncheckedCreateNestedManyWithoutClusterInput = {
-    create?: XOR<AlertCreateWithoutClusterInput, AlertUncheckedCreateWithoutClusterInput> | AlertCreateWithoutClusterInput[] | AlertUncheckedCreateWithoutClusterInput[]
-    connectOrCreate?: AlertCreateOrConnectWithoutClusterInput | AlertCreateOrConnectWithoutClusterInput[]
-    createMany?: AlertCreateManyClusterInputEnvelope
-    connect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
-  }
-
-  export type LocationUpdateManyWithoutClusterNestedInput = {
+  export type LocationUpdateManyWithoutLocationClusterNestedInput = {
     set?: LocationWhereUniqueInput | LocationWhereUniqueInput[]
     disconnect?: LocationWhereUniqueInput | LocationWhereUniqueInput[]
     delete?: LocationWhereUniqueInput | LocationWhereUniqueInput[]
     connect?: LocationWhereUniqueInput | LocationWhereUniqueInput[]
-    update?: LocationUpdateWithWhereUniqueWithoutClusterInput | LocationUpdateWithWhereUniqueWithoutClusterInput[]
-    updateMany?: LocationUpdateManyWithWhereWithoutClusterInput | LocationUpdateManyWithWhereWithoutClusterInput[]
+    update?: LocationUpdateWithWhereUniqueWithoutLocationClusterInput | LocationUpdateWithWhereUniqueWithoutLocationClusterInput[]
+    updateMany?: LocationUpdateManyWithWhereWithoutLocationClusterInput | LocationUpdateManyWithWhereWithoutLocationClusterInput[]
     deleteMany?: LocationScalarWhereInput | LocationScalarWhereInput[]
   }
 
@@ -20840,13 +21534,83 @@ export namespace Prisma {
     deleteMany?: AlertScalarWhereInput | AlertScalarWhereInput[]
   }
 
-  export type LocationUncheckedUpdateManyWithoutClusterNestedInput = {
+  export type WaterQualityReportUpdateManyWithoutClusterNestedInput = {
+    create?: XOR<WaterQualityReportCreateWithoutClusterInput, WaterQualityReportUncheckedCreateWithoutClusterInput> | WaterQualityReportCreateWithoutClusterInput[] | WaterQualityReportUncheckedCreateWithoutClusterInput[]
+    connectOrCreate?: WaterQualityReportCreateOrConnectWithoutClusterInput | WaterQualityReportCreateOrConnectWithoutClusterInput[]
+    upsert?: WaterQualityReportUpsertWithWhereUniqueWithoutClusterInput | WaterQualityReportUpsertWithWhereUniqueWithoutClusterInput[]
+    createMany?: WaterQualityReportCreateManyClusterInputEnvelope
+    set?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
+    disconnect?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
+    delete?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
+    connect?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
+    update?: WaterQualityReportUpdateWithWhereUniqueWithoutClusterInput | WaterQualityReportUpdateWithWhereUniqueWithoutClusterInput[]
+    updateMany?: WaterQualityReportUpdateManyWithWhereWithoutClusterInput | WaterQualityReportUpdateManyWithWhereWithoutClusterInput[]
+    deleteMany?: WaterQualityReportScalarWhereInput | WaterQualityReportScalarWhereInput[]
+  }
+
+  export type HealthOfficialUpdateManyWithoutClusterNestedInput = {
+    create?: XOR<HealthOfficialCreateWithoutClusterInput, HealthOfficialUncheckedCreateWithoutClusterInput> | HealthOfficialCreateWithoutClusterInput[] | HealthOfficialUncheckedCreateWithoutClusterInput[]
+    connectOrCreate?: HealthOfficialCreateOrConnectWithoutClusterInput | HealthOfficialCreateOrConnectWithoutClusterInput[]
+    upsert?: HealthOfficialUpsertWithWhereUniqueWithoutClusterInput | HealthOfficialUpsertWithWhereUniqueWithoutClusterInput[]
+    createMany?: HealthOfficialCreateManyClusterInputEnvelope
+    set?: HealthOfficialWhereUniqueInput | HealthOfficialWhereUniqueInput[]
+    disconnect?: HealthOfficialWhereUniqueInput | HealthOfficialWhereUniqueInput[]
+    delete?: HealthOfficialWhereUniqueInput | HealthOfficialWhereUniqueInput[]
+    connect?: HealthOfficialWhereUniqueInput | HealthOfficialWhereUniqueInput[]
+    update?: HealthOfficialUpdateWithWhereUniqueWithoutClusterInput | HealthOfficialUpdateWithWhereUniqueWithoutClusterInput[]
+    updateMany?: HealthOfficialUpdateManyWithWhereWithoutClusterInput | HealthOfficialUpdateManyWithWhereWithoutClusterInput[]
+    deleteMany?: HealthOfficialScalarWhereInput | HealthOfficialScalarWhereInput[]
+  }
+
+  export type VolunteerUpdateManyWithoutClusterNestedInput = {
+    create?: XOR<VolunteerCreateWithoutClusterInput, VolunteerUncheckedCreateWithoutClusterInput> | VolunteerCreateWithoutClusterInput[] | VolunteerUncheckedCreateWithoutClusterInput[]
+    connectOrCreate?: VolunteerCreateOrConnectWithoutClusterInput | VolunteerCreateOrConnectWithoutClusterInput[]
+    upsert?: VolunteerUpsertWithWhereUniqueWithoutClusterInput | VolunteerUpsertWithWhereUniqueWithoutClusterInput[]
+    createMany?: VolunteerCreateManyClusterInputEnvelope
+    set?: VolunteerWhereUniqueInput | VolunteerWhereUniqueInput[]
+    disconnect?: VolunteerWhereUniqueInput | VolunteerWhereUniqueInput[]
+    delete?: VolunteerWhereUniqueInput | VolunteerWhereUniqueInput[]
+    connect?: VolunteerWhereUniqueInput | VolunteerWhereUniqueInput[]
+    update?: VolunteerUpdateWithWhereUniqueWithoutClusterInput | VolunteerUpdateWithWhereUniqueWithoutClusterInput[]
+    updateMany?: VolunteerUpdateManyWithWhereWithoutClusterInput | VolunteerUpdateManyWithWhereWithoutClusterInput[]
+    deleteMany?: VolunteerScalarWhereInput | VolunteerScalarWhereInput[]
+  }
+
+  export type CommunityUserUpdateManyWithoutClusterNestedInput = {
+    create?: XOR<CommunityUserCreateWithoutClusterInput, CommunityUserUncheckedCreateWithoutClusterInput> | CommunityUserCreateWithoutClusterInput[] | CommunityUserUncheckedCreateWithoutClusterInput[]
+    connectOrCreate?: CommunityUserCreateOrConnectWithoutClusterInput | CommunityUserCreateOrConnectWithoutClusterInput[]
+    upsert?: CommunityUserUpsertWithWhereUniqueWithoutClusterInput | CommunityUserUpsertWithWhereUniqueWithoutClusterInput[]
+    createMany?: CommunityUserCreateManyClusterInputEnvelope
+    set?: CommunityUserWhereUniqueInput | CommunityUserWhereUniqueInput[]
+    disconnect?: CommunityUserWhereUniqueInput | CommunityUserWhereUniqueInput[]
+    delete?: CommunityUserWhereUniqueInput | CommunityUserWhereUniqueInput[]
+    connect?: CommunityUserWhereUniqueInput | CommunityUserWhereUniqueInput[]
+    update?: CommunityUserUpdateWithWhereUniqueWithoutClusterInput | CommunityUserUpdateWithWhereUniqueWithoutClusterInput[]
+    updateMany?: CommunityUserUpdateManyWithWhereWithoutClusterInput | CommunityUserUpdateManyWithWhereWithoutClusterInput[]
+    deleteMany?: CommunityUserScalarWhereInput | CommunityUserScalarWhereInput[]
+  }
+
+  export type AdminUpdateManyWithoutClusterNestedInput = {
+    create?: XOR<AdminCreateWithoutClusterInput, AdminUncheckedCreateWithoutClusterInput> | AdminCreateWithoutClusterInput[] | AdminUncheckedCreateWithoutClusterInput[]
+    connectOrCreate?: AdminCreateOrConnectWithoutClusterInput | AdminCreateOrConnectWithoutClusterInput[]
+    upsert?: AdminUpsertWithWhereUniqueWithoutClusterInput | AdminUpsertWithWhereUniqueWithoutClusterInput[]
+    createMany?: AdminCreateManyClusterInputEnvelope
+    set?: AdminWhereUniqueInput | AdminWhereUniqueInput[]
+    disconnect?: AdminWhereUniqueInput | AdminWhereUniqueInput[]
+    delete?: AdminWhereUniqueInput | AdminWhereUniqueInput[]
+    connect?: AdminWhereUniqueInput | AdminWhereUniqueInput[]
+    update?: AdminUpdateWithWhereUniqueWithoutClusterInput | AdminUpdateWithWhereUniqueWithoutClusterInput[]
+    updateMany?: AdminUpdateManyWithWhereWithoutClusterInput | AdminUpdateManyWithWhereWithoutClusterInput[]
+    deleteMany?: AdminScalarWhereInput | AdminScalarWhereInput[]
+  }
+
+  export type LocationUncheckedUpdateManyWithoutLocationClusterNestedInput = {
     set?: LocationWhereUniqueInput | LocationWhereUniqueInput[]
     disconnect?: LocationWhereUniqueInput | LocationWhereUniqueInput[]
     delete?: LocationWhereUniqueInput | LocationWhereUniqueInput[]
     connect?: LocationWhereUniqueInput | LocationWhereUniqueInput[]
-    update?: LocationUpdateWithWhereUniqueWithoutClusterInput | LocationUpdateWithWhereUniqueWithoutClusterInput[]
-    updateMany?: LocationUpdateManyWithWhereWithoutClusterInput | LocationUpdateManyWithWhereWithoutClusterInput[]
+    update?: LocationUpdateWithWhereUniqueWithoutLocationClusterInput | LocationUpdateWithWhereUniqueWithoutLocationClusterInput[]
+    updateMany?: LocationUpdateManyWithWhereWithoutLocationClusterInput | LocationUpdateManyWithWhereWithoutLocationClusterInput[]
     deleteMany?: LocationScalarWhereInput | LocationScalarWhereInput[]
   }
 
@@ -20864,9 +21628,77 @@ export namespace Prisma {
     deleteMany?: AlertScalarWhereInput | AlertScalarWhereInput[]
   }
 
+  export type WaterQualityReportUncheckedUpdateManyWithoutClusterNestedInput = {
+    create?: XOR<WaterQualityReportCreateWithoutClusterInput, WaterQualityReportUncheckedCreateWithoutClusterInput> | WaterQualityReportCreateWithoutClusterInput[] | WaterQualityReportUncheckedCreateWithoutClusterInput[]
+    connectOrCreate?: WaterQualityReportCreateOrConnectWithoutClusterInput | WaterQualityReportCreateOrConnectWithoutClusterInput[]
+    upsert?: WaterQualityReportUpsertWithWhereUniqueWithoutClusterInput | WaterQualityReportUpsertWithWhereUniqueWithoutClusterInput[]
+    createMany?: WaterQualityReportCreateManyClusterInputEnvelope
+    set?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
+    disconnect?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
+    delete?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
+    connect?: WaterQualityReportWhereUniqueInput | WaterQualityReportWhereUniqueInput[]
+    update?: WaterQualityReportUpdateWithWhereUniqueWithoutClusterInput | WaterQualityReportUpdateWithWhereUniqueWithoutClusterInput[]
+    updateMany?: WaterQualityReportUpdateManyWithWhereWithoutClusterInput | WaterQualityReportUpdateManyWithWhereWithoutClusterInput[]
+    deleteMany?: WaterQualityReportScalarWhereInput | WaterQualityReportScalarWhereInput[]
+  }
+
+  export type HealthOfficialUncheckedUpdateManyWithoutClusterNestedInput = {
+    create?: XOR<HealthOfficialCreateWithoutClusterInput, HealthOfficialUncheckedCreateWithoutClusterInput> | HealthOfficialCreateWithoutClusterInput[] | HealthOfficialUncheckedCreateWithoutClusterInput[]
+    connectOrCreate?: HealthOfficialCreateOrConnectWithoutClusterInput | HealthOfficialCreateOrConnectWithoutClusterInput[]
+    upsert?: HealthOfficialUpsertWithWhereUniqueWithoutClusterInput | HealthOfficialUpsertWithWhereUniqueWithoutClusterInput[]
+    createMany?: HealthOfficialCreateManyClusterInputEnvelope
+    set?: HealthOfficialWhereUniqueInput | HealthOfficialWhereUniqueInput[]
+    disconnect?: HealthOfficialWhereUniqueInput | HealthOfficialWhereUniqueInput[]
+    delete?: HealthOfficialWhereUniqueInput | HealthOfficialWhereUniqueInput[]
+    connect?: HealthOfficialWhereUniqueInput | HealthOfficialWhereUniqueInput[]
+    update?: HealthOfficialUpdateWithWhereUniqueWithoutClusterInput | HealthOfficialUpdateWithWhereUniqueWithoutClusterInput[]
+    updateMany?: HealthOfficialUpdateManyWithWhereWithoutClusterInput | HealthOfficialUpdateManyWithWhereWithoutClusterInput[]
+    deleteMany?: HealthOfficialScalarWhereInput | HealthOfficialScalarWhereInput[]
+  }
+
+  export type VolunteerUncheckedUpdateManyWithoutClusterNestedInput = {
+    create?: XOR<VolunteerCreateWithoutClusterInput, VolunteerUncheckedCreateWithoutClusterInput> | VolunteerCreateWithoutClusterInput[] | VolunteerUncheckedCreateWithoutClusterInput[]
+    connectOrCreate?: VolunteerCreateOrConnectWithoutClusterInput | VolunteerCreateOrConnectWithoutClusterInput[]
+    upsert?: VolunteerUpsertWithWhereUniqueWithoutClusterInput | VolunteerUpsertWithWhereUniqueWithoutClusterInput[]
+    createMany?: VolunteerCreateManyClusterInputEnvelope
+    set?: VolunteerWhereUniqueInput | VolunteerWhereUniqueInput[]
+    disconnect?: VolunteerWhereUniqueInput | VolunteerWhereUniqueInput[]
+    delete?: VolunteerWhereUniqueInput | VolunteerWhereUniqueInput[]
+    connect?: VolunteerWhereUniqueInput | VolunteerWhereUniqueInput[]
+    update?: VolunteerUpdateWithWhereUniqueWithoutClusterInput | VolunteerUpdateWithWhereUniqueWithoutClusterInput[]
+    updateMany?: VolunteerUpdateManyWithWhereWithoutClusterInput | VolunteerUpdateManyWithWhereWithoutClusterInput[]
+    deleteMany?: VolunteerScalarWhereInput | VolunteerScalarWhereInput[]
+  }
+
+  export type CommunityUserUncheckedUpdateManyWithoutClusterNestedInput = {
+    create?: XOR<CommunityUserCreateWithoutClusterInput, CommunityUserUncheckedCreateWithoutClusterInput> | CommunityUserCreateWithoutClusterInput[] | CommunityUserUncheckedCreateWithoutClusterInput[]
+    connectOrCreate?: CommunityUserCreateOrConnectWithoutClusterInput | CommunityUserCreateOrConnectWithoutClusterInput[]
+    upsert?: CommunityUserUpsertWithWhereUniqueWithoutClusterInput | CommunityUserUpsertWithWhereUniqueWithoutClusterInput[]
+    createMany?: CommunityUserCreateManyClusterInputEnvelope
+    set?: CommunityUserWhereUniqueInput | CommunityUserWhereUniqueInput[]
+    disconnect?: CommunityUserWhereUniqueInput | CommunityUserWhereUniqueInput[]
+    delete?: CommunityUserWhereUniqueInput | CommunityUserWhereUniqueInput[]
+    connect?: CommunityUserWhereUniqueInput | CommunityUserWhereUniqueInput[]
+    update?: CommunityUserUpdateWithWhereUniqueWithoutClusterInput | CommunityUserUpdateWithWhereUniqueWithoutClusterInput[]
+    updateMany?: CommunityUserUpdateManyWithWhereWithoutClusterInput | CommunityUserUpdateManyWithWhereWithoutClusterInput[]
+    deleteMany?: CommunityUserScalarWhereInput | CommunityUserScalarWhereInput[]
+  }
+
+  export type AdminUncheckedUpdateManyWithoutClusterNestedInput = {
+    create?: XOR<AdminCreateWithoutClusterInput, AdminUncheckedCreateWithoutClusterInput> | AdminCreateWithoutClusterInput[] | AdminUncheckedCreateWithoutClusterInput[]
+    connectOrCreate?: AdminCreateOrConnectWithoutClusterInput | AdminCreateOrConnectWithoutClusterInput[]
+    upsert?: AdminUpsertWithWhereUniqueWithoutClusterInput | AdminUpsertWithWhereUniqueWithoutClusterInput[]
+    createMany?: AdminCreateManyClusterInputEnvelope
+    set?: AdminWhereUniqueInput | AdminWhereUniqueInput[]
+    disconnect?: AdminWhereUniqueInput | AdminWhereUniqueInput[]
+    delete?: AdminWhereUniqueInput | AdminWhereUniqueInput[]
+    connect?: AdminWhereUniqueInput | AdminWhereUniqueInput[]
+    update?: AdminUpdateWithWhereUniqueWithoutClusterInput | AdminUpdateWithWhereUniqueWithoutClusterInput[]
+    updateMany?: AdminUpdateManyWithWhereWithoutClusterInput | AdminUpdateManyWithWhereWithoutClusterInput[]
+    deleteMany?: AdminScalarWhereInput | AdminScalarWhereInput[]
+  }
+
   export type LocationClusterCreateNestedOneWithoutAlertsInput = {
-    create?: XOR<LocationClusterCreateWithoutAlertsInput, LocationClusterUncheckedCreateWithoutAlertsInput>
-    connectOrCreate?: LocationClusterCreateOrConnectWithoutAlertsInput
     connect?: LocationClusterWhereUniqueInput
   }
 
@@ -20875,9 +21707,6 @@ export namespace Prisma {
   }
 
   export type LocationClusterUpdateOneRequiredWithoutAlertsNestedInput = {
-    create?: XOR<LocationClusterCreateWithoutAlertsInput, LocationClusterUncheckedCreateWithoutAlertsInput>
-    connectOrCreate?: LocationClusterCreateOrConnectWithoutAlertsInput
-    upsert?: LocationClusterUpsertWithoutAlertsInput
     connect?: LocationClusterWhereUniqueInput
     update?: XOR<XOR<LocationClusterUpdateToOneWithWhereWithoutAlertsInput, LocationClusterUpdateWithoutAlertsInput>, LocationClusterUncheckedUpdateWithoutAlertsInput>
   }
@@ -21069,6 +21898,20 @@ export namespace Prisma {
     not?: NestedEnumDiseaseFilter<$PrismaModel> | $Enums.Disease
   }
 
+  export type NestedEnumSymptomsOnsetFilter<$PrismaModel = never> = {
+    equals?: $Enums.SymptomsOnset | EnumSymptomsOnsetFieldRefInput<$PrismaModel>
+    in?: $Enums.SymptomsOnset[] | ListEnumSymptomsOnsetFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SymptomsOnset[] | ListEnumSymptomsOnsetFieldRefInput<$PrismaModel>
+    not?: NestedEnumSymptomsOnsetFilter<$PrismaModel> | $Enums.SymptomsOnset
+  }
+
+  export type NestedEnumReportStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReportStatus | EnumReportStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumReportStatusFilter<$PrismaModel> | $Enums.ReportStatus
+  }
+
   export type NestedEnumDiseaseWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.Disease | EnumDiseaseFieldRefInput<$PrismaModel>
     in?: $Enums.Disease[] | ListEnumDiseaseFieldRefInput<$PrismaModel>
@@ -21095,28 +21938,14 @@ export namespace Prisma {
     _max?: NestedFloatFilter<$PrismaModel>
   }
 
-  export type NestedEnumGenderFilter<$PrismaModel = never> = {
-    equals?: $Enums.Gender | EnumGenderFieldRefInput<$PrismaModel>
-    in?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
-    notIn?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
-    not?: NestedEnumGenderFilter<$PrismaModel> | $Enums.Gender
-  }
-
-  export type NestedEnumReportStatusFilter<$PrismaModel = never> = {
-    equals?: $Enums.ReportStatus | EnumReportStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumReportStatusFilter<$PrismaModel> | $Enums.ReportStatus
-  }
-
-  export type NestedEnumGenderWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.Gender | EnumGenderFieldRefInput<$PrismaModel>
-    in?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
-    notIn?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
-    not?: NestedEnumGenderWithAggregatesFilter<$PrismaModel> | $Enums.Gender
+  export type NestedEnumSymptomsOnsetWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SymptomsOnset | EnumSymptomsOnsetFieldRefInput<$PrismaModel>
+    in?: $Enums.SymptomsOnset[] | ListEnumSymptomsOnsetFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SymptomsOnset[] | ListEnumSymptomsOnsetFieldRefInput<$PrismaModel>
+    not?: NestedEnumSymptomsOnsetWithAggregatesFilter<$PrismaModel> | $Enums.SymptomsOnset
     _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumGenderFilter<$PrismaModel>
-    _max?: NestedEnumGenderFilter<$PrismaModel>
+    _min?: NestedEnumSymptomsOnsetFilter<$PrismaModel>
+    _max?: NestedEnumSymptomsOnsetFilter<$PrismaModel>
   }
 
   export type NestedEnumReportStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -21127,6 +21956,23 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumReportStatusFilter<$PrismaModel>
     _max?: NestedEnumReportStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumGenderFilter<$PrismaModel = never> = {
+    equals?: $Enums.Gender | EnumGenderFieldRefInput<$PrismaModel>
+    in?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
+    notIn?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
+    not?: NestedEnumGenderFilter<$PrismaModel> | $Enums.Gender
+  }
+
+  export type NestedEnumGenderWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.Gender | EnumGenderFieldRefInput<$PrismaModel>
+    in?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
+    notIn?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
+    not?: NestedEnumGenderWithAggregatesFilter<$PrismaModel> | $Enums.Gender
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumGenderFilter<$PrismaModel>
+    _max?: NestedEnumGenderFilter<$PrismaModel>
   }
 
   export type NestedEnumTaskTypeFilter<$PrismaModel = never> = {
@@ -21278,6 +22124,13 @@ export namespace Prisma {
     symptoms?: HealthReportSelfCreatesymptomsInput | string[]
     diseasePredicted: $Enums.Disease
     severity: number
+    symptomsSeverity?: HealthReportSelfCreatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration: number
+    symptomsOnset: $Enums.SymptomsOnset
+    currentMedication?: string | null
+    cronicConditions?: HealthReportSelfCreatecronicConditionsInput | string[]
+    additionalNotes?: string | null
+    status: $Enums.ReportStatus
     createdAt?: Date | string
     updatedAt?: Date | string
     volunteer?: VolunteerCreateNestedOneWithoutReportsInput
@@ -21292,6 +22145,13 @@ export namespace Prisma {
     symptoms?: HealthReportSelfCreatesymptomsInput | string[]
     diseasePredicted: $Enums.Disease
     severity: number
+    symptomsSeverity?: HealthReportSelfCreatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration: number
+    symptomsOnset: $Enums.SymptomsOnset
+    currentMedication?: string | null
+    cronicConditions?: HealthReportSelfCreatecronicConditionsInput | string[]
+    additionalNotes?: string | null
+    status: $Enums.ReportStatus
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -21363,7 +22223,7 @@ export namespace Prisma {
     deviceId: number
     status: $Enums.ReportStatus
     createdAt?: Date | string
-    location: LocationCreateNestedOneWithoutWaterQualityReportInput
+    cluster: LocationClusterCreateNestedOneWithoutWaterQualityReportInput
     volunteer?: VolunteerCreateNestedOneWithoutWaterQualityReportsInput
     communityUser?: CommunityUserCreateNestedOneWithoutWaterQualityReportsInput
   }
@@ -21387,7 +22247,7 @@ export namespace Prisma {
     waterSource: $Enums.WaterSource
     qualityPredicted: number
     deviceId: number
-    locationId: number
+    clusterId: number
     status: $Enums.ReportStatus
     createdAt?: Date | string
   }
@@ -21415,14 +22275,13 @@ export namespace Prisma {
     postalCode?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    WaterQualityReport?: WaterQualityReportUpdateManyWithoutLocationNestedInput
-    cluster?: LocationClusterUpdateOneWithoutLocationsNestedInput
     hospitalHealthOfficials?: HealthOfficialUpdateManyWithoutHospitalLocationNestedInput
     volunteers?: VolunteerUpdateManyWithoutLocationNestedInput
     communityUsers?: CommunityUserUpdateManyWithoutLocationNestedInput
     admins?: AdminUpdateManyWithoutLocationNestedInput
     tasks?: TaskUpdateManyWithoutLocationNestedInput
     healthReportOthers?: HealthReportOthersUpdateManyWithoutPatientLocationNestedInput
+    LocationCluster?: LocationClusterUpdateOneWithoutLocationsNestedInput
   }
 
   export type LocationUncheckedUpdateWithoutHealthOfficialsInput = {
@@ -21432,10 +22291,9 @@ export namespace Prisma {
     state?: StringFieldUpdateOperationsInput | string
     country?: StringFieldUpdateOperationsInput | string
     postalCode?: StringFieldUpdateOperationsInput | string
-    clusterId?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    WaterQualityReport?: WaterQualityReportUncheckedUpdateManyWithoutLocationNestedInput
+    locationClusterId?: NullableIntFieldUpdateOperationsInput | number | null
     hospitalHealthOfficials?: HealthOfficialUncheckedUpdateManyWithoutHospitalLocationNestedInput
     volunteers?: VolunteerUncheckedUpdateManyWithoutLocationNestedInput
     communityUsers?: CommunityUserUncheckedUpdateManyWithoutLocationNestedInput
@@ -21457,14 +22315,13 @@ export namespace Prisma {
     postalCode?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    WaterQualityReport?: WaterQualityReportUpdateManyWithoutLocationNestedInput
-    cluster?: LocationClusterUpdateOneWithoutLocationsNestedInput
     healthOfficials?: HealthOfficialUpdateManyWithoutLocationNestedInput
     volunteers?: VolunteerUpdateManyWithoutLocationNestedInput
     communityUsers?: CommunityUserUpdateManyWithoutLocationNestedInput
     admins?: AdminUpdateManyWithoutLocationNestedInput
     tasks?: TaskUpdateManyWithoutLocationNestedInput
     healthReportOthers?: HealthReportOthersUpdateManyWithoutPatientLocationNestedInput
+    LocationCluster?: LocationClusterUpdateOneWithoutLocationsNestedInput
   }
 
   export type LocationUncheckedUpdateWithoutHospitalHealthOfficialsInput = {
@@ -21474,16 +22331,53 @@ export namespace Prisma {
     state?: StringFieldUpdateOperationsInput | string
     country?: StringFieldUpdateOperationsInput | string
     postalCode?: StringFieldUpdateOperationsInput | string
-    clusterId?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    WaterQualityReport?: WaterQualityReportUncheckedUpdateManyWithoutLocationNestedInput
+    locationClusterId?: NullableIntFieldUpdateOperationsInput | number | null
     healthOfficials?: HealthOfficialUncheckedUpdateManyWithoutLocationNestedInput
     volunteers?: VolunteerUncheckedUpdateManyWithoutLocationNestedInput
     communityUsers?: CommunityUserUncheckedUpdateManyWithoutLocationNestedInput
     admins?: AdminUncheckedUpdateManyWithoutLocationNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutLocationNestedInput
     healthReportOthers?: HealthReportOthersUncheckedUpdateManyWithoutPatientLocationNestedInput
+  }
+
+  export type LocationClusterUpdateToOneWithWhereWithoutHealthOfficialInput = {
+    where?: LocationClusterWhereInput
+    data: XOR<LocationClusterUpdateWithoutHealthOfficialInput, LocationClusterUncheckedUpdateWithoutHealthOfficialInput>
+  }
+
+  export type LocationClusterUpdateWithoutHealthOfficialInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    count?: IntFieldUpdateOperationsInput | number
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    locations?: LocationUpdateManyWithoutLocationClusterNestedInput
+    alerts?: AlertUpdateManyWithoutClusterNestedInput
+    WaterQualityReport?: WaterQualityReportUpdateManyWithoutClusterNestedInput
+    Volunteer?: VolunteerUpdateManyWithoutClusterNestedInput
+    CommunityUser?: CommunityUserUpdateManyWithoutClusterNestedInput
+    Admin?: AdminUpdateManyWithoutClusterNestedInput
+  }
+
+  export type LocationClusterUncheckedUpdateWithoutHealthOfficialInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    count?: IntFieldUpdateOperationsInput | number
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    locations?: LocationUncheckedUpdateManyWithoutLocationClusterNestedInput
+    alerts?: AlertUncheckedUpdateManyWithoutClusterNestedInput
+    WaterQualityReport?: WaterQualityReportUncheckedUpdateManyWithoutClusterNestedInput
+    Volunteer?: VolunteerUncheckedUpdateManyWithoutClusterNestedInput
+    CommunityUser?: CommunityUserUncheckedUpdateManyWithoutClusterNestedInput
+    Admin?: AdminUncheckedUpdateManyWithoutClusterNestedInput
   }
 
   export type HealthReportSelfUpsertWithWhereUniqueWithoutHealthOfficialInput = {
@@ -21514,6 +22408,13 @@ export namespace Prisma {
     symptoms?: StringNullableListFilter<"HealthReportSelf">
     diseasePredicted?: EnumDiseaseFilter<"HealthReportSelf"> | $Enums.Disease
     severity?: FloatFilter<"HealthReportSelf"> | number
+    symptomsSeverity?: EnumSymptomsSeverityNullableListFilter<"HealthReportSelf">
+    symptomsDuration?: IntFilter<"HealthReportSelf"> | number
+    symptomsOnset?: EnumSymptomsOnsetFilter<"HealthReportSelf"> | $Enums.SymptomsOnset
+    currentMedication?: StringNullableFilter<"HealthReportSelf"> | string | null
+    cronicConditions?: StringNullableListFilter<"HealthReportSelf">
+    additionalNotes?: StringNullableFilter<"HealthReportSelf"> | string | null
+    status?: EnumReportStatusFilter<"HealthReportSelf"> | $Enums.ReportStatus
     createdAt?: DateTimeFilter<"HealthReportSelf"> | Date | string
     updatedAt?: DateTimeFilter<"HealthReportSelf"> | Date | string
   }
@@ -21592,7 +22493,7 @@ export namespace Prisma {
     waterSource?: EnumWaterSourceFilter<"WaterQualityReport"> | $Enums.WaterSource
     qualityPredicted?: FloatFilter<"WaterQualityReport"> | number
     deviceId?: IntFilter<"WaterQualityReport"> | number
-    locationId?: IntFilter<"WaterQualityReport"> | number
+    clusterId?: IntFilter<"WaterQualityReport"> | number
     status?: EnumReportStatusFilter<"WaterQualityReport"> | $Enums.ReportStatus
     createdAt?: DateTimeFilter<"WaterQualityReport"> | Date | string
   }
@@ -21641,6 +22542,13 @@ export namespace Prisma {
     symptoms?: HealthReportSelfCreatesymptomsInput | string[]
     diseasePredicted: $Enums.Disease
     severity: number
+    symptomsSeverity?: HealthReportSelfCreatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration: number
+    symptomsOnset: $Enums.SymptomsOnset
+    currentMedication?: string | null
+    cronicConditions?: HealthReportSelfCreatecronicConditionsInput | string[]
+    additionalNotes?: string | null
+    status: $Enums.ReportStatus
     createdAt?: Date | string
     updatedAt?: Date | string
     healthOfficial?: HealthOfficialCreateNestedOneWithoutReportsInput
@@ -21655,6 +22563,13 @@ export namespace Prisma {
     symptoms?: HealthReportSelfCreatesymptomsInput | string[]
     diseasePredicted: $Enums.Disease
     severity: number
+    symptomsSeverity?: HealthReportSelfCreatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration: number
+    symptomsOnset: $Enums.SymptomsOnset
+    currentMedication?: string | null
+    cronicConditions?: HealthReportSelfCreatecronicConditionsInput | string[]
+    additionalNotes?: string | null
+    status: $Enums.ReportStatus
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -21675,6 +22590,12 @@ export namespace Prisma {
     patientGender: $Enums.Gender
     patientPhone: string
     symptoms?: HealthReportOthersCreatesymptomsInput | string[]
+    symptomsSeverity?: HealthReportOthersCreatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration: number
+    symptomsOnset: $Enums.SymptomsOnset
+    currentMedication?: string | null
+    cronicConditions?: HealthReportOthersCreatecronicConditionsInput | string[]
+    additionalNotes?: string | null
     diseasePredicted: $Enums.Disease
     severity: number
     status: $Enums.ReportStatus
@@ -21691,6 +22612,12 @@ export namespace Prisma {
     patientPhone: string
     patientLocationId: number
     symptoms?: HealthReportOthersCreatesymptomsInput | string[]
+    symptomsSeverity?: HealthReportOthersCreatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration: number
+    symptomsOnset: $Enums.SymptomsOnset
+    currentMedication?: string | null
+    cronicConditions?: HealthReportOthersCreatecronicConditionsInput | string[]
+    additionalNotes?: string | null
     diseasePredicted: $Enums.Disease
     severity: number
     status: $Enums.ReportStatus
@@ -21726,7 +22653,7 @@ export namespace Prisma {
     deviceId: number
     status: $Enums.ReportStatus
     createdAt?: Date | string
-    location: LocationCreateNestedOneWithoutWaterQualityReportInput
+    cluster: LocationClusterCreateNestedOneWithoutWaterQualityReportInput
     healthOfficial?: HealthOfficialCreateNestedOneWithoutWaterQualityReportsInput
     communityUser?: CommunityUserCreateNestedOneWithoutWaterQualityReportsInput
   }
@@ -21750,7 +22677,7 @@ export namespace Prisma {
     waterSource: $Enums.WaterSource
     qualityPredicted: number
     deviceId: number
-    locationId: number
+    clusterId: number
     status: $Enums.ReportStatus
     createdAt?: Date | string
   }
@@ -21778,14 +22705,13 @@ export namespace Prisma {
     postalCode?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    WaterQualityReport?: WaterQualityReportUpdateManyWithoutLocationNestedInput
-    cluster?: LocationClusterUpdateOneWithoutLocationsNestedInput
     healthOfficials?: HealthOfficialUpdateManyWithoutLocationNestedInput
     hospitalHealthOfficials?: HealthOfficialUpdateManyWithoutHospitalLocationNestedInput
     communityUsers?: CommunityUserUpdateManyWithoutLocationNestedInput
     admins?: AdminUpdateManyWithoutLocationNestedInput
     tasks?: TaskUpdateManyWithoutLocationNestedInput
     healthReportOthers?: HealthReportOthersUpdateManyWithoutPatientLocationNestedInput
+    LocationCluster?: LocationClusterUpdateOneWithoutLocationsNestedInput
   }
 
   export type LocationUncheckedUpdateWithoutVolunteersInput = {
@@ -21795,16 +22721,53 @@ export namespace Prisma {
     state?: StringFieldUpdateOperationsInput | string
     country?: StringFieldUpdateOperationsInput | string
     postalCode?: StringFieldUpdateOperationsInput | string
-    clusterId?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    WaterQualityReport?: WaterQualityReportUncheckedUpdateManyWithoutLocationNestedInput
+    locationClusterId?: NullableIntFieldUpdateOperationsInput | number | null
     healthOfficials?: HealthOfficialUncheckedUpdateManyWithoutLocationNestedInput
     hospitalHealthOfficials?: HealthOfficialUncheckedUpdateManyWithoutHospitalLocationNestedInput
     communityUsers?: CommunityUserUncheckedUpdateManyWithoutLocationNestedInput
     admins?: AdminUncheckedUpdateManyWithoutLocationNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutLocationNestedInput
     healthReportOthers?: HealthReportOthersUncheckedUpdateManyWithoutPatientLocationNestedInput
+  }
+
+  export type LocationClusterUpdateToOneWithWhereWithoutVolunteerInput = {
+    where?: LocationClusterWhereInput
+    data: XOR<LocationClusterUpdateWithoutVolunteerInput, LocationClusterUncheckedUpdateWithoutVolunteerInput>
+  }
+
+  export type LocationClusterUpdateWithoutVolunteerInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    count?: IntFieldUpdateOperationsInput | number
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    locations?: LocationUpdateManyWithoutLocationClusterNestedInput
+    alerts?: AlertUpdateManyWithoutClusterNestedInput
+    WaterQualityReport?: WaterQualityReportUpdateManyWithoutClusterNestedInput
+    HealthOfficial?: HealthOfficialUpdateManyWithoutClusterNestedInput
+    CommunityUser?: CommunityUserUpdateManyWithoutClusterNestedInput
+    Admin?: AdminUpdateManyWithoutClusterNestedInput
+  }
+
+  export type LocationClusterUncheckedUpdateWithoutVolunteerInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    count?: IntFieldUpdateOperationsInput | number
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    locations?: LocationUncheckedUpdateManyWithoutLocationClusterNestedInput
+    alerts?: AlertUncheckedUpdateManyWithoutClusterNestedInput
+    WaterQualityReport?: WaterQualityReportUncheckedUpdateManyWithoutClusterNestedInput
+    HealthOfficial?: HealthOfficialUncheckedUpdateManyWithoutClusterNestedInput
+    CommunityUser?: CommunityUserUncheckedUpdateManyWithoutClusterNestedInput
+    Admin?: AdminUncheckedUpdateManyWithoutClusterNestedInput
   }
 
   export type TaskUpsertWithWhereUniqueWithoutVolunteerInput = {
@@ -21867,6 +22830,12 @@ export namespace Prisma {
     patientPhone?: StringFilter<"HealthReportOthers"> | string
     patientLocationId?: IntFilter<"HealthReportOthers"> | number
     symptoms?: StringNullableListFilter<"HealthReportOthers">
+    symptomsSeverity?: EnumSymptomsSeverityNullableListFilter<"HealthReportOthers">
+    symptomsDuration?: IntFilter<"HealthReportOthers"> | number
+    symptomsOnset?: EnumSymptomsOnsetFilter<"HealthReportOthers"> | $Enums.SymptomsOnset
+    currentMedication?: StringNullableFilter<"HealthReportOthers"> | string | null
+    cronicConditions?: StringNullableListFilter<"HealthReportOthers">
+    additionalNotes?: StringNullableFilter<"HealthReportOthers"> | string | null
     diseasePredicted?: EnumDiseaseFilter<"HealthReportOthers"> | $Enums.Disease
     severity?: FloatFilter<"HealthReportOthers"> | number
     status?: EnumReportStatusFilter<"HealthReportOthers"> | $Enums.ReportStatus
@@ -21895,6 +22864,13 @@ export namespace Prisma {
     symptoms?: HealthReportSelfCreatesymptomsInput | string[]
     diseasePredicted: $Enums.Disease
     severity: number
+    symptomsSeverity?: HealthReportSelfCreatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration: number
+    symptomsOnset: $Enums.SymptomsOnset
+    currentMedication?: string | null
+    cronicConditions?: HealthReportSelfCreatecronicConditionsInput | string[]
+    additionalNotes?: string | null
+    status: $Enums.ReportStatus
     createdAt?: Date | string
     updatedAt?: Date | string
     healthOfficial?: HealthOfficialCreateNestedOneWithoutReportsInput
@@ -21909,6 +22885,13 @@ export namespace Prisma {
     symptoms?: HealthReportSelfCreatesymptomsInput | string[]
     diseasePredicted: $Enums.Disease
     severity: number
+    symptomsSeverity?: HealthReportSelfCreatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration: number
+    symptomsOnset: $Enums.SymptomsOnset
+    currentMedication?: string | null
+    cronicConditions?: HealthReportSelfCreatecronicConditionsInput | string[]
+    additionalNotes?: string | null
+    status: $Enums.ReportStatus
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -21941,7 +22924,7 @@ export namespace Prisma {
     deviceId: number
     status: $Enums.ReportStatus
     createdAt?: Date | string
-    location: LocationCreateNestedOneWithoutWaterQualityReportInput
+    cluster: LocationClusterCreateNestedOneWithoutWaterQualityReportInput
     volunteer?: VolunteerCreateNestedOneWithoutWaterQualityReportsInput
     healthOfficial?: HealthOfficialCreateNestedOneWithoutWaterQualityReportsInput
   }
@@ -21965,7 +22948,7 @@ export namespace Prisma {
     waterSource: $Enums.WaterSource
     qualityPredicted: number
     deviceId: number
-    locationId: number
+    clusterId: number
     status: $Enums.ReportStatus
     createdAt?: Date | string
   }
@@ -21978,6 +22961,44 @@ export namespace Prisma {
   export type WaterQualityReportCreateManyCommunityUserInputEnvelope = {
     data: WaterQualityReportCreateManyCommunityUserInput | WaterQualityReportCreateManyCommunityUserInput[]
     skipDuplicates?: boolean
+  }
+
+  export type LocationClusterUpdateToOneWithWhereWithoutCommunityUserInput = {
+    where?: LocationClusterWhereInput
+    data: XOR<LocationClusterUpdateWithoutCommunityUserInput, LocationClusterUncheckedUpdateWithoutCommunityUserInput>
+  }
+
+  export type LocationClusterUpdateWithoutCommunityUserInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    count?: IntFieldUpdateOperationsInput | number
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    locations?: LocationUpdateManyWithoutLocationClusterNestedInput
+    alerts?: AlertUpdateManyWithoutClusterNestedInput
+    WaterQualityReport?: WaterQualityReportUpdateManyWithoutClusterNestedInput
+    HealthOfficial?: HealthOfficialUpdateManyWithoutClusterNestedInput
+    Volunteer?: VolunteerUpdateManyWithoutClusterNestedInput
+    Admin?: AdminUpdateManyWithoutClusterNestedInput
+  }
+
+  export type LocationClusterUncheckedUpdateWithoutCommunityUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    count?: IntFieldUpdateOperationsInput | number
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    locations?: LocationUncheckedUpdateManyWithoutLocationClusterNestedInput
+    alerts?: AlertUncheckedUpdateManyWithoutClusterNestedInput
+    WaterQualityReport?: WaterQualityReportUncheckedUpdateManyWithoutClusterNestedInput
+    HealthOfficial?: HealthOfficialUncheckedUpdateManyWithoutClusterNestedInput
+    Volunteer?: VolunteerUncheckedUpdateManyWithoutClusterNestedInput
+    Admin?: AdminUncheckedUpdateManyWithoutClusterNestedInput
   }
 
   export type LocationUpdateToOneWithWhereWithoutCommunityUsersInput = {
@@ -21993,14 +23014,13 @@ export namespace Prisma {
     postalCode?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    WaterQualityReport?: WaterQualityReportUpdateManyWithoutLocationNestedInput
-    cluster?: LocationClusterUpdateOneWithoutLocationsNestedInput
     healthOfficials?: HealthOfficialUpdateManyWithoutLocationNestedInput
     hospitalHealthOfficials?: HealthOfficialUpdateManyWithoutHospitalLocationNestedInput
     volunteers?: VolunteerUpdateManyWithoutLocationNestedInput
     admins?: AdminUpdateManyWithoutLocationNestedInput
     tasks?: TaskUpdateManyWithoutLocationNestedInput
     healthReportOthers?: HealthReportOthersUpdateManyWithoutPatientLocationNestedInput
+    LocationCluster?: LocationClusterUpdateOneWithoutLocationsNestedInput
   }
 
   export type LocationUncheckedUpdateWithoutCommunityUsersInput = {
@@ -22010,10 +23030,9 @@ export namespace Prisma {
     state?: StringFieldUpdateOperationsInput | string
     country?: StringFieldUpdateOperationsInput | string
     postalCode?: StringFieldUpdateOperationsInput | string
-    clusterId?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    WaterQualityReport?: WaterQualityReportUncheckedUpdateManyWithoutLocationNestedInput
+    locationClusterId?: NullableIntFieldUpdateOperationsInput | number | null
     healthOfficials?: HealthOfficialUncheckedUpdateManyWithoutLocationNestedInput
     hospitalHealthOfficials?: HealthOfficialUncheckedUpdateManyWithoutHospitalLocationNestedInput
     volunteers?: VolunteerUncheckedUpdateManyWithoutLocationNestedInput
@@ -22067,14 +23086,13 @@ export namespace Prisma {
     postalCode?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    WaterQualityReport?: WaterQualityReportUpdateManyWithoutLocationNestedInput
-    cluster?: LocationClusterUpdateOneWithoutLocationsNestedInput
     healthOfficials?: HealthOfficialUpdateManyWithoutLocationNestedInput
     hospitalHealthOfficials?: HealthOfficialUpdateManyWithoutHospitalLocationNestedInput
     volunteers?: VolunteerUpdateManyWithoutLocationNestedInput
     communityUsers?: CommunityUserUpdateManyWithoutLocationNestedInput
     tasks?: TaskUpdateManyWithoutLocationNestedInput
     healthReportOthers?: HealthReportOthersUpdateManyWithoutPatientLocationNestedInput
+    LocationCluster?: LocationClusterUpdateOneWithoutLocationsNestedInput
   }
 
   export type LocationUncheckedUpdateWithoutAdminsInput = {
@@ -22084,16 +23102,53 @@ export namespace Prisma {
     state?: StringFieldUpdateOperationsInput | string
     country?: StringFieldUpdateOperationsInput | string
     postalCode?: StringFieldUpdateOperationsInput | string
-    clusterId?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    WaterQualityReport?: WaterQualityReportUncheckedUpdateManyWithoutLocationNestedInput
+    locationClusterId?: NullableIntFieldUpdateOperationsInput | number | null
     healthOfficials?: HealthOfficialUncheckedUpdateManyWithoutLocationNestedInput
     hospitalHealthOfficials?: HealthOfficialUncheckedUpdateManyWithoutHospitalLocationNestedInput
     volunteers?: VolunteerUncheckedUpdateManyWithoutLocationNestedInput
     communityUsers?: CommunityUserUncheckedUpdateManyWithoutLocationNestedInput
     tasks?: TaskUncheckedUpdateManyWithoutLocationNestedInput
     healthReportOthers?: HealthReportOthersUncheckedUpdateManyWithoutPatientLocationNestedInput
+  }
+
+  export type LocationClusterUpdateToOneWithWhereWithoutAdminInput = {
+    where?: LocationClusterWhereInput
+    data: XOR<LocationClusterUpdateWithoutAdminInput, LocationClusterUncheckedUpdateWithoutAdminInput>
+  }
+
+  export type LocationClusterUpdateWithoutAdminInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    count?: IntFieldUpdateOperationsInput | number
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    locations?: LocationUpdateManyWithoutLocationClusterNestedInput
+    alerts?: AlertUpdateManyWithoutClusterNestedInput
+    WaterQualityReport?: WaterQualityReportUpdateManyWithoutClusterNestedInput
+    HealthOfficial?: HealthOfficialUpdateManyWithoutClusterNestedInput
+    Volunteer?: VolunteerUpdateManyWithoutClusterNestedInput
+    CommunityUser?: CommunityUserUpdateManyWithoutClusterNestedInput
+  }
+
+  export type LocationClusterUncheckedUpdateWithoutAdminInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    count?: IntFieldUpdateOperationsInput | number
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    locations?: LocationUncheckedUpdateManyWithoutLocationClusterNestedInput
+    alerts?: AlertUncheckedUpdateManyWithoutClusterNestedInput
+    WaterQualityReport?: WaterQualityReportUncheckedUpdateManyWithoutClusterNestedInput
+    HealthOfficial?: HealthOfficialUncheckedUpdateManyWithoutClusterNestedInput
+    Volunteer?: VolunteerUncheckedUpdateManyWithoutClusterNestedInput
+    CommunityUser?: CommunityUserUncheckedUpdateManyWithoutClusterNestedInput
   }
 
   export type HealthOfficialCreateWithoutReportsInput = {
@@ -22115,6 +23170,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     location: LocationCreateNestedOneWithoutHealthOfficialsInput
     hospitalLocation?: LocationCreateNestedOneWithoutHospitalHealthOfficialsInput
+    cluster: LocationClusterCreateNestedOneWithoutHealthOfficialInput
     tasks?: TaskCreateNestedManyWithoutHealthOfficialInput
     waterQualityReports?: WaterQualityReportCreateNestedManyWithoutHealthOfficialInput
   }
@@ -22129,6 +23185,7 @@ export namespace Prisma {
     abhaId?: string | null
     age?: number | null
     locationId: number
+    clusterId: number
     licenseNumber?: string | null
     hospitalName?: string | null
     hospitalLocationId?: number | null
@@ -22161,6 +23218,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     location: LocationCreateNestedOneWithoutVolunteersInput
+    cluster: LocationClusterCreateNestedOneWithoutVolunteerInput
     tasks?: TaskCreateNestedManyWithoutVolunteerInput
     healthReportOthers?: HealthReportOthersCreateNestedManyWithoutReporterInput
     waterQualityReports?: WaterQualityReportCreateNestedManyWithoutVolunteerInput
@@ -22175,6 +23233,7 @@ export namespace Prisma {
     phone: string
     age?: number | null
     locationId: number
+    clusterId: number
     activeAssignments?: number
     tasksCompleted?: number
     peopleHelped?: number
@@ -22199,6 +23258,7 @@ export namespace Prisma {
     age?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    cluster: LocationClusterCreateNestedOneWithoutCommunityUserInput
     location: LocationCreateNestedOneWithoutCommunityUsersInput
     waterQualityReports?: WaterQualityReportCreateNestedManyWithoutCommunityUserInput
   }
@@ -22212,6 +23272,7 @@ export namespace Prisma {
     phone: string
     age?: number | null
     locationId: number
+    clusterId: number
     createdAt?: Date | string
     updatedAt?: Date | string
     waterQualityReports?: WaterQualityReportUncheckedCreateNestedManyWithoutCommunityUserInput
@@ -22252,6 +23313,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     location?: LocationUpdateOneRequiredWithoutHealthOfficialsNestedInput
     hospitalLocation?: LocationUpdateOneWithoutHospitalHealthOfficialsNestedInput
+    cluster?: LocationClusterUpdateOneRequiredWithoutHealthOfficialNestedInput
     tasks?: TaskUpdateManyWithoutHealthOfficialNestedInput
     waterQualityReports?: WaterQualityReportUpdateManyWithoutHealthOfficialNestedInput
   }
@@ -22266,6 +23328,7 @@ export namespace Prisma {
     abhaId?: NullableStringFieldUpdateOperationsInput | string | null
     age?: NullableIntFieldUpdateOperationsInput | number | null
     locationId?: IntFieldUpdateOperationsInput | number
+    clusterId?: IntFieldUpdateOperationsInput | number
     licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
     hospitalName?: NullableStringFieldUpdateOperationsInput | string | null
     hospitalLocationId?: NullableIntFieldUpdateOperationsInput | number | null
@@ -22304,6 +23367,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     location?: LocationUpdateOneRequiredWithoutVolunteersNestedInput
+    cluster?: LocationClusterUpdateOneRequiredWithoutVolunteerNestedInput
     tasks?: TaskUpdateManyWithoutVolunteerNestedInput
     healthReportOthers?: HealthReportOthersUpdateManyWithoutReporterNestedInput
     waterQualityReports?: WaterQualityReportUpdateManyWithoutVolunteerNestedInput
@@ -22318,6 +23382,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     age?: NullableIntFieldUpdateOperationsInput | number | null
     locationId?: IntFieldUpdateOperationsInput | number
+    clusterId?: IntFieldUpdateOperationsInput | number
     activeAssignments?: IntFieldUpdateOperationsInput | number
     tasksCompleted?: IntFieldUpdateOperationsInput | number
     peopleHelped?: IntFieldUpdateOperationsInput | number
@@ -22348,6 +23413,7 @@ export namespace Prisma {
     age?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    cluster?: LocationClusterUpdateOneRequiredWithoutCommunityUserNestedInput
     location?: LocationUpdateOneRequiredWithoutCommunityUsersNestedInput
     waterQualityReports?: WaterQualityReportUpdateManyWithoutCommunityUserNestedInput
   }
@@ -22361,6 +23427,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     age?: NullableIntFieldUpdateOperationsInput | number | null
     locationId?: IntFieldUpdateOperationsInput | number
+    clusterId?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     waterQualityReports?: WaterQualityReportUncheckedUpdateManyWithoutCommunityUserNestedInput
@@ -22379,6 +23446,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     location: LocationCreateNestedOneWithoutVolunteersInput
+    cluster: LocationClusterCreateNestedOneWithoutVolunteerInput
     tasks?: TaskCreateNestedManyWithoutVolunteerInput
     reports?: HealthReportSelfCreateNestedManyWithoutVolunteerInput
     waterQualityReports?: WaterQualityReportCreateNestedManyWithoutVolunteerInput
@@ -22393,6 +23461,7 @@ export namespace Prisma {
     phone: string
     age?: number | null
     locationId: number
+    clusterId: number
     activeAssignments?: number
     tasksCompleted?: number
     peopleHelped?: number
@@ -22432,6 +23501,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     location?: LocationUpdateOneRequiredWithoutVolunteersNestedInput
+    cluster?: LocationClusterUpdateOneRequiredWithoutVolunteerNestedInput
     tasks?: TaskUpdateManyWithoutVolunteerNestedInput
     reports?: HealthReportSelfUpdateManyWithoutVolunteerNestedInput
     waterQualityReports?: WaterQualityReportUpdateManyWithoutVolunteerNestedInput
@@ -22446,6 +23516,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     age?: NullableIntFieldUpdateOperationsInput | number | null
     locationId?: IntFieldUpdateOperationsInput | number
+    clusterId?: IntFieldUpdateOperationsInput | number
     activeAssignments?: IntFieldUpdateOperationsInput | number
     tasksCompleted?: IntFieldUpdateOperationsInput | number
     peopleHelped?: IntFieldUpdateOperationsInput | number
@@ -22469,14 +23540,13 @@ export namespace Prisma {
     postalCode?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    WaterQualityReport?: WaterQualityReportUpdateManyWithoutLocationNestedInput
-    cluster?: LocationClusterUpdateOneWithoutLocationsNestedInput
     healthOfficials?: HealthOfficialUpdateManyWithoutLocationNestedInput
     hospitalHealthOfficials?: HealthOfficialUpdateManyWithoutHospitalLocationNestedInput
     volunteers?: VolunteerUpdateManyWithoutLocationNestedInput
     communityUsers?: CommunityUserUpdateManyWithoutLocationNestedInput
     admins?: AdminUpdateManyWithoutLocationNestedInput
     tasks?: TaskUpdateManyWithoutLocationNestedInput
+    LocationCluster?: LocationClusterUpdateOneWithoutLocationsNestedInput
   }
 
   export type LocationUncheckedUpdateWithoutHealthReportOthersInput = {
@@ -22486,10 +23556,9 @@ export namespace Prisma {
     state?: StringFieldUpdateOperationsInput | string
     country?: StringFieldUpdateOperationsInput | string
     postalCode?: StringFieldUpdateOperationsInput | string
-    clusterId?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    WaterQualityReport?: WaterQualityReportUncheckedUpdateManyWithoutLocationNestedInput
+    locationClusterId?: NullableIntFieldUpdateOperationsInput | number | null
     healthOfficials?: HealthOfficialUncheckedUpdateManyWithoutLocationNestedInput
     hospitalHealthOfficials?: HealthOfficialUncheckedUpdateManyWithoutHospitalLocationNestedInput
     volunteers?: VolunteerUncheckedUpdateManyWithoutLocationNestedInput
@@ -22511,6 +23580,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     location: LocationCreateNestedOneWithoutVolunteersInput
+    cluster: LocationClusterCreateNestedOneWithoutVolunteerInput
     reports?: HealthReportSelfCreateNestedManyWithoutVolunteerInput
     healthReportOthers?: HealthReportOthersCreateNestedManyWithoutReporterInput
     waterQualityReports?: WaterQualityReportCreateNestedManyWithoutVolunteerInput
@@ -22525,6 +23595,7 @@ export namespace Prisma {
     phone: string
     age?: number | null
     locationId: number
+    clusterId: number
     activeAssignments?: number
     tasksCompleted?: number
     peopleHelped?: number
@@ -22559,6 +23630,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     location: LocationCreateNestedOneWithoutHealthOfficialsInput
     hospitalLocation?: LocationCreateNestedOneWithoutHospitalHealthOfficialsInput
+    cluster: LocationClusterCreateNestedOneWithoutHealthOfficialInput
     reports?: HealthReportSelfCreateNestedManyWithoutHealthOfficialInput
     waterQualityReports?: WaterQualityReportCreateNestedManyWithoutHealthOfficialInput
   }
@@ -22573,6 +23645,7 @@ export namespace Prisma {
     abhaId?: string | null
     age?: number | null
     locationId: number
+    clusterId: number
     licenseNumber?: string | null
     hospitalName?: string | null
     hospitalLocationId?: number | null
@@ -22605,14 +23678,13 @@ export namespace Prisma {
     postalCode?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    WaterQualityReport?: WaterQualityReportUpdateManyWithoutLocationNestedInput
-    cluster?: LocationClusterUpdateOneWithoutLocationsNestedInput
     healthOfficials?: HealthOfficialUpdateManyWithoutLocationNestedInput
     hospitalHealthOfficials?: HealthOfficialUpdateManyWithoutHospitalLocationNestedInput
     volunteers?: VolunteerUpdateManyWithoutLocationNestedInput
     communityUsers?: CommunityUserUpdateManyWithoutLocationNestedInput
     admins?: AdminUpdateManyWithoutLocationNestedInput
     healthReportOthers?: HealthReportOthersUpdateManyWithoutPatientLocationNestedInput
+    LocationCluster?: LocationClusterUpdateOneWithoutLocationsNestedInput
   }
 
   export type LocationUncheckedUpdateWithoutTasksInput = {
@@ -22622,10 +23694,9 @@ export namespace Prisma {
     state?: StringFieldUpdateOperationsInput | string
     country?: StringFieldUpdateOperationsInput | string
     postalCode?: StringFieldUpdateOperationsInput | string
-    clusterId?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    WaterQualityReport?: WaterQualityReportUncheckedUpdateManyWithoutLocationNestedInput
+    locationClusterId?: NullableIntFieldUpdateOperationsInput | number | null
     healthOfficials?: HealthOfficialUncheckedUpdateManyWithoutLocationNestedInput
     hospitalHealthOfficials?: HealthOfficialUncheckedUpdateManyWithoutHospitalLocationNestedInput
     volunteers?: VolunteerUncheckedUpdateManyWithoutLocationNestedInput
@@ -22658,6 +23729,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     location?: LocationUpdateOneRequiredWithoutVolunteersNestedInput
+    cluster?: LocationClusterUpdateOneRequiredWithoutVolunteerNestedInput
     reports?: HealthReportSelfUpdateManyWithoutVolunteerNestedInput
     healthReportOthers?: HealthReportOthersUpdateManyWithoutReporterNestedInput
     waterQualityReports?: WaterQualityReportUpdateManyWithoutVolunteerNestedInput
@@ -22672,6 +23744,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     age?: NullableIntFieldUpdateOperationsInput | number | null
     locationId?: IntFieldUpdateOperationsInput | number
+    clusterId?: IntFieldUpdateOperationsInput | number
     activeAssignments?: IntFieldUpdateOperationsInput | number
     tasksCompleted?: IntFieldUpdateOperationsInput | number
     peopleHelped?: IntFieldUpdateOperationsInput | number
@@ -22712,6 +23785,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     location?: LocationUpdateOneRequiredWithoutHealthOfficialsNestedInput
     hospitalLocation?: LocationUpdateOneWithoutHospitalHealthOfficialsNestedInput
+    cluster?: LocationClusterUpdateOneRequiredWithoutHealthOfficialNestedInput
     reports?: HealthReportSelfUpdateManyWithoutHealthOfficialNestedInput
     waterQualityReports?: WaterQualityReportUpdateManyWithoutHealthOfficialNestedInput
   }
@@ -22726,6 +23800,7 @@ export namespace Prisma {
     abhaId?: NullableStringFieldUpdateOperationsInput | string | null
     age?: NullableIntFieldUpdateOperationsInput | number | null
     locationId?: IntFieldUpdateOperationsInput | number
+    clusterId?: IntFieldUpdateOperationsInput | number
     licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
     hospitalName?: NullableStringFieldUpdateOperationsInput | string | null
     hospitalLocationId?: NullableIntFieldUpdateOperationsInput | number | null
@@ -22738,129 +23813,6 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     reports?: HealthReportSelfUncheckedUpdateManyWithoutHealthOfficialNestedInput
     waterQualityReports?: WaterQualityReportUncheckedUpdateManyWithoutHealthOfficialNestedInput
-  }
-
-  export type WaterQualityReportCreateWithoutLocationInput = {
-    userType: $Enums.Role
-    turbidity: number
-    phLevel: number
-    hardness: number
-    tds: number
-    chloramines: number
-    suflates: number
-    conductivity: number
-    organicCarbon: number
-    trihalomethanes: number
-    waterTaste: $Enums.WaterTaste
-    waterLooks: $Enums.WaterLooks
-    waterSource: $Enums.WaterSource
-    qualityPredicted: number
-    deviceId: number
-    status: $Enums.ReportStatus
-    createdAt?: Date | string
-    volunteer?: VolunteerCreateNestedOneWithoutWaterQualityReportsInput
-    healthOfficial?: HealthOfficialCreateNestedOneWithoutWaterQualityReportsInput
-    communityUser?: CommunityUserCreateNestedOneWithoutWaterQualityReportsInput
-  }
-
-  export type WaterQualityReportUncheckedCreateWithoutLocationInput = {
-    id?: number
-    communityUserId?: string | null
-    healthOfficialId?: string | null
-    volunteerId?: string | null
-    userType: $Enums.Role
-    turbidity: number
-    phLevel: number
-    hardness: number
-    tds: number
-    chloramines: number
-    suflates: number
-    conductivity: number
-    organicCarbon: number
-    trihalomethanes: number
-    waterTaste: $Enums.WaterTaste
-    waterLooks: $Enums.WaterLooks
-    waterSource: $Enums.WaterSource
-    qualityPredicted: number
-    deviceId: number
-    status: $Enums.ReportStatus
-    createdAt?: Date | string
-  }
-
-  export type WaterQualityReportCreateOrConnectWithoutLocationInput = {
-    where: WaterQualityReportWhereUniqueInput
-    create: XOR<WaterQualityReportCreateWithoutLocationInput, WaterQualityReportUncheckedCreateWithoutLocationInput>
-  }
-
-  export type WaterQualityReportUpsertWithWhereUniqueWithoutLocationInput = {
-    where: WaterQualityReportWhereUniqueInput
-    update: XOR<WaterQualityReportUpdateWithoutLocationInput, WaterQualityReportUncheckedUpdateWithoutLocationInput>
-    create: XOR<WaterQualityReportCreateWithoutLocationInput, WaterQualityReportUncheckedCreateWithoutLocationInput>
-  }
-
-  export type WaterQualityReportCreateManyLocationInputEnvelope = {
-    data: WaterQualityReportCreateManyLocationInput | WaterQualityReportCreateManyLocationInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type WaterQualityReportUpdateWithWhereUniqueWithoutLocationInput = {
-    where: WaterQualityReportWhereUniqueInput
-    data: XOR<WaterQualityReportUpdateWithoutLocationInput, WaterQualityReportUncheckedUpdateWithoutLocationInput>
-  }
-
-  export type WaterQualityReportUpdateManyWithWhereWithoutLocationInput = {
-    where: WaterQualityReportScalarWhereInput
-    data: XOR<WaterQualityReportUpdateManyMutationInput, WaterQualityReportUncheckedUpdateManyWithoutLocationInput>
-  }
-
-  export type LocationClusterCreateWithoutLocationsInput = {
-    name: string
-    description: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    alerts?: AlertCreateNestedManyWithoutClusterInput
-  }
-
-  export type LocationClusterUncheckedCreateWithoutLocationsInput = {
-    id?: number
-    name: string
-    description: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    alerts?: AlertUncheckedCreateNestedManyWithoutClusterInput
-  }
-
-  export type LocationClusterCreateOrConnectWithoutLocationsInput = {
-    where: LocationClusterWhereUniqueInput
-    create: XOR<LocationClusterCreateWithoutLocationsInput, LocationClusterUncheckedCreateWithoutLocationsInput>
-  }
-
-  export type LocationClusterUpsertWithoutLocationsInput = {
-    update: XOR<LocationClusterUpdateWithoutLocationsInput, LocationClusterUncheckedUpdateWithoutLocationsInput>
-    create: XOR<LocationClusterCreateWithoutLocationsInput, LocationClusterUncheckedCreateWithoutLocationsInput>
-    where?: LocationClusterWhereInput
-  }
-
-  export type LocationClusterUpdateToOneWithWhereWithoutLocationsInput = {
-    where?: LocationClusterWhereInput
-    data: XOR<LocationClusterUpdateWithoutLocationsInput, LocationClusterUncheckedUpdateWithoutLocationsInput>
-  }
-
-  export type LocationClusterUpdateWithoutLocationsInput = {
-    name?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    alerts?: AlertUpdateManyWithoutClusterNestedInput
-  }
-
-  export type LocationClusterUncheckedUpdateWithoutLocationsInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    name?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    alerts?: AlertUncheckedUpdateManyWithoutClusterNestedInput
   }
 
   export type HealthOfficialCreateWithoutLocationInput = {
@@ -22881,6 +23833,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     hospitalLocation?: LocationCreateNestedOneWithoutHospitalHealthOfficialsInput
+    cluster: LocationClusterCreateNestedOneWithoutHealthOfficialInput
     reports?: HealthReportSelfCreateNestedManyWithoutHealthOfficialInput
     tasks?: TaskCreateNestedManyWithoutHealthOfficialInput
     waterQualityReports?: WaterQualityReportCreateNestedManyWithoutHealthOfficialInput
@@ -22895,6 +23848,7 @@ export namespace Prisma {
     phone: string
     abhaId?: string | null
     age?: number | null
+    clusterId: number
     licenseNumber?: string | null
     hospitalName?: string | null
     hospitalLocationId?: number | null
@@ -22949,6 +23903,7 @@ export namespace Prisma {
     abhaId?: StringNullableFilter<"HealthOfficial"> | string | null
     age?: IntNullableFilter<"HealthOfficial"> | number | null
     locationId?: IntFilter<"HealthOfficial"> | number
+    clusterId?: IntFilter<"HealthOfficial"> | number
     licenseNumber?: StringNullableFilter<"HealthOfficial"> | string | null
     hospitalName?: StringNullableFilter<"HealthOfficial"> | string | null
     hospitalLocationId?: IntNullableFilter<"HealthOfficial"> | number | null
@@ -22979,6 +23934,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     location: LocationCreateNestedOneWithoutHealthOfficialsInput
+    cluster: LocationClusterCreateNestedOneWithoutHealthOfficialInput
     reports?: HealthReportSelfCreateNestedManyWithoutHealthOfficialInput
     tasks?: TaskCreateNestedManyWithoutHealthOfficialInput
     waterQualityReports?: WaterQualityReportCreateNestedManyWithoutHealthOfficialInput
@@ -22994,6 +23950,7 @@ export namespace Prisma {
     abhaId?: string | null
     age?: number | null
     locationId: number
+    clusterId: number
     licenseNumber?: string | null
     hospitalName?: string | null
     bedsAvailable?: number | null
@@ -23046,6 +24003,7 @@ export namespace Prisma {
     peopleHelped?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    cluster: LocationClusterCreateNestedOneWithoutVolunteerInput
     tasks?: TaskCreateNestedManyWithoutVolunteerInput
     reports?: HealthReportSelfCreateNestedManyWithoutVolunteerInput
     healthReportOthers?: HealthReportOthersCreateNestedManyWithoutReporterInput
@@ -23060,6 +24018,7 @@ export namespace Prisma {
     role?: $Enums.Role
     phone: string
     age?: number | null
+    clusterId: number
     activeAssignments?: number
     tasksCompleted?: number
     peopleHelped?: number
@@ -23109,6 +24068,7 @@ export namespace Prisma {
     phone?: StringFilter<"Volunteer"> | string
     age?: IntNullableFilter<"Volunteer"> | number | null
     locationId?: IntFilter<"Volunteer"> | number
+    clusterId?: IntFilter<"Volunteer"> | number
     activeAssignments?: IntFilter<"Volunteer"> | number
     tasksCompleted?: IntFilter<"Volunteer"> | number
     peopleHelped?: IntFilter<"Volunteer"> | number
@@ -23125,6 +24085,7 @@ export namespace Prisma {
     age?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    cluster: LocationClusterCreateNestedOneWithoutCommunityUserInput
     reports?: HealthReportSelfCreateNestedManyWithoutCommunityUserInput
     waterQualityReports?: WaterQualityReportCreateNestedManyWithoutCommunityUserInput
   }
@@ -23137,6 +24098,7 @@ export namespace Prisma {
     role?: $Enums.Role
     phone: string
     age?: number | null
+    clusterId: number
     createdAt?: Date | string
     updatedAt?: Date | string
     reports?: HealthReportSelfUncheckedCreateNestedManyWithoutCommunityUserInput
@@ -23181,6 +24143,7 @@ export namespace Prisma {
     phone?: StringFilter<"CommunityUser"> | string
     age?: IntNullableFilter<"CommunityUser"> | number | null
     locationId?: IntFilter<"CommunityUser"> | number
+    clusterId?: IntFilter<"CommunityUser"> | number
     createdAt?: DateTimeFilter<"CommunityUser"> | Date | string
     updatedAt?: DateTimeFilter<"CommunityUser"> | Date | string
   }
@@ -23194,6 +24157,7 @@ export namespace Prisma {
     age?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    cluster: LocationClusterCreateNestedOneWithoutAdminInput
   }
 
   export type AdminUncheckedCreateWithoutLocationInput = {
@@ -23204,6 +24168,7 @@ export namespace Prisma {
     role?: $Enums.Role
     phone: string
     age?: number | null
+    clusterId: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -23246,6 +24211,7 @@ export namespace Prisma {
     phone?: StringFilter<"Admin"> | string
     age?: IntNullableFilter<"Admin"> | number | null
     locationId?: IntFilter<"Admin"> | number
+    clusterId?: IntFilter<"Admin"> | number
     createdAt?: DateTimeFilter<"Admin"> | Date | string
     updatedAt?: DateTimeFilter<"Admin"> | Date | string
   }
@@ -23311,6 +24277,12 @@ export namespace Prisma {
     patientGender: $Enums.Gender
     patientPhone: string
     symptoms?: HealthReportOthersCreatesymptomsInput | string[]
+    symptomsSeverity?: HealthReportOthersCreatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration: number
+    symptomsOnset: $Enums.SymptomsOnset
+    currentMedication?: string | null
+    cronicConditions?: HealthReportOthersCreatecronicConditionsInput | string[]
+    additionalNotes?: string | null
     diseasePredicted: $Enums.Disease
     severity: number
     status: $Enums.ReportStatus
@@ -23327,6 +24299,12 @@ export namespace Prisma {
     patientGender: $Enums.Gender
     patientPhone: string
     symptoms?: HealthReportOthersCreatesymptomsInput | string[]
+    symptomsSeverity?: HealthReportOthersCreatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration: number
+    symptomsOnset: $Enums.SymptomsOnset
+    currentMedication?: string | null
+    cronicConditions?: HealthReportOthersCreatecronicConditionsInput | string[]
+    additionalNotes?: string | null
     diseasePredicted: $Enums.Disease
     severity: number
     status: $Enums.ReportStatus
@@ -23360,6 +24338,44 @@ export namespace Prisma {
     data: XOR<HealthReportOthersUpdateManyMutationInput, HealthReportOthersUncheckedUpdateManyWithoutPatientLocationInput>
   }
 
+  export type LocationClusterUpdateToOneWithWhereWithoutLocationsInput = {
+    where?: LocationClusterWhereInput
+    data: XOR<LocationClusterUpdateWithoutLocationsInput, LocationClusterUncheckedUpdateWithoutLocationsInput>
+  }
+
+  export type LocationClusterUpdateWithoutLocationsInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    count?: IntFieldUpdateOperationsInput | number
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    alerts?: AlertUpdateManyWithoutClusterNestedInput
+    WaterQualityReport?: WaterQualityReportUpdateManyWithoutClusterNestedInput
+    HealthOfficial?: HealthOfficialUpdateManyWithoutClusterNestedInput
+    Volunteer?: VolunteerUpdateManyWithoutClusterNestedInput
+    CommunityUser?: CommunityUserUpdateManyWithoutClusterNestedInput
+    Admin?: AdminUpdateManyWithoutClusterNestedInput
+  }
+
+  export type LocationClusterUncheckedUpdateWithoutLocationsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    count?: IntFieldUpdateOperationsInput | number
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    alerts?: AlertUncheckedUpdateManyWithoutClusterNestedInput
+    WaterQualityReport?: WaterQualityReportUncheckedUpdateManyWithoutClusterNestedInput
+    HealthOfficial?: HealthOfficialUncheckedUpdateManyWithoutClusterNestedInput
+    Volunteer?: VolunteerUncheckedUpdateManyWithoutClusterNestedInput
+    CommunityUser?: CommunityUserUncheckedUpdateManyWithoutClusterNestedInput
+    Admin?: AdminUncheckedUpdateManyWithoutClusterNestedInput
+  }
+
   export type VolunteerCreateWithoutWaterQualityReportsInput = {
     cognitoId: string
     name: string
@@ -23373,6 +24389,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     location: LocationCreateNestedOneWithoutVolunteersInput
+    cluster: LocationClusterCreateNestedOneWithoutVolunteerInput
     tasks?: TaskCreateNestedManyWithoutVolunteerInput
     reports?: HealthReportSelfCreateNestedManyWithoutVolunteerInput
     healthReportOthers?: HealthReportOthersCreateNestedManyWithoutReporterInput
@@ -23387,6 +24404,7 @@ export namespace Prisma {
     phone: string
     age?: number | null
     locationId: number
+    clusterId: number
     activeAssignments?: number
     tasksCompleted?: number
     peopleHelped?: number
@@ -23421,6 +24439,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     location: LocationCreateNestedOneWithoutHealthOfficialsInput
     hospitalLocation?: LocationCreateNestedOneWithoutHospitalHealthOfficialsInput
+    cluster: LocationClusterCreateNestedOneWithoutHealthOfficialInput
     reports?: HealthReportSelfCreateNestedManyWithoutHealthOfficialInput
     tasks?: TaskCreateNestedManyWithoutHealthOfficialInput
   }
@@ -23435,6 +24454,7 @@ export namespace Prisma {
     abhaId?: string | null
     age?: number | null
     locationId: number
+    clusterId: number
     licenseNumber?: string | null
     hospitalName?: string | null
     hospitalLocationId?: number | null
@@ -23463,6 +24483,7 @@ export namespace Prisma {
     age?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    cluster: LocationClusterCreateNestedOneWithoutCommunityUserInput
     location: LocationCreateNestedOneWithoutCommunityUsersInput
     reports?: HealthReportSelfCreateNestedManyWithoutCommunityUserInput
   }
@@ -23476,6 +24497,7 @@ export namespace Prisma {
     phone: string
     age?: number | null
     locationId: number
+    clusterId: number
     createdAt?: Date | string
     updatedAt?: Date | string
     reports?: HealthReportSelfUncheckedCreateNestedManyWithoutCommunityUserInput
@@ -23486,46 +24508,42 @@ export namespace Prisma {
     create: XOR<CommunityUserCreateWithoutWaterQualityReportsInput, CommunityUserUncheckedCreateWithoutWaterQualityReportsInput>
   }
 
-  export type LocationUpdateToOneWithWhereWithoutWaterQualityReportInput = {
-    where?: LocationWhereInput
-    data: XOR<LocationUpdateWithoutWaterQualityReportInput, LocationUncheckedUpdateWithoutWaterQualityReportInput>
+  export type LocationClusterUpdateToOneWithWhereWithoutWaterQualityReportInput = {
+    where?: LocationClusterWhereInput
+    data: XOR<LocationClusterUpdateWithoutWaterQualityReportInput, LocationClusterUncheckedUpdateWithoutWaterQualityReportInput>
   }
 
-  export type LocationUpdateWithoutWaterQualityReportInput = {
-    address?: StringFieldUpdateOperationsInput | string
-    city?: StringFieldUpdateOperationsInput | string
-    state?: StringFieldUpdateOperationsInput | string
-    country?: StringFieldUpdateOperationsInput | string
-    postalCode?: StringFieldUpdateOperationsInput | string
+  export type LocationClusterUpdateWithoutWaterQualityReportInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    cluster?: LocationClusterUpdateOneWithoutLocationsNestedInput
-    healthOfficials?: HealthOfficialUpdateManyWithoutLocationNestedInput
-    hospitalHealthOfficials?: HealthOfficialUpdateManyWithoutHospitalLocationNestedInput
-    volunteers?: VolunteerUpdateManyWithoutLocationNestedInput
-    communityUsers?: CommunityUserUpdateManyWithoutLocationNestedInput
-    admins?: AdminUpdateManyWithoutLocationNestedInput
-    tasks?: TaskUpdateManyWithoutLocationNestedInput
-    healthReportOthers?: HealthReportOthersUpdateManyWithoutPatientLocationNestedInput
+    count?: IntFieldUpdateOperationsInput | number
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    locations?: LocationUpdateManyWithoutLocationClusterNestedInput
+    alerts?: AlertUpdateManyWithoutClusterNestedInput
+    HealthOfficial?: HealthOfficialUpdateManyWithoutClusterNestedInput
+    Volunteer?: VolunteerUpdateManyWithoutClusterNestedInput
+    CommunityUser?: CommunityUserUpdateManyWithoutClusterNestedInput
+    Admin?: AdminUpdateManyWithoutClusterNestedInput
   }
 
-  export type LocationUncheckedUpdateWithoutWaterQualityReportInput = {
+  export type LocationClusterUncheckedUpdateWithoutWaterQualityReportInput = {
     id?: IntFieldUpdateOperationsInput | number
-    address?: StringFieldUpdateOperationsInput | string
-    city?: StringFieldUpdateOperationsInput | string
-    state?: StringFieldUpdateOperationsInput | string
-    country?: StringFieldUpdateOperationsInput | string
-    postalCode?: StringFieldUpdateOperationsInput | string
-    clusterId?: NullableIntFieldUpdateOperationsInput | number | null
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    healthOfficials?: HealthOfficialUncheckedUpdateManyWithoutLocationNestedInput
-    hospitalHealthOfficials?: HealthOfficialUncheckedUpdateManyWithoutHospitalLocationNestedInput
-    volunteers?: VolunteerUncheckedUpdateManyWithoutLocationNestedInput
-    communityUsers?: CommunityUserUncheckedUpdateManyWithoutLocationNestedInput
-    admins?: AdminUncheckedUpdateManyWithoutLocationNestedInput
-    tasks?: TaskUncheckedUpdateManyWithoutLocationNestedInput
-    healthReportOthers?: HealthReportOthersUncheckedUpdateManyWithoutPatientLocationNestedInput
+    count?: IntFieldUpdateOperationsInput | number
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    locations?: LocationUncheckedUpdateManyWithoutLocationClusterNestedInput
+    alerts?: AlertUncheckedUpdateManyWithoutClusterNestedInput
+    HealthOfficial?: HealthOfficialUncheckedUpdateManyWithoutClusterNestedInput
+    Volunteer?: VolunteerUncheckedUpdateManyWithoutClusterNestedInput
+    CommunityUser?: CommunityUserUncheckedUpdateManyWithoutClusterNestedInput
+    Admin?: AdminUncheckedUpdateManyWithoutClusterNestedInput
   }
 
   export type VolunteerUpsertWithoutWaterQualityReportsInput = {
@@ -23552,6 +24570,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     location?: LocationUpdateOneRequiredWithoutVolunteersNestedInput
+    cluster?: LocationClusterUpdateOneRequiredWithoutVolunteerNestedInput
     tasks?: TaskUpdateManyWithoutVolunteerNestedInput
     reports?: HealthReportSelfUpdateManyWithoutVolunteerNestedInput
     healthReportOthers?: HealthReportOthersUpdateManyWithoutReporterNestedInput
@@ -23566,6 +24585,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     age?: NullableIntFieldUpdateOperationsInput | number | null
     locationId?: IntFieldUpdateOperationsInput | number
+    clusterId?: IntFieldUpdateOperationsInput | number
     activeAssignments?: IntFieldUpdateOperationsInput | number
     tasksCompleted?: IntFieldUpdateOperationsInput | number
     peopleHelped?: IntFieldUpdateOperationsInput | number
@@ -23606,6 +24626,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     location?: LocationUpdateOneRequiredWithoutHealthOfficialsNestedInput
     hospitalLocation?: LocationUpdateOneWithoutHospitalHealthOfficialsNestedInput
+    cluster?: LocationClusterUpdateOneRequiredWithoutHealthOfficialNestedInput
     reports?: HealthReportSelfUpdateManyWithoutHealthOfficialNestedInput
     tasks?: TaskUpdateManyWithoutHealthOfficialNestedInput
   }
@@ -23620,6 +24641,7 @@ export namespace Prisma {
     abhaId?: NullableStringFieldUpdateOperationsInput | string | null
     age?: NullableIntFieldUpdateOperationsInput | number | null
     locationId?: IntFieldUpdateOperationsInput | number
+    clusterId?: IntFieldUpdateOperationsInput | number
     licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
     hospitalName?: NullableStringFieldUpdateOperationsInput | string | null
     hospitalLocationId?: NullableIntFieldUpdateOperationsInput | number | null
@@ -23654,6 +24676,7 @@ export namespace Prisma {
     age?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    cluster?: LocationClusterUpdateOneRequiredWithoutCommunityUserNestedInput
     location?: LocationUpdateOneRequiredWithoutCommunityUsersNestedInput
     reports?: HealthReportSelfUpdateManyWithoutCommunityUserNestedInput
   }
@@ -23667,9 +24690,35 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     age?: NullableIntFieldUpdateOperationsInput | number | null
     locationId?: IntFieldUpdateOperationsInput | number
+    clusterId?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     reports?: HealthReportSelfUncheckedUpdateManyWithoutCommunityUserNestedInput
+  }
+
+  export type LocationUpdateWithWhereUniqueWithoutLocationClusterInput = {
+    where: LocationWhereUniqueInput
+    data: XOR<LocationUpdateWithoutLocationClusterInput, LocationUncheckedUpdateWithoutLocationClusterInput>
+  }
+
+  export type LocationUpdateManyWithWhereWithoutLocationClusterInput = {
+    where: LocationScalarWhereInput
+    data: XOR<LocationUpdateManyMutationInput, LocationUncheckedUpdateManyWithoutLocationClusterInput>
+  }
+
+  export type LocationScalarWhereInput = {
+    AND?: LocationScalarWhereInput | LocationScalarWhereInput[]
+    OR?: LocationScalarWhereInput[]
+    NOT?: LocationScalarWhereInput | LocationScalarWhereInput[]
+    id?: IntFilter<"Location"> | number
+    address?: StringFilter<"Location"> | string
+    city?: StringFilter<"Location"> | string
+    state?: StringFilter<"Location"> | string
+    country?: StringFilter<"Location"> | string
+    postalCode?: StringFilter<"Location"> | string
+    createdAt?: DateTimeFilter<"Location"> | Date | string
+    updatedAt?: DateTimeFilter<"Location"> | Date | string
+    locationClusterId?: IntNullableFilter<"Location"> | number | null
   }
 
   export type AlertCreateWithoutClusterInput = {
@@ -23696,40 +24745,15 @@ export namespace Prisma {
     create: XOR<AlertCreateWithoutClusterInput, AlertUncheckedCreateWithoutClusterInput>
   }
 
-  export type AlertCreateManyClusterInputEnvelope = {
-    data: AlertCreateManyClusterInput | AlertCreateManyClusterInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type LocationUpdateWithWhereUniqueWithoutClusterInput = {
-    where: LocationWhereUniqueInput
-    data: XOR<LocationUpdateWithoutClusterInput, LocationUncheckedUpdateWithoutClusterInput>
-  }
-
-  export type LocationUpdateManyWithWhereWithoutClusterInput = {
-    where: LocationScalarWhereInput
-    data: XOR<LocationUpdateManyMutationInput, LocationUncheckedUpdateManyWithoutClusterInput>
-  }
-
-  export type LocationScalarWhereInput = {
-    AND?: LocationScalarWhereInput | LocationScalarWhereInput[]
-    OR?: LocationScalarWhereInput[]
-    NOT?: LocationScalarWhereInput | LocationScalarWhereInput[]
-    id?: IntFilter<"Location"> | number
-    address?: StringFilter<"Location"> | string
-    city?: StringFilter<"Location"> | string
-    state?: StringFilter<"Location"> | string
-    country?: StringFilter<"Location"> | string
-    postalCode?: StringFilter<"Location"> | string
-    clusterId?: IntNullableFilter<"Location"> | number | null
-    createdAt?: DateTimeFilter<"Location"> | Date | string
-    updatedAt?: DateTimeFilter<"Location"> | Date | string
-  }
-
   export type AlertUpsertWithWhereUniqueWithoutClusterInput = {
     where: AlertWhereUniqueInput
     update: XOR<AlertUpdateWithoutClusterInput, AlertUncheckedUpdateWithoutClusterInput>
     create: XOR<AlertCreateWithoutClusterInput, AlertUncheckedCreateWithoutClusterInput>
+  }
+
+  export type AlertCreateManyClusterInputEnvelope = {
+    data: AlertCreateManyClusterInput | AlertCreateManyClusterInput[]
+    skipDuplicates?: boolean
   }
 
   export type AlertUpdateWithWhereUniqueWithoutClusterInput = {
@@ -23756,32 +24780,323 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Alert"> | Date | string
   }
 
-  export type LocationClusterCreateWithoutAlertsInput = {
-    name: string
-    description: string
+  export type WaterQualityReportCreateWithoutClusterInput = {
+    userType: $Enums.Role
+    turbidity: number
+    phLevel: number
+    hardness: number
+    tds: number
+    chloramines: number
+    suflates: number
+    conductivity: number
+    organicCarbon: number
+    trihalomethanes: number
+    waterTaste: $Enums.WaterTaste
+    waterLooks: $Enums.WaterLooks
+    waterSource: $Enums.WaterSource
+    qualityPredicted: number
+    deviceId: number
+    status: $Enums.ReportStatus
     createdAt?: Date | string
-    updatedAt?: Date | string
-    locations?: LocationCreateNestedManyWithoutClusterInput
+    volunteer?: VolunteerCreateNestedOneWithoutWaterQualityReportsInput
+    healthOfficial?: HealthOfficialCreateNestedOneWithoutWaterQualityReportsInput
+    communityUser?: CommunityUserCreateNestedOneWithoutWaterQualityReportsInput
   }
 
-  export type LocationClusterUncheckedCreateWithoutAlertsInput = {
+  export type WaterQualityReportUncheckedCreateWithoutClusterInput = {
     id?: number
+    communityUserId?: string | null
+    healthOfficialId?: string | null
+    volunteerId?: string | null
+    userType: $Enums.Role
+    turbidity: number
+    phLevel: number
+    hardness: number
+    tds: number
+    chloramines: number
+    suflates: number
+    conductivity: number
+    organicCarbon: number
+    trihalomethanes: number
+    waterTaste: $Enums.WaterTaste
+    waterLooks: $Enums.WaterLooks
+    waterSource: $Enums.WaterSource
+    qualityPredicted: number
+    deviceId: number
+    status: $Enums.ReportStatus
+    createdAt?: Date | string
+  }
+
+  export type WaterQualityReportCreateOrConnectWithoutClusterInput = {
+    where: WaterQualityReportWhereUniqueInput
+    create: XOR<WaterQualityReportCreateWithoutClusterInput, WaterQualityReportUncheckedCreateWithoutClusterInput>
+  }
+
+  export type WaterQualityReportUpsertWithWhereUniqueWithoutClusterInput = {
+    where: WaterQualityReportWhereUniqueInput
+    update: XOR<WaterQualityReportUpdateWithoutClusterInput, WaterQualityReportUncheckedUpdateWithoutClusterInput>
+    create: XOR<WaterQualityReportCreateWithoutClusterInput, WaterQualityReportUncheckedCreateWithoutClusterInput>
+  }
+
+  export type WaterQualityReportCreateManyClusterInputEnvelope = {
+    data: WaterQualityReportCreateManyClusterInput | WaterQualityReportCreateManyClusterInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type WaterQualityReportUpdateWithWhereUniqueWithoutClusterInput = {
+    where: WaterQualityReportWhereUniqueInput
+    data: XOR<WaterQualityReportUpdateWithoutClusterInput, WaterQualityReportUncheckedUpdateWithoutClusterInput>
+  }
+
+  export type WaterQualityReportUpdateManyWithWhereWithoutClusterInput = {
+    where: WaterQualityReportScalarWhereInput
+    data: XOR<WaterQualityReportUpdateManyMutationInput, WaterQualityReportUncheckedUpdateManyWithoutClusterInput>
+  }
+
+  export type HealthOfficialCreateWithoutClusterInput = {
+    cognitoId: string
     name: string
-    description: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    abhaId?: string | null
+    age?: number | null
+    licenseNumber?: string | null
+    hospitalName?: string | null
+    bedsAvailable?: number | null
+    specialization?: HealthOfficialCreatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: number | null
+    emergencyContact?: string | null
+    emergencyWardsAvailable?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    locations?: LocationUncheckedCreateNestedManyWithoutClusterInput
+    location: LocationCreateNestedOneWithoutHealthOfficialsInput
+    hospitalLocation?: LocationCreateNestedOneWithoutHospitalHealthOfficialsInput
+    reports?: HealthReportSelfCreateNestedManyWithoutHealthOfficialInput
+    tasks?: TaskCreateNestedManyWithoutHealthOfficialInput
+    waterQualityReports?: WaterQualityReportCreateNestedManyWithoutHealthOfficialInput
   }
 
-  export type LocationClusterCreateOrConnectWithoutAlertsInput = {
-    where: LocationClusterWhereUniqueInput
-    create: XOR<LocationClusterCreateWithoutAlertsInput, LocationClusterUncheckedCreateWithoutAlertsInput>
+  export type HealthOfficialUncheckedCreateWithoutClusterInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    abhaId?: string | null
+    age?: number | null
+    locationId: number
+    licenseNumber?: string | null
+    hospitalName?: string | null
+    hospitalLocationId?: number | null
+    bedsAvailable?: number | null
+    specialization?: HealthOfficialCreatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: number | null
+    emergencyContact?: string | null
+    emergencyWardsAvailable?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    reports?: HealthReportSelfUncheckedCreateNestedManyWithoutHealthOfficialInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutHealthOfficialInput
+    waterQualityReports?: WaterQualityReportUncheckedCreateNestedManyWithoutHealthOfficialInput
   }
 
-  export type LocationClusterUpsertWithoutAlertsInput = {
-    update: XOR<LocationClusterUpdateWithoutAlertsInput, LocationClusterUncheckedUpdateWithoutAlertsInput>
-    create: XOR<LocationClusterCreateWithoutAlertsInput, LocationClusterUncheckedCreateWithoutAlertsInput>
-    where?: LocationClusterWhereInput
+  export type HealthOfficialCreateOrConnectWithoutClusterInput = {
+    where: HealthOfficialWhereUniqueInput
+    create: XOR<HealthOfficialCreateWithoutClusterInput, HealthOfficialUncheckedCreateWithoutClusterInput>
+  }
+
+  export type HealthOfficialUpsertWithWhereUniqueWithoutClusterInput = {
+    where: HealthOfficialWhereUniqueInput
+    update: XOR<HealthOfficialUpdateWithoutClusterInput, HealthOfficialUncheckedUpdateWithoutClusterInput>
+    create: XOR<HealthOfficialCreateWithoutClusterInput, HealthOfficialUncheckedCreateWithoutClusterInput>
+  }
+
+  export type HealthOfficialCreateManyClusterInputEnvelope = {
+    data: HealthOfficialCreateManyClusterInput | HealthOfficialCreateManyClusterInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type HealthOfficialUpdateWithWhereUniqueWithoutClusterInput = {
+    where: HealthOfficialWhereUniqueInput
+    data: XOR<HealthOfficialUpdateWithoutClusterInput, HealthOfficialUncheckedUpdateWithoutClusterInput>
+  }
+
+  export type HealthOfficialUpdateManyWithWhereWithoutClusterInput = {
+    where: HealthOfficialScalarWhereInput
+    data: XOR<HealthOfficialUpdateManyMutationInput, HealthOfficialUncheckedUpdateManyWithoutClusterInput>
+  }
+
+  export type VolunteerCreateWithoutClusterInput = {
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    activeAssignments?: number
+    tasksCompleted?: number
+    peopleHelped?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    location: LocationCreateNestedOneWithoutVolunteersInput
+    tasks?: TaskCreateNestedManyWithoutVolunteerInput
+    reports?: HealthReportSelfCreateNestedManyWithoutVolunteerInput
+    healthReportOthers?: HealthReportOthersCreateNestedManyWithoutReporterInput
+    waterQualityReports?: WaterQualityReportCreateNestedManyWithoutVolunteerInput
+  }
+
+  export type VolunteerUncheckedCreateWithoutClusterInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    locationId: number
+    activeAssignments?: number
+    tasksCompleted?: number
+    peopleHelped?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tasks?: TaskUncheckedCreateNestedManyWithoutVolunteerInput
+    reports?: HealthReportSelfUncheckedCreateNestedManyWithoutVolunteerInput
+    healthReportOthers?: HealthReportOthersUncheckedCreateNestedManyWithoutReporterInput
+    waterQualityReports?: WaterQualityReportUncheckedCreateNestedManyWithoutVolunteerInput
+  }
+
+  export type VolunteerCreateOrConnectWithoutClusterInput = {
+    where: VolunteerWhereUniqueInput
+    create: XOR<VolunteerCreateWithoutClusterInput, VolunteerUncheckedCreateWithoutClusterInput>
+  }
+
+  export type VolunteerUpsertWithWhereUniqueWithoutClusterInput = {
+    where: VolunteerWhereUniqueInput
+    update: XOR<VolunteerUpdateWithoutClusterInput, VolunteerUncheckedUpdateWithoutClusterInput>
+    create: XOR<VolunteerCreateWithoutClusterInput, VolunteerUncheckedCreateWithoutClusterInput>
+  }
+
+  export type VolunteerCreateManyClusterInputEnvelope = {
+    data: VolunteerCreateManyClusterInput | VolunteerCreateManyClusterInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type VolunteerUpdateWithWhereUniqueWithoutClusterInput = {
+    where: VolunteerWhereUniqueInput
+    data: XOR<VolunteerUpdateWithoutClusterInput, VolunteerUncheckedUpdateWithoutClusterInput>
+  }
+
+  export type VolunteerUpdateManyWithWhereWithoutClusterInput = {
+    where: VolunteerScalarWhereInput
+    data: XOR<VolunteerUpdateManyMutationInput, VolunteerUncheckedUpdateManyWithoutClusterInput>
+  }
+
+  export type CommunityUserCreateWithoutClusterInput = {
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    location: LocationCreateNestedOneWithoutCommunityUsersInput
+    reports?: HealthReportSelfCreateNestedManyWithoutCommunityUserInput
+    waterQualityReports?: WaterQualityReportCreateNestedManyWithoutCommunityUserInput
+  }
+
+  export type CommunityUserUncheckedCreateWithoutClusterInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    locationId: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    reports?: HealthReportSelfUncheckedCreateNestedManyWithoutCommunityUserInput
+    waterQualityReports?: WaterQualityReportUncheckedCreateNestedManyWithoutCommunityUserInput
+  }
+
+  export type CommunityUserCreateOrConnectWithoutClusterInput = {
+    where: CommunityUserWhereUniqueInput
+    create: XOR<CommunityUserCreateWithoutClusterInput, CommunityUserUncheckedCreateWithoutClusterInput>
+  }
+
+  export type CommunityUserUpsertWithWhereUniqueWithoutClusterInput = {
+    where: CommunityUserWhereUniqueInput
+    update: XOR<CommunityUserUpdateWithoutClusterInput, CommunityUserUncheckedUpdateWithoutClusterInput>
+    create: XOR<CommunityUserCreateWithoutClusterInput, CommunityUserUncheckedCreateWithoutClusterInput>
+  }
+
+  export type CommunityUserCreateManyClusterInputEnvelope = {
+    data: CommunityUserCreateManyClusterInput | CommunityUserCreateManyClusterInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CommunityUserUpdateWithWhereUniqueWithoutClusterInput = {
+    where: CommunityUserWhereUniqueInput
+    data: XOR<CommunityUserUpdateWithoutClusterInput, CommunityUserUncheckedUpdateWithoutClusterInput>
+  }
+
+  export type CommunityUserUpdateManyWithWhereWithoutClusterInput = {
+    where: CommunityUserScalarWhereInput
+    data: XOR<CommunityUserUpdateManyMutationInput, CommunityUserUncheckedUpdateManyWithoutClusterInput>
+  }
+
+  export type AdminCreateWithoutClusterInput = {
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    location: LocationCreateNestedOneWithoutAdminsInput
+  }
+
+  export type AdminUncheckedCreateWithoutClusterInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    locationId: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AdminCreateOrConnectWithoutClusterInput = {
+    where: AdminWhereUniqueInput
+    create: XOR<AdminCreateWithoutClusterInput, AdminUncheckedCreateWithoutClusterInput>
+  }
+
+  export type AdminUpsertWithWhereUniqueWithoutClusterInput = {
+    where: AdminWhereUniqueInput
+    update: XOR<AdminUpdateWithoutClusterInput, AdminUncheckedUpdateWithoutClusterInput>
+    create: XOR<AdminCreateWithoutClusterInput, AdminUncheckedCreateWithoutClusterInput>
+  }
+
+  export type AdminCreateManyClusterInputEnvelope = {
+    data: AdminCreateManyClusterInput | AdminCreateManyClusterInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AdminUpdateWithWhereUniqueWithoutClusterInput = {
+    where: AdminWhereUniqueInput
+    data: XOR<AdminUpdateWithoutClusterInput, AdminUncheckedUpdateWithoutClusterInput>
+  }
+
+  export type AdminUpdateManyWithWhereWithoutClusterInput = {
+    where: AdminScalarWhereInput
+    data: XOR<AdminUpdateManyMutationInput, AdminUncheckedUpdateManyWithoutClusterInput>
   }
 
   export type LocationClusterUpdateToOneWithWhereWithoutAlertsInput = {
@@ -23794,7 +25109,15 @@ export namespace Prisma {
     description?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    locations?: LocationUpdateManyWithoutClusterNestedInput
+    count?: IntFieldUpdateOperationsInput | number
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    locations?: LocationUpdateManyWithoutLocationClusterNestedInput
+    WaterQualityReport?: WaterQualityReportUpdateManyWithoutClusterNestedInput
+    HealthOfficial?: HealthOfficialUpdateManyWithoutClusterNestedInput
+    Volunteer?: VolunteerUpdateManyWithoutClusterNestedInput
+    CommunityUser?: CommunityUserUpdateManyWithoutClusterNestedInput
+    Admin?: AdminUpdateManyWithoutClusterNestedInput
   }
 
   export type LocationClusterUncheckedUpdateWithoutAlertsInput = {
@@ -23803,7 +25126,15 @@ export namespace Prisma {
     description?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    locations?: LocationUncheckedUpdateManyWithoutClusterNestedInput
+    count?: IntFieldUpdateOperationsInput | number
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    locations?: LocationUncheckedUpdateManyWithoutLocationClusterNestedInput
+    WaterQualityReport?: WaterQualityReportUncheckedUpdateManyWithoutClusterNestedInput
+    HealthOfficial?: HealthOfficialUncheckedUpdateManyWithoutClusterNestedInput
+    Volunteer?: VolunteerUncheckedUpdateManyWithoutClusterNestedInput
+    CommunityUser?: CommunityUserUncheckedUpdateManyWithoutClusterNestedInput
+    Admin?: AdminUncheckedUpdateManyWithoutClusterNestedInput
   }
 
   export type HealthReportSelfCreateManyHealthOfficialInput = {
@@ -23814,6 +25145,13 @@ export namespace Prisma {
     symptoms?: HealthReportSelfCreatesymptomsInput | string[]
     diseasePredicted: $Enums.Disease
     severity: number
+    symptomsSeverity?: HealthReportSelfCreatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration: number
+    symptomsOnset: $Enums.SymptomsOnset
+    currentMedication?: string | null
+    cronicConditions?: HealthReportSelfCreatecronicConditionsInput | string[]
+    additionalNotes?: string | null
+    status: $Enums.ReportStatus
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -23852,7 +25190,7 @@ export namespace Prisma {
     waterSource: $Enums.WaterSource
     qualityPredicted: number
     deviceId: number
-    locationId: number
+    clusterId: number
     status: $Enums.ReportStatus
     createdAt?: Date | string
   }
@@ -23862,6 +25200,13 @@ export namespace Prisma {
     symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: FloatFieldUpdateOperationsInput | number
+    symptomsSeverity?: HealthReportSelfUpdatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration?: IntFieldUpdateOperationsInput | number
+    symptomsOnset?: EnumSymptomsOnsetFieldUpdateOperationsInput | $Enums.SymptomsOnset
+    currentMedication?: NullableStringFieldUpdateOperationsInput | string | null
+    cronicConditions?: HealthReportSelfUpdatecronicConditionsInput | string[]
+    additionalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     volunteer?: VolunteerUpdateOneWithoutReportsNestedInput
@@ -23876,6 +25221,13 @@ export namespace Prisma {
     symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: FloatFieldUpdateOperationsInput | number
+    symptomsSeverity?: HealthReportSelfUpdatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration?: IntFieldUpdateOperationsInput | number
+    symptomsOnset?: EnumSymptomsOnsetFieldUpdateOperationsInput | $Enums.SymptomsOnset
+    currentMedication?: NullableStringFieldUpdateOperationsInput | string | null
+    cronicConditions?: HealthReportSelfUpdatecronicConditionsInput | string[]
+    additionalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -23888,6 +25240,13 @@ export namespace Prisma {
     symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: FloatFieldUpdateOperationsInput | number
+    symptomsSeverity?: HealthReportSelfUpdatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration?: IntFieldUpdateOperationsInput | number
+    symptomsOnset?: EnumSymptomsOnsetFieldUpdateOperationsInput | $Enums.SymptomsOnset
+    currentMedication?: NullableStringFieldUpdateOperationsInput | string | null
+    cronicConditions?: HealthReportSelfUpdatecronicConditionsInput | string[]
+    additionalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -23954,7 +25313,7 @@ export namespace Prisma {
     deviceId?: IntFieldUpdateOperationsInput | number
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    location?: LocationUpdateOneRequiredWithoutWaterQualityReportNestedInput
+    cluster?: LocationClusterUpdateOneRequiredWithoutWaterQualityReportNestedInput
     volunteer?: VolunteerUpdateOneWithoutWaterQualityReportsNestedInput
     communityUser?: CommunityUserUpdateOneWithoutWaterQualityReportsNestedInput
   }
@@ -23978,7 +25337,7 @@ export namespace Prisma {
     waterSource?: EnumWaterSourceFieldUpdateOperationsInput | $Enums.WaterSource
     qualityPredicted?: FloatFieldUpdateOperationsInput | number
     deviceId?: IntFieldUpdateOperationsInput | number
-    locationId?: IntFieldUpdateOperationsInput | number
+    clusterId?: IntFieldUpdateOperationsInput | number
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -24002,7 +25361,7 @@ export namespace Prisma {
     waterSource?: EnumWaterSourceFieldUpdateOperationsInput | $Enums.WaterSource
     qualityPredicted?: FloatFieldUpdateOperationsInput | number
     deviceId?: IntFieldUpdateOperationsInput | number
-    locationId?: IntFieldUpdateOperationsInput | number
+    clusterId?: IntFieldUpdateOperationsInput | number
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -24030,6 +25389,13 @@ export namespace Prisma {
     symptoms?: HealthReportSelfCreatesymptomsInput | string[]
     diseasePredicted: $Enums.Disease
     severity: number
+    symptomsSeverity?: HealthReportSelfCreatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration: number
+    symptomsOnset: $Enums.SymptomsOnset
+    currentMedication?: string | null
+    cronicConditions?: HealthReportSelfCreatecronicConditionsInput | string[]
+    additionalNotes?: string | null
+    status: $Enums.ReportStatus
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -24042,6 +25408,12 @@ export namespace Prisma {
     patientPhone: string
     patientLocationId: number
     symptoms?: HealthReportOthersCreatesymptomsInput | string[]
+    symptomsSeverity?: HealthReportOthersCreatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration: number
+    symptomsOnset: $Enums.SymptomsOnset
+    currentMedication?: string | null
+    cronicConditions?: HealthReportOthersCreatecronicConditionsInput | string[]
+    additionalNotes?: string | null
     diseasePredicted: $Enums.Disease
     severity: number
     status: $Enums.ReportStatus
@@ -24068,7 +25440,7 @@ export namespace Prisma {
     waterSource: $Enums.WaterSource
     qualityPredicted: number
     deviceId: number
-    locationId: number
+    clusterId: number
     status: $Enums.ReportStatus
     createdAt?: Date | string
   }
@@ -24122,6 +25494,13 @@ export namespace Prisma {
     symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: FloatFieldUpdateOperationsInput | number
+    symptomsSeverity?: HealthReportSelfUpdatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration?: IntFieldUpdateOperationsInput | number
+    symptomsOnset?: EnumSymptomsOnsetFieldUpdateOperationsInput | $Enums.SymptomsOnset
+    currentMedication?: NullableStringFieldUpdateOperationsInput | string | null
+    cronicConditions?: HealthReportSelfUpdatecronicConditionsInput | string[]
+    additionalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     healthOfficial?: HealthOfficialUpdateOneWithoutReportsNestedInput
@@ -24136,6 +25515,13 @@ export namespace Prisma {
     symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: FloatFieldUpdateOperationsInput | number
+    symptomsSeverity?: HealthReportSelfUpdatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration?: IntFieldUpdateOperationsInput | number
+    symptomsOnset?: EnumSymptomsOnsetFieldUpdateOperationsInput | $Enums.SymptomsOnset
+    currentMedication?: NullableStringFieldUpdateOperationsInput | string | null
+    cronicConditions?: HealthReportSelfUpdatecronicConditionsInput | string[]
+    additionalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -24148,6 +25534,13 @@ export namespace Prisma {
     symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: FloatFieldUpdateOperationsInput | number
+    symptomsSeverity?: HealthReportSelfUpdatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration?: IntFieldUpdateOperationsInput | number
+    symptomsOnset?: EnumSymptomsOnsetFieldUpdateOperationsInput | $Enums.SymptomsOnset
+    currentMedication?: NullableStringFieldUpdateOperationsInput | string | null
+    cronicConditions?: HealthReportSelfUpdatecronicConditionsInput | string[]
+    additionalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -24158,6 +25551,12 @@ export namespace Prisma {
     patientGender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     patientPhone?: StringFieldUpdateOperationsInput | string
     symptoms?: HealthReportOthersUpdatesymptomsInput | string[]
+    symptomsSeverity?: HealthReportOthersUpdatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration?: IntFieldUpdateOperationsInput | number
+    symptomsOnset?: EnumSymptomsOnsetFieldUpdateOperationsInput | $Enums.SymptomsOnset
+    currentMedication?: NullableStringFieldUpdateOperationsInput | string | null
+    cronicConditions?: HealthReportOthersUpdatecronicConditionsInput | string[]
+    additionalNotes?: NullableStringFieldUpdateOperationsInput | string | null
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: FloatFieldUpdateOperationsInput | number
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
@@ -24174,6 +25573,12 @@ export namespace Prisma {
     patientPhone?: StringFieldUpdateOperationsInput | string
     patientLocationId?: IntFieldUpdateOperationsInput | number
     symptoms?: HealthReportOthersUpdatesymptomsInput | string[]
+    symptomsSeverity?: HealthReportOthersUpdatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration?: IntFieldUpdateOperationsInput | number
+    symptomsOnset?: EnumSymptomsOnsetFieldUpdateOperationsInput | $Enums.SymptomsOnset
+    currentMedication?: NullableStringFieldUpdateOperationsInput | string | null
+    cronicConditions?: HealthReportOthersUpdatecronicConditionsInput | string[]
+    additionalNotes?: NullableStringFieldUpdateOperationsInput | string | null
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: FloatFieldUpdateOperationsInput | number
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
@@ -24189,6 +25594,12 @@ export namespace Prisma {
     patientPhone?: StringFieldUpdateOperationsInput | string
     patientLocationId?: IntFieldUpdateOperationsInput | number
     symptoms?: HealthReportOthersUpdatesymptomsInput | string[]
+    symptomsSeverity?: HealthReportOthersUpdatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration?: IntFieldUpdateOperationsInput | number
+    symptomsOnset?: EnumSymptomsOnsetFieldUpdateOperationsInput | $Enums.SymptomsOnset
+    currentMedication?: NullableStringFieldUpdateOperationsInput | string | null
+    cronicConditions?: HealthReportOthersUpdatecronicConditionsInput | string[]
+    additionalNotes?: NullableStringFieldUpdateOperationsInput | string | null
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: FloatFieldUpdateOperationsInput | number
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
@@ -24214,7 +25625,7 @@ export namespace Prisma {
     deviceId?: IntFieldUpdateOperationsInput | number
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    location?: LocationUpdateOneRequiredWithoutWaterQualityReportNestedInput
+    cluster?: LocationClusterUpdateOneRequiredWithoutWaterQualityReportNestedInput
     healthOfficial?: HealthOfficialUpdateOneWithoutWaterQualityReportsNestedInput
     communityUser?: CommunityUserUpdateOneWithoutWaterQualityReportsNestedInput
   }
@@ -24238,7 +25649,7 @@ export namespace Prisma {
     waterSource?: EnumWaterSourceFieldUpdateOperationsInput | $Enums.WaterSource
     qualityPredicted?: FloatFieldUpdateOperationsInput | number
     deviceId?: IntFieldUpdateOperationsInput | number
-    locationId?: IntFieldUpdateOperationsInput | number
+    clusterId?: IntFieldUpdateOperationsInput | number
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -24262,7 +25673,7 @@ export namespace Prisma {
     waterSource?: EnumWaterSourceFieldUpdateOperationsInput | $Enums.WaterSource
     qualityPredicted?: FloatFieldUpdateOperationsInput | number
     deviceId?: IntFieldUpdateOperationsInput | number
-    locationId?: IntFieldUpdateOperationsInput | number
+    clusterId?: IntFieldUpdateOperationsInput | number
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -24275,6 +25686,13 @@ export namespace Prisma {
     symptoms?: HealthReportSelfCreatesymptomsInput | string[]
     diseasePredicted: $Enums.Disease
     severity: number
+    symptomsSeverity?: HealthReportSelfCreatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration: number
+    symptomsOnset: $Enums.SymptomsOnset
+    currentMedication?: string | null
+    cronicConditions?: HealthReportSelfCreatecronicConditionsInput | string[]
+    additionalNotes?: string | null
+    status: $Enums.ReportStatus
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -24298,7 +25716,7 @@ export namespace Prisma {
     waterSource: $Enums.WaterSource
     qualityPredicted: number
     deviceId: number
-    locationId: number
+    clusterId: number
     status: $Enums.ReportStatus
     createdAt?: Date | string
   }
@@ -24308,6 +25726,13 @@ export namespace Prisma {
     symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: FloatFieldUpdateOperationsInput | number
+    symptomsSeverity?: HealthReportSelfUpdatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration?: IntFieldUpdateOperationsInput | number
+    symptomsOnset?: EnumSymptomsOnsetFieldUpdateOperationsInput | $Enums.SymptomsOnset
+    currentMedication?: NullableStringFieldUpdateOperationsInput | string | null
+    cronicConditions?: HealthReportSelfUpdatecronicConditionsInput | string[]
+    additionalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     healthOfficial?: HealthOfficialUpdateOneWithoutReportsNestedInput
@@ -24322,6 +25747,13 @@ export namespace Prisma {
     symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: FloatFieldUpdateOperationsInput | number
+    symptomsSeverity?: HealthReportSelfUpdatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration?: IntFieldUpdateOperationsInput | number
+    symptomsOnset?: EnumSymptomsOnsetFieldUpdateOperationsInput | $Enums.SymptomsOnset
+    currentMedication?: NullableStringFieldUpdateOperationsInput | string | null
+    cronicConditions?: HealthReportSelfUpdatecronicConditionsInput | string[]
+    additionalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -24334,6 +25766,13 @@ export namespace Prisma {
     symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: FloatFieldUpdateOperationsInput | number
+    symptomsSeverity?: HealthReportSelfUpdatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration?: IntFieldUpdateOperationsInput | number
+    symptomsOnset?: EnumSymptomsOnsetFieldUpdateOperationsInput | $Enums.SymptomsOnset
+    currentMedication?: NullableStringFieldUpdateOperationsInput | string | null
+    cronicConditions?: HealthReportSelfUpdatecronicConditionsInput | string[]
+    additionalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -24356,7 +25795,7 @@ export namespace Prisma {
     deviceId?: IntFieldUpdateOperationsInput | number
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    location?: LocationUpdateOneRequiredWithoutWaterQualityReportNestedInput
+    cluster?: LocationClusterUpdateOneRequiredWithoutWaterQualityReportNestedInput
     volunteer?: VolunteerUpdateOneWithoutWaterQualityReportsNestedInput
     healthOfficial?: HealthOfficialUpdateOneWithoutWaterQualityReportsNestedInput
   }
@@ -24380,7 +25819,7 @@ export namespace Prisma {
     waterSource?: EnumWaterSourceFieldUpdateOperationsInput | $Enums.WaterSource
     qualityPredicted?: FloatFieldUpdateOperationsInput | number
     deviceId?: IntFieldUpdateOperationsInput | number
-    locationId?: IntFieldUpdateOperationsInput | number
+    clusterId?: IntFieldUpdateOperationsInput | number
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -24404,102 +25843,7 @@ export namespace Prisma {
     waterSource?: EnumWaterSourceFieldUpdateOperationsInput | $Enums.WaterSource
     qualityPredicted?: FloatFieldUpdateOperationsInput | number
     deviceId?: IntFieldUpdateOperationsInput | number
-    locationId?: IntFieldUpdateOperationsInput | number
-    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type WaterQualityReportUpdateWithoutLocationInput = {
-    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
-    turbidity?: FloatFieldUpdateOperationsInput | number
-    phLevel?: FloatFieldUpdateOperationsInput | number
-    hardness?: FloatFieldUpdateOperationsInput | number
-    tds?: FloatFieldUpdateOperationsInput | number
-    chloramines?: FloatFieldUpdateOperationsInput | number
-    suflates?: FloatFieldUpdateOperationsInput | number
-    conductivity?: FloatFieldUpdateOperationsInput | number
-    organicCarbon?: FloatFieldUpdateOperationsInput | number
-    trihalomethanes?: FloatFieldUpdateOperationsInput | number
-    waterTaste?: EnumWaterTasteFieldUpdateOperationsInput | $Enums.WaterTaste
-    waterLooks?: EnumWaterLooksFieldUpdateOperationsInput | $Enums.WaterLooks
-    waterSource?: EnumWaterSourceFieldUpdateOperationsInput | $Enums.WaterSource
-    qualityPredicted?: FloatFieldUpdateOperationsInput | number
-    deviceId?: IntFieldUpdateOperationsInput | number
-    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    volunteer?: VolunteerUpdateOneWithoutWaterQualityReportsNestedInput
-    healthOfficial?: HealthOfficialUpdateOneWithoutWaterQualityReportsNestedInput
-    communityUser?: CommunityUserUpdateOneWithoutWaterQualityReportsNestedInput
-  }
-
-  export type WaterQualityReportUncheckedUpdateWithoutLocationInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    communityUserId?: NullableStringFieldUpdateOperationsInput | string | null
-    healthOfficialId?: NullableStringFieldUpdateOperationsInput | string | null
-    volunteerId?: NullableStringFieldUpdateOperationsInput | string | null
-    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
-    turbidity?: FloatFieldUpdateOperationsInput | number
-    phLevel?: FloatFieldUpdateOperationsInput | number
-    hardness?: FloatFieldUpdateOperationsInput | number
-    tds?: FloatFieldUpdateOperationsInput | number
-    chloramines?: FloatFieldUpdateOperationsInput | number
-    suflates?: FloatFieldUpdateOperationsInput | number
-    conductivity?: FloatFieldUpdateOperationsInput | number
-    organicCarbon?: FloatFieldUpdateOperationsInput | number
-    trihalomethanes?: FloatFieldUpdateOperationsInput | number
-    waterTaste?: EnumWaterTasteFieldUpdateOperationsInput | $Enums.WaterTaste
-    waterLooks?: EnumWaterLooksFieldUpdateOperationsInput | $Enums.WaterLooks
-    waterSource?: EnumWaterSourceFieldUpdateOperationsInput | $Enums.WaterSource
-    qualityPredicted?: FloatFieldUpdateOperationsInput | number
-    deviceId?: IntFieldUpdateOperationsInput | number
-    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type WaterQualityReportCreateManyLocationInput = {
-    id?: number
-    communityUserId?: string | null
-    healthOfficialId?: string | null
-    volunteerId?: string | null
-    userType: $Enums.Role
-    turbidity: number
-    phLevel: number
-    hardness: number
-    tds: number
-    chloramines: number
-    suflates: number
-    conductivity: number
-    organicCarbon: number
-    trihalomethanes: number
-    waterTaste: $Enums.WaterTaste
-    waterLooks: $Enums.WaterLooks
-    waterSource: $Enums.WaterSource
-    qualityPredicted: number
-    deviceId: number
-    status: $Enums.ReportStatus
-    createdAt?: Date | string
-  }
-
-  export type WaterQualityReportUncheckedUpdateManyWithoutLocationInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    communityUserId?: NullableStringFieldUpdateOperationsInput | string | null
-    healthOfficialId?: NullableStringFieldUpdateOperationsInput | string | null
-    volunteerId?: NullableStringFieldUpdateOperationsInput | string | null
-    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
-    turbidity?: FloatFieldUpdateOperationsInput | number
-    phLevel?: FloatFieldUpdateOperationsInput | number
-    hardness?: FloatFieldUpdateOperationsInput | number
-    tds?: FloatFieldUpdateOperationsInput | number
-    chloramines?: FloatFieldUpdateOperationsInput | number
-    suflates?: FloatFieldUpdateOperationsInput | number
-    conductivity?: FloatFieldUpdateOperationsInput | number
-    organicCarbon?: FloatFieldUpdateOperationsInput | number
-    trihalomethanes?: FloatFieldUpdateOperationsInput | number
-    waterTaste?: EnumWaterTasteFieldUpdateOperationsInput | $Enums.WaterTaste
-    waterLooks?: EnumWaterLooksFieldUpdateOperationsInput | $Enums.WaterLooks
-    waterSource?: EnumWaterSourceFieldUpdateOperationsInput | $Enums.WaterSource
-    qualityPredicted?: FloatFieldUpdateOperationsInput | number
-    deviceId?: IntFieldUpdateOperationsInput | number
+    clusterId?: IntFieldUpdateOperationsInput | number
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -24522,6 +25866,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     hospitalLocation?: LocationUpdateOneWithoutHospitalHealthOfficialsNestedInput
+    cluster?: LocationClusterUpdateOneRequiredWithoutHealthOfficialNestedInput
     reports?: HealthReportSelfUpdateManyWithoutHealthOfficialNestedInput
     tasks?: TaskUpdateManyWithoutHealthOfficialNestedInput
     waterQualityReports?: WaterQualityReportUpdateManyWithoutHealthOfficialNestedInput
@@ -24536,6 +25881,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     abhaId?: NullableStringFieldUpdateOperationsInput | string | null
     age?: NullableIntFieldUpdateOperationsInput | number | null
+    clusterId?: IntFieldUpdateOperationsInput | number
     licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
     hospitalName?: NullableStringFieldUpdateOperationsInput | string | null
     hospitalLocationId?: NullableIntFieldUpdateOperationsInput | number | null
@@ -24560,6 +25906,7 @@ export namespace Prisma {
     phone: string
     abhaId?: string | null
     age?: number | null
+    clusterId: number
     licenseNumber?: string | null
     hospitalName?: string | null
     hospitalLocationId?: number | null
@@ -24581,6 +25928,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     abhaId?: NullableStringFieldUpdateOperationsInput | string | null
     age?: NullableIntFieldUpdateOperationsInput | number | null
+    clusterId?: IntFieldUpdateOperationsInput | number
     licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
     hospitalName?: NullableStringFieldUpdateOperationsInput | string | null
     hospitalLocationId?: NullableIntFieldUpdateOperationsInput | number | null
@@ -24611,6 +25959,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     location?: LocationUpdateOneRequiredWithoutHealthOfficialsNestedInput
+    cluster?: LocationClusterUpdateOneRequiredWithoutHealthOfficialNestedInput
     reports?: HealthReportSelfUpdateManyWithoutHealthOfficialNestedInput
     tasks?: TaskUpdateManyWithoutHealthOfficialNestedInput
     waterQualityReports?: WaterQualityReportUpdateManyWithoutHealthOfficialNestedInput
@@ -24626,6 +25975,7 @@ export namespace Prisma {
     abhaId?: NullableStringFieldUpdateOperationsInput | string | null
     age?: NullableIntFieldUpdateOperationsInput | number | null
     locationId?: IntFieldUpdateOperationsInput | number
+    clusterId?: IntFieldUpdateOperationsInput | number
     licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
     hospitalName?: NullableStringFieldUpdateOperationsInput | string | null
     bedsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
@@ -24650,6 +26000,7 @@ export namespace Prisma {
     abhaId?: string | null
     age?: number | null
     locationId: number
+    clusterId: number
     licenseNumber?: string | null
     hospitalName?: string | null
     bedsAvailable?: number | null
@@ -24671,6 +26022,7 @@ export namespace Prisma {
     abhaId?: NullableStringFieldUpdateOperationsInput | string | null
     age?: NullableIntFieldUpdateOperationsInput | number | null
     locationId?: IntFieldUpdateOperationsInput | number
+    clusterId?: IntFieldUpdateOperationsInput | number
     licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
     hospitalName?: NullableStringFieldUpdateOperationsInput | string | null
     bedsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
@@ -24694,6 +26046,7 @@ export namespace Prisma {
     peopleHelped?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    cluster?: LocationClusterUpdateOneRequiredWithoutVolunteerNestedInput
     tasks?: TaskUpdateManyWithoutVolunteerNestedInput
     reports?: HealthReportSelfUpdateManyWithoutVolunteerNestedInput
     healthReportOthers?: HealthReportOthersUpdateManyWithoutReporterNestedInput
@@ -24708,6 +26061,7 @@ export namespace Prisma {
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     phone?: StringFieldUpdateOperationsInput | string
     age?: NullableIntFieldUpdateOperationsInput | number | null
+    clusterId?: IntFieldUpdateOperationsInput | number
     activeAssignments?: IntFieldUpdateOperationsInput | number
     tasksCompleted?: IntFieldUpdateOperationsInput | number
     peopleHelped?: IntFieldUpdateOperationsInput | number
@@ -24727,6 +26081,7 @@ export namespace Prisma {
     role?: $Enums.Role
     phone: string
     age?: number | null
+    clusterId: number
     activeAssignments?: number
     tasksCompleted?: number
     peopleHelped?: number
@@ -24742,6 +26097,7 @@ export namespace Prisma {
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     phone?: StringFieldUpdateOperationsInput | string
     age?: NullableIntFieldUpdateOperationsInput | number | null
+    clusterId?: IntFieldUpdateOperationsInput | number
     activeAssignments?: IntFieldUpdateOperationsInput | number
     tasksCompleted?: IntFieldUpdateOperationsInput | number
     peopleHelped?: IntFieldUpdateOperationsInput | number
@@ -24758,6 +26114,7 @@ export namespace Prisma {
     age?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    cluster?: LocationClusterUpdateOneRequiredWithoutCommunityUserNestedInput
     reports?: HealthReportSelfUpdateManyWithoutCommunityUserNestedInput
     waterQualityReports?: WaterQualityReportUpdateManyWithoutCommunityUserNestedInput
   }
@@ -24770,6 +26127,7 @@ export namespace Prisma {
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     phone?: StringFieldUpdateOperationsInput | string
     age?: NullableIntFieldUpdateOperationsInput | number | null
+    clusterId?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     reports?: HealthReportSelfUncheckedUpdateManyWithoutCommunityUserNestedInput
@@ -24784,6 +26142,7 @@ export namespace Prisma {
     role?: $Enums.Role
     phone: string
     age?: number | null
+    clusterId: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -24796,6 +26155,7 @@ export namespace Prisma {
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     phone?: StringFieldUpdateOperationsInput | string
     age?: NullableIntFieldUpdateOperationsInput | number | null
+    clusterId?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -24809,6 +26169,7 @@ export namespace Prisma {
     age?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    cluster?: LocationClusterUpdateOneRequiredWithoutAdminNestedInput
   }
 
   export type AdminUncheckedUpdateWithoutLocationInput = {
@@ -24819,6 +26180,7 @@ export namespace Prisma {
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     phone?: StringFieldUpdateOperationsInput | string
     age?: NullableIntFieldUpdateOperationsInput | number | null
+    clusterId?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -24831,6 +26193,7 @@ export namespace Prisma {
     role?: $Enums.Role
     phone: string
     age?: number | null
+    clusterId: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -24843,6 +26206,7 @@ export namespace Prisma {
     role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     phone?: StringFieldUpdateOperationsInput | string
     age?: NullableIntFieldUpdateOperationsInput | number | null
+    clusterId?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -24912,6 +26276,12 @@ export namespace Prisma {
     patientGender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     patientPhone?: StringFieldUpdateOperationsInput | string
     symptoms?: HealthReportOthersUpdatesymptomsInput | string[]
+    symptomsSeverity?: HealthReportOthersUpdatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration?: IntFieldUpdateOperationsInput | number
+    symptomsOnset?: EnumSymptomsOnsetFieldUpdateOperationsInput | $Enums.SymptomsOnset
+    currentMedication?: NullableStringFieldUpdateOperationsInput | string | null
+    cronicConditions?: HealthReportOthersUpdatecronicConditionsInput | string[]
+    additionalNotes?: NullableStringFieldUpdateOperationsInput | string | null
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: FloatFieldUpdateOperationsInput | number
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
@@ -24928,6 +26298,12 @@ export namespace Prisma {
     patientGender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     patientPhone?: StringFieldUpdateOperationsInput | string
     symptoms?: HealthReportOthersUpdatesymptomsInput | string[]
+    symptomsSeverity?: HealthReportOthersUpdatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration?: IntFieldUpdateOperationsInput | number
+    symptomsOnset?: EnumSymptomsOnsetFieldUpdateOperationsInput | $Enums.SymptomsOnset
+    currentMedication?: NullableStringFieldUpdateOperationsInput | string | null
+    cronicConditions?: HealthReportOthersUpdatecronicConditionsInput | string[]
+    additionalNotes?: NullableStringFieldUpdateOperationsInput | string | null
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: FloatFieldUpdateOperationsInput | number
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
@@ -24943,6 +26319,12 @@ export namespace Prisma {
     patientGender: $Enums.Gender
     patientPhone: string
     symptoms?: HealthReportOthersCreatesymptomsInput | string[]
+    symptomsSeverity?: HealthReportOthersCreatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration: number
+    symptomsOnset: $Enums.SymptomsOnset
+    currentMedication?: string | null
+    cronicConditions?: HealthReportOthersCreatecronicConditionsInput | string[]
+    additionalNotes?: string | null
     diseasePredicted: $Enums.Disease
     severity: number
     status: $Enums.ReportStatus
@@ -24958,6 +26340,12 @@ export namespace Prisma {
     patientGender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     patientPhone?: StringFieldUpdateOperationsInput | string
     symptoms?: HealthReportOthersUpdatesymptomsInput | string[]
+    symptomsSeverity?: HealthReportOthersUpdatesymptomsSeverityInput | $Enums.SymptomsSeverity[]
+    symptomsDuration?: IntFieldUpdateOperationsInput | number
+    symptomsOnset?: EnumSymptomsOnsetFieldUpdateOperationsInput | $Enums.SymptomsOnset
+    currentMedication?: NullableStringFieldUpdateOperationsInput | string | null
+    cronicConditions?: HealthReportOthersUpdatecronicConditionsInput | string[]
+    additionalNotes?: NullableStringFieldUpdateOperationsInput | string | null
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: FloatFieldUpdateOperationsInput | number
     status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
@@ -24965,17 +26353,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type AlertCreateManyClusterInput = {
-    id?: number
-    message: string
-    description: string
-    disease: $Enums.Disease
-    severity: $Enums.Severity
-    createdAt?: Date | string
-    updatedAt?: Date | string
-  }
-
-  export type LocationUpdateWithoutClusterInput = {
+  export type LocationUpdateWithoutLocationClusterInput = {
     address?: StringFieldUpdateOperationsInput | string
     city?: StringFieldUpdateOperationsInput | string
     state?: StringFieldUpdateOperationsInput | string
@@ -24983,7 +26361,6 @@ export namespace Prisma {
     postalCode?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    WaterQualityReport?: WaterQualityReportUpdateManyWithoutLocationNestedInput
     healthOfficials?: HealthOfficialUpdateManyWithoutLocationNestedInput
     hospitalHealthOfficials?: HealthOfficialUpdateManyWithoutHospitalLocationNestedInput
     volunteers?: VolunteerUpdateManyWithoutLocationNestedInput
@@ -24993,7 +26370,7 @@ export namespace Prisma {
     healthReportOthers?: HealthReportOthersUpdateManyWithoutPatientLocationNestedInput
   }
 
-  export type LocationUncheckedUpdateWithoutClusterInput = {
+  export type LocationUncheckedUpdateWithoutLocationClusterInput = {
     id?: IntFieldUpdateOperationsInput | number
     address?: StringFieldUpdateOperationsInput | string
     city?: StringFieldUpdateOperationsInput | string
@@ -25002,7 +26379,6 @@ export namespace Prisma {
     postalCode?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    WaterQualityReport?: WaterQualityReportUncheckedUpdateManyWithoutLocationNestedInput
     healthOfficials?: HealthOfficialUncheckedUpdateManyWithoutLocationNestedInput
     hospitalHealthOfficials?: HealthOfficialUncheckedUpdateManyWithoutHospitalLocationNestedInput
     volunteers?: VolunteerUncheckedUpdateManyWithoutLocationNestedInput
@@ -25012,7 +26388,7 @@ export namespace Prisma {
     healthReportOthers?: HealthReportOthersUncheckedUpdateManyWithoutPatientLocationNestedInput
   }
 
-  export type LocationUncheckedUpdateManyWithoutClusterInput = {
+  export type LocationUncheckedUpdateManyWithoutLocationClusterInput = {
     id?: IntFieldUpdateOperationsInput | number
     address?: StringFieldUpdateOperationsInput | string
     city?: StringFieldUpdateOperationsInput | string
@@ -25042,12 +26418,387 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type AlertCreateManyClusterInput = {
+    id?: number
+    message: string
+    description: string
+    disease: $Enums.Disease
+    severity: $Enums.Severity
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type AlertUncheckedUpdateManyWithoutClusterInput = {
     id?: IntFieldUpdateOperationsInput | number
     message?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     disease?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
     severity?: EnumSeverityFieldUpdateOperationsInput | $Enums.Severity
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WaterQualityReportUpdateWithoutClusterInput = {
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    turbidity?: FloatFieldUpdateOperationsInput | number
+    phLevel?: FloatFieldUpdateOperationsInput | number
+    hardness?: FloatFieldUpdateOperationsInput | number
+    tds?: FloatFieldUpdateOperationsInput | number
+    chloramines?: FloatFieldUpdateOperationsInput | number
+    suflates?: FloatFieldUpdateOperationsInput | number
+    conductivity?: FloatFieldUpdateOperationsInput | number
+    organicCarbon?: FloatFieldUpdateOperationsInput | number
+    trihalomethanes?: FloatFieldUpdateOperationsInput | number
+    waterTaste?: EnumWaterTasteFieldUpdateOperationsInput | $Enums.WaterTaste
+    waterLooks?: EnumWaterLooksFieldUpdateOperationsInput | $Enums.WaterLooks
+    waterSource?: EnumWaterSourceFieldUpdateOperationsInput | $Enums.WaterSource
+    qualityPredicted?: FloatFieldUpdateOperationsInput | number
+    deviceId?: IntFieldUpdateOperationsInput | number
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    volunteer?: VolunteerUpdateOneWithoutWaterQualityReportsNestedInput
+    healthOfficial?: HealthOfficialUpdateOneWithoutWaterQualityReportsNestedInput
+    communityUser?: CommunityUserUpdateOneWithoutWaterQualityReportsNestedInput
+  }
+
+  export type WaterQualityReportUncheckedUpdateWithoutClusterInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    communityUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    healthOfficialId?: NullableStringFieldUpdateOperationsInput | string | null
+    volunteerId?: NullableStringFieldUpdateOperationsInput | string | null
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    turbidity?: FloatFieldUpdateOperationsInput | number
+    phLevel?: FloatFieldUpdateOperationsInput | number
+    hardness?: FloatFieldUpdateOperationsInput | number
+    tds?: FloatFieldUpdateOperationsInput | number
+    chloramines?: FloatFieldUpdateOperationsInput | number
+    suflates?: FloatFieldUpdateOperationsInput | number
+    conductivity?: FloatFieldUpdateOperationsInput | number
+    organicCarbon?: FloatFieldUpdateOperationsInput | number
+    trihalomethanes?: FloatFieldUpdateOperationsInput | number
+    waterTaste?: EnumWaterTasteFieldUpdateOperationsInput | $Enums.WaterTaste
+    waterLooks?: EnumWaterLooksFieldUpdateOperationsInput | $Enums.WaterLooks
+    waterSource?: EnumWaterSourceFieldUpdateOperationsInput | $Enums.WaterSource
+    qualityPredicted?: FloatFieldUpdateOperationsInput | number
+    deviceId?: IntFieldUpdateOperationsInput | number
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WaterQualityReportCreateManyClusterInput = {
+    id?: number
+    communityUserId?: string | null
+    healthOfficialId?: string | null
+    volunteerId?: string | null
+    userType: $Enums.Role
+    turbidity: number
+    phLevel: number
+    hardness: number
+    tds: number
+    chloramines: number
+    suflates: number
+    conductivity: number
+    organicCarbon: number
+    trihalomethanes: number
+    waterTaste: $Enums.WaterTaste
+    waterLooks: $Enums.WaterLooks
+    waterSource: $Enums.WaterSource
+    qualityPredicted: number
+    deviceId: number
+    status: $Enums.ReportStatus
+    createdAt?: Date | string
+  }
+
+  export type WaterQualityReportUncheckedUpdateManyWithoutClusterInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    communityUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    healthOfficialId?: NullableStringFieldUpdateOperationsInput | string | null
+    volunteerId?: NullableStringFieldUpdateOperationsInput | string | null
+    userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    turbidity?: FloatFieldUpdateOperationsInput | number
+    phLevel?: FloatFieldUpdateOperationsInput | number
+    hardness?: FloatFieldUpdateOperationsInput | number
+    tds?: FloatFieldUpdateOperationsInput | number
+    chloramines?: FloatFieldUpdateOperationsInput | number
+    suflates?: FloatFieldUpdateOperationsInput | number
+    conductivity?: FloatFieldUpdateOperationsInput | number
+    organicCarbon?: FloatFieldUpdateOperationsInput | number
+    trihalomethanes?: FloatFieldUpdateOperationsInput | number
+    waterTaste?: EnumWaterTasteFieldUpdateOperationsInput | $Enums.WaterTaste
+    waterLooks?: EnumWaterLooksFieldUpdateOperationsInput | $Enums.WaterLooks
+    waterSource?: EnumWaterSourceFieldUpdateOperationsInput | $Enums.WaterSource
+    qualityPredicted?: FloatFieldUpdateOperationsInput | number
+    deviceId?: IntFieldUpdateOperationsInput | number
+    status?: EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HealthOfficialUpdateWithoutClusterInput = {
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    hospitalName?: NullableStringFieldUpdateOperationsInput | string | null
+    bedsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    specialization?: HealthOfficialUpdatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyWardsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: LocationUpdateOneRequiredWithoutHealthOfficialsNestedInput
+    hospitalLocation?: LocationUpdateOneWithoutHospitalHealthOfficialsNestedInput
+    reports?: HealthReportSelfUpdateManyWithoutHealthOfficialNestedInput
+    tasks?: TaskUpdateManyWithoutHealthOfficialNestedInput
+    waterQualityReports?: WaterQualityReportUpdateManyWithoutHealthOfficialNestedInput
+  }
+
+  export type HealthOfficialUncheckedUpdateWithoutClusterInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    locationId?: IntFieldUpdateOperationsInput | number
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    hospitalName?: NullableStringFieldUpdateOperationsInput | string | null
+    hospitalLocationId?: NullableIntFieldUpdateOperationsInput | number | null
+    bedsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    specialization?: HealthOfficialUpdatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyWardsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reports?: HealthReportSelfUncheckedUpdateManyWithoutHealthOfficialNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutHealthOfficialNestedInput
+    waterQualityReports?: WaterQualityReportUncheckedUpdateManyWithoutHealthOfficialNestedInput
+  }
+
+  export type HealthOfficialCreateManyClusterInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    abhaId?: string | null
+    age?: number | null
+    locationId: number
+    licenseNumber?: string | null
+    hospitalName?: string | null
+    hospitalLocationId?: number | null
+    bedsAvailable?: number | null
+    specialization?: HealthOfficialCreatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: number | null
+    emergencyContact?: string | null
+    emergencyWardsAvailable?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HealthOfficialUncheckedUpdateManyWithoutClusterInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    locationId?: IntFieldUpdateOperationsInput | number
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    hospitalName?: NullableStringFieldUpdateOperationsInput | string | null
+    hospitalLocationId?: NullableIntFieldUpdateOperationsInput | number | null
+    bedsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    specialization?: HealthOfficialUpdatespecializationInput | $Enums.Specialization[]
+    doctorsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyWardsAvailable?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VolunteerUpdateWithoutClusterInput = {
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    activeAssignments?: IntFieldUpdateOperationsInput | number
+    tasksCompleted?: IntFieldUpdateOperationsInput | number
+    peopleHelped?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: LocationUpdateOneRequiredWithoutVolunteersNestedInput
+    tasks?: TaskUpdateManyWithoutVolunteerNestedInput
+    reports?: HealthReportSelfUpdateManyWithoutVolunteerNestedInput
+    healthReportOthers?: HealthReportOthersUpdateManyWithoutReporterNestedInput
+    waterQualityReports?: WaterQualityReportUpdateManyWithoutVolunteerNestedInput
+  }
+
+  export type VolunteerUncheckedUpdateWithoutClusterInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    locationId?: IntFieldUpdateOperationsInput | number
+    activeAssignments?: IntFieldUpdateOperationsInput | number
+    tasksCompleted?: IntFieldUpdateOperationsInput | number
+    peopleHelped?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tasks?: TaskUncheckedUpdateManyWithoutVolunteerNestedInput
+    reports?: HealthReportSelfUncheckedUpdateManyWithoutVolunteerNestedInput
+    healthReportOthers?: HealthReportOthersUncheckedUpdateManyWithoutReporterNestedInput
+    waterQualityReports?: WaterQualityReportUncheckedUpdateManyWithoutVolunteerNestedInput
+  }
+
+  export type VolunteerCreateManyClusterInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    locationId: number
+    activeAssignments?: number
+    tasksCompleted?: number
+    peopleHelped?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type VolunteerUncheckedUpdateManyWithoutClusterInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    locationId?: IntFieldUpdateOperationsInput | number
+    activeAssignments?: IntFieldUpdateOperationsInput | number
+    tasksCompleted?: IntFieldUpdateOperationsInput | number
+    peopleHelped?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityUserUpdateWithoutClusterInput = {
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: LocationUpdateOneRequiredWithoutCommunityUsersNestedInput
+    reports?: HealthReportSelfUpdateManyWithoutCommunityUserNestedInput
+    waterQualityReports?: WaterQualityReportUpdateManyWithoutCommunityUserNestedInput
+  }
+
+  export type CommunityUserUncheckedUpdateWithoutClusterInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    locationId?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reports?: HealthReportSelfUncheckedUpdateManyWithoutCommunityUserNestedInput
+    waterQualityReports?: WaterQualityReportUncheckedUpdateManyWithoutCommunityUserNestedInput
+  }
+
+  export type CommunityUserCreateManyClusterInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    locationId: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CommunityUserUncheckedUpdateManyWithoutClusterInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    locationId?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AdminUpdateWithoutClusterInput = {
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    location?: LocationUpdateOneRequiredWithoutAdminsNestedInput
+  }
+
+  export type AdminUncheckedUpdateWithoutClusterInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    locationId?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AdminCreateManyClusterInput = {
+    id?: number
+    cognitoId: string
+    name: string
+    email: string
+    role?: $Enums.Role
+    phone: string
+    age?: number | null
+    locationId: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AdminUncheckedUpdateManyWithoutClusterInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cognitoId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    locationId?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

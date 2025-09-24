@@ -68,17 +68,7 @@ const Header = ({ authUser, router, handleSignOut }: HeaderProps) => (
             <div
               className="cursor-pointer hover:text-primary-600 font-semibold text-sm"
               onClick={() => {
-                const roleRoute =
-                  authUser.role === "COMMUNITY_USER"
-                    ? "communityUser"
-                    : authUser.role === "HEALTH_OFFICIAL"
-                    ? "healthOfficial"
-                    : authUser.role === "VOLUNTEER"
-                    ? "volunteer"
-                    : authUser.role === "ADMIN"
-                    ? "admin"
-                    : "";
-                router.push(`/${roleRoute}`, { scroll: false });
+                router.push(`/${authUser.userRole}/home`, { scroll: false });
               }}
             >
               Dashboard

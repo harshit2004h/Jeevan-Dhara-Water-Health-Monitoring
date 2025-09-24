@@ -66,7 +66,7 @@ const createVolunteer = (req, res) => __awaiter(void 0, void 0, void 0, function
         console.log("Starting geocoding...");
         let geocodingResponse = yield axios_1.default.get(geocodingUrl1, {
             headers: {
-                "User-Agent": "RealEstateRental (testdesk.personal@gmail.com)",
+                "User-Agent": "JeevanDhara (testdesk.personal@gmail.com)",
                 "Accept-Language": "en",
             },
         });
@@ -74,7 +74,7 @@ const createVolunteer = (req, res) => __awaiter(void 0, void 0, void 0, function
             console.log("Trying structured query...");
             geocodingResponse = yield axios_1.default.get(geocodingUrl2, {
                 headers: {
-                    "User-Agent": "RealEstateRental (testdesk.personal@gmail.com)",
+                    "User-Agent": "JeevanDhara (testdesk.personal@gmail.com)",
                     "Accept-Language": "en",
                 },
             });
@@ -88,7 +88,7 @@ const createVolunteer = (req, res) => __awaiter(void 0, void 0, void 0, function
             }).toString()}`;
             geocodingResponse = yield axios_1.default.get(fallbackUrl, {
                 headers: {
-                    "User-Agent": "RealEstateRental (testdesk.personal@gmail.com)",
+                    "User-Agent": "JeevanDhara (testdesk.personal@gmail.com)",
                     "Accept-Language": "en",
                 },
             });
@@ -118,20 +118,23 @@ const createVolunteer = (req, res) => __awaiter(void 0, void 0, void 0, function
                 where: { name: clusterDetails.constituency },
             });
         }
+        if (!locationCluster) {
+            throw new Error(`No location cluster found for constituency: ${(clusterDetails === null || clusterDetails === void 0 ? void 0 : clusterDetails.constituency) || "unknown"}. Please ensure a valid cluster exists.`);
+        }
         // Create location with better error handling
         console.log("Creating location...");
         let location;
         try {
-            const clusterId = locationCluster ? locationCluster.id : null;
+            const clusterId = locationCluster.id;
             const locationResult = yield prisma.$queryRaw `
-            INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates, "clusterId", "createdAt", "updatedAt")
+            INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates, "createdAt", "updatedAt")
             VALUES (${address}, ${city}, ${state}, ${country}, ${postalCode}, 
-                ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326), ${clusterId}, NOW(), NOW())
-            RETURNING id, address, city, state, country, "postalCode", "clusterId";
+                ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326), NOW(), NOW())
+            RETURNING id, address, city, state, country, "postalCode";
             `;
             location = locationResult[0];
             console.log("Location created successfully:", location);
-            const newCount = locationCluster ? locationCluster.count + 1 : 1;
+            const newCount = locationCluster.count + 1;
             // Update cluster count if applicable
             if (locationCluster) {
                 yield prisma.locationCluster.update({
@@ -152,6 +155,7 @@ const createVolunteer = (req, res) => __awaiter(void 0, void 0, void 0, function
                 email,
                 role,
                 phone: phoneNumber,
+                clusterId: locationCluster.id,
                 locationId: location.id,
             },
         });
