@@ -8,13 +8,9 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
         step((generator = generator.apply(thisArg, _arguments || [])).next());
     });
 };
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.createHealthReport = exports.getHealthReportById = exports.getHealthReportsByUser = exports.getHealthReports = void 0;
 const client_1 = require("@prisma/client");
-const axios_1 = __importDefault(require("axios"));
 const prisma = new client_1.PrismaClient();
 const getHealthReports = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
@@ -106,15 +102,16 @@ const createHealthReport = (req, res) => __awaiter(void 0, void 0, void 0, funct
             return res.status(404).json({ error: "User or user location not found" });
         }
         // use ml model to predict disease and severity
-        const mlResponse = yield axios_1.default.post("http://fastapi:8000/predictDisease", {
-            age,
-            gender,
-            symptoms,
-            symptomsSeverity,
-            symptomsDuration,
-            symptomsOnset,
-        });
-        const { diseasePredicted, severity } = mlResponse.data;
+        // const mlResponse = await axios.post("http://fastapi:8000/predictDisease", {
+        //   age,
+        //   gender,
+        //   symptoms,
+        //   symptomsSeverity,
+        //   symptomsDuration,
+        //   symptomsOnset,
+        // });
+        // const { diseasePredicted, severity } = mlResponse.data;
+        const { diseasePredicted, severity } = { diseasePredicted: "CHOLERA", severity: 0.9 };
         // create health report
         console.log("Creating health report...");
         let newReport;

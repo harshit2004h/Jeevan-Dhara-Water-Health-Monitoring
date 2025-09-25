@@ -32,6 +32,7 @@ import {
   CheckCircle,
   Globe,
 } from "lucide-react";
+import Image from "next/image";
 
 interface HeaderProps {
   authUser: any;
@@ -52,12 +53,13 @@ const Header = ({ authUser, router, handleSignOut }: HeaderProps) => (
           scroll={false}
         >
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg water-gradient flex items-center justify-center">
-              <Droplets className="w-6 h-6 text-white" />
-            </div>
-            <div className="text-2xl font-bold text-primary-700">
-              Jeevan Dhara
-            </div>
+            <Image src="/Logo.jpg" alt="Jeevan Dhara" width={40} height={50} />
+            <Image
+              src="/LogoOnlyText.jpg"
+              alt="Jeevan Dhara"
+              width={170}
+              height={150}
+            />
           </div>
         </Link>
       </div>

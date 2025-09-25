@@ -91,7 +91,7 @@ export type Disease = (typeof Disease)[keyof typeof Disease];
 export const healthReportSchema = z.object({
   // Basic demographics for prediction
   age: z.number().min(1, "Age is required").max(120, "Age must be valid"),
-  gender: z.enum(["MALE", "FEMALE", "OTHER"], {
+  gender: z.enum(["MALE", "FEMALE", "OTHER", "PREFER_NOT_TO_SAY"], {
     required_error: "Gender is required",
   }),
 

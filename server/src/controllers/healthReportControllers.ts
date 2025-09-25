@@ -113,15 +113,16 @@ export const createHealthReport = async (req: Request, res: Response) => {
     }
 
     // use ml model to predict disease and severity
-    const mlResponse = await axios.post("http://fastapi:8000/predictDisease", {
-      age,
-      gender,
-      symptoms,
-      symptomsSeverity,
-      symptomsDuration,
-      symptomsOnset,
-    });
-    const { diseasePredicted, severity } = mlResponse.data;
+    // const mlResponse = await axios.post("http://fastapi:8000/predictDisease", {
+    //   age,
+    //   gender,
+    //   symptoms,
+    //   symptomsSeverity,
+    //   symptomsDuration,
+    //   symptomsOnset,
+    // });
+    // const { diseasePredicted, severity } = mlResponse.data;
+    const { diseasePredicted, severity } = { diseasePredicted: "CHOLERA", severity: 0.9 };
 
     // create health report
     console.log("Creating health report...");

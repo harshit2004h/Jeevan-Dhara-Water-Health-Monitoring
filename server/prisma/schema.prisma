@@ -236,7 +236,7 @@ model HealthReportSelf {
   healthOfficialId  String?
   volunteerId       String?
   age               Int
-  gender            Int
+  gender            Gender
   userType          Role
   symptoms          String[]
   diseasePredicted  Disease
