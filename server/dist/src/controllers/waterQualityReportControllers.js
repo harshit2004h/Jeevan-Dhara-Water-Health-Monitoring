@@ -76,21 +76,21 @@ const getWaterQualityReportById = (req, res) => __awaiter(void 0, void 0, void 0
 exports.getWaterQualityReportById = getWaterQualityReportById;
 const createWaterQualityReport = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
-        const { cognitoId, pHlevel, hardness, tds, chloramines, sulfdates, conductivity, organicCarbon, trihalomethanes, turbidity, waterTaste, waterAppearance, waterSource, deviceId, address, city, state, postalCode, } = req.body;
+        const { cognitoId, phLevel, hardness, tds, chloramines, sulfates, conductivity, organicCarbon, trihalomethanes, turbidity, waterTaste, waterLooks, waterSource, deviceId, address, city, state, postalCode, } = req.body;
         // Validate required fields
         if (!cognitoId ||
-            pHlevel === undefined ||
+            phLevel === undefined ||
             hardness === undefined ||
             tds === undefined ||
             chloramines === undefined ||
-            sulfdates === undefined ||
+            sulfates === undefined ||
             conductivity === undefined ||
             organicCarbon === undefined ||
             trihalomethanes === undefined ||
             turbidity === undefined ||
             deviceId === undefined ||
             waterTaste === undefined ||
-            waterAppearance === undefined ||
+            waterLooks === undefined ||
             waterSource === undefined) {
             return res.status(400).json({ error: "Missing required fields" });
         }
@@ -172,21 +172,24 @@ const createWaterQualityReport = (req, res) => __awaiter(void 0, void 0, void 0,
         if (!locationCluster) {
             throw new Error(`No location cluster found for constituency: ${(clusterDetails === null || clusterDetails === void 0 ? void 0 : clusterDetails.constituency) || "unknown"}. Please ensure a valid cluster exists.`);
         }
-        const qualityPred = yield axios_1.default.post("http://fastapi:8000/predictWaterQuality", {
-            pHlevel,
-            hardness,
-            tds,
-            chloramines,
-            sulfdates,
-            conductivity,
-            organicCarbon,
-            trihalomethanes,
-            turbidity,
-            waterSource,
-            waterTaste,
-            waterAppearance,
-        });
-        const qualityPrediction = qualityPred.data; // Extract the prediction value
+        // const qualityPred = await axios.post(
+        //   "http://fastapi:8000/predictWaterQuality",
+        //   {
+        //     pHlevel,
+        //     hardness,
+        //     tds,
+        //     chloramines,
+        //     sulfates,
+        //     conductivity,
+        //     organicCarbon,
+        //     trihalomethanes,
+        //     turbidity,
+        //     waterSource,
+        //     waterTaste,
+        //     waterLooks,
+        //   }
+        // );
+        const qualityPredicted = 0.99; // Extract the prediction value
         //find user
         let user = null;
         // Try to find user in CommunityUser table first
@@ -211,25 +214,30 @@ const createWaterQualityReport = (req, res) => __awaiter(void 0, void 0, void 0,
         if (!user || !user.location) {
             return res.status(404).json({ error: "User or user location not found" });
         }
+        const userType = user.role;
+        const status = "ACTIVE";
         //create water quality report
         console.log("Creating water quality report...");
         let newReport;
         try {
             let reportData = {
-                pHlevel,
+                phLevel,
                 hardness,
                 tds,
+                userType,
+                status,
                 chloramines,
-                sulfdates,
+                sulfates,
                 conductivity,
                 organicCarbon,
                 trihalomethanes,
                 turbidity,
-                qualityPrediction,
-                deviceId,
+                qualityPredicted,
+                deviceId: Number(deviceId),
                 waterTaste,
-                waterAppearance,
+                waterLooks,
                 waterSource,
+                clusterId: locationCluster.id,
             };
             // Set the appropriate user ID field based on user type
             if (user.role === "COMMUNITY_USER") {
@@ -247,6 +255,7 @@ const createWaterQualityReport = (req, res) => __awaiter(void 0, void 0, void 0,
                     communityUser: true,
                     healthOfficial: true,
                     volunteer: true,
+                    cluster: true,
                 },
             });
             console.log("Water quality report created successfully:", newReport);

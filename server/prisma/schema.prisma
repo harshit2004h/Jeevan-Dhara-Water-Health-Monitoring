@@ -334,7 +334,7 @@ model WaterQualityReport {
   hardness         Float
   tds              Float
   chloramines      Float
-  suflates         Float
+  sulfates         Float
   conductivity     Float
   organicCarbon    Float
   trihalomethanes  Float

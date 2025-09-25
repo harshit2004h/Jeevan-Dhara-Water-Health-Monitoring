@@ -129,6 +129,8 @@ const createHealthReport = (req, res) => __awaiter(void 0, void 0, void 0, funct
                 additionalNotes,
                 status: "ACTIVE",
                 userType: user.role,
+                age,
+                gender
             };
             // Set the appropriate user ID field based on user type
             if (user.role === "COMMUNITY_USER") {

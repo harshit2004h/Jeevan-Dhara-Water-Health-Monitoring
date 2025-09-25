@@ -73,17 +73,17 @@ export const createWaterQualityReport = async (req: Request, res: Response) => {
   try {
     const {
       cognitoId,
-      pHlevel,
+      phLevel,
       hardness,
       tds,
       chloramines,
-      sulfdates,
+      sulfates,
       conductivity,
       organicCarbon,
       trihalomethanes,
       turbidity,
       waterTaste,
-      waterAppearance,
+      waterLooks,
       waterSource,
       deviceId,
       address,
@@ -95,18 +95,18 @@ export const createWaterQualityReport = async (req: Request, res: Response) => {
     // Validate required fields
     if (
       !cognitoId ||
-      pHlevel === undefined ||
+      phLevel === undefined ||
       hardness === undefined ||
       tds === undefined ||
       chloramines === undefined ||
-      sulfdates === undefined ||
+      sulfates === undefined ||
       conductivity === undefined ||
       organicCarbon === undefined ||
       trihalomethanes === undefined ||
       turbidity === undefined ||
       deviceId === undefined ||
       waterTaste === undefined ||
-      waterAppearance === undefined ||
+      waterLooks === undefined ||
       waterSource === undefined
     ) {
       return res.status(400).json({ error: "Missing required fields" });
@@ -219,25 +219,25 @@ export const createWaterQualityReport = async (req: Request, res: Response) => {
       );
     }
 
-    const qualityPred = await axios.post(
-      "http://fastapi:8000/predictWaterQuality",
-      {
-        pHlevel,
-        hardness,
-        tds,
-        chloramines,
-        sulfdates,
-        conductivity,
-        organicCarbon,
-        trihalomethanes,
-        turbidity,
-        waterSource,
-        waterTaste,
-        waterAppearance,
-      }
-    );
+    // const qualityPred = await axios.post(
+    //   "http://fastapi:8000/predictWaterQuality",
+    //   {
+    //     pHlevel,
+    //     hardness,
+    //     tds,
+    //     chloramines,
+    //     sulfates,
+    //     conductivity,
+    //     organicCarbon,
+    //     trihalomethanes,
+    //     turbidity,
+    //     waterSource,
+    //     waterTaste,
+    //     waterLooks,
+    //   }
+    // );
 
-    const qualityPrediction = qualityPred.data; // Extract the prediction value
+    const qualityPredicted = 0.99; // Extract the prediction value
 
     //find user
     let user = null;
@@ -268,25 +268,31 @@ export const createWaterQualityReport = async (req: Request, res: Response) => {
       return res.status(404).json({ error: "User or user location not found" });
     }
 
+    const userType=user.role;
+    const status="ACTIVE";
+
     //create water quality report
     console.log("Creating water quality report...");
     let newReport;
     try {
       let reportData: any = {
-        pHlevel,
+        phLevel,
         hardness,
         tds,
+        userType,
+        status,
         chloramines,
-        sulfdates,
+        sulfates,
         conductivity,
         organicCarbon,
         trihalomethanes,
         turbidity,
-        qualityPrediction,
-        deviceId,
+        qualityPredicted,
+        deviceId: Number(deviceId),
         waterTaste,
-        waterAppearance,
+        waterLooks,
         waterSource,
+        clusterId: locationCluster.id,
       };
 
       // Set the appropriate user ID field based on user type
@@ -304,6 +310,7 @@ export const createWaterQualityReport = async (req: Request, res: Response) => {
           communityUser: true,
           healthOfficial: true,
           volunteer: true,
+          cluster: true,
         },
       });
       console.log("Water quality report created successfully:", newReport);

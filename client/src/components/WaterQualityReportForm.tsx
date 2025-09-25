@@ -2,7 +2,7 @@
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+import { waterQualityReportSchema, type WaterQualityReportForm } from "@/lib/schemas";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -44,109 +44,9 @@ import {
   Minus,
 } from "lucide-react";
 import { useState } from "react";
+import { useGetAuthUserQuery, useCreateWaterReportMutation } from "@/state/api";
 
-// Water Quality Report Schema
-const waterQualityReportSchema = z.object({
-  // Chemical Parameters
-  turbidity: z
-    .number()
-    .min(0, "Turbidity must be non-negative")
-    .max(100, "Turbidity value too high"),
-  phLevel: z
-    .number()
-    .min(0, "pH must be between 0-14")
-    .max(14, "pH must be between 0-14"),
-  hardness: z
-    .number()
-    .min(0, "Hardness must be non-negative")
-    .max(1000, "Hardness value too high"),
-  tds: z
-    .number()
-    .min(0, "TDS must be non-negative")
-    .max(5000, "TDS value too high"),
-  chloramines: z
-    .number()
-    .min(0, "Chloramines must be non-negative")
-    .max(10, "Chloramines value too high"),
-  suflates: z
-    .number()
-    .min(0, "Sulfates must be non-negative")
-    .max(1000, "Sulfates value too high"),
-  conductivity: z
-    .number()
-    .min(0, "Conductivity must be non-negative")
-    .max(10000, "Conductivity value too high"),
-  organicCarbon: z
-    .number()
-    .min(0, "Organic Carbon must be non-negative")
-    .max(50, "Organic Carbon value too high"),
-  trihalomethanes: z
-    .number()
-    .min(0, "Trihalomethanes must be non-negative")
-    .max(1, "Trihalomethanes value too high"),
-
-  // Physical/Sensory Parameters
-  waterTaste: z.enum(
-    [
-      "NORMAL",
-      "BITTER",
-      "SALTY",
-      "METALLIC",
-      "SWEET",
-      "CHLORINE_TASTE",
-      "EARTHY",
-      "FISHY",
-      "OTHER",
-    ],
-    {
-      required_error: "Water taste is required",
-    }
-  ),
-  waterLooks: z.enum(
-    [
-      "CLEAR",
-      "CLOUDY",
-      "DISCOLORED_YELLOW",
-      "DISCOLORED_BROWN",
-      "DISCOLORED_RED",
-      "GREENISH",
-      "FOAMY",
-      "PARTICLES_VISIBLE",
-      "OTHER",
-    ],
-    {
-      required_error: "Water appearance is required",
-    }
-  ),
-  waterSource: z.enum(
-    [
-      "TAP_WATER",
-      "WELL_WATER",
-      "BOREHOLE",
-      "SPRING_WATER",
-      "RIVER_WATER",
-      "LAKE_WATER",
-      "RAINWATER",
-      "BOTTLED_WATER",
-      "TANKER_WATER",
-      "OTHER",
-    ],
-    {
-      required_error: "Water source is required",
-    }
-  ),
-
-  // Location Information
-  address: z.string().min(1, "Address is required"),
-  city: z.string().min(1, "City is required"),
-  state: z.string().min(1, "State is required"),
-  postalCode: z.string().min(1, "Postal code is required"),
-
-  // Device Information
-  deviceId: z.number().min(1, "Device ID is required"),
-});
-
-type WaterQualityReportForm = z.infer<typeof waterQualityReportSchema>;
+// Water Quality Report Schema - removed as it's now imported from schemas.ts
 
 interface WaterQualityReportFormProps {
   onSubmitSuccess?: () => void;
@@ -154,15 +54,15 @@ interface WaterQualityReportFormProps {
 
 // Parameter information for display
 const parameterInfo = {
-  turbidity: { unit: "NTU", ideal: "< 1", range: "0-4" },
   phLevel: { unit: "pH", ideal: "6.5-8.5", range: "0-14" },
   hardness: { unit: "mg/L", ideal: "< 300", range: "0-1000" },
   tds: { unit: "ppm", ideal: "< 500", range: "0-1500" },
   chloramines: { unit: "ppm", ideal: "< 4", range: "0-10" },
-  suflates: { unit: "mg/L", ideal: "< 250", range: "0-1000" },
+  sulfates: { unit: "mg/L", ideal: "< 250", range: "0-1000" },
   conductivity: { unit: "μS/cm", ideal: "< 800", range: "0-3000" },
   organicCarbon: { unit: "ppm", ideal: "< 2", range: "0-20" },
   trihalomethanes: { unit: "ppb", ideal: "< 80", range: "0-200" },
+  turbidity: { unit: "NTU", ideal: "< 1", range: "0-4" },
 };
 
 const tasteOptions = [
@@ -207,19 +107,21 @@ export default function WaterQualityReportForm({
 }: WaterQualityReportFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [prediction, setPrediction] = useState<any>(null);
+  const { data: authUser, isLoading: authLoading } = useGetAuthUserQuery();
+  const [createWaterReport] = useCreateWaterReportMutation();
 
   const form = useForm<WaterQualityReportForm>({
     resolver: zodResolver(waterQualityReportSchema),
     defaultValues: {
-      turbidity: 0,
       phLevel: 7,
       hardness: 0,
       tds: 0,
       chloramines: 0,
-      suflates: 0,
+      sulfates: 0,
       conductivity: 0,
       organicCarbon: 0,
       trihalomethanes: 0,
+      turbidity: 0,
       waterTaste: undefined,
       waterLooks: undefined,
       waterSource: undefined,
@@ -227,58 +129,50 @@ export default function WaterQualityReportForm({
       city: "",
       state: "",
       postalCode: "",
-      deviceId: 1,
+      deviceId: "",
     },
   });
 
   const onSubmit = async (data: WaterQualityReportForm) => {
     setIsSubmitting(true);
+    setPrediction(null);
+    
     try {
       console.log("Water quality report data:", data);
 
-      // Simulate API call for quality prediction
-      await new Promise((resolve) => setTimeout(resolve, 2000));
-
-      // Mock prediction response based on parameters
-      let qualityScore = 100;
-      let status = "SAFE";
-      const issues = [];
-
-      // Simple quality assessment logic
-      if (data.phLevel < 6.5 || data.phLevel > 8.5) {
-        qualityScore -= 20;
-        issues.push("pH level outside safe range");
-      }
-      if (data.tds > 500) {
-        qualityScore -= 15;
-        issues.push("High TDS levels");
-      }
-      if (data.turbidity > 4) {
-        qualityScore -= 25;
-        issues.push("High turbidity");
-      }
-      if (data.chloramines > 4) {
-        qualityScore -= 10;
-        issues.push("High chloramine levels");
-      }
-      if (data.waterTaste !== "NORMAL") {
-        qualityScore -= 10;
-        issues.push("Unusual taste detected");
-      }
-      if (data.waterLooks !== "CLEAR") {
-        qualityScore -= 15;
-        issues.push("Visual contamination detected");
+      // Check if auth user is available
+      if (!authUser?.cognitoInfo?.userId) {
+        throw new Error("User not authenticated");
       }
 
-      if (qualityScore < 70) status = "UNSAFE";
-      else if (qualityScore < 85) status = "NEEDS_ATTENTION";
+      // Use RTK Query mutation with form data
+      const mutationData = {
+        cognitoId: authUser.cognitoInfo.userId,
+        ...data
+      };
 
-      setPrediction({
-        qualityScore,
-        status,
-        issues,
-        recommendation: getRecommendation(status, issues),
-      });
+      console.log("Sending to API:", mutationData);
+
+      // Use RTK Query mutation
+      const result = await createWaterReport(mutationData).unwrap();
+      console.log("Water quality report submitted successfully:", result);
+
+      // Use backend prediction directly
+      if (result && result.qualityPredicted !== undefined) {
+        const qualityScore = Math.round(result.qualityPredicted * 100);
+        let status = "SAFE";
+        
+        // Determine status based on backend prediction score
+        if (qualityScore < 70) status = "UNSAFE";
+        else if (qualityScore < 85) status = "NEEDS_ATTENTION";
+
+        setPrediction({
+          qualityScore,
+          status,
+          issues: [],
+          recommendation: getRecommendation(status),
+        });
+      }
 
       // Call success callback after showing results
       if (onSubmitSuccess) {
@@ -286,14 +180,15 @@ export default function WaterQualityReportForm({
           onSubmitSuccess();
         }, 3000);
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error submitting water quality report:", error);
+      alert(`Failed to submit water quality report: ${error.message || "Unknown error"}`);
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const getRecommendation = (status: string, issues: string[]) => {
+  const getRecommendation = (status: string) => {
     if (status === "UNSAFE") {
       return "Do not consume this water. Contact local health authorities immediately.";
     } else if (status === "NEEDS_ATTENTION") {
@@ -344,97 +239,6 @@ export default function WaterQualityReportForm({
       <CardContent className="space-y-8">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-            {/* Quality Prediction Results */}
-            {prediction && (
-              <Card
-                className={`border-2 ${
-                  prediction.status === "UNSAFE"
-                    ? "border-red-200 bg-red-50"
-                    : prediction.status === "NEEDS_ATTENTION"
-                    ? "border-yellow-200 bg-yellow-50"
-                    : "border-green-200 bg-green-50"
-                }`}
-              >
-                <CardHeader className="pb-4">
-                  <CardTitle className="flex items-center space-x-2 text-xl">
-                    {prediction.status === "SAFE" ? (
-                      <CheckCircle className="w-6 h-6 text-green-600" />
-                    ) : (
-                      <AlertCircle className="w-6 h-6 text-red-600" />
-                    )}
-                    <span>Water Quality Assessment Results</span>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-3">
-                      <p className="text-sm font-medium text-gray-600">
-                        Overall Quality Score
-                      </p>
-                      <div className="flex items-center space-x-3">
-                        <div className="flex-1 bg-gray-200 rounded-full h-4">
-                          <div
-                            className={`h-4 rounded-full ${
-                              prediction.qualityScore >= 85
-                                ? "bg-green-500"
-                                : prediction.qualityScore >= 70
-                                ? "bg-yellow-500"
-                                : "bg-red-500"
-                            }`}
-                            style={{ width: `${prediction.qualityScore}%` }}
-                          ></div>
-                        </div>
-                        <span className="text-lg font-bold">
-                          {prediction.qualityScore}/100
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="space-y-3">
-                      <p className="text-sm font-medium text-gray-600">
-                        Safety Status
-                      </p>
-                      <Badge
-                        variant={
-                          prediction.status === "SAFE"
-                            ? "default"
-                            : "destructive"
-                        }
-                        className="text-sm px-4 py-2"
-                      >
-                        {prediction.status.replace("_", " ")}
-                      </Badge>
-                    </div>
-                  </div>
-
-                  {prediction.issues.length > 0 && (
-                    <div className="space-y-2">
-                      <p className="text-sm font-medium text-gray-600">
-                        Issues Detected
-                      </p>
-                      <ul className="list-disc list-inside space-y-1">
-                        {prediction.issues.map(
-                          (issue: string, index: number) => (
-                            <li key={index} className="text-sm text-gray-700">
-                              {issue}
-                            </li>
-                          )
-                        )}
-                      </ul>
-                    </div>
-                  )}
-
-                  <div className="pt-3 border-t border-gray-200">
-                    <p className="text-sm font-medium text-gray-600 mb-2">
-                      Recommendation
-                    </p>
-                    <p className="text-sm text-gray-700 leading-relaxed">
-                      {prediction.recommendation}
-                    </p>
-                  </div>
-                </CardContent>
-              </Card>
-            )}
 
             {/* Chemical Parameters Section */}
             <div className="space-y-6">
@@ -730,23 +534,21 @@ export default function WaterQualityReportForm({
                           type="button"
                           className="absolute left-1 z-10 h-8 w-8 rounded-l-md border-r border-gray-300 bg-gray-50 hover:bg-gray-100 flex items-center justify-center"
                           onClick={() => {
-                            const currentValue = (field.value as number) || 1;
-                            const newValue = Math.max(1, currentValue - 1);
+                            const currentValue = field.value || "";
+                            const numValue = parseInt(currentValue) || 1;
+                            const newValue = Math.max(1, numValue - 1).toString();
                             field.onChange(newValue);
                           }}
                         >
                           <Minus className="h-3 w-3" />
                         </button>
                         <Input
-                          type="number"
+                          type="text"
                           min="1"
                           placeholder="Enter device ID"
                           value={field.value || ""}
                           onChange={(e) => {
-                            const value = e.target.value;
-                            if (value === "" || Number(value) >= 1) {
-                              field.onChange(value === "" ? 1 : Number(value));
-                            }
+                            field.onChange(e.target.value);
                           }}
                           className="pl-10 pr-10"
                         />
@@ -754,8 +556,9 @@ export default function WaterQualityReportForm({
                           type="button"
                           className="absolute right-1 z-10 h-8 w-8 rounded-r-md border-l border-gray-300 bg-gray-50 hover:bg-gray-100 flex items-center justify-center"
                           onClick={() => {
-                            const currentValue = (field.value as number) || 1;
-                            const newValue = currentValue + 1;
+                            const currentValue = field.value || "";
+                            const numValue = parseInt(currentValue) || 0;
+                            const newValue = (numValue + 1).toString();
                             field.onChange(newValue);
                           }}
                         >
@@ -777,7 +580,7 @@ export default function WaterQualityReportForm({
               <Button
                 type="submit"
                 className="w-full bg-blue-600 hover:bg-blue-700"
-                disabled={isSubmitting}
+                disabled={isSubmitting || authLoading || !authUser}
                 size="lg"
               >
                 {isSubmitting ? (
@@ -792,22 +595,104 @@ export default function WaterQualityReportForm({
                   </div>
                 )}
               </Button>
-
-              {prediction && (
-                <div className="mt-4 text-center">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => setPrediction(null)}
-                    className="text-sm"
-                  >
-                    Submit New Assessment
-                  </Button>
-                </div>
+              
+              {(authLoading || !authUser) && (
+                <p className="text-sm text-muted-foreground mt-2 text-center">
+                  {authLoading 
+                    ? "Loading user information..." 
+                    : "Please sign in to submit a report"
+                  }
+                </p>
               )}
             </div>
           </form>
         </Form>
+
+        {/* Water Quality Results - Shown at Bottom After Submission */}
+        {prediction && (
+          <Card
+            className={`border-2 mt-6 ${
+              prediction.status === "UNSAFE"
+                ? "border-red-200 bg-red-50"
+                : prediction.status === "NEEDS_ATTENTION"
+                ? "border-yellow-200 bg-yellow-50"
+                : "border-green-200 bg-green-50"
+            }`}
+          >
+            <CardHeader className="pb-4">
+              <CardTitle className="flex items-center space-x-2 text-xl">
+                {prediction.status === "SAFE" ? (
+                  <CheckCircle className="w-6 h-6 text-green-600" />
+                ) : (
+                  <AlertCircle className="w-6 h-6 text-red-600" />
+                )}
+                <span>Water Quality Assessment Results</span>
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-3">
+                  <p className="text-sm font-medium text-gray-600">
+                    Overall Quality Score
+                  </p>
+                  <div className="flex items-center space-x-3">
+                    <div className="flex-1 bg-gray-200 rounded-full h-4">
+                      <div
+                        className={`h-4 rounded-full ${
+                          prediction.qualityScore >= 85
+                            ? "bg-green-500"
+                            : prediction.qualityScore >= 70
+                            ? "bg-yellow-500"
+                            : "bg-red-500"
+                        }`}
+                        style={{ width: `${prediction.qualityScore}%` }}
+                      ></div>
+                    </div>
+                    <span className="text-lg font-bold">
+                      {prediction.qualityScore}/100
+                    </span>
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  <p className="text-sm font-medium text-gray-600">
+                    Safety Status
+                  </p>
+                  <Badge
+                    variant={
+                      prediction.status === "SAFE"
+                        ? "default"
+                        : "destructive"
+                    }
+                    className="text-sm px-4 py-2"
+                  >
+                    {prediction.status.replace("_", " ")}
+                  </Badge>
+                </div>
+              </div>
+
+              <div className="pt-3 border-t border-gray-200">
+                <p className="text-sm font-medium text-gray-600 mb-2">
+                  Recommendation
+                </p>
+                <p className="text-sm text-gray-700 leading-relaxed">
+                  {prediction.recommendation}
+                </p>
+              </div>
+
+              <div className="pt-3 border-t border-gray-200 text-center">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setPrediction(null)}
+                  className="text-sm"
+                >
+                  Submit New Assessment
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        )}
       </CardContent>
     </Card>
   );

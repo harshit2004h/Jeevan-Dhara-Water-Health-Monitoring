@@ -7526,12 +7526,14 @@ export namespace Prisma {
 
   export type HealthReportSelfAvgAggregateOutputType = {
     id: number | null
+    age: number | null
     severity: number | null
     symptomsDuration: number | null
   }
 
   export type HealthReportSelfSumAggregateOutputType = {
     id: number | null
+    age: number | null
     severity: number | null
     symptomsDuration: number | null
   }
@@ -7541,6 +7543,8 @@ export namespace Prisma {
     communityUserId: string | null
     healthOfficialId: string | null
     volunteerId: string | null
+    age: number | null
+    gender: $Enums.Gender | null
     userType: $Enums.Role | null
     diseasePredicted: $Enums.Disease | null
     severity: number | null
@@ -7558,6 +7562,8 @@ export namespace Prisma {
     communityUserId: string | null
     healthOfficialId: string | null
     volunteerId: string | null
+    age: number | null
+    gender: $Enums.Gender | null
     userType: $Enums.Role | null
     diseasePredicted: $Enums.Disease | null
     severity: number | null
@@ -7575,6 +7581,8 @@ export namespace Prisma {
     communityUserId: number
     healthOfficialId: number
     volunteerId: number
+    age: number
+    gender: number
     userType: number
     symptoms: number
     diseasePredicted: number
@@ -7594,12 +7602,14 @@ export namespace Prisma {
 
   export type HealthReportSelfAvgAggregateInputType = {
     id?: true
+    age?: true
     severity?: true
     symptomsDuration?: true
   }
 
   export type HealthReportSelfSumAggregateInputType = {
     id?: true
+    age?: true
     severity?: true
     symptomsDuration?: true
   }
@@ -7609,6 +7619,8 @@ export namespace Prisma {
     communityUserId?: true
     healthOfficialId?: true
     volunteerId?: true
+    age?: true
+    gender?: true
     userType?: true
     diseasePredicted?: true
     severity?: true
@@ -7626,6 +7638,8 @@ export namespace Prisma {
     communityUserId?: true
     healthOfficialId?: true
     volunteerId?: true
+    age?: true
+    gender?: true
     userType?: true
     diseasePredicted?: true
     severity?: true
@@ -7643,6 +7657,8 @@ export namespace Prisma {
     communityUserId?: true
     healthOfficialId?: true
     volunteerId?: true
+    age?: true
+    gender?: true
     userType?: true
     symptoms?: true
     diseasePredicted?: true
@@ -7750,6 +7766,8 @@ export namespace Prisma {
     communityUserId: string | null
     healthOfficialId: string | null
     volunteerId: string | null
+    age: number
+    gender: $Enums.Gender
     userType: $Enums.Role
     symptoms: string[]
     diseasePredicted: $Enums.Disease
@@ -7789,6 +7807,8 @@ export namespace Prisma {
     communityUserId?: boolean
     healthOfficialId?: boolean
     volunteerId?: boolean
+    age?: boolean
+    gender?: boolean
     userType?: boolean
     symptoms?: boolean
     diseasePredicted?: boolean
@@ -7812,6 +7832,8 @@ export namespace Prisma {
     communityUserId?: boolean
     healthOfficialId?: boolean
     volunteerId?: boolean
+    age?: boolean
+    gender?: boolean
     userType?: boolean
     symptoms?: boolean
     diseasePredicted?: boolean
@@ -7835,6 +7857,8 @@ export namespace Prisma {
     communityUserId?: boolean
     healthOfficialId?: boolean
     volunteerId?: boolean
+    age?: boolean
+    gender?: boolean
     userType?: boolean
     symptoms?: boolean
     diseasePredicted?: boolean
@@ -7858,6 +7882,8 @@ export namespace Prisma {
     communityUserId?: boolean
     healthOfficialId?: boolean
     volunteerId?: boolean
+    age?: boolean
+    gender?: boolean
     userType?: boolean
     symptoms?: boolean
     diseasePredicted?: boolean
@@ -7873,7 +7899,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type HealthReportSelfOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "communityUserId" | "healthOfficialId" | "volunteerId" | "userType" | "symptoms" | "diseasePredicted" | "severity" | "symptomsSeverity" | "symptomsDuration" | "symptomsOnset" | "currentMedication" | "cronicConditions" | "additionalNotes" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["healthReportSelf"]>
+  export type HealthReportSelfOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "communityUserId" | "healthOfficialId" | "volunteerId" | "age" | "gender" | "userType" | "symptoms" | "diseasePredicted" | "severity" | "symptomsSeverity" | "symptomsDuration" | "symptomsOnset" | "currentMedication" | "cronicConditions" | "additionalNotes" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["healthReportSelf"]>
   export type HealthReportSelfInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     healthOfficial?: boolean | HealthReportSelf$healthOfficialArgs<ExtArgs>
     volunteer?: boolean | HealthReportSelf$volunteerArgs<ExtArgs>
@@ -7902,6 +7928,8 @@ export namespace Prisma {
       communityUserId: string | null
       healthOfficialId: string | null
       volunteerId: string | null
+      age: number
+      gender: $Enums.Gender
       userType: $Enums.Role
       symptoms: string[]
       diseasePredicted: $Enums.Disease
@@ -8345,6 +8373,8 @@ export namespace Prisma {
     readonly communityUserId: FieldRef<"HealthReportSelf", 'String'>
     readonly healthOfficialId: FieldRef<"HealthReportSelf", 'String'>
     readonly volunteerId: FieldRef<"HealthReportSelf", 'String'>
+    readonly age: FieldRef<"HealthReportSelf", 'Int'>
+    readonly gender: FieldRef<"HealthReportSelf", 'Gender'>
     readonly userType: FieldRef<"HealthReportSelf", 'Role'>
     readonly symptoms: FieldRef<"HealthReportSelf", 'String[]'>
     readonly diseasePredicted: FieldRef<"HealthReportSelf", 'Disease'>
@@ -12566,7 +12596,7 @@ export namespace Prisma {
     hardness: number | null
     tds: number | null
     chloramines: number | null
-    suflates: number | null
+    sulfates: number | null
     conductivity: number | null
     organicCarbon: number | null
     trihalomethanes: number | null
@@ -12582,7 +12612,7 @@ export namespace Prisma {
     hardness: number | null
     tds: number | null
     chloramines: number | null
-    suflates: number | null
+    sulfates: number | null
     conductivity: number | null
     organicCarbon: number | null
     trihalomethanes: number | null
@@ -12602,7 +12632,7 @@ export namespace Prisma {
     hardness: number | null
     tds: number | null
     chloramines: number | null
-    suflates: number | null
+    sulfates: number | null
     conductivity: number | null
     organicCarbon: number | null
     trihalomethanes: number | null
@@ -12627,7 +12657,7 @@ export namespace Prisma {
     hardness: number | null
     tds: number | null
     chloramines: number | null
-    suflates: number | null
+    sulfates: number | null
     conductivity: number | null
     organicCarbon: number | null
     trihalomethanes: number | null
@@ -12652,7 +12682,7 @@ export namespace Prisma {
     hardness: number
     tds: number
     chloramines: number
-    suflates: number
+    sulfates: number
     conductivity: number
     organicCarbon: number
     trihalomethanes: number
@@ -12675,7 +12705,7 @@ export namespace Prisma {
     hardness?: true
     tds?: true
     chloramines?: true
-    suflates?: true
+    sulfates?: true
     conductivity?: true
     organicCarbon?: true
     trihalomethanes?: true
@@ -12691,7 +12721,7 @@ export namespace Prisma {
     hardness?: true
     tds?: true
     chloramines?: true
-    suflates?: true
+    sulfates?: true
     conductivity?: true
     organicCarbon?: true
     trihalomethanes?: true
@@ -12711,7 +12741,7 @@ export namespace Prisma {
     hardness?: true
     tds?: true
     chloramines?: true
-    suflates?: true
+    sulfates?: true
     conductivity?: true
     organicCarbon?: true
     trihalomethanes?: true
@@ -12736,7 +12766,7 @@ export namespace Prisma {
     hardness?: true
     tds?: true
     chloramines?: true
-    suflates?: true
+    sulfates?: true
     conductivity?: true
     organicCarbon?: true
     trihalomethanes?: true
@@ -12761,7 +12791,7 @@ export namespace Prisma {
     hardness?: true
     tds?: true
     chloramines?: true
-    suflates?: true
+    sulfates?: true
     conductivity?: true
     organicCarbon?: true
     trihalomethanes?: true
@@ -12873,7 +12903,7 @@ export namespace Prisma {
     hardness: number
     tds: number
     chloramines: number
-    suflates: number
+    sulfates: number
     conductivity: number
     organicCarbon: number
     trihalomethanes: number
@@ -12917,7 +12947,7 @@ export namespace Prisma {
     hardness?: boolean
     tds?: boolean
     chloramines?: boolean
-    suflates?: boolean
+    sulfates?: boolean
     conductivity?: boolean
     organicCarbon?: boolean
     trihalomethanes?: boolean
@@ -12946,7 +12976,7 @@ export namespace Prisma {
     hardness?: boolean
     tds?: boolean
     chloramines?: boolean
-    suflates?: boolean
+    sulfates?: boolean
     conductivity?: boolean
     organicCarbon?: boolean
     trihalomethanes?: boolean
@@ -12975,7 +13005,7 @@ export namespace Prisma {
     hardness?: boolean
     tds?: boolean
     chloramines?: boolean
-    suflates?: boolean
+    sulfates?: boolean
     conductivity?: boolean
     organicCarbon?: boolean
     trihalomethanes?: boolean
@@ -13004,7 +13034,7 @@ export namespace Prisma {
     hardness?: boolean
     tds?: boolean
     chloramines?: boolean
-    suflates?: boolean
+    sulfates?: boolean
     conductivity?: boolean
     organicCarbon?: boolean
     trihalomethanes?: boolean
@@ -13018,7 +13048,7 @@ export namespace Prisma {
     createdAt?: boolean
   }
 
-  export type WaterQualityReportOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "communityUserId" | "healthOfficialId" | "volunteerId" | "userType" | "turbidity" | "phLevel" | "hardness" | "tds" | "chloramines" | "suflates" | "conductivity" | "organicCarbon" | "trihalomethanes" | "waterTaste" | "waterLooks" | "waterSource" | "qualityPredicted" | "deviceId" | "clusterId" | "status" | "createdAt", ExtArgs["result"]["waterQualityReport"]>
+  export type WaterQualityReportOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "communityUserId" | "healthOfficialId" | "volunteerId" | "userType" | "turbidity" | "phLevel" | "hardness" | "tds" | "chloramines" | "sulfates" | "conductivity" | "organicCarbon" | "trihalomethanes" | "waterTaste" | "waterLooks" | "waterSource" | "qualityPredicted" | "deviceId" | "clusterId" | "status" | "createdAt", ExtArgs["result"]["waterQualityReport"]>
   export type WaterQualityReportInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     cluster?: boolean | LocationClusterDefaultArgs<ExtArgs>
     volunteer?: boolean | WaterQualityReport$volunteerArgs<ExtArgs>
@@ -13057,7 +13087,7 @@ export namespace Prisma {
       hardness: number
       tds: number
       chloramines: number
-      suflates: number
+      sulfates: number
       conductivity: number
       organicCarbon: number
       trihalomethanes: number
@@ -13506,7 +13536,7 @@ export namespace Prisma {
     readonly hardness: FieldRef<"WaterQualityReport", 'Float'>
     readonly tds: FieldRef<"WaterQualityReport", 'Float'>
     readonly chloramines: FieldRef<"WaterQualityReport", 'Float'>
-    readonly suflates: FieldRef<"WaterQualityReport", 'Float'>
+    readonly sulfates: FieldRef<"WaterQualityReport", 'Float'>
     readonly conductivity: FieldRef<"WaterQualityReport", 'Float'>
     readonly organicCarbon: FieldRef<"WaterQualityReport", 'Float'>
     readonly trihalomethanes: FieldRef<"WaterQualityReport", 'Float'>
@@ -14004,11 +14034,13 @@ export namespace Prisma {
   export type LocationClusterAvgAggregateOutputType = {
     id: number | null
     count: number | null
+    affected: number | null
   }
 
   export type LocationClusterSumAggregateOutputType = {
     id: number | null
     count: number | null
+    affected: number | null
   }
 
   export type LocationClusterMinAggregateOutputType = {
@@ -14018,6 +14050,7 @@ export namespace Prisma {
     createdAt: Date | null
     updatedAt: Date | null
     count: number | null
+    affected: number | null
     city: string | null
     state: string | null
   }
@@ -14029,6 +14062,7 @@ export namespace Prisma {
     createdAt: Date | null
     updatedAt: Date | null
     count: number | null
+    affected: number | null
     city: string | null
     state: string | null
   }
@@ -14040,6 +14074,7 @@ export namespace Prisma {
     createdAt: number
     updatedAt: number
     count: number
+    affected: number
     city: number
     state: number
     _all: number
@@ -14049,11 +14084,13 @@ export namespace Prisma {
   export type LocationClusterAvgAggregateInputType = {
     id?: true
     count?: true
+    affected?: true
   }
 
   export type LocationClusterSumAggregateInputType = {
     id?: true
     count?: true
+    affected?: true
   }
 
   export type LocationClusterMinAggregateInputType = {
@@ -14063,6 +14100,7 @@ export namespace Prisma {
     createdAt?: true
     updatedAt?: true
     count?: true
+    affected?: true
     city?: true
     state?: true
   }
@@ -14074,6 +14112,7 @@ export namespace Prisma {
     createdAt?: true
     updatedAt?: true
     count?: true
+    affected?: true
     city?: true
     state?: true
   }
@@ -14085,6 +14124,7 @@ export namespace Prisma {
     createdAt?: true
     updatedAt?: true
     count?: true
+    affected?: true
     city?: true
     state?: true
     _all?: true
@@ -14183,6 +14223,7 @@ export namespace Prisma {
     createdAt: Date
     updatedAt: Date
     count: number
+    affected: number
     city: string
     state: string
     _count: LocationClusterCountAggregateOutputType | null
@@ -14213,6 +14254,7 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     count?: boolean
+    affected?: boolean
     city?: boolean
     state?: boolean
     locations?: boolean | LocationCluster$locationsArgs<ExtArgs>
@@ -14233,6 +14275,7 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     count?: boolean
+    affected?: boolean
     city?: boolean
     state?: boolean
   }, ExtArgs["result"]["locationCluster"]>
@@ -14244,11 +14287,12 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     count?: boolean
+    affected?: boolean
     city?: boolean
     state?: boolean
   }
 
-  export type LocationClusterOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "createdAt" | "updatedAt" | "count" | "city" | "state", ExtArgs["result"]["locationCluster"]>
+  export type LocationClusterOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "createdAt" | "updatedAt" | "count" | "affected" | "city" | "state", ExtArgs["result"]["locationCluster"]>
   export type LocationClusterInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     locations?: boolean | LocationCluster$locationsArgs<ExtArgs>
     alerts?: boolean | LocationCluster$alertsArgs<ExtArgs>
@@ -14279,6 +14323,7 @@ export namespace Prisma {
       createdAt: Date
       updatedAt: Date
       count: number
+      affected: number
       city: string
       state: string
     }, ExtArgs["result"]["locationCluster"]>
@@ -14646,6 +14691,7 @@ export namespace Prisma {
     readonly createdAt: FieldRef<"LocationCluster", 'DateTime'>
     readonly updatedAt: FieldRef<"LocationCluster", 'DateTime'>
     readonly count: FieldRef<"LocationCluster", 'Int'>
+    readonly affected: FieldRef<"LocationCluster", 'Int'>
     readonly city: FieldRef<"LocationCluster", 'String'>
     readonly state: FieldRef<"LocationCluster", 'String'>
   }
@@ -16374,6 +16420,8 @@ export namespace Prisma {
     communityUserId: 'communityUserId',
     healthOfficialId: 'healthOfficialId',
     volunteerId: 'volunteerId',
+    age: 'age',
+    gender: 'gender',
     userType: 'userType',
     symptoms: 'symptoms',
     diseasePredicted: 'diseasePredicted',
@@ -16462,7 +16510,7 @@ export namespace Prisma {
     hardness: 'hardness',
     tds: 'tds',
     chloramines: 'chloramines',
-    suflates: 'suflates',
+    sulfates: 'sulfates',
     conductivity: 'conductivity',
     organicCarbon: 'organicCarbon',
     trihalomethanes: 'trihalomethanes',
@@ -16486,6 +16534,7 @@ export namespace Prisma {
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     count: 'count',
+    affected: 'affected',
     city: 'city',
     state: 'state'
   };
@@ -16607,6 +16656,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Gender'
+   */
+  export type EnumGenderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Gender'>
+    
+
+
+  /**
+   * Reference to a field of type 'Gender[]'
+   */
+  export type ListEnumGenderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Gender[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Disease'
    */
   export type EnumDiseaseFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Disease'>
@@ -16673,20 +16736,6 @@ export namespace Prisma {
    * Reference to a field of type 'ReportStatus[]'
    */
   export type ListEnumReportStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReportStatus[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'Gender'
-   */
-  export type EnumGenderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Gender'>
-    
-
-
-  /**
-   * Reference to a field of type 'Gender[]'
-   */
-  export type ListEnumGenderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Gender[]'>
     
 
 
@@ -17249,6 +17298,8 @@ export namespace Prisma {
     communityUserId?: StringNullableFilter<"HealthReportSelf"> | string | null
     healthOfficialId?: StringNullableFilter<"HealthReportSelf"> | string | null
     volunteerId?: StringNullableFilter<"HealthReportSelf"> | string | null
+    age?: IntFilter<"HealthReportSelf"> | number
+    gender?: EnumGenderFilter<"HealthReportSelf"> | $Enums.Gender
     userType?: EnumRoleFilter<"HealthReportSelf"> | $Enums.Role
     symptoms?: StringNullableListFilter<"HealthReportSelf">
     diseasePredicted?: EnumDiseaseFilter<"HealthReportSelf"> | $Enums.Disease
@@ -17272,6 +17323,8 @@ export namespace Prisma {
     communityUserId?: SortOrderInput | SortOrder
     healthOfficialId?: SortOrderInput | SortOrder
     volunteerId?: SortOrderInput | SortOrder
+    age?: SortOrder
+    gender?: SortOrder
     userType?: SortOrder
     symptoms?: SortOrder
     diseasePredicted?: SortOrder
@@ -17298,6 +17351,8 @@ export namespace Prisma {
     communityUserId?: StringNullableFilter<"HealthReportSelf"> | string | null
     healthOfficialId?: StringNullableFilter<"HealthReportSelf"> | string | null
     volunteerId?: StringNullableFilter<"HealthReportSelf"> | string | null
+    age?: IntFilter<"HealthReportSelf"> | number
+    gender?: EnumGenderFilter<"HealthReportSelf"> | $Enums.Gender
     userType?: EnumRoleFilter<"HealthReportSelf"> | $Enums.Role
     symptoms?: StringNullableListFilter<"HealthReportSelf">
     diseasePredicted?: EnumDiseaseFilter<"HealthReportSelf"> | $Enums.Disease
@@ -17321,6 +17376,8 @@ export namespace Prisma {
     communityUserId?: SortOrderInput | SortOrder
     healthOfficialId?: SortOrderInput | SortOrder
     volunteerId?: SortOrderInput | SortOrder
+    age?: SortOrder
+    gender?: SortOrder
     userType?: SortOrder
     symptoms?: SortOrder
     diseasePredicted?: SortOrder
@@ -17349,6 +17406,8 @@ export namespace Prisma {
     communityUserId?: StringNullableWithAggregatesFilter<"HealthReportSelf"> | string | null
     healthOfficialId?: StringNullableWithAggregatesFilter<"HealthReportSelf"> | string | null
     volunteerId?: StringNullableWithAggregatesFilter<"HealthReportSelf"> | string | null
+    age?: IntWithAggregatesFilter<"HealthReportSelf"> | number
+    gender?: EnumGenderWithAggregatesFilter<"HealthReportSelf"> | $Enums.Gender
     userType?: EnumRoleWithAggregatesFilter<"HealthReportSelf"> | $Enums.Role
     symptoms?: StringNullableListFilter<"HealthReportSelf">
     diseasePredicted?: EnumDiseaseWithAggregatesFilter<"HealthReportSelf"> | $Enums.Disease
@@ -17709,7 +17768,7 @@ export namespace Prisma {
     hardness?: FloatFilter<"WaterQualityReport"> | number
     tds?: FloatFilter<"WaterQualityReport"> | number
     chloramines?: FloatFilter<"WaterQualityReport"> | number
-    suflates?: FloatFilter<"WaterQualityReport"> | number
+    sulfates?: FloatFilter<"WaterQualityReport"> | number
     conductivity?: FloatFilter<"WaterQualityReport"> | number
     organicCarbon?: FloatFilter<"WaterQualityReport"> | number
     trihalomethanes?: FloatFilter<"WaterQualityReport"> | number
@@ -17738,7 +17797,7 @@ export namespace Prisma {
     hardness?: SortOrder
     tds?: SortOrder
     chloramines?: SortOrder
-    suflates?: SortOrder
+    sulfates?: SortOrder
     conductivity?: SortOrder
     organicCarbon?: SortOrder
     trihalomethanes?: SortOrder
@@ -17770,7 +17829,7 @@ export namespace Prisma {
     hardness?: FloatFilter<"WaterQualityReport"> | number
     tds?: FloatFilter<"WaterQualityReport"> | number
     chloramines?: FloatFilter<"WaterQualityReport"> | number
-    suflates?: FloatFilter<"WaterQualityReport"> | number
+    sulfates?: FloatFilter<"WaterQualityReport"> | number
     conductivity?: FloatFilter<"WaterQualityReport"> | number
     organicCarbon?: FloatFilter<"WaterQualityReport"> | number
     trihalomethanes?: FloatFilter<"WaterQualityReport"> | number
@@ -17799,7 +17858,7 @@ export namespace Prisma {
     hardness?: SortOrder
     tds?: SortOrder
     chloramines?: SortOrder
-    suflates?: SortOrder
+    sulfates?: SortOrder
     conductivity?: SortOrder
     organicCarbon?: SortOrder
     trihalomethanes?: SortOrder
@@ -17832,7 +17891,7 @@ export namespace Prisma {
     hardness?: FloatWithAggregatesFilter<"WaterQualityReport"> | number
     tds?: FloatWithAggregatesFilter<"WaterQualityReport"> | number
     chloramines?: FloatWithAggregatesFilter<"WaterQualityReport"> | number
-    suflates?: FloatWithAggregatesFilter<"WaterQualityReport"> | number
+    sulfates?: FloatWithAggregatesFilter<"WaterQualityReport"> | number
     conductivity?: FloatWithAggregatesFilter<"WaterQualityReport"> | number
     organicCarbon?: FloatWithAggregatesFilter<"WaterQualityReport"> | number
     trihalomethanes?: FloatWithAggregatesFilter<"WaterQualityReport"> | number
@@ -17856,6 +17915,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"LocationCluster"> | Date | string
     updatedAt?: DateTimeFilter<"LocationCluster"> | Date | string
     count?: IntFilter<"LocationCluster"> | number
+    affected?: IntFilter<"LocationCluster"> | number
     city?: StringFilter<"LocationCluster"> | string
     state?: StringFilter<"LocationCluster"> | string
     locations?: LocationListRelationFilter
@@ -17874,6 +17934,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     count?: SortOrder
+    affected?: SortOrder
     city?: SortOrder
     state?: SortOrder
     locations?: LocationOrderByRelationAggregateInput
@@ -17895,6 +17956,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"LocationCluster"> | Date | string
     updatedAt?: DateTimeFilter<"LocationCluster"> | Date | string
     count?: IntFilter<"LocationCluster"> | number
+    affected?: IntFilter<"LocationCluster"> | number
     city?: StringFilter<"LocationCluster"> | string
     state?: StringFilter<"LocationCluster"> | string
     locations?: LocationListRelationFilter
@@ -17913,6 +17975,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     count?: SortOrder
+    affected?: SortOrder
     city?: SortOrder
     state?: SortOrder
     _count?: LocationClusterCountOrderByAggregateInput
@@ -17932,6 +17995,7 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"LocationCluster"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"LocationCluster"> | Date | string
     count?: IntWithAggregatesFilter<"LocationCluster"> | number
+    affected?: IntWithAggregatesFilter<"LocationCluster"> | number
     city?: StringWithAggregatesFilter<"LocationCluster"> | string
     state?: StringWithAggregatesFilter<"LocationCluster"> | string
   }
@@ -18500,6 +18564,8 @@ export namespace Prisma {
   }
 
   export type HealthReportSelfCreateInput = {
+    age: number
+    gender: $Enums.Gender
     userType: $Enums.Role
     symptoms?: HealthReportSelfCreatesymptomsInput | string[]
     diseasePredicted: $Enums.Disease
@@ -18523,6 +18589,8 @@ export namespace Prisma {
     communityUserId?: string | null
     healthOfficialId?: string | null
     volunteerId?: string | null
+    age: number
+    gender: $Enums.Gender
     userType: $Enums.Role
     symptoms?: HealthReportSelfCreatesymptomsInput | string[]
     diseasePredicted: $Enums.Disease
@@ -18539,6 +18607,8 @@ export namespace Prisma {
   }
 
   export type HealthReportSelfUpdateInput = {
+    age?: IntFieldUpdateOperationsInput | number
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
@@ -18562,6 +18632,8 @@ export namespace Prisma {
     communityUserId?: NullableStringFieldUpdateOperationsInput | string | null
     healthOfficialId?: NullableStringFieldUpdateOperationsInput | string | null
     volunteerId?: NullableStringFieldUpdateOperationsInput | string | null
+    age?: IntFieldUpdateOperationsInput | number
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
@@ -18582,6 +18654,8 @@ export namespace Prisma {
     communityUserId?: string | null
     healthOfficialId?: string | null
     volunteerId?: string | null
+    age: number
+    gender: $Enums.Gender
     userType: $Enums.Role
     symptoms?: HealthReportSelfCreatesymptomsInput | string[]
     diseasePredicted: $Enums.Disease
@@ -18598,6 +18672,8 @@ export namespace Prisma {
   }
 
   export type HealthReportSelfUpdateManyMutationInput = {
+    age?: IntFieldUpdateOperationsInput | number
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
@@ -18618,6 +18694,8 @@ export namespace Prisma {
     communityUserId?: NullableStringFieldUpdateOperationsInput | string | null
     healthOfficialId?: NullableStringFieldUpdateOperationsInput | string | null
     volunteerId?: NullableStringFieldUpdateOperationsInput | string | null
+    age?: IntFieldUpdateOperationsInput | number
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
@@ -18954,7 +19032,7 @@ export namespace Prisma {
     hardness: number
     tds: number
     chloramines: number
-    suflates: number
+    sulfates: number
     conductivity: number
     organicCarbon: number
     trihalomethanes: number
@@ -18982,7 +19060,7 @@ export namespace Prisma {
     hardness: number
     tds: number
     chloramines: number
-    suflates: number
+    sulfates: number
     conductivity: number
     organicCarbon: number
     trihalomethanes: number
@@ -19003,7 +19081,7 @@ export namespace Prisma {
     hardness?: FloatFieldUpdateOperationsInput | number
     tds?: FloatFieldUpdateOperationsInput | number
     chloramines?: FloatFieldUpdateOperationsInput | number
-    suflates?: FloatFieldUpdateOperationsInput | number
+    sulfates?: FloatFieldUpdateOperationsInput | number
     conductivity?: FloatFieldUpdateOperationsInput | number
     organicCarbon?: FloatFieldUpdateOperationsInput | number
     trihalomethanes?: FloatFieldUpdateOperationsInput | number
@@ -19031,7 +19109,7 @@ export namespace Prisma {
     hardness?: FloatFieldUpdateOperationsInput | number
     tds?: FloatFieldUpdateOperationsInput | number
     chloramines?: FloatFieldUpdateOperationsInput | number
-    suflates?: FloatFieldUpdateOperationsInput | number
+    sulfates?: FloatFieldUpdateOperationsInput | number
     conductivity?: FloatFieldUpdateOperationsInput | number
     organicCarbon?: FloatFieldUpdateOperationsInput | number
     trihalomethanes?: FloatFieldUpdateOperationsInput | number
@@ -19056,7 +19134,7 @@ export namespace Prisma {
     hardness: number
     tds: number
     chloramines: number
-    suflates: number
+    sulfates: number
     conductivity: number
     organicCarbon: number
     trihalomethanes: number
@@ -19077,7 +19155,7 @@ export namespace Prisma {
     hardness?: FloatFieldUpdateOperationsInput | number
     tds?: FloatFieldUpdateOperationsInput | number
     chloramines?: FloatFieldUpdateOperationsInput | number
-    suflates?: FloatFieldUpdateOperationsInput | number
+    sulfates?: FloatFieldUpdateOperationsInput | number
     conductivity?: FloatFieldUpdateOperationsInput | number
     organicCarbon?: FloatFieldUpdateOperationsInput | number
     trihalomethanes?: FloatFieldUpdateOperationsInput | number
@@ -19101,7 +19179,7 @@ export namespace Prisma {
     hardness?: FloatFieldUpdateOperationsInput | number
     tds?: FloatFieldUpdateOperationsInput | number
     chloramines?: FloatFieldUpdateOperationsInput | number
-    suflates?: FloatFieldUpdateOperationsInput | number
+    sulfates?: FloatFieldUpdateOperationsInput | number
     conductivity?: FloatFieldUpdateOperationsInput | number
     organicCarbon?: FloatFieldUpdateOperationsInput | number
     trihalomethanes?: FloatFieldUpdateOperationsInput | number
@@ -19121,6 +19199,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     count?: IntFieldUpdateOperationsInput | number
+    affected?: IntFieldUpdateOperationsInput | number
     city?: StringFieldUpdateOperationsInput | string
     state?: StringFieldUpdateOperationsInput | string
     locations?: LocationUpdateManyWithoutLocationClusterNestedInput
@@ -19139,6 +19218,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     count?: IntFieldUpdateOperationsInput | number
+    affected?: IntFieldUpdateOperationsInput | number
     city?: StringFieldUpdateOperationsInput | string
     state?: StringFieldUpdateOperationsInput | string
     locations?: LocationUncheckedUpdateManyWithoutLocationClusterNestedInput
@@ -19156,6 +19236,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     count?: IntFieldUpdateOperationsInput | number
+    affected?: IntFieldUpdateOperationsInput | number
     city?: StringFieldUpdateOperationsInput | string
     state?: StringFieldUpdateOperationsInput | string
   }
@@ -19167,6 +19248,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     count?: IntFieldUpdateOperationsInput | number
+    affected?: IntFieldUpdateOperationsInput | number
     city?: StringFieldUpdateOperationsInput | string
     state?: StringFieldUpdateOperationsInput | string
   }
@@ -19746,6 +19828,13 @@ export namespace Prisma {
     clusterId?: SortOrder
   }
 
+  export type EnumGenderFilter<$PrismaModel = never> = {
+    equals?: $Enums.Gender | EnumGenderFieldRefInput<$PrismaModel>
+    in?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
+    notIn?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
+    not?: NestedEnumGenderFilter<$PrismaModel> | $Enums.Gender
+  }
+
   export type StringNullableListFilter<$PrismaModel = never> = {
     equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     has?: string | StringFieldRefInput<$PrismaModel> | null
@@ -19814,6 +19903,8 @@ export namespace Prisma {
     communityUserId?: SortOrder
     healthOfficialId?: SortOrder
     volunteerId?: SortOrder
+    age?: SortOrder
+    gender?: SortOrder
     userType?: SortOrder
     symptoms?: SortOrder
     diseasePredicted?: SortOrder
@@ -19831,6 +19922,7 @@ export namespace Prisma {
 
   export type HealthReportSelfAvgOrderByAggregateInput = {
     id?: SortOrder
+    age?: SortOrder
     severity?: SortOrder
     symptomsDuration?: SortOrder
   }
@@ -19840,6 +19932,8 @@ export namespace Prisma {
     communityUserId?: SortOrder
     healthOfficialId?: SortOrder
     volunteerId?: SortOrder
+    age?: SortOrder
+    gender?: SortOrder
     userType?: SortOrder
     diseasePredicted?: SortOrder
     severity?: SortOrder
@@ -19857,6 +19951,8 @@ export namespace Prisma {
     communityUserId?: SortOrder
     healthOfficialId?: SortOrder
     volunteerId?: SortOrder
+    age?: SortOrder
+    gender?: SortOrder
     userType?: SortOrder
     diseasePredicted?: SortOrder
     severity?: SortOrder
@@ -19871,8 +19967,19 @@ export namespace Prisma {
 
   export type HealthReportSelfSumOrderByAggregateInput = {
     id?: SortOrder
+    age?: SortOrder
     severity?: SortOrder
     symptomsDuration?: SortOrder
+  }
+
+  export type EnumGenderWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.Gender | EnumGenderFieldRefInput<$PrismaModel>
+    in?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
+    notIn?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
+    not?: NestedEnumGenderWithAggregatesFilter<$PrismaModel> | $Enums.Gender
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumGenderFilter<$PrismaModel>
+    _max?: NestedEnumGenderFilter<$PrismaModel>
   }
 
   export type EnumDiseaseWithAggregatesFilter<$PrismaModel = never> = {
@@ -19919,13 +20026,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumReportStatusFilter<$PrismaModel>
     _max?: NestedEnumReportStatusFilter<$PrismaModel>
-  }
-
-  export type EnumGenderFilter<$PrismaModel = never> = {
-    equals?: $Enums.Gender | EnumGenderFieldRefInput<$PrismaModel>
-    in?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
-    notIn?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
-    not?: NestedEnumGenderFilter<$PrismaModel> | $Enums.Gender
   }
 
   export type VolunteerScalarRelationFilter = {
@@ -20007,16 +20107,6 @@ export namespace Prisma {
     patientLocationId?: SortOrder
     symptomsDuration?: SortOrder
     severity?: SortOrder
-  }
-
-  export type EnumGenderWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.Gender | EnumGenderFieldRefInput<$PrismaModel>
-    in?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
-    notIn?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
-    not?: NestedEnumGenderWithAggregatesFilter<$PrismaModel> | $Enums.Gender
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumGenderFilter<$PrismaModel>
-    _max?: NestedEnumGenderFilter<$PrismaModel>
   }
 
   export type EnumTaskTypeFilter<$PrismaModel = never> = {
@@ -20283,7 +20373,7 @@ export namespace Prisma {
     hardness?: SortOrder
     tds?: SortOrder
     chloramines?: SortOrder
-    suflates?: SortOrder
+    sulfates?: SortOrder
     conductivity?: SortOrder
     organicCarbon?: SortOrder
     trihalomethanes?: SortOrder
@@ -20304,7 +20394,7 @@ export namespace Prisma {
     hardness?: SortOrder
     tds?: SortOrder
     chloramines?: SortOrder
-    suflates?: SortOrder
+    sulfates?: SortOrder
     conductivity?: SortOrder
     organicCarbon?: SortOrder
     trihalomethanes?: SortOrder
@@ -20324,7 +20414,7 @@ export namespace Prisma {
     hardness?: SortOrder
     tds?: SortOrder
     chloramines?: SortOrder
-    suflates?: SortOrder
+    sulfates?: SortOrder
     conductivity?: SortOrder
     organicCarbon?: SortOrder
     trihalomethanes?: SortOrder
@@ -20349,7 +20439,7 @@ export namespace Prisma {
     hardness?: SortOrder
     tds?: SortOrder
     chloramines?: SortOrder
-    suflates?: SortOrder
+    sulfates?: SortOrder
     conductivity?: SortOrder
     organicCarbon?: SortOrder
     trihalomethanes?: SortOrder
@@ -20370,7 +20460,7 @@ export namespace Prisma {
     hardness?: SortOrder
     tds?: SortOrder
     chloramines?: SortOrder
-    suflates?: SortOrder
+    sulfates?: SortOrder
     conductivity?: SortOrder
     organicCarbon?: SortOrder
     trihalomethanes?: SortOrder
@@ -20436,6 +20526,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     count?: SortOrder
+    affected?: SortOrder
     city?: SortOrder
     state?: SortOrder
   }
@@ -20443,6 +20534,7 @@ export namespace Prisma {
   export type LocationClusterAvgOrderByAggregateInput = {
     id?: SortOrder
     count?: SortOrder
+    affected?: SortOrder
   }
 
   export type LocationClusterMaxOrderByAggregateInput = {
@@ -20452,6 +20544,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     count?: SortOrder
+    affected?: SortOrder
     city?: SortOrder
     state?: SortOrder
   }
@@ -20463,6 +20556,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     count?: SortOrder
+    affected?: SortOrder
     city?: SortOrder
     state?: SortOrder
   }
@@ -20470,6 +20564,7 @@ export namespace Prisma {
   export type LocationClusterSumOrderByAggregateInput = {
     id?: SortOrder
     count?: SortOrder
+    affected?: SortOrder
   }
 
   export type EnumSeverityFilter<$PrismaModel = never> = {
@@ -21064,6 +21159,10 @@ export namespace Prisma {
     connect?: CommunityUserWhereUniqueInput
   }
 
+  export type EnumGenderFieldUpdateOperationsInput = {
+    set?: $Enums.Gender
+  }
+
   export type HealthReportSelfUpdatesymptomsInput = {
     set?: string[]
     push?: string | string[]
@@ -21149,10 +21248,6 @@ export namespace Prisma {
 
   export type LocationCreateNestedOneWithoutHealthReportOthersInput = {
     connect?: LocationWhereUniqueInput
-  }
-
-  export type EnumGenderFieldUpdateOperationsInput = {
-    set?: $Enums.Gender
   }
 
   export type HealthReportOthersUpdatesymptomsInput = {
@@ -21891,6 +21986,13 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
+  export type NestedEnumGenderFilter<$PrismaModel = never> = {
+    equals?: $Enums.Gender | EnumGenderFieldRefInput<$PrismaModel>
+    in?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
+    notIn?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
+    not?: NestedEnumGenderFilter<$PrismaModel> | $Enums.Gender
+  }
+
   export type NestedEnumDiseaseFilter<$PrismaModel = never> = {
     equals?: $Enums.Disease | EnumDiseaseFieldRefInput<$PrismaModel>
     in?: $Enums.Disease[] | ListEnumDiseaseFieldRefInput<$PrismaModel>
@@ -21910,6 +22012,16 @@ export namespace Prisma {
     in?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
     notIn?: $Enums.ReportStatus[] | ListEnumReportStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumReportStatusFilter<$PrismaModel> | $Enums.ReportStatus
+  }
+
+  export type NestedEnumGenderWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.Gender | EnumGenderFieldRefInput<$PrismaModel>
+    in?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
+    notIn?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
+    not?: NestedEnumGenderWithAggregatesFilter<$PrismaModel> | $Enums.Gender
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumGenderFilter<$PrismaModel>
+    _max?: NestedEnumGenderFilter<$PrismaModel>
   }
 
   export type NestedEnumDiseaseWithAggregatesFilter<$PrismaModel = never> = {
@@ -21956,23 +22068,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumReportStatusFilter<$PrismaModel>
     _max?: NestedEnumReportStatusFilter<$PrismaModel>
-  }
-
-  export type NestedEnumGenderFilter<$PrismaModel = never> = {
-    equals?: $Enums.Gender | EnumGenderFieldRefInput<$PrismaModel>
-    in?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
-    notIn?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
-    not?: NestedEnumGenderFilter<$PrismaModel> | $Enums.Gender
-  }
-
-  export type NestedEnumGenderWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.Gender | EnumGenderFieldRefInput<$PrismaModel>
-    in?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
-    notIn?: $Enums.Gender[] | ListEnumGenderFieldRefInput<$PrismaModel>
-    not?: NestedEnumGenderWithAggregatesFilter<$PrismaModel> | $Enums.Gender
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumGenderFilter<$PrismaModel>
-    _max?: NestedEnumGenderFilter<$PrismaModel>
   }
 
   export type NestedEnumTaskTypeFilter<$PrismaModel = never> = {
@@ -22120,6 +22215,8 @@ export namespace Prisma {
   }
 
   export type HealthReportSelfCreateWithoutHealthOfficialInput = {
+    age: number
+    gender: $Enums.Gender
     userType: $Enums.Role
     symptoms?: HealthReportSelfCreatesymptomsInput | string[]
     diseasePredicted: $Enums.Disease
@@ -22141,6 +22238,8 @@ export namespace Prisma {
     id?: number
     communityUserId?: string | null
     volunteerId?: string | null
+    age: number
+    gender: $Enums.Gender
     userType: $Enums.Role
     symptoms?: HealthReportSelfCreatesymptomsInput | string[]
     diseasePredicted: $Enums.Disease
@@ -22212,7 +22311,7 @@ export namespace Prisma {
     hardness: number
     tds: number
     chloramines: number
-    suflates: number
+    sulfates: number
     conductivity: number
     organicCarbon: number
     trihalomethanes: number
@@ -22238,7 +22337,7 @@ export namespace Prisma {
     hardness: number
     tds: number
     chloramines: number
-    suflates: number
+    sulfates: number
     conductivity: number
     organicCarbon: number
     trihalomethanes: number
@@ -22353,6 +22452,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     count?: IntFieldUpdateOperationsInput | number
+    affected?: IntFieldUpdateOperationsInput | number
     city?: StringFieldUpdateOperationsInput | string
     state?: StringFieldUpdateOperationsInput | string
     locations?: LocationUpdateManyWithoutLocationClusterNestedInput
@@ -22370,6 +22470,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     count?: IntFieldUpdateOperationsInput | number
+    affected?: IntFieldUpdateOperationsInput | number
     city?: StringFieldUpdateOperationsInput | string
     state?: StringFieldUpdateOperationsInput | string
     locations?: LocationUncheckedUpdateManyWithoutLocationClusterNestedInput
@@ -22404,6 +22505,8 @@ export namespace Prisma {
     communityUserId?: StringNullableFilter<"HealthReportSelf"> | string | null
     healthOfficialId?: StringNullableFilter<"HealthReportSelf"> | string | null
     volunteerId?: StringNullableFilter<"HealthReportSelf"> | string | null
+    age?: IntFilter<"HealthReportSelf"> | number
+    gender?: EnumGenderFilter<"HealthReportSelf"> | $Enums.Gender
     userType?: EnumRoleFilter<"HealthReportSelf"> | $Enums.Role
     symptoms?: StringNullableListFilter<"HealthReportSelf">
     diseasePredicted?: EnumDiseaseFilter<"HealthReportSelf"> | $Enums.Disease
@@ -22484,7 +22587,7 @@ export namespace Prisma {
     hardness?: FloatFilter<"WaterQualityReport"> | number
     tds?: FloatFilter<"WaterQualityReport"> | number
     chloramines?: FloatFilter<"WaterQualityReport"> | number
-    suflates?: FloatFilter<"WaterQualityReport"> | number
+    sulfates?: FloatFilter<"WaterQualityReport"> | number
     conductivity?: FloatFilter<"WaterQualityReport"> | number
     organicCarbon?: FloatFilter<"WaterQualityReport"> | number
     trihalomethanes?: FloatFilter<"WaterQualityReport"> | number
@@ -22538,6 +22641,8 @@ export namespace Prisma {
   }
 
   export type HealthReportSelfCreateWithoutVolunteerInput = {
+    age: number
+    gender: $Enums.Gender
     userType: $Enums.Role
     symptoms?: HealthReportSelfCreatesymptomsInput | string[]
     diseasePredicted: $Enums.Disease
@@ -22559,6 +22664,8 @@ export namespace Prisma {
     id?: number
     communityUserId?: string | null
     healthOfficialId?: string | null
+    age: number
+    gender: $Enums.Gender
     userType: $Enums.Role
     symptoms?: HealthReportSelfCreatesymptomsInput | string[]
     diseasePredicted: $Enums.Disease
@@ -22642,7 +22749,7 @@ export namespace Prisma {
     hardness: number
     tds: number
     chloramines: number
-    suflates: number
+    sulfates: number
     conductivity: number
     organicCarbon: number
     trihalomethanes: number
@@ -22668,7 +22775,7 @@ export namespace Prisma {
     hardness: number
     tds: number
     chloramines: number
-    suflates: number
+    sulfates: number
     conductivity: number
     organicCarbon: number
     trihalomethanes: number
@@ -22743,6 +22850,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     count?: IntFieldUpdateOperationsInput | number
+    affected?: IntFieldUpdateOperationsInput | number
     city?: StringFieldUpdateOperationsInput | string
     state?: StringFieldUpdateOperationsInput | string
     locations?: LocationUpdateManyWithoutLocationClusterNestedInput
@@ -22760,6 +22868,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     count?: IntFieldUpdateOperationsInput | number
+    affected?: IntFieldUpdateOperationsInput | number
     city?: StringFieldUpdateOperationsInput | string
     state?: StringFieldUpdateOperationsInput | string
     locations?: LocationUncheckedUpdateManyWithoutLocationClusterNestedInput
@@ -22860,6 +22969,8 @@ export namespace Prisma {
   }
 
   export type HealthReportSelfCreateWithoutCommunityUserInput = {
+    age: number
+    gender: $Enums.Gender
     userType: $Enums.Role
     symptoms?: HealthReportSelfCreatesymptomsInput | string[]
     diseasePredicted: $Enums.Disease
@@ -22881,6 +22992,8 @@ export namespace Prisma {
     id?: number
     healthOfficialId?: string | null
     volunteerId?: string | null
+    age: number
+    gender: $Enums.Gender
     userType: $Enums.Role
     symptoms?: HealthReportSelfCreatesymptomsInput | string[]
     diseasePredicted: $Enums.Disease
@@ -22913,7 +23026,7 @@ export namespace Prisma {
     hardness: number
     tds: number
     chloramines: number
-    suflates: number
+    sulfates: number
     conductivity: number
     organicCarbon: number
     trihalomethanes: number
@@ -22939,7 +23052,7 @@ export namespace Prisma {
     hardness: number
     tds: number
     chloramines: number
-    suflates: number
+    sulfates: number
     conductivity: number
     organicCarbon: number
     trihalomethanes: number
@@ -22974,6 +23087,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     count?: IntFieldUpdateOperationsInput | number
+    affected?: IntFieldUpdateOperationsInput | number
     city?: StringFieldUpdateOperationsInput | string
     state?: StringFieldUpdateOperationsInput | string
     locations?: LocationUpdateManyWithoutLocationClusterNestedInput
@@ -22991,6 +23105,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     count?: IntFieldUpdateOperationsInput | number
+    affected?: IntFieldUpdateOperationsInput | number
     city?: StringFieldUpdateOperationsInput | string
     state?: StringFieldUpdateOperationsInput | string
     locations?: LocationUncheckedUpdateManyWithoutLocationClusterNestedInput
@@ -23124,6 +23239,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     count?: IntFieldUpdateOperationsInput | number
+    affected?: IntFieldUpdateOperationsInput | number
     city?: StringFieldUpdateOperationsInput | string
     state?: StringFieldUpdateOperationsInput | string
     locations?: LocationUpdateManyWithoutLocationClusterNestedInput
@@ -23141,6 +23257,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     count?: IntFieldUpdateOperationsInput | number
+    affected?: IntFieldUpdateOperationsInput | number
     city?: StringFieldUpdateOperationsInput | string
     state?: StringFieldUpdateOperationsInput | string
     locations?: LocationUncheckedUpdateManyWithoutLocationClusterNestedInput
@@ -24349,6 +24466,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     count?: IntFieldUpdateOperationsInput | number
+    affected?: IntFieldUpdateOperationsInput | number
     city?: StringFieldUpdateOperationsInput | string
     state?: StringFieldUpdateOperationsInput | string
     alerts?: AlertUpdateManyWithoutClusterNestedInput
@@ -24366,6 +24484,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     count?: IntFieldUpdateOperationsInput | number
+    affected?: IntFieldUpdateOperationsInput | number
     city?: StringFieldUpdateOperationsInput | string
     state?: StringFieldUpdateOperationsInput | string
     alerts?: AlertUncheckedUpdateManyWithoutClusterNestedInput
@@ -24519,6 +24638,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     count?: IntFieldUpdateOperationsInput | number
+    affected?: IntFieldUpdateOperationsInput | number
     city?: StringFieldUpdateOperationsInput | string
     state?: StringFieldUpdateOperationsInput | string
     locations?: LocationUpdateManyWithoutLocationClusterNestedInput
@@ -24536,6 +24656,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     count?: IntFieldUpdateOperationsInput | number
+    affected?: IntFieldUpdateOperationsInput | number
     city?: StringFieldUpdateOperationsInput | string
     state?: StringFieldUpdateOperationsInput | string
     locations?: LocationUncheckedUpdateManyWithoutLocationClusterNestedInput
@@ -24787,7 +24908,7 @@ export namespace Prisma {
     hardness: number
     tds: number
     chloramines: number
-    suflates: number
+    sulfates: number
     conductivity: number
     organicCarbon: number
     trihalomethanes: number
@@ -24814,7 +24935,7 @@ export namespace Prisma {
     hardness: number
     tds: number
     chloramines: number
-    suflates: number
+    sulfates: number
     conductivity: number
     organicCarbon: number
     trihalomethanes: number
@@ -25110,6 +25231,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     count?: IntFieldUpdateOperationsInput | number
+    affected?: IntFieldUpdateOperationsInput | number
     city?: StringFieldUpdateOperationsInput | string
     state?: StringFieldUpdateOperationsInput | string
     locations?: LocationUpdateManyWithoutLocationClusterNestedInput
@@ -25127,6 +25249,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     count?: IntFieldUpdateOperationsInput | number
+    affected?: IntFieldUpdateOperationsInput | number
     city?: StringFieldUpdateOperationsInput | string
     state?: StringFieldUpdateOperationsInput | string
     locations?: LocationUncheckedUpdateManyWithoutLocationClusterNestedInput
@@ -25141,6 +25264,8 @@ export namespace Prisma {
     id?: number
     communityUserId?: string | null
     volunteerId?: string | null
+    age: number
+    gender: $Enums.Gender
     userType: $Enums.Role
     symptoms?: HealthReportSelfCreatesymptomsInput | string[]
     diseasePredicted: $Enums.Disease
@@ -25181,7 +25306,7 @@ export namespace Prisma {
     hardness: number
     tds: number
     chloramines: number
-    suflates: number
+    sulfates: number
     conductivity: number
     organicCarbon: number
     trihalomethanes: number
@@ -25196,6 +25321,8 @@ export namespace Prisma {
   }
 
   export type HealthReportSelfUpdateWithoutHealthOfficialInput = {
+    age?: IntFieldUpdateOperationsInput | number
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
@@ -25217,6 +25344,8 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     communityUserId?: NullableStringFieldUpdateOperationsInput | string | null
     volunteerId?: NullableStringFieldUpdateOperationsInput | string | null
+    age?: IntFieldUpdateOperationsInput | number
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
@@ -25236,6 +25365,8 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     communityUserId?: NullableStringFieldUpdateOperationsInput | string | null
     volunteerId?: NullableStringFieldUpdateOperationsInput | string | null
+    age?: IntFieldUpdateOperationsInput | number
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
@@ -25302,7 +25433,7 @@ export namespace Prisma {
     hardness?: FloatFieldUpdateOperationsInput | number
     tds?: FloatFieldUpdateOperationsInput | number
     chloramines?: FloatFieldUpdateOperationsInput | number
-    suflates?: FloatFieldUpdateOperationsInput | number
+    sulfates?: FloatFieldUpdateOperationsInput | number
     conductivity?: FloatFieldUpdateOperationsInput | number
     organicCarbon?: FloatFieldUpdateOperationsInput | number
     trihalomethanes?: FloatFieldUpdateOperationsInput | number
@@ -25328,7 +25459,7 @@ export namespace Prisma {
     hardness?: FloatFieldUpdateOperationsInput | number
     tds?: FloatFieldUpdateOperationsInput | number
     chloramines?: FloatFieldUpdateOperationsInput | number
-    suflates?: FloatFieldUpdateOperationsInput | number
+    sulfates?: FloatFieldUpdateOperationsInput | number
     conductivity?: FloatFieldUpdateOperationsInput | number
     organicCarbon?: FloatFieldUpdateOperationsInput | number
     trihalomethanes?: FloatFieldUpdateOperationsInput | number
@@ -25352,7 +25483,7 @@ export namespace Prisma {
     hardness?: FloatFieldUpdateOperationsInput | number
     tds?: FloatFieldUpdateOperationsInput | number
     chloramines?: FloatFieldUpdateOperationsInput | number
-    suflates?: FloatFieldUpdateOperationsInput | number
+    sulfates?: FloatFieldUpdateOperationsInput | number
     conductivity?: FloatFieldUpdateOperationsInput | number
     organicCarbon?: FloatFieldUpdateOperationsInput | number
     trihalomethanes?: FloatFieldUpdateOperationsInput | number
@@ -25385,6 +25516,8 @@ export namespace Prisma {
     id?: number
     communityUserId?: string | null
     healthOfficialId?: string | null
+    age: number
+    gender: $Enums.Gender
     userType: $Enums.Role
     symptoms?: HealthReportSelfCreatesymptomsInput | string[]
     diseasePredicted: $Enums.Disease
@@ -25431,7 +25564,7 @@ export namespace Prisma {
     hardness: number
     tds: number
     chloramines: number
-    suflates: number
+    sulfates: number
     conductivity: number
     organicCarbon: number
     trihalomethanes: number
@@ -25490,6 +25623,8 @@ export namespace Prisma {
   }
 
   export type HealthReportSelfUpdateWithoutVolunteerInput = {
+    age?: IntFieldUpdateOperationsInput | number
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
@@ -25511,6 +25646,8 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     communityUserId?: NullableStringFieldUpdateOperationsInput | string | null
     healthOfficialId?: NullableStringFieldUpdateOperationsInput | string | null
+    age?: IntFieldUpdateOperationsInput | number
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
@@ -25530,6 +25667,8 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     communityUserId?: NullableStringFieldUpdateOperationsInput | string | null
     healthOfficialId?: NullableStringFieldUpdateOperationsInput | string | null
+    age?: IntFieldUpdateOperationsInput | number
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
@@ -25614,7 +25753,7 @@ export namespace Prisma {
     hardness?: FloatFieldUpdateOperationsInput | number
     tds?: FloatFieldUpdateOperationsInput | number
     chloramines?: FloatFieldUpdateOperationsInput | number
-    suflates?: FloatFieldUpdateOperationsInput | number
+    sulfates?: FloatFieldUpdateOperationsInput | number
     conductivity?: FloatFieldUpdateOperationsInput | number
     organicCarbon?: FloatFieldUpdateOperationsInput | number
     trihalomethanes?: FloatFieldUpdateOperationsInput | number
@@ -25640,7 +25779,7 @@ export namespace Prisma {
     hardness?: FloatFieldUpdateOperationsInput | number
     tds?: FloatFieldUpdateOperationsInput | number
     chloramines?: FloatFieldUpdateOperationsInput | number
-    suflates?: FloatFieldUpdateOperationsInput | number
+    sulfates?: FloatFieldUpdateOperationsInput | number
     conductivity?: FloatFieldUpdateOperationsInput | number
     organicCarbon?: FloatFieldUpdateOperationsInput | number
     trihalomethanes?: FloatFieldUpdateOperationsInput | number
@@ -25664,7 +25803,7 @@ export namespace Prisma {
     hardness?: FloatFieldUpdateOperationsInput | number
     tds?: FloatFieldUpdateOperationsInput | number
     chloramines?: FloatFieldUpdateOperationsInput | number
-    suflates?: FloatFieldUpdateOperationsInput | number
+    sulfates?: FloatFieldUpdateOperationsInput | number
     conductivity?: FloatFieldUpdateOperationsInput | number
     organicCarbon?: FloatFieldUpdateOperationsInput | number
     trihalomethanes?: FloatFieldUpdateOperationsInput | number
@@ -25682,6 +25821,8 @@ export namespace Prisma {
     id?: number
     healthOfficialId?: string | null
     volunteerId?: string | null
+    age: number
+    gender: $Enums.Gender
     userType: $Enums.Role
     symptoms?: HealthReportSelfCreatesymptomsInput | string[]
     diseasePredicted: $Enums.Disease
@@ -25707,7 +25848,7 @@ export namespace Prisma {
     hardness: number
     tds: number
     chloramines: number
-    suflates: number
+    sulfates: number
     conductivity: number
     organicCarbon: number
     trihalomethanes: number
@@ -25722,6 +25863,8 @@ export namespace Prisma {
   }
 
   export type HealthReportSelfUpdateWithoutCommunityUserInput = {
+    age?: IntFieldUpdateOperationsInput | number
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
@@ -25743,6 +25886,8 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     healthOfficialId?: NullableStringFieldUpdateOperationsInput | string | null
     volunteerId?: NullableStringFieldUpdateOperationsInput | string | null
+    age?: IntFieldUpdateOperationsInput | number
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
@@ -25762,6 +25907,8 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     healthOfficialId?: NullableStringFieldUpdateOperationsInput | string | null
     volunteerId?: NullableStringFieldUpdateOperationsInput | string | null
+    age?: IntFieldUpdateOperationsInput | number
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     userType?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
     symptoms?: HealthReportSelfUpdatesymptomsInput | string[]
     diseasePredicted?: EnumDiseaseFieldUpdateOperationsInput | $Enums.Disease
@@ -25784,7 +25931,7 @@ export namespace Prisma {
     hardness?: FloatFieldUpdateOperationsInput | number
     tds?: FloatFieldUpdateOperationsInput | number
     chloramines?: FloatFieldUpdateOperationsInput | number
-    suflates?: FloatFieldUpdateOperationsInput | number
+    sulfates?: FloatFieldUpdateOperationsInput | number
     conductivity?: FloatFieldUpdateOperationsInput | number
     organicCarbon?: FloatFieldUpdateOperationsInput | number
     trihalomethanes?: FloatFieldUpdateOperationsInput | number
@@ -25810,7 +25957,7 @@ export namespace Prisma {
     hardness?: FloatFieldUpdateOperationsInput | number
     tds?: FloatFieldUpdateOperationsInput | number
     chloramines?: FloatFieldUpdateOperationsInput | number
-    suflates?: FloatFieldUpdateOperationsInput | number
+    sulfates?: FloatFieldUpdateOperationsInput | number
     conductivity?: FloatFieldUpdateOperationsInput | number
     organicCarbon?: FloatFieldUpdateOperationsInput | number
     trihalomethanes?: FloatFieldUpdateOperationsInput | number
@@ -25834,7 +25981,7 @@ export namespace Prisma {
     hardness?: FloatFieldUpdateOperationsInput | number
     tds?: FloatFieldUpdateOperationsInput | number
     chloramines?: FloatFieldUpdateOperationsInput | number
-    suflates?: FloatFieldUpdateOperationsInput | number
+    sulfates?: FloatFieldUpdateOperationsInput | number
     conductivity?: FloatFieldUpdateOperationsInput | number
     organicCarbon?: FloatFieldUpdateOperationsInput | number
     trihalomethanes?: FloatFieldUpdateOperationsInput | number
@@ -26445,7 +26592,7 @@ export namespace Prisma {
     hardness?: FloatFieldUpdateOperationsInput | number
     tds?: FloatFieldUpdateOperationsInput | number
     chloramines?: FloatFieldUpdateOperationsInput | number
-    suflates?: FloatFieldUpdateOperationsInput | number
+    sulfates?: FloatFieldUpdateOperationsInput | number
     conductivity?: FloatFieldUpdateOperationsInput | number
     organicCarbon?: FloatFieldUpdateOperationsInput | number
     trihalomethanes?: FloatFieldUpdateOperationsInput | number
@@ -26472,7 +26619,7 @@ export namespace Prisma {
     hardness?: FloatFieldUpdateOperationsInput | number
     tds?: FloatFieldUpdateOperationsInput | number
     chloramines?: FloatFieldUpdateOperationsInput | number
-    suflates?: FloatFieldUpdateOperationsInput | number
+    sulfates?: FloatFieldUpdateOperationsInput | number
     conductivity?: FloatFieldUpdateOperationsInput | number
     organicCarbon?: FloatFieldUpdateOperationsInput | number
     trihalomethanes?: FloatFieldUpdateOperationsInput | number
@@ -26496,7 +26643,7 @@ export namespace Prisma {
     hardness: number
     tds: number
     chloramines: number
-    suflates: number
+    sulfates: number
     conductivity: number
     organicCarbon: number
     trihalomethanes: number
@@ -26520,7 +26667,7 @@ export namespace Prisma {
     hardness?: FloatFieldUpdateOperationsInput | number
     tds?: FloatFieldUpdateOperationsInput | number
     chloramines?: FloatFieldUpdateOperationsInput | number
-    suflates?: FloatFieldUpdateOperationsInput | number
+    sulfates?: FloatFieldUpdateOperationsInput | number
     conductivity?: FloatFieldUpdateOperationsInput | number
     organicCarbon?: FloatFieldUpdateOperationsInput | number
     trihalomethanes?: FloatFieldUpdateOperationsInput | number

@@ -141,6 +141,8 @@ export const createHealthReport = async (req: Request, res: Response) => {
         additionalNotes,
         status: "ACTIVE",
         userType: user.role,
+        age, 
+        gender
       };
 
       // Set the appropriate user ID field based on user type

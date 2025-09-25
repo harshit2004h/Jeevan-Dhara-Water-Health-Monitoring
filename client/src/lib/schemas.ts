@@ -130,36 +130,61 @@ export type HealthReportSelfForm = z.infer<typeof healthReportSchema>;
 
 // Water Quality Report Schema
 export const waterQualityReportSchema = z.object({
-  // Water quality parameters
-  pHlevel: z.number().min(0).max(14, "pH level must be between 0 and 14"),
+  // Chemical Parameters - matching backend controller
+  phLevel: z.number().min(0).max(14, "pH level must be between 0 and 14"),
   hardness: z.number().min(0, "Hardness must be non-negative"),
   tds: z.number().min(0, "TDS must be non-negative"),
   chloramines: z.number().min(0, "Chloramines must be non-negative"),
-  sulfdates: z.number().min(0, "Sulfates must be non-negative"),
+  sulfates: z.number().min(0, "Sulfates must be non-negative"),
   conductivity: z.number().min(0, "Conductivity must be non-negative"),
   organicCarbon: z.number().min(0, "Organic Carbon must be non-negative"),
   trihalomethanes: z.number().min(0, "Trihalomethanes must be non-negative"),
   turbidity: z.number().min(0, "Turbidity must be non-negative"),
-  waterTaste: z.string().optional(),
-  waterAppearance: z.string().optional(),
-  waterSource: z.string().optional(),
-  deviceId: z.string().min(3, "Device ID must be at least 3 characters"),
-  address: z
-    .string()
-    .min(5, "Address must be at least 5 characters")
-    .max(500, "Address must be less than 500 characters"),
-  city: z
-    .string()
-    .min(2, "City must be at least 2 characters")
-    .max(100, "City must be less than 100 characters"),
-  state: z
-    .string()
-    .min(2, "State must be at least 2 characters")
-    .max(100, "State must be less than 100 characters"),
-  postalCode: z
-    .string()
-    .min(5, "Postal code must be at least 5 characters")
-    .max(10, "Postal code must be less than 10 characters"),
+  
+  // Physical/Sensory Parameters
+  waterTaste: z.enum([
+    "NORMAL",
+    "BITTER", 
+    "SALTY",
+    "METALLIC",
+    "SWEET",
+    "CHLORINE_TASTE",
+    "EARTHY",
+    "FISHY",
+    "OTHER"
+  ]).optional(),
+  waterLooks: z.enum([
+    "CLEAR",
+    "CLOUDY",
+    "DISCOLORED_YELLOW",
+    "DISCOLORED_BROWN", 
+    "DISCOLORED_RED",
+    "GREENISH",
+    "FOAMY",
+    "PARTICLES_VISIBLE",
+    "OTHER"
+  ]).optional(),
+  waterSource: z.enum([
+    "TAP_WATER",
+    "WELL_WATER",
+    "BOREHOLE",
+    "SPRING_WATER",
+    "RIVER_WATER",
+    "LAKE_WATER",
+    "RAINWATER",
+    "BOTTLED_WATER",
+    "TANKER_WATER",
+    "OTHER"
+  ]).optional(),
+  
+  // Location Information
+  address: z.string().min(5, "Address must be at least 5 characters").max(500, "Address must be less than 500 characters"),
+  city: z.string().min(2, "City must be at least 2 characters").max(100, "City must be less than 100 characters"),
+  state: z.string().min(2, "State must be at least 2 characters").max(100, "State must be less than 100 characters"),
+  postalCode: z.string().min(5, "Postal code must be at least 5 characters").max(10, "Postal code must be less than 10 characters"),
+  
+  // Device Information
+  deviceId: z.string().min(1, "Device ID is required"),
 });
 
 export type WaterQualityReportForm = z.infer<typeof waterQualityReportSchema>;
