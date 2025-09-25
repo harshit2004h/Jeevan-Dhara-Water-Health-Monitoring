@@ -4,16 +4,7 @@ import {
 	getAdminById,
 	deleteAdminById,
 	updateAdminById,
-	showAllUsers,
-	showAllHealthOfficials,
-	showAllVolunteers,
-	showAllCommunityUsers,
-	deleteCommunityUserById,
-	updateCommunityUserById,
-	deleteHealthOfficialById,
-	updateHealthOfficialById,
-	deleteVolunteerById,
-	updateVolunteerById
+	getUsersByFilter,
 } from "../controllers/adminControllers";
 
 const router = Router();
@@ -26,20 +17,6 @@ router.post("/:cognitoId", updateAdminById);
 
 
 //showing different types of users
-router.get("/", showAllUsers);
-router.get("/health-officials", showAllHealthOfficials);
-router.get("/volunteers", showAllVolunteers);
-router.get("/community-users", showAllCommunityUsers);
-
-//manage different types of users
-router.delete("/community-user/:cognitoId", deleteCommunityUserById);
-router.post("/community-user/:cognitoId", updateCommunityUserById);
-
-router.delete("/health-official/:cognitoId", deleteHealthOfficialById);
-router.post("/health-official/:cognitoId", updateHealthOfficialById);
-
-router.delete("/volunteer/:cognitoId", deleteVolunteerById);
-router.post("/volunteer/:cognitoId", updateVolunteerById);
-
+router.get("/user/filter", getUsersByFilter);
 
 export default router;

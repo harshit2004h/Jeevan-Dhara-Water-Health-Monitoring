@@ -17,7 +17,7 @@ router.get("/:cognitoId", getCommunityUserById);
 router.delete("/:cognitoId", deleteCommunityUserById);
 router.post("/:cognitoId", updateCommunityUserById);
 // Fetch health officials by cluster ID
-router.get("/health-officials/:clusterId", fetchHealthOfficialsByClusterId);
+router.get("/health-officials", fetchHealthOfficialsByClusterId);
 
 
 export default router;
