@@ -6,7 +6,7 @@ generator client {
 datasource db {
   provider   = "postgresql"
   url        = env("DATABASE_URL")
-  // directUrl  = env("DIRECT_URL")
+  directUrl  = env("DIRECT_URL")
   extensions = [postgis]
 }
 
@@ -83,8 +83,7 @@ enum TaskPriority {
 }
 
 enum TaskStatus {
-  ASSIGNED
-  IN_PROGRESS
+  ACTIVE
   COMPLETED
   CANCELLED
 }
@@ -162,8 +161,8 @@ model HealthOfficial {
   createdAt               DateTime         @default(now())
   updatedAt               DateTime         @updatedAt
 
-  location            Location             @relation("UserLocation", fields: [locationId], references: [id], onDelete: Restrict)
-  hospitalLocation    Location?            @relation("HospitalLocation", fields: [hospitalLocationId], references: [id], onDelete: SetNull)
+  location            Location             @relation("UserLocation", fields: [locationId], references: [id], onDelete: Cascade)
+  hospitalLocation    Location?            @relation("HospitalLocation", fields: [hospitalLocationId], references: [id], onDelete: Cascade)
   cluster             LocationCluster      @relation(fields: [clusterId], references: [id], onDelete: Restrict)
   reports             HealthReportSelf[]
   tasks               Task[]
@@ -186,7 +185,7 @@ model Volunteer {
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
 
-  location            Location             @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  location            Location             @relation(fields: [locationId], references: [id], onDelete: Cascade)
   cluster             LocationCluster      @relation(fields: [clusterId], references: [id], onDelete: Restrict)
   tasks               Task[]
   reports             HealthReportSelf[]
@@ -207,7 +206,7 @@ model CommunityUser {
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
-  cluster             LocationCluster      @relation(fields: [clusterId], references: [id], onDelete: Restrict)
+  cluster             LocationCluster      @relation(fields: [clusterId], references: [id], onDelete: Cascade)
   location            Location             @relation(fields: [locationId], references: [id], onDelete: Restrict)
   reports             HealthReportSelf[]
   waterQualityReports WaterQualityReport[]
@@ -226,7 +225,7 @@ model Admin {
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
-  location Location        @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  location Location        @relation(fields: [locationId], references: [id], onDelete: Cascade)
   cluster  LocationCluster @relation(fields: [clusterId], references: [id], onDelete: Restrict)
 }
 
@@ -288,17 +287,19 @@ model Task {
   type              TaskType
   priority          TaskPriority @default(MEDIUM)
   dateCompleted     DateTime?
-  status            TaskStatus   @default(ASSIGNED)
+  status            TaskStatus   @default(ACTIVE)
   locationId        Int
+  clusterId         Int
   volunteerId       String?
   healthOfficialId  String
   volunteerRequired Int
   createdAt         DateTime     @default(now())
   updatedAt         DateTime     @updatedAt
 
-  location       Location       @relation(fields: [locationId], references: [id], onDelete: Cascade)
-  volunteer      Volunteer?     @relation(fields: [volunteerId], references: [cognitoId], onDelete: SetNull)
-  healthOfficial HealthOfficial @relation(fields: [healthOfficialId], references: [cognitoId], onDelete: Cascade)
+  cluster        LocationCluster @relation(fields: [clusterId], references: [id], onDelete: Cascade)
+  location       Location        @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  volunteer      Volunteer?      @relation(fields: [volunteerId], references: [cognitoId], onDelete: SetNull)
+  healthOfficial HealthOfficial  @relation(fields: [healthOfficialId], references: [cognitoId], onDelete: Cascade)
 }
 
 model Location {
@@ -319,8 +320,6 @@ model Location {
   admins                  Admin[]
   tasks                   Task[]
   healthReportOthers      HealthReportOthers[]
-  LocationCluster         LocationCluster?     @relation(fields: [locationClusterId], references: [id])
-  locationClusterId       Int?
 }
 
 model WaterQualityReport {
@@ -364,7 +363,6 @@ model LocationCluster {
   affected    Int                                   @default(0)
   city        String
   state       String
-  locations   Location[]
   alerts      Alert[]
 
   WaterQualityReport WaterQualityReport[]
@@ -372,6 +370,8 @@ model LocationCluster {
   Volunteer          Volunteer[]
   CommunityUser      CommunityUser[]
   Admin              Admin[]
+
+  Task Task[]
 }
 
 model Alert {

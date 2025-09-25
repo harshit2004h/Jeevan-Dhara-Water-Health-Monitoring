@@ -291,7 +291,19 @@ export const getVolunteerByFilter = async (req: Request, res: Response) => {
 
 export const deleteVolunteerById = async (req: Request, res: Response) => {
   try {
-    //
+    const { cognitoId } = req.params;
+
+    if (!cognitoId) {
+      return res.status(400).json({ message: "Cognito ID is required." });
+    }
+
+    const deletedVolunteer = await prisma.volunteer.delete({
+      where: { cognitoId: String(cognitoId) },
+    });
+
+    res
+      .status(200)
+      .json({ message: "Volunteer deleted successfully.", deletedVolunteer });
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
     return res
@@ -302,7 +314,194 @@ export const deleteVolunteerById = async (req: Request, res: Response) => {
 
 export const updateVolunteerById = async (req: Request, res: Response) => {
   try {
-    //
+    const { cognitoId } = req.params;
+    const { name, email, phone, age, address, city, state, postalCode } =
+      req.body;
+
+    if (!cognitoId) {
+      return res.status(400).json({ message: "Cognito ID is required." });
+    }
+
+    if (
+      !name &&
+      !email &&
+      !phone &&
+      !age &&
+      !address &&
+      !city &&
+      !state &&
+      !postalCode
+    ) {
+      return res
+        .status(400)
+        .json({ message: "At least one field to update must be provided." });
+    }
+
+    const volunteer = await prisma.volunteer.findUnique({
+      where: { cognitoId: String(cognitoId) },
+    });
+
+    if (!volunteer) {
+      return res.status(404).json({ message: "Volunteer not found." });
+    }
+
+    let location;
+    if (address || city || state || postalCode) {
+      // delete old location
+      if (volunteer.locationId) {
+        await prisma.location.delete({
+          where: { id: volunteer.locationId },
+        });
+      }
+
+      const country = "India";
+
+      // Geocoding - Method 1: Combined query
+      const geocodingUrl1 = `https://nominatim.openstreetmap.org/search?${new URLSearchParams(
+        {
+          q: `${address}, ${city}, ${state}, ${country}, ${postalCode}`,
+          format: "json",
+          limit: "1",
+          addressdetails: "1",
+        }
+      ).toString()}`;
+
+      // Method 2: Structured query (alternative approach)
+      const geocodingUrl2 = `https://nominatim.openstreetmap.org/search?${new URLSearchParams(
+        {
+          street: address,
+          city: city,
+          state: state,
+          country: country,
+          postalcode: postalCode,
+          format: "json",
+          limit: "5",
+          addressdetails: "1",
+        }
+      ).toString()}`;
+
+      console.log("Starting geocoding...");
+      let geocodingResponse = await axios.get(geocodingUrl1, {
+        headers: {
+          "User-Agent": "JeevanDhara (testdesk.personal@gmail.com)",
+          "Accept-Language": "en",
+        },
+      });
+
+      if (!geocodingResponse.data || geocodingResponse.data.length === 0) {
+        console.log("Trying structured query...");
+        geocodingResponse = await axios.get(geocodingUrl2, {
+          headers: {
+            "User-Agent": "JeevanDhara (testdesk.personal@gmail.com)",
+            "Accept-Language": "en",
+          },
+        });
+      }
+
+      if (!geocodingResponse.data || geocodingResponse.data.length === 0) {
+        console.log("Trying city-level geocoding...");
+        const fallbackUrl = `https://nominatim.openstreetmap.org/search?${new URLSearchParams(
+          {
+            q: `${city}, ${state}, ${country}`,
+            format: "json",
+            limit: "1",
+          }
+        ).toString()}`;
+
+        geocodingResponse = await axios.get(fallbackUrl, {
+          headers: {
+            "User-Agent": "JeevanDhara (testdesk.personal@gmail.com)",
+            "Accept-Language": "en",
+          },
+        });
+      }
+
+      const result = geocodingResponse.data[0];
+
+      if (!result || !result.lon || !result.lat) {
+        throw new Error(
+          `Geocoding failed for address: ${address}, ${city}, ${state}`
+        );
+      }
+
+      const longitude = parseFloat(result.lon);
+      const latitude = parseFloat(result.lat);
+
+      console.log(`Geocoded coordinates: ${latitude}, ${longitude}`);
+      console.log(`Display name: ${result.display_name}`);
+
+      // Basic coordinate validation
+      if (
+        latitude < -90 ||
+        latitude > 90 ||
+        longitude < -180 ||
+        longitude > 180
+      ) {
+        throw new Error("Invalid coordinates returned from geocoding service");
+      }
+
+      //Get cluster
+      const clusterDetails = getConstituencyByCoordinates(latitude, longitude);
+      console.log("Cluster details:", clusterDetails);
+
+      //search for LocationCluster in db and link with location
+      let locationCluster = null;
+      if (clusterDetails && clusterDetails.constituency) {
+        locationCluster = await prisma.locationCluster.findFirst({
+          where: { name: clusterDetails.constituency },
+        });
+      }
+
+      if (!locationCluster) {
+        throw new Error(
+          `No location cluster found for constituency: ${
+            clusterDetails?.constituency || "unknown"
+          }. Please ensure a valid cluster exists.`
+        );
+      }
+
+      // Create location with better error handling
+      console.log("Creating location...");
+      try {
+        const locationResult = await prisma.$queryRaw<any[]>`
+            INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates, "createdAt", "updatedAt")
+            VALUES (${address}, ${city}, ${state}, ${country}, ${postalCode}, 
+                ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326), NOW(), NOW())
+            RETURNING id, address, city, state, country, "postalCode";
+            `;
+        location = locationResult[0];
+        console.log("Location created successfully:", location);
+        const newCount = locationCluster.count + 1;
+
+        // Update cluster count if applicable
+        if (locationCluster) {
+          await prisma.locationCluster.update({
+            where: { id: locationCluster.id },
+            data: { count: newCount },
+          });
+          console.log(
+            `Updated cluster ${locationCluster.name} count to ${newCount}`
+          );
+        }
+      } catch (locationError: any) {
+        console.error("Location creation error:", locationError);
+        throw new Error(`Failed to create location: ${locationError.message}`);
+      }
+    }
+
+    //put updated data here
+    const updatedVolunteer = await prisma.volunteer.update({
+      where: { cognitoId: String(cognitoId) },
+      data: {
+        name: name || volunteer.name,
+        age: age || volunteer.age,
+        email: email || volunteer.email,
+        phone: phone || volunteer.phone,
+        locationId: location ? location.id : volunteer.locationId,
+      },
+    });
+
+    res.status(200).json(updatedVolunteer);
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
     return res
@@ -311,30 +510,148 @@ export const updateVolunteerById = async (req: Request, res: Response) => {
   }
 };
 
-export const changeTaskStatus = async (req: Request, res: Response) => {
+export const getTasksByClusterId = async (req: Request, res: Response) => {
   try {
+    const { clusterId } = req.params;
+
+    if (!clusterId) {
+      return res.status(400).json({ message: "Cluster ID is required." });
+    }
+
+    const tasks = await prisma.task.findMany({
+      where: {
+        clusterId: Number(clusterId),
+        status: "ACTIVE",
+        volunteerRequired: { gt: 0 },
+      },
+      include: {
+        location: true,
+        healthOfficial: { select: { name: true, email: true, phone: true } },
+      },
+    });
+
+    res.status(200).json(tasks);
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
-    return res
-      .status(500)
-      .json({ message: "Failed to change task status.", error: errorMessage });
+    return res.status(500).json({
+      message: "Failed to fetch tasks by cluster.",
+      error: errorMessage,
+    });
   }
 };
 
-export const acceptTaskByVolunteerId = async (req: Request, res: Response) => {
+export const enrollInTask = async (req: Request, res: Response) => {
   try {
-    //
+    const { taskId, cognitoId } = req.body;
+
+    if (!taskId || !cognitoId) {
+      return res
+        .status(400)
+        .json({ message: "taskId, cogntioId and status are required." });
+    }
+
+    //get task
+    const task = await prisma.task.findFirst({
+      where: {
+        id: Number(taskId),
+      },
+    });
+
+    let updatedTask = null;
+    if (task?.status == "ACTIVE") {
+      //add volunteer to task and reduce volunteer Required by 1
+      updatedTask = await prisma.task.update({
+        where: {
+          id: Number(taskId),
+        },
+        data: {
+          volunteerId: cognitoId,
+          volunteerRequired: { decrement: 1 },
+        },
+        include: {
+          volunteer: true,
+        },
+      });
+    }
+
+    res
+      .status(200)
+      .json({ message: "Enrolled in task successfully.", updatedTask });
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
     return res
       .status(500)
-      .json({ message: "Failed to accept task.", error: errorMessage });
+      .json({ message: "Failed to enroll in task", error: errorMessage });
+  }
+};
+
+export const completeTaskByVolunteerId = async (
+  req: Request,
+  res: Response
+) => {
+  try {
+    const { taskId, cognitoId } = req.body;
+    if (!taskId || !cognitoId) {
+      return res
+        .status(400)
+        .json({ message: "taskId and cogntioId are required." });
+    }
+
+    const task = await prisma.task.findFirst({
+      where: {
+        id: Number(taskId),
+        volunteerId: cognitoId,
+      },
+    });
+
+    if (!task) {
+      return res.status(404).json({ message: "Task not found for volunteer." });
+    }
+
+    if (task.status !== "ACTIVE") {
+      return res
+        .status(400)
+        .json({ message: "Only ACTIVE tasks can be completed." });
+    }
+
+    const updatedTask = await prisma.task.update({
+      where: { id: Number(taskId) },
+      data: {
+        status: "COMPLETED",
+        dateCompleted: new Date(),
+      },
+    });
+
+    res
+      .status(200)
+      .json({ message: "Task completed successfully.", updatedTask });
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    return res
+      .status(500)
+      .json({ message: "Failed to complete task.", error: errorMessage });
   }
 };
 
 export const getTasksByVolunteerId = async (req: Request, res: Response) => {
   try {
-    //
+    const { cognitoId } = req.params;
+
+    if (!cognitoId) {
+      return res.status(400).json({ message: "Cognito ID is required." });
+    }
+
+    const tasks = await prisma.task.findMany({
+      where: {
+        volunteerId: String(cognitoId),
+      },
+      include: {
+        location: true,
+        healthOfficial: { select: { name: true, email: true, phone: true } },
+      },
+      orderBy: { createdAt: "desc" },
+    });
+    res.status(200).json(tasks);
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
     return res
@@ -348,7 +665,7 @@ export const createHealthReportForOthers = async (
   res: Response
 ) => {
   try {
-    //
+    
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
     return res.status(500).json({
@@ -372,159 +689,3 @@ export const getPeopleSurveyedByVolunteerId = async (
     });
   }
 };
-
-// Old controllers
-
-// // Get all volunteers
-// export const getAllVolunteers = async (req: Request, res: Response) => {
-// 	try {
-// 		const volunteers = await prisma.user.findMany({
-// 			where: { role: 'VOLUNTEER' },
-// 			include: {
-// 				location: true,
-// 			}
-// 		});
-
-// 		if (!volunteers || volunteers.length === 0) {
-// 			return res.status(404).json({ message: "No volunteers found." });
-// 		}
-
-// 		res.status(200).json(volunteers);
-// 	} catch (error: any) {
-// 		res.status(500).json({ message: "Failed to fetch volunteers.", error: error.message });
-// 	}
-// };
-
-// // Get volunteer by ID
-// export const getVolunteerById = async (req: Request, res: Response) => {
-// 	const { id } = req.params;
-// 	if (!id) {
-// 		return res.status(400).json({ message: "Volunteer ID is required." });
-// 	}
-
-// 	try {
-// 		const volunteer = await prisma.user.findFirst({
-// 			where: {
-// 				id: Number(id),
-// 				role: 'VOLUNTEER'
-// 			},
-// 			include: {
-// 				location: true,
-// 				reports: {
-// 					orderBy: { createdAt: 'desc' }
-// 				},
-// 				waterReports: {
-// 					orderBy: { createdAt: 'desc' }
-// 				},
-// 				alerts: {
-// 					orderBy: { createdAt: 'desc' },
-// 					take: 10
-// 				}
-// 			}
-// 		});
-
-// 		if (!volunteer) {
-// 			return res.status(404).json({ message: "Volunteer not found." });
-// 		}
-
-// 		res.status(200).json(volunteer);
-// 	} catch (error: any) {
-// 		res.status(500).json({ message: "Failed to fetch volunteer.", error: error.message });
-// 	}
-// };
-
-// // Get volunteer's reports summary
-// export const getVolunteerReports = async (req: Request, res: Response) => {
-// 	const { id } = req.params;
-// 	if (!id) {
-// 		return res.status(400).json({ message: "Volunteer ID is required." });
-// 	}
-
-// 	try {
-// 		const volunteer = await prisma.user.findFirst({
-// 			where: {
-// 				id: Number(id),
-// 				role: 'VOLUNTEER'
-// 			}
-// 		});
-
-// 		if (!volunteer) {
-// 			return res.status(404).json({ message: "Volunteer not found." });
-// 		}
-
-// 		const [healthReports, waterReports] = await Promise.all([
-// 			prisma.healthReport.findMany({
-// 				where: { userCognitoId: volunteer.userCognitoId },
-// 				include: {
-// 					location: {
-// 						select: { address: true, city: true }
-// 					}
-// 				},
-// 				orderBy: { createdAt: 'desc' }
-// 			}),
-// 			prisma.waterQualityReport.findMany({
-// 				where: { userId: volunteer.id },
-// 				include: {
-// 					location: {
-// 						select: { address: true, city: true }
-// 					}
-// 				},
-// 				orderBy: { createdAt: 'desc' }
-// 			})
-// 		]);
-
-// 		const summary = {
-// 			volunteer: {
-// 				id: volunteer.id,
-// 				name: volunteer.name,
-// 				email: volunteer.email
-// 			},
-// 			reports: {
-// 				health: healthReports,
-// 				water: waterReports
-// 			},
-// 			statistics: {
-// 				totalHealthReports: healthReports.length,
-// 				totalWaterReports: waterReports.length
-// 			}
-// 		};
-
-// 		res.status(200).json(summary);
-// 	} catch (error: any) {
-// 		res.status(500).json({ message: "Failed to fetch volunteer reports.", error: error.message });
-// 	}
-// };
-
-// // Get alerts for volunteer
-// export const getVolunteerAlerts = async (req: Request, res: Response) => {
-// 	const { id } = req.params;
-// 	if (!id) {
-// 		return res.status(400).json({ message: "Volunteer ID is required." });
-// 	}
-
-// 	try {
-// 		const volunteer = await prisma.user.findFirst({
-// 			where: {
-// 				id: Number(id),
-// 				role: 'VOLUNTEER'
-// 			}
-// 		});
-
-// 		if (!volunteer) {
-// 			return res.status(404).json({ message: "Volunteer not found." });
-// 		}
-
-// 		const alerts = await prisma.alert.findMany({
-// 			where: {
-// 				notifiedUsers: {
-// 					some: { id: volunteer.id }
-// 				}
-// 			},
-// 			orderBy: { createdAt: 'desc' }
-// 		});
-
-// 		res.status(200).json(alerts);
-// 	} catch (error: any) {
-// 		res.status(500).json({ message: "Failed to fetch volunteer alerts.", error: error.message });
-// 	}
-// };
