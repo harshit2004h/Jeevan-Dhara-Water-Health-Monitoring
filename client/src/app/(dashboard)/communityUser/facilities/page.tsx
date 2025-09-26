@@ -1,10 +1,14 @@
 "use client";
 
+import React, { useState, useMemo } from 'react';
 import DashboardLayout from '@/components/DashboardLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import Map from '@/components/Map';
+import { NAVBAR_HEIGHT } from "@/lib/constants";
+import FiltersBar from "@/components/FiltersBar";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { MapPin, Navigation, Phone, Clock, Star, Filter, Search, Heart, Droplets, Building, Stethoscope } from 'lucide-react';
 
@@ -131,6 +135,43 @@ const facilityTypes = [
 ];
 
 export default function NearbyFacilitiesPage() {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [activeTab, setActiveTab] = useState('all');
+
+  // Filter facilities based on search query
+  const filteredFacilities = useMemo(() => {
+    if (!searchQuery.trim()) return nearbyFacilities;
+    
+    const query = searchQuery.toLowerCase();
+    return nearbyFacilities.filter(facility => 
+      facility.name.toLowerCase().includes(query) ||
+      facility.address.toLowerCase().includes(query) ||
+      facility.category.toLowerCase().includes(query) ||
+      facility.services.some(service => service.toLowerCase().includes(query))
+    );
+  }, [searchQuery]);
+
+  // Filter facilities by tab and search
+  const getFilteredFacilitiesByTab = (tabValue: string) => {
+    let facilities = filteredFacilities;
+    
+    switch (tabValue) {
+      case 'health':
+        facilities = facilities.filter(f => f.type === 'health');
+        break;
+      case 'water':
+        facilities = facilities.filter(f => f.type === 'water');
+        break;
+      case 'emergency':
+        facilities = facilities.filter(f => f.type === 'health' && f.hours.includes('24/7'));
+        break;
+      default:
+        break;
+    }
+    
+    return facilities;
+  };
+
   return (
     <DashboardLayout userType="communityUser">
       <div className="space-y-6">
@@ -165,37 +206,96 @@ export default function NearbyFacilitiesPage() {
           ))}
         </div>
 
+        {/* Map */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-xl font-semibold text-gray-800 flex items-center gap-2">
+              <MapPin className="h-5 w-5 text-blue-600" />
+              Facility Locations
+            </CardTitle>
+            <CardDescription>
+              Interactive map showing nearby health and water facilities
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="p-0">
+            <div className="h-96 w-full relative">
+              <div
+                className="w-full mx-auto px-5 flex flex-col"
+                style={{
+                  height: `calc(100vh - ${NAVBAR_HEIGHT}px)`,
+                }}
+              >
+                <FiltersBar />
+                <div className="flex justify-between flex-1 overflow-hidden gap-3 mb-5">
+                  <Map />
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
         {/* Search and Filter */}
         <Card>
           <CardContent className="pt-6">
             <div className="flex flex-col md:flex-row gap-4">
               <div className="flex-1 relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-                <Input placeholder="Search for facilities, services, or locations..." className="pl-10" />
+                <Input 
+                  placeholder="Search for facilities, services, or locations..." 
+                  className="pl-10"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
               </div>
-              <Button variant="outline">
-                <Filter className="w-4 h-4 mr-2" />
-                Filter
-              </Button>
-              <Button variant="outline">
-                <MapPin className="w-4 h-4 mr-2" />
-                View on Map
-              </Button>
+              <div className="flex items-center space-x-2">
+                {/* <Button variant="outline">
+                  <Filter className="w-4 h-4 mr-2" />
+                  Filter
+                </Button>
+                <Button variant="outline">
+                  <MapPin className="w-4 h-4 mr-2" />
+                  View on Map
+                </Button> */}
+              </div>
             </div>
+            {searchQuery && (
+              <div className="mt-4 text-sm text-gray-600">
+                Found {filteredFacilities.length} result{filteredFacilities.length !== 1 ? 's' : ''} for "{searchQuery}"
+                {filteredFacilities.length !== nearbyFacilities.length && (
+                  <button 
+                    onClick={() => setSearchQuery('')}
+                    className="ml-2 text-blue-600 hover:text-blue-800 underline"
+                  >
+                    Clear search
+                  </button>
+                )}
+              </div>
+            )}
           </CardContent>
         </Card>
 
         {/* Facilities List */}
-        <Tabs defaultValue="all" className="w-full">
+        <Tabs defaultValue="all" className="w-full" onValueChange={setActiveTab}>
           <TabsList className="grid w-full grid-cols-4">
-            <TabsTrigger value="all">All Facilities</TabsTrigger>
-            <TabsTrigger value="health">Health Centers</TabsTrigger>
-            <TabsTrigger value="water">Water Facilities</TabsTrigger>
-            <TabsTrigger value="emergency">Emergency</TabsTrigger>
+            <TabsTrigger value="all">All Facilities ({getFilteredFacilitiesByTab('all').length})</TabsTrigger>
+            <TabsTrigger value="health">Health Centers ({getFilteredFacilitiesByTab('health').length})</TabsTrigger>
+            <TabsTrigger value="water">Water Facilities ({getFilteredFacilitiesByTab('water').length})</TabsTrigger>
+            <TabsTrigger value="emergency">Emergency ({getFilteredFacilitiesByTab('emergency').length})</TabsTrigger>
           </TabsList>
 
           <TabsContent value="all" className="space-y-4 mt-6">
-            {nearbyFacilities.map((facility) => (
+            {getFilteredFacilitiesByTab('all').length === 0 ? (
+              <Card>
+                <CardContent className="pt-6">
+                  <div className="text-center py-8">
+                    <Search className="mx-auto h-12 w-12 text-gray-400 mb-4" />
+                    <h3 className="text-lg font-medium text-gray-900 mb-2">No facilities found</h3>
+                    <p className="text-gray-600">Try adjusting your search terms or browse all facilities.</p>
+                  </div>
+                </CardContent>
+              </Card>
+            ) : (
+              getFilteredFacilitiesByTab('all').map((facility) => (
               <Card key={facility.id} className="hover:shadow-lg transition-shadow">
                 <CardContent className="pt-6">
                   <div className="flex justify-between items-start">
@@ -285,11 +385,23 @@ export default function NearbyFacilitiesPage() {
                   </div>
                 </CardContent>
               </Card>
-            ))}
+              ))
+            )}
           </TabsContent>
 
           <TabsContent value="health" className="space-y-4 mt-6">
-            {nearbyFacilities.filter(f => f.type === 'health').map((facility) => (
+            {getFilteredFacilitiesByTab('health').length === 0 ? (
+              <Card>
+                <CardContent className="pt-6">
+                  <div className="text-center py-8">
+                    <Heart className="mx-auto h-12 w-12 text-gray-400 mb-4" />
+                    <h3 className="text-lg font-medium text-gray-900 mb-2">No health facilities found</h3>
+                    <p className="text-gray-600">Try adjusting your search terms or browse all facilities.</p>
+                  </div>
+                </CardContent>
+              </Card>
+            ) : (
+              getFilteredFacilitiesByTab('health').map((facility) => (
               <Card key={facility.id} className="hover:shadow-lg transition-shadow border-red-200">
                 <CardContent className="pt-6">
                   <div className="flex justify-between items-start">
@@ -346,11 +458,23 @@ export default function NearbyFacilitiesPage() {
                   </div>
                 </CardContent>
               </Card>
-            ))}
+              ))
+            )}
           </TabsContent>
 
           <TabsContent value="water" className="space-y-4 mt-6">
-            {nearbyFacilities.filter(f => f.type === 'water').map((facility) => (
+            {getFilteredFacilitiesByTab('water').length === 0 ? (
+              <Card>
+                <CardContent className="pt-6">
+                  <div className="text-center py-8">
+                    <Droplets className="mx-auto h-12 w-12 text-gray-400 mb-4" />
+                    <h3 className="text-lg font-medium text-gray-900 mb-2">No water facilities found</h3>
+                    <p className="text-gray-600">Try adjusting your search terms or browse all facilities.</p>
+                  </div>
+                </CardContent>
+              </Card>
+            ) : (
+              getFilteredFacilitiesByTab('water').map((facility) => (
               <Card key={facility.id} className="hover:shadow-lg transition-shadow border-blue-200">
                 <CardContent className="pt-6">
                   <div className="flex justify-between items-start">
@@ -407,7 +531,8 @@ export default function NearbyFacilitiesPage() {
                   </div>
                 </CardContent>
               </Card>
-            ))}
+              ))
+            )}
           </TabsContent>
 
           <TabsContent value="emergency" className="space-y-4 mt-6">
@@ -460,7 +585,18 @@ export default function NearbyFacilitiesPage() {
             </Card>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {nearbyFacilities.filter(f => f.type === 'health' && f.hours.includes('24/7')).map((facility) => (
+              {getFilteredFacilitiesByTab('emergency').length === 0 ? (
+                <Card className="md:col-span-2">
+                  <CardContent className="pt-6">
+                    <div className="text-center py-8">
+                      <Stethoscope className="mx-auto h-12 w-12 text-gray-400 mb-4" />
+                      <h3 className="text-lg font-medium text-gray-900 mb-2">No emergency facilities found</h3>
+                      <p className="text-gray-600">Try adjusting your search terms or contact emergency services directly.</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              ) : (
+                getFilteredFacilitiesByTab('emergency').map((facility) => (
                 <Card key={facility.id} className="border-green-200 bg-green-50">
                   <CardContent className="pt-6">
                     <h3 className="font-semibold text-green-900 mb-2">{facility.name}</h3>
@@ -472,7 +608,8 @@ export default function NearbyFacilitiesPage() {
                     </Button>
                   </CardContent>
                 </Card>
-              ))}
+                ))
+              )}
             </div>
           </TabsContent>
         </Tabs>

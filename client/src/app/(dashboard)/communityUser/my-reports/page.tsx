@@ -1,569 +1,513 @@
 "use client";
 
-import DashboardLayout from "@/components/DashboardLayout";
-import SymptomReportForm from "@/components/SymptomReportForm";
-import { useState } from "react";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Input } from "@/components/ui/input";
-import {
-  FileText,
+import React, { useState } from 'react';
+import DashboardLayout from '@/components/DashboardLayout';
+import SymptomReportForm from '@/components/SymptomReportForm';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Separator } from '@/components/ui/separator';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { 
+  Activity, 
+  Heart, 
+  Shield, 
+  TrendingUp, 
+  CheckCircle, 
+  FileText, 
+  Clock, 
+  Phone, 
+  AlertTriangle,
+  Users,
+  MapPin,
+  Calendar,
   Eye,
   Download,
-  Calendar,
-  MapPin,
-  Droplets,
-  CheckCircle,
-  AlertTriangle,
-  Clock,
-  Search,
-  Filter,
-  X,
-  Activity,
-} from "lucide-react";
+  Filter
+} from 'lucide-react';
 
-const mockReports = [
-  {
-    id: "CR001",
-    title: "Borewell Water Quality Report",
-    location: "Sector 15, Gurgaon, Haryana",
-    date: "2025-09-22",
-    status: "verified",
-    waterSource: "Borewell",
-    overallRating: "safe",
-    ph: 7.2,
-    tds: 280,
-    observations: "Clear water, no odor, normal taste",
-    followUpRequired: false,
-    verifiedBy: "Dr. Priya Sharma",
-    reportType: "routine",
+const healthStats = [
+  { 
+    label: 'Community Reports', 
+    value: '1,247', 
+    trend: '+12%', 
+    icon: FileText, 
+    color: 'text-blue-600',
+    bgColor: 'bg-blue-50' 
   },
-  {
-    id: "CR002",
-    title: "Community Well Assessment",
-    location: "Village Kheda, Gujarat",
-    date: "2025-09-20",
-    status: "under-review",
-    waterSource: "Community Well",
-    overallRating: "warning",
-    ph: 6.8,
-    tds: 450,
-    observations: "Slightly cloudy, mild metallic taste",
-    followUpRequired: true,
-    verifiedBy: null,
-    reportType: "concern",
+  { 
+    label: 'Active Cases', 
+    value: '89', 
+    trend: '-5%', 
+    icon: Activity, 
+    color: 'text-orange-600',
+    bgColor: 'bg-orange-50' 
   },
-  {
-    id: "CR003",
-    title: "Municipal Water Supply Check",
-    location: "MG Road, Bangalore, Karnataka",
-    date: "2025-09-18",
-    status: "resolved",
-    waterSource: "Municipal Tap",
-    overallRating: "safe",
-    ph: 7.4,
-    tds: 320,
-    observations: "Good quality, chlorine odor present",
-    followUpRequired: false,
-    verifiedBy: "Environmental Officer",
-    reportType: "routine",
+  { 
+    label: 'Resolved Cases', 
+    value: '1,158', 
+    trend: '+18%', 
+    icon: CheckCircle, 
+    color: 'text-green-600',
+    bgColor: 'bg-green-50' 
   },
-  {
-    id: "CR004",
-    title: "Handpump Water Contamination",
-    location: "Rural Uttar Pradesh",
-    date: "2025-09-15",
-    status: "action-taken",
-    waterSource: "Handpump",
-    overallRating: "critical",
-    ph: 8.9,
-    tds: 680,
-    observations: "Brown discoloration, foul smell",
-    followUpRequired: true,
-    verifiedBy: "Health Official",
-    reportType: "emergency",
-  },
-  {
-    id: "CR005",
-    title: "Lake Water Quality Assessment",
-    location: "Ulsoor Lake, Bangalore",
-    date: "2025-09-12",
-    status: "verified",
-    waterSource: "Surface Water",
-    overallRating: "warning",
-    ph: 8.2,
-    tds: 520,
-    observations: "Algae presence, not suitable for drinking",
-    followUpRequired: false,
-    verifiedBy: "Environmental Team",
-    reportType: "research",
+  { 
+    label: 'Response Time', 
+    value: '2.3h', 
+    trend: '-15%', 
+    icon: Clock, 
+    color: 'text-purple-600',
+    bgColor: 'bg-purple-50' 
   },
 ];
 
-const reportStats = {
-  totalReports: 23,
-  verifiedReports: 18,
-  pendingReports: 3,
-  followUpRequired: 2,
-  safeRatings: 14,
-  warningRatings: 6,
-  criticalRatings: 3,
-};
+const healthTips = [
+  {
+    title: 'Stay Hydrated',
+    description: 'Drink clean, safe water regularly. Avoid water from unknown sources.',
+    icon: '💧',
+    priority: 'high'
+  },
+  {
+    title: 'Report Early',
+    description: 'Early symptom reporting helps prevent disease spread in the community.',
+    icon: '⚡',
+    priority: 'high'
+  },
+  {
+    title: 'Follow Guidelines',
+    description: 'Follow health official recommendations and treatment plans.',
+    icon: '📋',
+    priority: 'medium'
+  },
+  {
+    title: 'Community Care',
+    description: 'Share health information responsibly to help your neighbors.',
+    icon: '🤝',
+    priority: 'medium'
+  },
+];
 
-export default function MyReportsPage() {
-  const [isHealthReportOpen, setIsHealthReportOpen] = useState(false);
+const emergencyContacts = [
+  { service: 'National Emergency', number: '108', available: '24/7' },
+  { service: 'Health Helpline', number: '104', available: '24/7' },
+  { service: 'Local Health Office', number: '1800-xxx-xxxx', available: '9 AM - 6 PM' },
+];
+
+export default function HealthReportPage() {
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+  const handleReportSuccess = () => {
+    console.log("Health report submitted successfully!");
+    setIsDialogOpen(false); // Close the dialog after successful submission
+    // You can add toast notification here
+  };
 
   return (
     <DashboardLayout userType="communityUser">
-      <div className="relative w-full min-h-[calc(100vh-120px)]">
-        {/* Main Content - Water Quality Reports (Full Width) */}
-        <div className="w-full space-y-6 pr-4">
-          <div className="flex justify-between items-center">
-            <div>
-              <h1 className="text-3xl font-bold text-gray-900">
-                My Water Quality Reports
-              </h1>
-              <p className="text-gray-600 mt-1">
-                Track your submitted reports and their verification status
-              </p>
-            </div>
-            <div className="flex space-x-2">
-              <Button variant="outline">
-                <Download className="w-4 h-4 mr-2" />
-                Export Reports
-              </Button>
-              <Button 
-                className="bg-blue-600 hover:bg-blue-700"
-                onClick={() => setIsHealthReportOpen(true)}
-              >
-                <Activity className="w-4 h-4 mr-2" />
-                New Health Report
-              </Button>
-              <Button className="bg-green-600 hover:bg-green-700">
-                <FileText className="w-4 h-4 mr-2" />
-                New Water Report
-              </Button>
-            </div>
+      <div className="space-y-6">
+        {/* Header Section */}
+        <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-4">
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900">Health Symptom Report</h1>
+            <p className="text-gray-600 mt-1">
+              Report your health symptoms to help monitor community health and get AI-powered health assessments
+            </p>
           </div>
-
-          {/* Report Statistics */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-3 lg:gap-4">
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">
-                  Total Reports
-                </CardTitle>
-                <FileText className="h-4 w-4 text-muted-foreground" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">
-                  {reportStats.totalReports}
-                </div>
-                <p className="text-xs text-muted-foreground">All submissions</p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Verified</CardTitle>
-                <CheckCircle className="h-4 w-4 text-green-600" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold text-green-600">
-                  {reportStats.verifiedReports}
-                </div>
-                <p className="text-xs text-muted-foreground">
-                  Confirmed by officials
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Pending</CardTitle>
-                <Clock className="h-4 w-4 text-yellow-600" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold text-yellow-600">
-                  {reportStats.pendingReports}
-                </div>
-                <p className="text-xs text-muted-foreground">Under review</p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Follow-up</CardTitle>
-                <AlertTriangle className="h-4 w-4 text-orange-600" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold text-orange-600">
-                  {reportStats.followUpRequired}
-                </div>
-                <p className="text-xs text-muted-foreground">Need attention</p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Safe</CardTitle>
-                <CheckCircle className="h-4 w-4 text-green-600" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold text-green-600">
-                  {reportStats.safeRatings}
-                </div>
-                <p className="text-xs text-muted-foreground">Safe sources</p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Warning</CardTitle>
-                <AlertTriangle className="h-4 w-4 text-yellow-600" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold text-yellow-600">
-                  {reportStats.warningRatings}
-                </div>
-                <p className="text-xs text-muted-foreground">Need monitoring</p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Critical</CardTitle>
-                <AlertTriangle className="h-4 w-4 text-red-600" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold text-red-600">
-                  {reportStats.criticalRatings}
-                </div>
-                <p className="text-xs text-muted-foreground">
-                  Immediate action
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Reports Table */}
-          <Card>
-            <CardHeader>
-              <div className="flex justify-between items-center">
-                <div>
-                  <CardTitle>Your Submitted Reports</CardTitle>
-                  <CardDescription>
-                    Complete history of your water quality reports and their
-                    status
-                  </CardDescription>
-                </div>
-                <div className="flex space-x-2">
-                  <div className="relative">
-                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-                    <Input
-                      placeholder="Search reports..."
-                      className="pl-10 w-64"
-                    />
-                  </div>
-                  <Button variant="outline">
-                    <Filter className="w-4 h-4 mr-2" />
-                    Filter
-                  </Button>
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <Tabs defaultValue="all" className="w-full">
-                <TabsList className="grid w-full grid-cols-5 mb-6">
-                  <TabsTrigger value="all">All Reports</TabsTrigger>
-                  <TabsTrigger value="verified">Verified</TabsTrigger>
-                  <TabsTrigger value="pending">Pending</TabsTrigger>
-                  <TabsTrigger value="follow-up">Follow-up</TabsTrigger>
-                  <TabsTrigger value="emergency">Emergency</TabsTrigger>
-                </TabsList>
-
-                <TabsContent value="all" className="mt-0">
-                  <div className="overflow-x-auto">
-                    <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead className="min-w-[100px]">Report ID</TableHead>
-                        <TableHead className="min-w-[200px]">Title & Location</TableHead>
-                        <TableHead className="min-w-[120px]">Water Source</TableHead>
-                        <TableHead className="min-w-[120px]">Date Submitted</TableHead>
-                        <TableHead className="min-w-[100px]">Status</TableHead>
-                        <TableHead className="min-w-[110px]">Water Quality</TableHead>
-                        <TableHead className="min-w-[110px]">Test Results</TableHead>
-                        <TableHead className="min-w-[140px]">Verified By</TableHead>
-                        <TableHead className="min-w-[140px]">Actions</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {mockReports.map((report) => (
-                        <TableRow key={report.id}>
-                          <TableCell className="font-medium">
-                            {report.id}
-                          </TableCell>
-                          <TableCell>
-                            <div className="min-w-[180px] max-w-[220px]">
-                              <div className="font-medium text-sm truncate">
-                                {report.title}
-                              </div>
-                              <div className="flex items-center text-xs text-gray-500 mt-1">
-                                <MapPin className="w-3 h-3 mr-1 flex-shrink-0" />
-                                <span className="truncate">{report.location}</span>
-                              </div>
-                            </div>
-                          </TableCell>
-                          <TableCell>
-                            <div className="flex items-center space-x-2">
-                              <Droplets className="w-4 h-4 text-blue-500" />
-                              <span className="text-sm">
-                                {report.waterSource}
-                              </span>
-                            </div>
-                          </TableCell>
-                          <TableCell>
-                            <div className="flex items-center space-x-2">
-                              <Calendar className="w-4 h-4 text-gray-400" />
-                              <span className="text-sm">{report.date}</span>
-                            </div>
-                          </TableCell>
-                          <TableCell>
-                            <Badge
-                              variant={
-                                report.status === "verified"
-                                  ? "default"
-                                  : report.status === "under-review"
-                                  ? "secondary"
-                                  : report.status === "action-taken"
-                                  ? "outline"
-                                  : "destructive"
-                              }
-                              className={
-                                report.status === "verified"
-                                  ? "bg-green-100 text-green-800"
-                                  : report.status === "under-review"
-                                  ? "bg-yellow-100 text-yellow-800"
-                                  : report.status === "action-taken"
-                                  ? "bg-blue-100 text-blue-800"
-                                  : "bg-gray-100 text-gray-800"
-                              }
-                            >
-                              {report.status
-                                .replace("-", " ")
-                                .replace(/\b\w/g, (l) => l.toUpperCase())}
-                            </Badge>
-                          </TableCell>
-                          <TableCell>
-                            <Badge
-                              variant={
-                                report.overallRating === "safe"
-                                  ? "default"
-                                  : report.overallRating === "warning"
-                                  ? "secondary"
-                                  : "destructive"
-                              }
-                              className={
-                                report.overallRating === "safe"
-                                  ? "bg-green-100 text-green-800"
-                                  : report.overallRating === "warning"
-                                  ? "bg-yellow-100 text-yellow-800"
-                                  : "bg-red-100 text-red-800"
-                              }
-                            >
-                              {report.overallRating.charAt(0).toUpperCase() +
-                                report.overallRating.slice(1)}
-                            </Badge>
-                          </TableCell>
-                          <TableCell>
-                            <div className="text-sm space-y-1">
-                              <div>
-                                pH:{" "}
-                                <span className="font-medium">{report.ph}</span>
-                              </div>
-                              <div>
-                                TDS:{" "}
-                                <span className="font-medium">
-                                  {report.tds} ppm
-                                </span>
-                              </div>
-                            </div>
-                          </TableCell>
-                          <TableCell className="text-sm min-w-[130px]">
-                            {report.verifiedBy ? (
-                              <div>
-                                <div className="font-medium truncate">
-                                  {report.verifiedBy}
-                                </div>
-                                <CheckCircle className="w-4 h-4 text-green-600 mt-1" />
-                              </div>
-                            ) : (
-                              <div className="text-gray-500 flex items-center">
-                                <Clock className="w-4 h-4 mr-1" />
-                                <span>Pending</span>
-                              </div>
-                            )}
-                          </TableCell>
-                          <TableCell>
-                            <div className="flex space-x-1">
-                              <Button variant="outline" size="sm" className="text-xs px-2">
-                                <Eye className="w-3 h-3 mr-1" />
-                                View
-                              </Button>
-                              <Button variant="outline" size="sm" className="text-xs px-2">
-                                <Download className="w-3 h-3 mr-1" />
-                                Download
-                              </Button>
-                            </div>
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                  </div>
-                </TabsContent>
-              </Tabs>
-            </CardContent>
-          </Card>
-
-          {/* Impact Summary */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-lg">Your Community Impact</CardTitle>
-                <CardDescription>
-                  How your reports have helped the community
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm">Water sources monitored</span>
-                    <span className="font-bold text-blue-600">23</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm">Issues identified</span>
-                    <span className="font-bold text-orange-600">9</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm">Issues resolved</span>
-                    <span className="font-bold text-green-600">7</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm">People potentially helped</span>
-                    <span className="font-bold text-purple-600">2,340</span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-lg">Recognition & Badges</CardTitle>
-                <CardDescription>
-                  Achievements for your community service
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
-                  <div className="flex items-center space-x-3">
-                    <div className="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center">
-                      <CheckCircle className="w-5 h-5 text-yellow-600" />
-                    </div>
-                    <div>
-                      <div className="font-medium text-sm">First Reporter</div>
-                      <div className="text-xs text-gray-500">
-                        Submitted your first water quality report
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex items-center space-x-3">
-                    <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
-                      <Droplets className="w-5 h-5 text-blue-600" />
-                    </div>
-                    <div>
-                      <div className="font-medium text-sm">Water Guardian</div>
-                      <div className="text-xs text-gray-500">
-                        10+ verified water quality reports
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex items-center space-x-3 opacity-50">
-                    <div className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center">
-                      <AlertTriangle className="w-5 h-5 text-gray-400" />
-                    </div>
-                    <div>
-                      <div className="font-medium text-sm">
-                        Emergency Responder
-                      </div>
-                      <div className="text-xs text-gray-500">
-                        Successfully report a critical water issue
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+          <div className="flex items-center space-x-2">
+            <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
+              <Heart className="w-4 h-4 mr-1" />
+              Community Health Portal
+            </Badge>
+            <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
+              <Shield className="w-4 h-4 mr-1" />
+              AI Powered
+            </Badge>
           </div>
         </div>
 
-        {/* Sliding Health Report Panel */}
-        <div 
-          className={`fixed top-0 right-0 h-full w-full max-w-[520px] bg-white shadow-2xl transform transition-transform duration-300 ease-in-out z-50 border-l border-gray-200 ${
-            isHealthReportOpen ? 'translate-x-0' : 'translate-x-full'
-          }`}
-        >
-          {/* Panel Header */}
-          <div className="flex items-center justify-between p-6 border-b border-gray-200 bg-gradient-to-r from-blue-50 to-blue-100">
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
-                <Activity className="w-5 h-5 text-white" />
-              </div>
-              <div>
-                <h2 className="text-xl font-bold text-gray-900">Health Symptom Report</h2>
-                <p className="text-sm text-gray-600">AI-powered disease prediction</p>
-              </div>
-            </div>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setIsHealthReportOpen(false)}
-              className="hover:bg-gray-200 rounded-full p-2"
-            >
-              <X className="w-5 h-5" />
-            </Button>
+        {/* Health Statistics */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {healthStats.map((stat, index) => {
+            const IconComponent = stat.icon;
+            return (
+              <Card key={index} className="hover:shadow-md transition-shadow">
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                  <CardTitle className="text-sm font-medium text-gray-700">{stat.label}</CardTitle>
+                  <div className={`p-2 rounded-lg ${stat.bgColor}`}>
+                    <IconComponent className={`h-4 w-4 ${stat.color}`} />
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold text-gray-900">{stat.value}</div>
+                  <p className="text-xs text-muted-foreground flex items-center">
+                    <TrendingUp className="inline w-3 h-3 mr-1 text-green-600" />
+                    {stat.trend} from last month
+                  </p>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+
+        {/* Main Content Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+          {/* Main Form - Takes 3 columns */}
+          <div className="lg:col-span-3">
+            <SymptomReportForm onSubmitSuccess={handleReportSuccess} />
           </div>
           
-          {/* Panel Content */}
-          <div className="h-[calc(100vh-100px)] overflow-y-auto p-6 bg-gray-50">
-            <SymptomReportForm onSubmitSuccess={() => setIsHealthReportOpen(false)} />
+          {/* Sidebar - Takes 1 column */}
+          <div className="space-y-6">
+            {/* Health Tips */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg flex items-center">
+                  <FileText className="w-5 h-5 mr-2 text-blue-600" />
+                  Health Tips
+                </CardTitle>
+                <CardDescription>Important health guidelines for your community</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                {healthTips.map((tip, index) => (
+                  <div key={index} className="flex items-start space-x-3 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors">
+                    <div className="text-2xl">{tip.icon}</div>
+                    <div className="flex-1">
+                      <div className="flex items-center justify-between">
+                        <p className="text-sm font-medium text-gray-900">{tip.title}</p>
+                        {tip.priority === 'high' && (
+                          <Badge variant="destructive" className="text-xs">High</Badge>
+                        )}
+                      </div>
+                      <p className="text-xs text-gray-600 mt-1">{tip.description}</p>
+                    </div>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+
+            {/* Emergency Contacts */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg flex items-center">
+                  <Phone className="w-5 h-5 mr-2 text-red-600" />
+                  Emergency Contacts
+                </CardTitle>
+                <CardDescription>Quick access to health emergency services</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                {emergencyContacts.map((contact, index) => (
+                  <div key={index} className="p-3 border rounded-lg">
+                    <div className="flex justify-between items-start">
+                      <div>
+                        <p className="text-sm font-medium text-gray-900">{contact.service}</p>
+                        <p className="text-xs text-gray-500">{contact.available}</p>
+                      </div>
+                      <Button 
+                        variant={index === 0 ? "destructive" : "outline"} 
+                        size="sm"
+                        className="text-xs"
+                      >
+                        <Phone className="w-3 h-3 mr-1" />
+                        {contact.number}
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+                <div className="pt-2 border-t">
+                  <p className="text-xs text-gray-500 text-center">
+                    For severe symptoms, call immediately
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+            {/* Prevention Guidelines */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg flex items-center">
+                  <CheckCircle className="w-5 h-5 mr-2 text-green-600" />
+                  Prevention Guidelines
+                </CardTitle>
+                <CardDescription>Follow these steps to stay healthy</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="flex items-start space-x-3">
+                  <CheckCircle className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <p className="text-sm font-medium text-gray-900">Drink Safe Water</p>
+                    <p className="text-xs text-gray-600">Use boiled or purified water for drinking and cooking</p>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <CheckCircle className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <p className="text-sm font-medium text-gray-900">Maintain Hygiene</p>
+                    <p className="text-xs text-gray-600">Wash hands frequently with soap and clean water</p>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <CheckCircle className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <p className="text-sm font-medium text-gray-900">Report Early</p>
+                    <p className="text-xs text-gray-600">Don't delay reporting symptoms to health authorities</p>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <CheckCircle className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <p className="text-sm font-medium text-gray-900">Stay Informed</p>
+                    <p className="text-xs text-gray-600">Follow local health advisories and guidelines</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
 
-        {/* Backdrop */}
-        {isHealthReportOpen && (
-          <div 
-            className="fixed inset-0 bg-black bg-opacity-50 z-40"
-            onClick={() => setIsHealthReportOpen(false)}
-          />
-        )}
+        {/* Historical Reports Table */}
+        <Card className="shadow-lg border-0 mt-8">
+          <CardHeader className="bg-gradient-to-r from-gray-50 to-white border-b border-gray-100">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-3">
+                <div className="p-2 bg-gray-100 rounded-lg">
+                  <Clock className="h-6 w-6 text-gray-600" />
+                </div>
+                <div>
+                  <CardTitle className="text-xl font-semibold text-gray-800">
+                    Your Previous Reports
+                  </CardTitle>
+                  <CardDescription className="mt-1">
+                    Track your water quality reports and their status
+                  </CardDescription>
+                </div>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Button variant="outline" size="sm" className="flex items-center gap-2">
+                  <Filter className="h-4 w-4" />
+                  Filter
+                </Button>
+                <Button variant="outline" size="sm" className="flex items-center gap-2">
+                  <Download className="h-4 w-4" />
+                  Export
+                </Button>
+              </div>
+            </div>
+          </CardHeader>
+          <CardContent className="p-0">
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow className="bg-gray-50/50">
+                    <TableHead className="font-semibold text-gray-700 px-6 py-4">Report ID</TableHead>
+                    <TableHead className="font-semibold text-gray-700 px-6 py-4">Date Submitted</TableHead>
+                    <TableHead className="font-semibold text-gray-700 px-6 py-4">Location</TableHead>
+                    <TableHead className="font-semibold text-gray-700 px-6 py-4">Issue Type</TableHead>
+                    <TableHead className="font-semibold text-gray-700 px-6 py-4">Severity</TableHead>
+                    <TableHead className="font-semibold text-gray-700 px-6 py-4">Status</TableHead>
+                    <TableHead className="font-semibold text-gray-700 px-6 py-4">Actions</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow className="hover:bg-gray-50/50 transition-colors">
+                    <TableCell className="px-6 py-4 font-medium text-blue-600">#WQ-2024-001</TableCell>
+                    <TableCell className="px-6 py-4 text-gray-600">
+                      <div className="flex items-center gap-2">
+                        <Calendar className="h-4 w-4 text-gray-400" />
+                        Jan 15, 2024
+                      </div>
+                    </TableCell>
+                    <TableCell className="px-6 py-4">
+                      <div className="flex items-center gap-2">
+                        <MapPin className="h-4 w-4 text-gray-400" />
+                        <span className="text-gray-700">Sector 15, Noida</span>
+                      </div>
+                    </TableCell>
+                    <TableCell className="px-6 py-4 text-gray-700">Contamination</TableCell>
+                    <TableCell className="px-6 py-4">
+                      <div className="flex items-center gap-2">
+                        <div className="w-2 h-2 bg-red-500 rounded-full"></div>
+                        <span className="text-red-700 font-medium">High</span>
+                      </div>
+                    </TableCell>
+                    <TableCell className="px-6 py-4">
+                      <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                        <CheckCircle className="w-3 h-3 mr-1" />
+                        Resolved
+                      </span>
+                    </TableCell>
+                    <TableCell className="px-6 py-4">
+                      <Button variant="ghost" size="sm" className="text-blue-600 hover:text-blue-700">
+                        <Eye className="h-4 w-4 mr-1" />
+                        View
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                  <TableRow className="hover:bg-gray-50/50 transition-colors">
+                    <TableCell className="px-6 py-4 font-medium text-blue-600">#WQ-2024-002</TableCell>
+                    <TableCell className="px-6 py-4 text-gray-600">
+                      <div className="flex items-center gap-2">
+                        <Calendar className="h-4 w-4 text-gray-400" />
+                        Jan 18, 2024
+                      </div>
+                    </TableCell>
+                    <TableCell className="px-6 py-4">
+                      <div className="flex items-center gap-2">
+                        <MapPin className="h-4 w-4 text-gray-400" />
+                        <span className="text-gray-700">Sector 22, Noida</span>
+                      </div>
+                    </TableCell>
+                    <TableCell className="px-6 py-4 text-gray-700">Taste Issues</TableCell>
+                    <TableCell className="px-6 py-4">
+                      <div className="flex items-center gap-2">
+                        <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
+                        <span className="text-yellow-700 font-medium">Medium</span>
+                      </div>
+                    </TableCell>
+                    <TableCell className="px-6 py-4">
+                      <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                        <Clock className="w-3 h-3 mr-1" />
+                        In Progress
+                      </span>
+                    </TableCell>
+                    <TableCell className="px-6 py-4">
+                      <Button variant="ghost" size="sm" className="text-blue-600 hover:text-blue-700">
+                        <Eye className="h-4 w-4 mr-1" />
+                        View
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                  <TableRow className="hover:bg-gray-50/50 transition-colors">
+                    <TableCell className="px-6 py-4 font-medium text-blue-600">#WQ-2024-003</TableCell>
+                    <TableCell className="px-6 py-4 text-gray-600">
+                      <div className="flex items-center gap-2">
+                        <Calendar className="h-4 w-4 text-gray-400" />
+                        Jan 22, 2024
+                      </div>
+                    </TableCell>
+                    <TableCell className="px-6 py-4">
+                      <div className="flex items-center gap-2">
+                        <MapPin className="h-4 w-4 text-gray-400" />
+                        <span className="text-gray-700">Sector 18, Noida</span>
+                      </div>
+                    </TableCell>
+                    <TableCell className="px-6 py-4 text-gray-700">Low Pressure</TableCell>
+                    <TableCell className="px-6 py-4">
+                      <div className="flex items-center gap-2">
+                        <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                        <span className="text-green-700 font-medium">Low</span>
+                      </div>
+                    </TableCell>
+                    <TableCell className="px-6 py-4">
+                      <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                        <AlertTriangle className="w-3 h-3 mr-1" />
+                        Pending
+                      </span>
+                    </TableCell>
+                    <TableCell className="px-6 py-4">
+                      <Button variant="ghost" size="sm" className="text-blue-600 hover:text-blue-700">
+                        <Eye className="h-4 w-4 mr-1" />
+                        View
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                  <TableRow className="hover:bg-gray-50/50 transition-colors">
+                    <TableCell className="px-6 py-4 font-medium text-blue-600">#WQ-2024-004</TableCell>
+                    <TableCell className="px-6 py-4 text-gray-600">
+                      <div className="flex items-center gap-2">
+                        <Calendar className="h-4 w-4 text-gray-400" />
+                        Jan 25, 2024
+                      </div>
+                    </TableCell>
+                    <TableCell className="px-6 py-4">
+                      <div className="flex items-center gap-2">
+                        <MapPin className="h-4 w-4 text-gray-400" />
+                        <span className="text-gray-700">Sector 12, Noida</span>
+                      </div>
+                    </TableCell>
+                    <TableCell className="px-6 py-4 text-gray-700">Odor Issues</TableCell>
+                    <TableCell className="px-6 py-4">
+                      <div className="flex items-center gap-2">
+                        <div className="w-2 h-2 bg-red-500 rounded-full"></div>
+                        <span className="text-red-700 font-medium">High</span>
+                      </div>
+                    </TableCell>
+                    <TableCell className="px-6 py-4">
+                      <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                        <Clock className="w-3 h-3 mr-1" />
+                        In Progress
+                      </span>
+                    </TableCell>
+                    <TableCell className="px-6 py-4">
+                      <Button variant="ghost" size="sm" className="text-blue-600 hover:text-blue-700">
+                        <Eye className="h-4 w-4 mr-1" />
+                        View
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                  <TableRow className="hover:bg-gray-50/50 transition-colors">
+                    <TableCell className="px-6 py-4 font-medium text-blue-600">#WQ-2024-005</TableCell>
+                    <TableCell className="px-6 py-4 text-gray-600">
+                      <div className="flex items-center gap-2">
+                        <Calendar className="h-4 w-4 text-gray-400" />
+                        Jan 28, 2024
+                      </div>
+                    </TableCell>
+                    <TableCell className="px-6 py-4">
+                      <div className="flex items-center gap-2">
+                        <MapPin className="h-4 w-4 text-gray-400" />
+                        <span className="text-gray-700">Sector 8, Noida</span>
+                      </div>
+                    </TableCell>
+                    <TableCell className="px-6 py-4 text-gray-700">Color Change</TableCell>
+                    <TableCell className="px-6 py-4">
+                      <div className="flex items-center gap-2">
+                        <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
+                        <span className="text-yellow-700 font-medium">Medium</span>
+                      </div>
+                    </TableCell>
+                    <TableCell className="px-6 py-4">
+                      <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                        <CheckCircle className="w-3 h-3 mr-1" />
+                        Resolved
+                      </span>
+                    </TableCell>
+                    <TableCell className="px-6 py-4">
+                      <Button variant="ghost" size="sm" className="text-blue-600 hover:text-blue-700">
+                        <Eye className="h-4 w-4 mr-1" />
+                        View
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </div>
+            
+            {/* Pagination or Load More */}
+            <div className="flex items-center justify-between px-6 py-4 border-t border-gray-100">
+              <p className="text-sm text-gray-600">
+                Showing 5 of 12 reports
+              </p>
+              <div className="flex items-center space-x-2">
+                <Button variant="outline" size="sm" disabled>
+                  Previous
+                </Button>
+                <Button variant="outline" size="sm" className="bg-blue-600 text-white border-blue-600 hover:bg-blue-700">
+                  1
+                </Button>
+                <Button variant="outline" size="sm">
+                  2
+                </Button>
+                <Button variant="outline" size="sm">
+                  3
+                </Button>
+                <Button variant="outline" size="sm">
+                  Next
+                </Button>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
       </div>
     </DashboardLayout>
   );

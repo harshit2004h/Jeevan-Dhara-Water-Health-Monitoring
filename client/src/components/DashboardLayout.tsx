@@ -28,6 +28,8 @@ import {
   MapPin,
   UserCheck,
   Heart,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -54,7 +56,7 @@ const sidebarItems = {
   communityUser: [
     { name: 'Dashboard', href: '/communityUser/home', icon: Home },
     { name: 'Report Water Quality', href: '/communityUser/report', icon: Droplets },
-    { name: 'My Reports', href: '/communityUser/my-reports', icon: FileText },
+    { name: 'Report Health Symptoms', href: '/communityUser/my-reports', icon: FileText },
     { name: 'Community Alerts', href: '/communityUser/alerts', icon: AlertTriangle },
     { name: 'Health Resources', href: '/communityUser/health', icon: Heart },
     { name: 'Nearby Facilities', href: '/communityUser/facilities', icon: MapPin },
@@ -65,8 +67,6 @@ const sidebarItems = {
     { name: 'Disease Tracking', href: '/healthOfficial/diseases', icon: Activity },
     { name: 'Water Quality Analysis', href: '/healthOfficial/water-analysis', icon: Droplets },
     { name: 'Public Health Alerts', href: '/healthOfficial/alerts', icon: AlertTriangle },
-    { name: 'Field Reports', href: '/healthOfficial/field-reports', icon: FileText },
-    { name: 'Analytics', href: '/healthOfficial/analytics', icon: BarChart3 },
   ],
   volunteer: [
     { name: 'Dashboard', href: '/volunteer/home', icon: Home },
@@ -94,12 +94,18 @@ export default function DashboardLayout({
   userAvatar,
 }: DashboardLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarMinimized, setSidebarMinimized] = useState(false);
   const pathname = usePathname();
 
   const menuItems = sidebarItems[userType];
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
+    <div className="min-h-screen flex relative">
+      {/* Enhanced Dotted Background Pattern with Radial Fade */}
+      <div className="absolute inset-0 -z-10 h-full w-full bg-white">
+        <div className="absolute h-full w-full bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_70%,transparent_100%)]"></div>
+      </div>
+      
       {/* Mobile sidebar backdrop */}
       {sidebarOpen && (
         <div
@@ -111,35 +117,68 @@ export default function DashboardLayout({
       {/* Sidebar */}
       <div
         className={cn(
-          'fixed inset-y-0 left-0 z-50 w-64 bg-white shadow-xl transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:flex lg:flex-col',
-          sidebarOpen ? 'translate-x-0' : '-translate-x-full'
+          'fixed inset-y-0 left-0 z-50 bg-white shadow-xl transform transition-all duration-300 ease-in-out lg:translate-x-0 lg:static lg:flex lg:flex-col',
+          sidebarOpen ? 'translate-x-0' : '-translate-x-full',
+          sidebarMinimized ? 'lg:w-16' : 'lg:w-64',
+          sidebarOpen || !sidebarMinimized ? 'w-64' : 'w-16'
         )}
       >
-        <div className="flex items-center justify-between h-16 px-6 bg-blue-900 flex-shrink-0">
-          <div className="flex items-center space-x-3">
-            <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
-              <Droplets className="w-5 h-5 text-blue-600" />
+        <div className={cn(
+          "flex items-center h-16 bg-white border-b border-gray-200 flex-shrink-0",
+          sidebarMinimized ? "justify-center px-4" : "justify-between px-6"
+        )}>
+          {!sidebarMinimized && (
+            <div className="flex items-center space-x-3">
+              <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                <Droplets className="w-5 h-5 text-white" />
+              </div>
+              <div>
+                <h1 className="text-lg font-semibold text-gray-900">Jeevan Dhara</h1>
+                <p className="text-xs text-gray-500">Health Monitoring</p>
+              </div>
             </div>
-            <div className="text-white">
-              <h1 className="text-lg font-bold">Jeevan Dhara</h1>
-              <p className="text-xs text-blue-200">Water Health Monitor</p>
+          )}
+          
+          {sidebarMinimized && (
+            <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+              <Droplets className="w-5 h-5 text-white" />
             </div>
+          )}
+
+          <div className="flex items-center space-x-2">
+            {/* Minimize/Expand button for desktop */}
+            <Button
+              variant="ghost"
+              size="sm"
+              className="hidden lg:flex text-gray-600 hover:bg-gray-100"
+              onClick={() => setSidebarMinimized(!sidebarMinimized)}
+            >
+              {sidebarMinimized ? (
+                <ChevronRight className="w-4 h-4" />
+              ) : (
+                <ChevronLeft className="w-4 h-4" />
+              )}
+            </Button>
+            
+            {/* Close button for mobile */}
+            <Button
+              variant="ghost"
+              size="sm"
+              className="lg:hidden text-gray-600 hover:bg-gray-100"
+              onClick={() => setSidebarOpen(false)}
+            >
+              <X className="w-5 h-5" />
+            </Button>
           </div>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="lg:hidden text-white hover:bg-blue-800"
-            onClick={() => setSidebarOpen(false)}
-          >
-            <X className="w-5 h-5" />
-          </Button>
         </div>
 
-        <div className="p-4 border-b border-gray-200">
-          <Badge variant="secondary" className="bg-blue-50 text-blue-700 border-blue-200">
-            {userTypeLabels[userType]}
-          </Badge>
-        </div>
+        {!sidebarMinimized && (
+          <div className="p-4 border-b border-gray-200 bg-gray-50">
+            <Badge variant="secondary" className="bg-blue-100 text-blue-800 border-blue-200">
+              {userTypeLabels[userType]}
+            </Badge>
+          </div>
+        )}
 
         <nav className="flex-1 overflow-y-auto">
           {menuItems.map((item) => {
@@ -150,12 +189,23 @@ export default function DashboardLayout({
                 key={item.name}
                 href={item.href}
                 className={cn(
-                  'flex items-center px-6 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors',
+                  'flex items-center text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors relative group',
+                  sidebarMinimized ? 'px-4 py-4 justify-center' : 'px-6 py-3',
                   isActive && 'bg-blue-50 text-blue-600 border-r-2 border-blue-600'
                 )}
+                title={sidebarMinimized ? item.name : undefined}
               >
-                <Icon className="w-5 h-5 mr-3" />
-                <span className="text-sm font-medium">{item.name}</span>
+                <Icon className={cn("w-5 h-5", sidebarMinimized ? "" : "mr-3")} />
+                {!sidebarMinimized && (
+                  <span className="text-sm font-medium">{item.name}</span>
+                )}
+                
+                {/* Tooltip for minimized sidebar */}
+                {sidebarMinimized && (
+                  <div className="absolute left-full ml-2 px-2 py-1 bg-gray-900 text-white text-xs rounded opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 whitespace-nowrap z-50">
+                    {item.name}
+                  </div>
+                )}
               </Link>
             );
           })}
@@ -165,13 +215,13 @@ export default function DashboardLayout({
       {/* Main content */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top navbar */}
-        <header className="bg-white shadow-sm border-b border-gray-200 flex-shrink-0">
+        <header className="bg-white border-b border-gray-200 flex-shrink-0">
           <div className="flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8">
             <div className="flex items-center">
               <Button
                 variant="ghost"
                 size="sm"
-                className="lg:hidden mr-3"
+                className="lg:hidden mr-3 text-gray-600 hover:bg-gray-100"
                 onClick={() => setSidebarOpen(true)}
               >
                 <Menu className="w-5 h-5" />
@@ -181,17 +231,17 @@ export default function DashboardLayout({
                   <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                   <input
                     type="text"
-                    placeholder="Search..."
-                    className="pl-10 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    placeholder="Search reports, alerts..."
+                    className="pl-10 pr-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-gray-50"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center space-x-4">
-              <Button variant="ghost" size="sm" className="relative">
+            <div className="flex items-center space-x-3">
+              <Button variant="ghost" size="sm" className="relative text-gray-600 hover:bg-gray-100">
                 <Bell className="w-5 h-5" />
-                <span className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full text-xs"></span>
+                <span className="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full"></span>
               </Button>
 
               <DropdownMenu>
