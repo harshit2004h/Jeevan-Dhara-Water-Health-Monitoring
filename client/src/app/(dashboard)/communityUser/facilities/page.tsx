@@ -218,7 +218,7 @@ export default function NearbyFacilitiesPage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="p-0">
-            <div className="h-96 w-full relative">
+            <div className="h-136 w-full relative">
               <div
                 className="w-full mx-auto px-5 flex flex-col"
                 style={{
