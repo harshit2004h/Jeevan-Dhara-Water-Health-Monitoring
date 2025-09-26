@@ -8,12 +8,9 @@ import {
     getTotalCasesByState,
     getTotalCasesByCity,
     getUsersByDisease,
-    getHealthOfficialByFilter
+    getHealthOfficialByFilter,
+    fetchHealthOfficialsByClusterId
 } from "../controllers/healthOfficialControllers";
-
-// Import functions from other controllers
-import { getHealthReportsOfUserById } from "../controllers/healthReportControllers";
-import { getTotalCasesByCluster } from "../controllers/locationClusterControllers";
 import { AuthMiddleware } from "../middlewares/authMiddleware";
 
 const router = Router();
@@ -30,7 +27,6 @@ router.post("/:cognitoId", updateHealthOfficialById);
 router.get("/users/disease", getUsersByDisease);
 router.get("/cases/state", getTotalCasesByState);
 router.get("/cases/city", getTotalCasesByCity);
-router.get("/cases/cluster", getTotalCasesByCluster);
-router.get("/user/:userId/reports", getHealthReportsOfUserById);
+router.get("/cluster/:clusterId", fetchHealthOfficialsByClusterId);
 
 export default router;

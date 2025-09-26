@@ -2,9 +2,6 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
 const healthOfficialControllers_1 = require("../controllers/healthOfficialControllers");
-// Import functions from other controllers
-const healthReportControllers_1 = require("../controllers/healthReportControllers");
-const locationClusterControllers_1 = require("../controllers/locationClusterControllers");
 const router = (0, express_1.Router)();
 // Basic health official routes
 router.post("/", healthOfficialControllers_1.createHealthOfficial);
@@ -17,6 +14,5 @@ router.post("/:cognitoId", healthOfficialControllers_1.updateHealthOfficialById)
 router.get("/users/disease", healthOfficialControllers_1.getUsersByDisease);
 router.get("/cases/state", healthOfficialControllers_1.getTotalCasesByState);
 router.get("/cases/city", healthOfficialControllers_1.getTotalCasesByCity);
-router.get("/cases/cluster", locationClusterControllers_1.getTotalCasesByCluster);
-router.get("/user/:userId/reports", healthReportControllers_1.getHealthReportsOfUserById);
+router.get("/cluster/:clusterId", healthOfficialControllers_1.fetchHealthOfficialsByClusterId);
 exports.default = router;

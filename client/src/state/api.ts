@@ -14,11 +14,12 @@ import {
   Admin,
   CommunityUser,
   HealthOfficial,
+  Task,
 } from "@/types/prismaTypes";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { fetchAuthSession, getCurrentUser } from "aws-amplify/auth";
 import { FiltersState } from ".";
-import { get } from "lodash";
+import { ca } from "zod/v4/locales";
 
 export const api = createApi({
   baseQuery: fetchBaseQuery({
@@ -164,12 +165,14 @@ export const api = createApi({
       },
     }),
 
-    useGetHealthOfficialById: build.query<HealthOfficial, string>({
+    getHealthOfficialById: build.query<HealthOfficial, string>({
       query: (cognitoId) => ({
         url: `/healthOfficial/${cognitoId}`,
         method: "GET",
       }),
-      providesTags: ["HealthOfficial"],
+      providesTags: (result, error, cognitoId) => [
+        { type: "HealthOfficial", id: cognitoId },
+      ],
       async onQueryStarted(_, { queryFulfilled }) {
         await withToast(queryFulfilled, {
           error: "Could not fetch health official",
@@ -245,28 +248,76 @@ export const api = createApi({
       },
     }),
 
-    getHealthReportsOfUserById: build.query<
-      {
-        message: string;
-        data: Array<any>;
-        selfReports: number;
-        othersReports: number;
-        totalReports: number;
-      },
-      { userId: string; userType: "COMMUNITY_USER" | "VOLUNTEER" | "HEALTH_OFFICIAL" }
-    >({
-      query: ({ userId, userType }) => ({
-        url: `/health-reports/user/${userId}`,
-        params: { userType },
+    getHealthOfficialsByClusterId: build.query<HealthOfficial[], number>({
+      query: (clusterId) => ({
+        url: `/healthOfficial/cluster/${clusterId}`,
+        method: "GET",
       }),
-      providesTags: ["HealthReport"],
+      providesTags: (result, error, clusterId) =>
+        result
+          ? [
+              ...result.map(({ id }) => ({
+                type: "HealthOfficial" as const,
+                id,
+              })),
+              { type: "HealthOfficial", id: `CLUSTER_${clusterId}` },
+            ]
+          : [{ type: "HealthOfficial", id: `CLUSTER_${clusterId}` }],
       async onQueryStarted(_, { queryFulfilled }) {
         await withToast(queryFulfilled, {
-          error: "Could not fetch user health reports",
+          error: "Could not fetch health officials by cluster",
         });
       },
     }),
 
+    getTotalCasesByState: build.query<
+      {
+        message: string;
+        data: Array<{
+          state: string;
+          totalCases: number;
+          diseaseBreakdown: Record<string, number>;
+        }>;
+      },
+      { state?: string }
+    >({
+      query: (params) => ({
+        url: `/healthOfficial/cases/state`,
+        params: cleanParams(params),
+      }),
+      providesTags: ["HealthReport"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch cases by state",
+        });
+      },
+    }),
+
+    getTotalCasesByCity: build.query<
+      {
+        message: string;
+        data: Array<{
+          city: string;
+          state: string;
+          totalCases: number;
+          diseaseBreakdown: Record<string, number>;
+        }>;
+      },
+      { state?: string; city?: string }
+    >({
+      query: (params) => ({
+        url: `/healthOfficial/cases/city`,
+        params: cleanParams(params),
+      }),
+      providesTags: ["HealthReport"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch cases by city",
+        });
+      },
+    }),
+
+    //Tasks endpoints
     createTask: build.mutation<
       {
         message: string;
@@ -282,11 +333,11 @@ export const api = createApi({
         state: string;
         postalCode: string;
         volunteerRequired: number;
-        healthOfficialId: string;
+        cognitoId: string;
       }
     >({
-      query: (taskData) => ({
-        url: `/healthOfficial/tasks`,
+      query: ({ cognitoId, ...taskData }) => ({
+        url: `/tasks/${cognitoId}`,
         method: "POST",
         body: taskData,
       }),
@@ -295,25 +346,6 @@ export const api = createApi({
         await withToast(queryFulfilled, {
           success: "Task created successfully",
           error: "Failed to create task",
-        });
-      },
-    }),
-
-    getVolunteerByTaskId: build.query<
-      {
-        message: string;
-        task: any;
-        volunteer?: any;
-      },
-      number
-    >({
-      query: (taskId) => ({
-        url: `/healthOfficial/tasks/${taskId}/volunteer`,
-      }),
-      providesTags: ["Tasks", "Volunteer"],
-      async onQueryStarted(_, { queryFulfilled }) {
-        await withToast(queryFulfilled, {
-          error: "Could not fetch volunteer for task",
         });
       },
     }),
@@ -329,58 +361,95 @@ export const api = createApi({
           needingVolunteers: number;
           assignedTasks: number;
         };
-        data: Array<any>;
+        data: Task[];
       },
-      { 
-        cognitoId: string; 
-        status?: string; 
-        type?: string; 
-        priority?: string; 
+      {
+        cognitoId: string;
+        status?: string;
+        type?: string;
+        priority?: string;
       }
     >({
       query: ({ cognitoId, ...filters }) => ({
-        url: `/healthOfficial/${cognitoId}/tasks`,
+        url: `/tasks/health-official/${cognitoId}`,
         params: cleanParams(filters),
       }),
       providesTags: ["Tasks"],
       async onQueryStarted(_, { queryFulfilled }) {
         await withToast(queryFulfilled, {
-          error: "Could not fetch tasks",
+          error: "Could not fetch tasks by health official",
         });
       },
     }),
 
-    getHealthReportsByCluster: build.query<
-      {
-        message: string;
-        cluster: any;
-        statistics: {
-          totalReports: number;
-          selfReports: number;
-          othersReports: number;
-          diseaseBreakdown: Record<string, number>;
-          severityBreakdown: {
-            high: number;
-            medium: number;
-            low: number;
-          };
-        };
-        data: Array<any>;
-      },
-      {
-        clusterId: number;
-        disease?: string;
-        severity?: number;
-      }
-    >({
-      query: ({ clusterId, ...filters }) => ({
-        url: `/healthOfficial/cluster/${clusterId}/health-reports`,
-        params: cleanParams(filters),
+    getTaskByClusterId: build.query<Task[], number>({
+      query: (clusterId) => ({
+        url: `/tasks/cluster/${clusterId}`,
       }),
-      providesTags: ["HealthReport"],
+      providesTags: ["Tasks"],
       async onQueryStarted(_, { queryFulfilled }) {
         await withToast(queryFulfilled, {
-          error: "Could not fetch health reports by cluster",
+          error: "Could not fetch tasks by cluster",
+        });
+      },
+    }),
+
+    enrollInTask: build.mutation<
+      {
+        message: string;
+        task: any;
+      },
+      {
+        taskId: number;
+        cognitoId: string;
+      }
+    >({
+      query: (enrollData) => ({
+        url: `/tasks/enroll`,
+        method: "POST",
+        body: enrollData,
+      }),
+      invalidatesTags: ["Tasks"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          success: "Enrolled in task successfully",
+          error: "Failed to enroll in task",
+        });
+      },
+    }),
+
+    getTaskByVolunteerId: build.query<Array<Task>, string>({
+      query: (cognitoId) => ({
+        url: `/tasks/volunteer/${cognitoId}`,
+      }),
+      providesTags: ["Tasks"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch volunteer tasks",
+        });
+      },
+    }),
+
+    completeTaskByVolunteerId: build.mutation<
+      {
+        message: string;
+        updatedTask: any;
+      },
+      {
+        taskId: number;
+        cognitoId: string;
+      }
+    >({
+      query: (completionData) => ({
+        url: `/tasks/complete`,
+        method: "POST",
+        body: completionData,
+      }),
+      invalidatesTags: ["Tasks"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          success: "Task completed successfully",
+          error: "Failed to complete task",
         });
       },
     }),
@@ -408,6 +477,112 @@ export const api = createApi({
       async onQueryStarted(_, { queryFulfilled }) {
         await withToast(queryFulfilled, {
           error: "Could not fetch users",
+        });
+      },
+    }),
+
+    getVolunteerById: build.query<Volunteer, string>({
+      query: (cognitoId) => ({
+        url: `/volunteer/${cognitoId}`,
+        method: "GET",
+      }),
+      providesTags: (result, error, cognitoId) => [
+        { type: "Volunteer", id: cognitoId },
+      ],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch volunteer",
+        });
+      },
+    }),
+
+    deleteVolunteerById: build.mutation<Volunteer, string>({
+      query: (cognitoId) => ({
+        url: `/volunteer/${cognitoId}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["Volunteer"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          success: "Volunteer deleted successfully",
+          error: "Failed to delete volunteer",
+        });
+      },
+    }),
+
+    getVolunteerByTaskId: build.query<
+      {
+        message: string;
+        task: any;
+        volunteer?: any;
+      },
+      number
+    >({
+      query: (taskId) => ({
+        url: `/volunteer/task/${taskId}`,
+      }),
+      providesTags: ["Tasks", "Volunteer"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch volunteer for task",
+        });
+      },
+    }),
+
+    updateVolunteerById: build.mutation<
+      { cognitoId: string } & Partial<Volunteer>,
+      { cognitoId: string } & Partial<Volunteer>
+    >({
+      query: ({ cognitoId, ...updatedInfo }) => ({
+        url: `/volunteer/${cognitoId}`,
+        method: "POST",
+        body: updatedInfo,
+      }),
+      invalidatesTags: ["Volunteer"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          success: "Volunteer updated successfully",
+          error: "Failed to update volunteer",
+        });
+      },
+    }),
+
+    getPeopleSurveyedByVolunteerId: build.query<
+      {
+        message: string;
+        data: Array<{
+          id: number;
+          patientName: string;
+          patientAge: number;
+          patientGender: string;
+          patientPhone: string;
+          patientEmail: string;
+          diseasePredicted: string;
+          severity: number;
+          symptoms: string[];
+          createdAt: string;
+          communityUser: {
+            name: string;
+            email: string;
+            phone: string;
+          };
+          patientLocation: {
+            address: string;
+            city: string;
+            state: string;
+          };
+        }>;
+        totalReports: number;
+      },
+      string
+    >({
+      query: (cognitoId) => ({
+        url: `/volunteer/${cognitoId}/people-surveyed`,
+      }),
+      providesTags: ["HealthReport", "Volunteer"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch people surveyed by volunteer",
         });
       },
     }),
@@ -442,23 +617,57 @@ export const api = createApi({
       },
     }),
 
-    // Health Report Endpoints
-    getAllHealthReports: build.query<HealthReportSelf[], void>({
-      query: () => ({
-        url: `/health-reports`,
+    getCommunityUserById: build.query<CommunityUser, string>({
+      query: (cognitoId) => ({
+        url: `/communityUser/${cognitoId}`,
         method: "GET",
       }),
-      providesTags: ["HealthReport"],
+      providesTags: (result, error, cognitoId) => [
+        { type: "CommunityUser", id: cognitoId },
+      ],
       async onQueryStarted(_, { queryFulfilled }) {
         await withToast(queryFulfilled, {
-          error: "Could not fetch health reports",
+          error: "Could not fetch community user",
         });
       },
     }),
 
-    getHealthReportsByUser: build.query<HealthReportSelf[], string>({
+    deleteCommunityUserById: build.mutation<CommunityUser, string>({
       query: (cognitoId) => ({
-        url: `/health-reports/user/${cognitoId}`,
+        url: `/communityUser/${cognitoId}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["CommunityUser"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          success: "Community user deleted successfully",
+          error: "Failed to delete community user",
+        });
+      },
+    }),
+
+    updateCommunityUserById: build.mutation<
+      { cognitoId: string } & Partial<CommunityUser>,
+      { cognitoId: string } & Partial<CommunityUser>
+    >({
+      query: ({ cognitoId, ...updatedInfo }) => ({
+        url: `/communityUser/${cognitoId}`,
+        method: "POST",
+        body: updatedInfo,
+      }),
+      invalidatesTags: ["CommunityUser"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          success: "Community user updated successfully",
+          error: "Failed to update community user",
+        });
+      },
+    }),
+
+    // Health Report Endpoints
+    getAllHealthReports: build.query<HealthReportSelf[], void>({
+      query: () => ({
+        url: `/health-reports`,
         method: "GET",
       }),
       providesTags: ["HealthReport"],
@@ -474,7 +683,7 @@ export const api = createApi({
         url: `/health-reports/${id}`,
         method: "GET",
       }),
-      providesTags: ["HealthReport"],
+      providesTags: (result, error, id) => [{ type: "HealthReport", id }],
       async onQueryStarted(_, { queryFulfilled }) {
         await withToast(queryFulfilled, {
           error: "Could not fetch health report",
@@ -563,6 +772,106 @@ export const api = createApi({
       },
     }),
 
+    getHealthReportsByCluster: build.query<
+      {
+        message: string;
+        cluster: any;
+        statistics: {
+          totalReports: number;
+          selfReports: number;
+          othersReports: number;
+          diseaseBreakdown: Record<string, number>;
+          severityBreakdown: {
+            high: number;
+            medium: number;
+            low: number;
+          };
+        };
+        data: Array<any>;
+      },
+      {
+        clusterId: number;
+        disease?: string;
+        severity?: number;
+      }
+    >({
+      query: ({ clusterId, ...filters }) => ({
+        url: `/health-reports/cluster/${clusterId}`,
+        params: cleanParams(filters),
+      }),
+      providesTags: ["HealthReport"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch health reports by cluster",
+        });
+      },
+    }),
+
+    getHealthReportsOfUserById: build.query<
+      {
+        message: string;
+        data: Array<any>;
+        selfReports: number;
+        othersReports: number;
+        totalReports: number;
+      },
+      {
+        userId: string;
+        userType: "COMMUNITY_USER" | "VOLUNTEER" | "HEALTH_OFFICIAL";
+      }
+    >({
+      query: ({ userId, userType }) => ({
+        url: `/health-reports/user/${userId}`,
+        params: { userType },
+      }),
+      providesTags: ["HealthReport"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch user health reports",
+        });
+      },
+    }),
+
+    createHealthReportForOthers: build.mutation<
+      {
+        message: string;
+        data: any;
+      },
+      {
+        reporterId: string;
+        patientName: string;
+        patientAge: number;
+        patientGender: string;
+        patientPhone: string;
+        patientEmail: string;
+        patientAddress: string;
+        patientCity: string;
+        patientState: string;
+        patientPostalCode: string;
+        communityUserId: string;
+        symptoms: string[];
+        symptomsSeverity: string[];
+        symptomsDuration: string;
+        symptomsOnset: string;
+        currentMedications?: string;
+        chronicConditions?: string;
+        additionalNotes?: string;
+      }
+    >({
+      query: (reportData) => ({
+        url: `/health-reports/others`,
+        method: "POST",
+        body: reportData,
+      }),
+      invalidatesTags: ["HealthReport"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          success: "Health report for others created successfully!",
+          error: "Failed to create health report for others",
+        });
+      },
+    }),
+
     //Water Report EndPoints
     createWaterReport: build.mutation<
       { cognitoId: string } & Partial<WaterQualityReport>,
@@ -613,14 +922,14 @@ export const api = createApi({
         url: `/water-quality-reports/${id}`,
         method: "GET",
       }),
-      providesTags: ["WaterQualityReport"],
+      providesTags: (result, error, id) => [{ type: "WaterQualityReport", id }],
       async onQueryStarted(_, { queryFulfilled }) {
         await withToast(queryFulfilled, {
           error: "Could not fetch water quality report",
         });
       },
     }),
-    
+
     //Location Cluster Endpoints
     getLocationClustersByFilter: build.query<
       LocationCluster[],
@@ -700,6 +1009,228 @@ export const api = createApi({
         });
       },
     }),
+
+    getLocationClusterById: build.query<LocationCluster, number>({
+      query: (id) => ({
+        url: `/locationCluster/${id}`,
+        method: "GET",
+      }),
+      providesTags: (result, error, id) => [{ type: "LocationCluster", id }],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch location cluster",
+        });
+      },
+    }),
+
+    getTotalCasesByClusterId: build.query<
+      {
+        message: string;
+        cluster: any;
+        totalCases: number;
+        diseaseBreakdown: Record<string, number>;
+      },
+      number
+    >({
+      query: (clusterId) => ({
+        url: `/locationCluster/cases`,
+        params: { clusterId },
+        method: "GET",
+      }),
+      providesTags: ["HealthReport", "LocationCluster"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch total cases by cluster",
+        });
+      },
+    }),
+
+    //Admin endpoints
+    getAdminById: build.query<Admin, string>({
+      query: (cognitoId) => ({
+        url: `/admin/${cognitoId}`,
+        method: "GET",
+      }),
+      providesTags: (result, error, cognitoId) => [
+        { type: "Admin", id: cognitoId },
+      ],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch admin",
+        });
+      },
+    }),
+
+    deleteAdminById: build.mutation<Admin, string>({
+      query: (cognitoId) => ({
+        url: `/admin/${cognitoId}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["Admin"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          success: "Admin deleted successfully",
+          error: "Failed to delete admin",
+        });
+      },
+    }),
+
+    updateAdminById: build.mutation<
+      { cognitoId: string } & Partial<Admin>,
+      { cognitoId: string } & Partial<Admin>
+    >({
+      query: ({ cognitoId, ...updatedInfo }) => ({
+        url: `/admin/${cognitoId}`,
+        method: "POST",
+        body: updatedInfo,
+      }),
+      invalidatesTags: ["Admin"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          success: "Admin updated successfully",
+          error: "Failed to update admin",
+        });
+      },
+    }),
+
+    getUsersByFilter: build.query<
+      {
+        users: Array<{
+          id: number;
+          cognitoId: string;
+          name: string;
+          email: string;
+          phone: string;
+          age?: number;
+          userType:
+            | "ADMIN"
+            | "VOLUNTEER"
+            | "COMMUNITY_USER"
+            | "HEALTH_OFFICIAL";
+          clusterId?: number;
+          locationId?: number;
+          location?: Location;
+          cluster?: LocationCluster;
+          role?: string;
+          hospitalLocation?: Location;
+          createdAt: string;
+          updatedAt: string;
+        }>;
+      },
+      {
+        clusterId?: number | string;
+        role?:
+          | "ALL"
+          | "ADMIN"
+          | "VOLUNTEER"
+          | "COMMUNITY_USER"
+          | "HEALTH_OFFICIAL";
+      }
+    >({
+      query: (filters) => ({
+        url: `/admin/user/filter`,
+        params: cleanParams(filters),
+      }),
+      providesTags: ["Admin", "Volunteer", "CommunityUser", "HealthOfficial"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch users by filter",
+        });
+      },
+    }),
+
+    //alert Controllers
+    sendAlertByClusterIdsByAdmin: build.mutation<
+      {
+        success: boolean;
+        message: string;
+        alertsCreated: number;
+        usersCounted: number;
+        smsStatus: {
+          successful: number;
+          failed: number;
+          total: number;
+        };
+        clusters: number[];
+        whoToAlert: string;
+      },
+      {
+        clusterIds: number[];
+        message: string;
+        severity: "LOW" | "MEDIUM" | "HIGH" | "CRITICAL";
+        whoToAlert:
+          | "ALL"
+          | "HEALTH_OFFICIALS"
+          | "VOLUNTEERS"
+          | "COMMUNITY_USERS"
+          | "ADMINS";
+        disease?: string;
+      }
+    >({
+      query: (alertData) => ({
+        url: `/alert/send-alert`,
+        method: "POST",
+        body: alertData,
+      }),
+      invalidatesTags: ["Alert"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          success: "Alert sent successfully to all selected clusters!",
+          error: "Failed to send alert to clusters",
+        });
+      },
+    }),
+
+    sendAlertByClusterId: build.mutation<
+      {
+        success: boolean;
+        message: string;
+        alertsCreated?: number;
+        usersCounted?: number;
+        usersWithValidPhones?: number;
+        smsStatus?: {
+          successful: number;
+          failed: number;
+          total: number;
+        };
+        callStatus?: {
+          successful: number;
+          failed: number;
+          total: number;
+        };
+        cluster?: {
+          id: number;
+          name: string;
+          state: string;
+          city: string;
+          affected: number;
+          threshold: number;
+        };
+        whoToAlert?: string;
+        alertId?: number;
+        alertMessage?: string;
+        severity?: string;
+        disease?: string;
+        timestamp?: string;
+        currentAffected?: number;
+        requiredThreshold?: number;
+        lastAlertSent?: string;
+        daysSinceLastAlert?: number;
+      },
+      number
+    >({
+      query: (clusterId) => ({
+        url: `/alert/send-alert/${clusterId}`,
+        method: "POST",
+      }),
+      invalidatesTags: ["Alert", "LocationCluster"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          success: "Alert processed successfully!",
+          error: "Failed to process alert for cluster",
+        });
+      },
+    }),
   }),
 });
 
@@ -707,25 +1238,47 @@ export const {
   useGetAuthUserQuery,
   useUpdateHealthOfficialOnboardingMutation,
   useGetHealthOfficialByFilterQuery,
-  useUseGetHealthOfficialByIdQuery,
+  useGetHealthOfficialByIdQuery,
   useDeleteHealthOfficialByIdMutation,
   useUpdateHealthOfficialByIdMutation,
   useGetUsersByDiseaseQuery,
   useGetHealthReportsOfUserByIdQuery,
+  useGetTotalCasesByStateQuery,
+  useGetTotalCasesByCityQuery,
   useCreateTaskMutation,
+  useGetTaskByClusterIdQuery,
+  useEnrollInTaskMutation,
+  useGetTaskByVolunteerIdQuery,
+  useCompleteTaskByVolunteerIdMutation,
   useGetVolunteerByTaskIdQuery,
   useGetTasksByHealthOfficialIdQuery,
-  useGetHealthReportsByClusterQuery,
   useGetVolunteerByFilterQuery,
+  useGetVolunteerByIdQuery,
+  useDeleteVolunteerByIdMutation,
+  useUpdateVolunteerByIdMutation,
+  useGetPeopleSurveyedByVolunteerIdQuery,
+  useGetHealthReportsByClusterQuery,
   useGetCommunityUserByFilterQuery,
+  useGetCommunityUserByIdQuery,
+  useDeleteCommunityUserByIdMutation,
+  useUpdateCommunityUserByIdMutation,
   useGetAllHealthReportsQuery,
-  useGetHealthReportsByUserQuery,
   useGetHealthReportByIdQuery,
   useCreateHealthReportSelfMutation,
+  useCreateHealthReportForOthersMutation,
   useCreateWaterReportMutation,
   useGetWaterReportsByUserQuery,
   useGetAllWaterReportsQuery,
   useGetWaterReportbyIdQuery,
   useGetLocationClustersByFilterQuery,
   useGetAllLocationClustersQuery,
+  useGetLocationClusterByIdQuery,
+  useGetTotalCasesByClusterIdQuery,
+  useGetAdminByIdQuery,
+  useDeleteAdminByIdMutation,
+  useUpdateAdminByIdMutation,
+  useGetUsersByFilterQuery,
+  useGetHealthOfficialsByClusterIdQuery,
+  useSendAlertByClusterIdsByAdminMutation,
+  useSendAlertByClusterIdMutation,
 } = api;

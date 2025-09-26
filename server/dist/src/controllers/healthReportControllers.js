@@ -128,20 +128,39 @@ const createHealthReport = (req, res) => __awaiter(void 0, void 0, void 0, funct
                 },
             });
             console.log("Health report created successfully:", newReport);
-            // If severity > 0.65, increase affected count in the cluster
+            // If severity > 0.65, increase affected count in the cluster if user is not already affected
             if (severity > 0.65) {
                 // Get user's cluster ID
                 const clusterId = user.clusterId;
                 if (clusterId) {
-                    yield prisma.locationCluster.update({
-                        where: { id: clusterId },
-                        data: {
-                            affected: {
-                                increment: 1
-                            }
+                    // Check if user already has a high-severity report in this cluster
+                    const existingHighSeverityReport = yield prisma.healthReportSelf.findFirst({
+                        where: {
+                            OR: [
+                                { communityUserId: cognitoId },
+                                { healthOfficialId: cognitoId },
+                                { volunteerId: cognitoId },
+                            ],
+                            severity: { gte: 0.65 },
+                            status: "ACTIVE",
+                            id: { not: newReport.id }, // Exclude the current report
                         },
                     });
-                    console.log(`Increased affected count for cluster ${clusterId} due to high severity (${severity})`);
+                    // Only increment if no existing high-severity report found
+                    if (!existingHighSeverityReport) {
+                        yield prisma.locationCluster.update({
+                            where: { id: clusterId },
+                            data: {
+                                affected: {
+                                    increment: 1,
+                                },
+                            },
+                        });
+                        console.log(`Increased affected count for cluster ${clusterId} due to high severity (${severity}) - new affected user`);
+                    }
+                    else {
+                        console.log(`User already counted as affected in cluster ${clusterId}, skipping increment`);
+                    }
                 }
             }
         }
@@ -457,11 +476,20 @@ const createHealthReportForOthers = (req, res) => __awaiter(void 0, void 0, void
     try {
         const { reporterId, patientName, patientAge, patientGender, patientPhone, patientEmail, patientAddress, patientCity, patientState, patientPostalCode, communityUserId, symptoms, symptomsSeverity, symptomsDuration, symptomsOnset, currentMedications, chronicConditions, additionalNotes, } = req.body;
         // Validate required fields
-        if (!reporterId || !patientName || !patientAge || !patientGender ||
-            !patientPhone || !patientEmail || !communityUserId || !symptoms ||
-            !patientAddress || !patientCity || !patientState || !patientPostalCode) {
+        if (!reporterId ||
+            !patientName ||
+            !patientAge ||
+            !patientGender ||
+            !patientPhone ||
+            !patientEmail ||
+            !communityUserId ||
+            !symptoms ||
+            !patientAddress ||
+            !patientCity ||
+            !patientState ||
+            !patientPostalCode) {
             return res.status(400).json({
-                message: "All required fields must be provided."
+                message: "All required fields must be provided.",
             });
         }
         // Find the reporter (should be a volunteer)
@@ -501,13 +529,13 @@ const createHealthReportForOthers = (req, res) => __awaiter(void 0, void 0, void
         catch (geocodeError) {
             console.error("Geocoding error:", geocodeError);
             return res.status(400).json({
-                error: "Failed to geocode patient address"
+                error: "Failed to geocode patient address",
             });
         }
         const result = geocodingResponse.data[0];
         if (!result || !result.lon || !result.lat) {
             return res.status(400).json({
-                error: "Invalid address - geocoding failed"
+                error: "Invalid address - geocoding failed",
             });
         }
         const longitude = parseFloat(result.lon);
@@ -572,17 +600,40 @@ const createHealthReportForOthers = (req, res) => __awaiter(void 0, void 0, void
                 patientLocation: true,
             },
         });
-        // If severity > 0.65, increase affected count in the cluster
+        // If severity > 0.65, increase affected count in the cluster if user is not already affected
         if (severity > 0.65) {
-            yield prisma.locationCluster.update({
-                where: { id: communityUser.clusterId },
-                data: {
-                    affected: {
-                        increment: 1
-                    }
+            // Check if community user already has a high-severity report
+            const existingHighSeverityReport = yield prisma.healthReportOthers.findFirst({
+                where: {
+                    communityUserId,
+                    severity: { gte: 0.65 },
+                    status: "ACTIVE",
+                    id: { not: newReport.id }, // Exclude the current report
                 },
             });
-            console.log(`Increased affected count for cluster ${communityUser.clusterId} due to high severity (${severity})`);
+            // Also check for self-reports from this user
+            const existingSelfReport = yield prisma.healthReportSelf.findFirst({
+                where: {
+                    communityUserId,
+                    severity: { gte: 0.65 },
+                    status: "ACTIVE",
+                },
+            });
+            // Only increment if no existing high-severity report found
+            if (!existingHighSeverityReport && !existingSelfReport) {
+                yield prisma.locationCluster.update({
+                    where: { id: communityUser.clusterId },
+                    data: {
+                        affected: {
+                            increment: 1,
+                        },
+                    },
+                });
+                console.log(`Increased affected count for cluster ${communityUser.clusterId} due to high severity (${severity}) - new affected user`);
+            }
+            else {
+                console.log(`User already counted as affected in cluster ${communityUser.clusterId}, skipping increment`);
+            }
         }
         res.status(201).json({
             message: "Health report for others created successfully.",

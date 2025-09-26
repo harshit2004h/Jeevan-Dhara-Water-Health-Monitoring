@@ -6,8 +6,8 @@ import {
   updateVolunteerById,
   getPeopleSurveyedByVolunteerId,
   getVolunteerByFilter,
+  getVolunteerByTaskId,
 } from "../controllers/volunteerControllers";
-import { getTasksByVolunteerId } from "../controllers/tasksControllers";
 import { AuthMiddleware } from "../middlewares/authMiddleware";
 
 const router = Router();
@@ -17,8 +17,7 @@ router.get("/",  getVolunteerByFilter);
 router.get("/:cognitoId",  getVolunteerById);
 router.delete("/:cognitoId",deleteVolunteerById);
 router.post("/:cognitoId", updateVolunteerById);
-
-router.get("/:cognitoId/tasks", getTasksByVolunteerId);
 router.get("/:cognitoId/people-surveyed", getPeopleSurveyedByVolunteerId);
+router.get("/task/:taskId", getVolunteerByTaskId);
 
 export default router;
