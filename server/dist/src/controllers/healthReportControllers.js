@@ -8,9 +8,13 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
         step((generator = generator.apply(thisArg, _arguments || [])).next());
     });
 };
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.createHealthReport = exports.getHealthReportById = exports.getHealthReportsByUser = exports.getHealthReports = void 0;
+exports.createHealthReportForOthers = exports.getHealthReportsByCluster = exports.getHealthReportsOfUserById = exports.createHealthReport = exports.getHealthReportById = exports.getHealthReports = void 0;
 const client_1 = require("@prisma/client");
+const axios_1 = __importDefault(require("axios"));
 const prisma = new client_1.PrismaClient();
 const getHealthReports = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
@@ -23,36 +27,6 @@ const getHealthReports = (req, res) => __awaiter(void 0, void 0, void 0, functio
     }
 });
 exports.getHealthReports = getHealthReports;
-const getHealthReportsByUser = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
-    try {
-        const { cognitoId } = req.params;
-        let reports = yield prisma.healthReportSelf.findMany({
-            where: {
-                communityUserId: cognitoId,
-            },
-        });
-        if (!reports || reports.length === 0) {
-            reports = yield prisma.healthReportSelf.findMany({
-                where: {
-                    healthOfficialId: cognitoId,
-                },
-            });
-        }
-        if (!reports || reports.length === 0) {
-            reports = yield prisma.healthReportSelf.findMany({
-                where: {
-                    volunteerId: cognitoId,
-                },
-            });
-        }
-        res.status(200).json(reports);
-    }
-    catch (error) {
-        console.error("Error fetching health reports by user:", error);
-        res.status(500).json({ error: "Error getting Health Reports by User" });
-    }
-});
-exports.getHealthReportsByUser = getHealthReportsByUser;
 const getHealthReportById = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
         const { id } = req.params;
@@ -111,7 +85,10 @@ const createHealthReport = (req, res) => __awaiter(void 0, void 0, void 0, funct
         //   symptomsOnset,
         // });
         // const { diseasePredicted, severity } = mlResponse.data;
-        const { diseasePredicted, severity } = { diseasePredicted: "CHOLERA", severity: 0.9 };
+        const { diseasePredicted, severity } = {
+            diseasePredicted: "CHOLERA",
+            severity: 0.9,
+        };
         // create health report
         console.log("Creating health report...");
         let newReport;
@@ -125,12 +102,12 @@ const createHealthReport = (req, res) => __awaiter(void 0, void 0, void 0, funct
                 symptomsDuration,
                 symptomsOnset,
                 currentMedication: currentMedications,
-                cronicConditions: chronicConditions ? [chronicConditions] : [],
+                chronicConditions: chronicConditions ? [chronicConditions] : [],
                 additionalNotes,
                 status: "ACTIVE",
                 userType: user.role,
                 age,
-                gender
+                gender,
             };
             // Set the appropriate user ID field based on user type
             if (user.role === "COMMUNITY_USER") {
@@ -151,6 +128,22 @@ const createHealthReport = (req, res) => __awaiter(void 0, void 0, void 0, funct
                 },
             });
             console.log("Health report created successfully:", newReport);
+            // If severity > 0.65, increase affected count in the cluster
+            if (severity > 0.65) {
+                // Get user's cluster ID
+                const clusterId = user.clusterId;
+                if (clusterId) {
+                    yield prisma.locationCluster.update({
+                        where: { id: clusterId },
+                        data: {
+                            affected: {
+                                increment: 1
+                            }
+                        },
+                    });
+                    console.log(`Increased affected count for cluster ${clusterId} due to high severity (${severity})`);
+                }
+            }
         }
         catch (reportError) {
             console.error("Health report creation error:", reportError);
@@ -164,3 +157,445 @@ const createHealthReport = (req, res) => __awaiter(void 0, void 0, void 0, funct
     }
 });
 exports.createHealthReport = createHealthReport;
+const getHealthReportsOfUserById = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        const { userId } = req.params;
+        const { userType } = req.query;
+        if (!userId) {
+            return res.status(400).json({ message: "User ID is required." });
+        }
+        if (!userType ||
+            !["COMMUNITY_USER", "VOLUNTEER", "HEALTH_OFFICIAL"].includes(userType)) {
+            return res.status(400).json({
+                message: "Valid userType (COMMUNITY_USER, VOLUNTEER, or HEALTH_OFFICIAL) is required.",
+            });
+        }
+        // Build where conditions based on user type
+        let whereConditions = {
+            status: "ACTIVE",
+        };
+        switch (userType) {
+            case "COMMUNITY_USER":
+                whereConditions.communityUserId = userId;
+                break;
+            case "VOLUNTEER":
+                whereConditions.volunteerId = userId;
+                break;
+            case "HEALTH_OFFICIAL":
+                whereConditions.cognitoId = userId;
+                break;
+        }
+        // Get self-reports
+        const selfReports = yield prisma.healthReportSelf.findMany({
+            where: whereConditions,
+            include: {
+                communityUser: {
+                    select: {
+                        name: true,
+                        email: true,
+                        phone: true,
+                        age: true,
+                    },
+                },
+                volunteer: {
+                    select: {
+                        name: true,
+                        email: true,
+                        phone: true,
+                        age: true,
+                    },
+                },
+                healthOfficial: {
+                    select: {
+                        name: true,
+                        email: true,
+                        phone: true,
+                        age: true,
+                    },
+                },
+            },
+            orderBy: { createdAt: "desc" },
+        });
+        // Get reports created by volunteers for others (if user is a community user)
+        let othersReports = [];
+        if (userType === "COMMUNITY_USER") {
+            othersReports = yield prisma.healthReportOthers.findMany({
+                where: {
+                    communityUserId: userId,
+                    status: "ACTIVE",
+                },
+                include: {
+                    reporter: {
+                        select: {
+                            name: true,
+                            email: true,
+                            phone: true,
+                        },
+                    },
+                    patientLocation: {
+                        select: {
+                            address: true,
+                            city: true,
+                            state: true,
+                        },
+                    },
+                },
+                orderBy: { createdAt: "desc" },
+            });
+        }
+        const formattedSelfReports = selfReports.map((report) => (Object.assign(Object.assign({}, report), { reportType: "self", user: report.communityUser || report.volunteer || report.healthOfficial })));
+        const formattedOthersReports = othersReports.map((report) => (Object.assign(Object.assign({}, report), { reportType: "reported_by_volunteer" })));
+        const allReports = [
+            ...formattedSelfReports,
+            ...formattedOthersReports,
+        ].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+        res.status(200).json({
+            message: "Health reports fetched successfully.",
+            data: allReports,
+            selfReports: formattedSelfReports.length,
+            othersReports: formattedOthersReports.length,
+            totalReports: allReports.length,
+        });
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        res.status(500).json({
+            message: "Failed to fetch health reports of user.",
+            error: errorMessage,
+        });
+    }
+});
+exports.getHealthReportsOfUserById = getHealthReportsOfUserById;
+const getHealthReportsByCluster = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        const { clusterId } = req.params;
+        const { disease, severity } = req.query;
+        if (!clusterId) {
+            return res.status(400).json({ message: "Cluster ID is required." });
+        }
+        // Build where conditions for healthReportSelf
+        let whereConditionsSelf = {
+            status: "ACTIVE",
+            OR: [
+                {
+                    communityUser: {
+                        clusterId: parseInt(clusterId),
+                    },
+                },
+                {
+                    volunteer: {
+                        clusterId: parseInt(clusterId),
+                    },
+                },
+                {
+                    healthOfficial: {
+                        clusterId: parseInt(clusterId),
+                    },
+                },
+            ],
+        };
+        if (disease) {
+            whereConditionsSelf.diseasePredicted = disease;
+        }
+        if (severity) {
+            const severityValue = parseFloat(severity);
+            if (!isNaN(severityValue)) {
+                whereConditionsSelf.severity = { gte: severityValue };
+            }
+        }
+        // Build where conditions for healthReportOthers
+        let whereConditionsOthers = {
+            status: "ACTIVE",
+            communityUser: {
+                clusterId: parseInt(clusterId),
+            },
+        };
+        if (disease) {
+            whereConditionsOthers.diseasePredicted = disease;
+        }
+        if (severity) {
+            const severityValue = parseFloat(severity);
+            if (!isNaN(severityValue)) {
+                whereConditionsOthers.severity = { gte: severityValue };
+            }
+        }
+        // Fetch self reports
+        const healthReportsSelf = yield prisma.healthReportSelf.findMany({
+            where: whereConditionsSelf,
+            include: {
+                communityUser: {
+                    select: {
+                        name: true,
+                        email: true,
+                        phone: true,
+                        age: true,
+                        location: {
+                            select: {
+                                address: true,
+                                city: true,
+                                state: true,
+                            },
+                        },
+                    },
+                },
+                volunteer: {
+                    select: {
+                        name: true,
+                        email: true,
+                        phone: true,
+                        age: true,
+                        location: {
+                            select: {
+                                address: true,
+                                city: true,
+                                state: true,
+                            },
+                        },
+                    },
+                },
+                healthOfficial: {
+                    select: {
+                        name: true,
+                        email: true,
+                        phone: true,
+                        age: true,
+                        location: {
+                            select: {
+                                address: true,
+                                city: true,
+                                state: true,
+                            },
+                        },
+                    },
+                },
+            },
+            orderBy: { createdAt: "desc" },
+        });
+        // Fetch reports created by volunteers for others
+        const healthReportsOthers = yield prisma.healthReportOthers.findMany({
+            where: whereConditionsOthers,
+            include: {
+                communityUser: {
+                    select: {
+                        name: true,
+                        email: true,
+                        phone: true,
+                        age: true,
+                        location: {
+                            select: {
+                                address: true,
+                                city: true,
+                                state: true,
+                            },
+                        },
+                    },
+                },
+                reporter: {
+                    select: {
+                        name: true,
+                        email: true,
+                        phone: true,
+                    },
+                },
+                patientLocation: {
+                    select: {
+                        address: true,
+                        city: true,
+                        state: true,
+                    },
+                },
+            },
+            orderBy: { createdAt: "desc" },
+        });
+        // Get cluster information
+        const cluster = yield prisma.locationCluster.findUnique({
+            where: { id: parseInt(clusterId) },
+        });
+        // Format reports
+        const formattedSelfReports = healthReportsSelf.map((report) => (Object.assign(Object.assign({}, report), { reportType: "self", user: report.communityUser || report.volunteer || report.healthOfficial })));
+        const formattedOthersReports = healthReportsOthers.map((report) => (Object.assign(Object.assign({}, report), { reportType: "reported_by_volunteer", user: report.communityUser, reporter: report.reporter, patientLocation: report.patientLocation })));
+        // Combine all reports
+        const allReports = [
+            ...formattedSelfReports,
+            ...formattedOthersReports,
+        ].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+        // Generate statistics from all reports
+        const diseaseStats = allReports.reduce((acc, report) => {
+            const disease = report.diseasePredicted;
+            acc[disease] = (acc[disease] || 0) + 1;
+            return acc;
+        }, {});
+        const severityStats = {
+            high: allReports.filter((r) => r.severity >= 0.7).length,
+            medium: allReports.filter((r) => r.severity >= 0.4 && r.severity < 0.7)
+                .length,
+            low: allReports.filter((r) => r.severity < 0.4).length,
+        };
+        res.status(200).json({
+            message: "Health reports by cluster fetched successfully.",
+            cluster,
+            statistics: {
+                totalReports: allReports.length,
+                selfReports: formattedSelfReports.length,
+                othersReports: formattedOthersReports.length,
+                diseaseBreakdown: diseaseStats,
+                severityBreakdown: severityStats,
+            },
+            data: allReports,
+        });
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        res.status(500).json({
+            message: "Failed to fetch health reports by cluster.",
+            error: errorMessage,
+        });
+    }
+});
+exports.getHealthReportsByCluster = getHealthReportsByCluster;
+const createHealthReportForOthers = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        const { reporterId, patientName, patientAge, patientGender, patientPhone, patientEmail, patientAddress, patientCity, patientState, patientPostalCode, communityUserId, symptoms, symptomsSeverity, symptomsDuration, symptomsOnset, currentMedications, chronicConditions, additionalNotes, } = req.body;
+        // Validate required fields
+        if (!reporterId || !patientName || !patientAge || !patientGender ||
+            !patientPhone || !patientEmail || !communityUserId || !symptoms ||
+            !patientAddress || !patientCity || !patientState || !patientPostalCode) {
+            return res.status(400).json({
+                message: "All required fields must be provided."
+            });
+        }
+        // Find the reporter (should be a volunteer)
+        const reporter = yield prisma.volunteer.findUnique({
+            where: { cognitoId: reporterId },
+            include: { cluster: true },
+        });
+        if (!reporter) {
+            return res.status(404).json({ error: "Reporter (volunteer) not found" });
+        }
+        // Find the community user
+        const communityUser = yield prisma.communityUser.findUnique({
+            where: { cognitoId: communityUserId },
+            include: { cluster: true },
+        });
+        if (!communityUser) {
+            return res.status(404).json({ error: "Community user not found" });
+        }
+        // Create patient location using geocoding
+        const country = "India";
+        // Geocoding for patient location
+        const geocodingUrl = `https://nominatim.openstreetmap.org/search?${new URLSearchParams({
+            q: `${patientAddress}, ${patientCity}, ${patientState}, ${country}, ${patientPostalCode}`,
+            format: "json",
+            limit: "1",
+            addressdetails: "1",
+        }).toString()}`;
+        let geocodingResponse;
+        try {
+            geocodingResponse = yield axios_1.default.get(geocodingUrl, {
+                headers: {
+                    "User-Agent": "JeevanDhara (testdesk.personal@gmail.com)",
+                    "Accept-Language": "en",
+                },
+            });
+        }
+        catch (geocodeError) {
+            console.error("Geocoding error:", geocodeError);
+            return res.status(400).json({
+                error: "Failed to geocode patient address"
+            });
+        }
+        const result = geocodingResponse.data[0];
+        if (!result || !result.lon || !result.lat) {
+            return res.status(400).json({
+                error: "Invalid address - geocoding failed"
+            });
+        }
+        const longitude = parseFloat(result.lon);
+        const latitude = parseFloat(result.lat);
+        // Create patient location using raw SQL
+        const locationResult = yield prisma.$queryRaw `
+      INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates, "createdAt", "updatedAt")
+      VALUES (${patientAddress}, ${patientCity}, ${patientState}, ${country}, ${patientPostalCode}, ST_GeomFromText(${`POINT(${longitude} ${latitude})`}, 4326), NOW(), NOW())
+      RETURNING *;
+    `;
+        const patientLocation = locationResult[0];
+        console.log("Patient location created successfully:", patientLocation);
+        // Use ML model to predict disease and severity (commented out for now)
+        // const mlResponse = await axios.post("http://fastapi:8000/predictDisease", {
+        //   age: patientAge,
+        //   gender: patientGender,
+        //   symptoms,
+        //   symptomsSeverity,
+        //   symptomsDuration,
+        //   symptomsOnset,
+        // });
+        // const { diseasePredicted, severity } = mlResponse.data;
+        const diseasePredicted = "CHOLERA";
+        const severity = 0.9;
+        // Create health report for others
+        const newReport = yield prisma.healthReportOthers.create({
+            data: {
+                reporterId,
+                patientName,
+                patientAge,
+                patientGender: patientGender,
+                patientPhone,
+                patientEmail,
+                patientLocationId: patientLocation.id,
+                symptoms,
+                communityUserId,
+                symptomsSeverity,
+                symptomsDuration,
+                symptomsOnset,
+                currentMedication: currentMedications,
+                chronicConditions: chronicConditions ? [chronicConditions] : [],
+                additionalNotes,
+                diseasePredicted,
+                severity,
+                status: "ACTIVE",
+            },
+            include: {
+                reporter: {
+                    select: {
+                        name: true,
+                        email: true,
+                        phone: true,
+                    },
+                },
+                communityUser: {
+                    select: {
+                        name: true,
+                        email: true,
+                        phone: true,
+                    },
+                },
+                patientLocation: true,
+            },
+        });
+        // If severity > 0.65, increase affected count in the cluster
+        if (severity > 0.65) {
+            yield prisma.locationCluster.update({
+                where: { id: communityUser.clusterId },
+                data: {
+                    affected: {
+                        increment: 1
+                    }
+                },
+            });
+            console.log(`Increased affected count for cluster ${communityUser.clusterId} due to high severity (${severity})`);
+        }
+        res.status(201).json({
+            message: "Health report for others created successfully.",
+            data: newReport,
+        });
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        console.error("Error creating health report for others:", error);
+        return res.status(500).json({
+            message: "Failed to create health report.",
+            error: errorMessage,
+        });
+    }
+});
+exports.createHealthReportForOthers = createHealthReportForOthers;

@@ -1,5 +1,11 @@
 import { Request, Response } from "express";
-import { Prisma, PrismaClient } from "@prisma/client";
+import {
+  Prisma,
+  PrismaClient,
+  Disease,
+  TaskType,
+  TaskPriority,
+} from "@prisma/client";
 import axios from "axios";
 import { getConstituencyByCoordinates } from "../services/constituencyService";
 
@@ -32,17 +38,17 @@ export const createHealthOfficial = async (req: Request, res: Response) => {
     ) {
       return res.status(400).json({ message: "All fields are required." });
     }
-    // Check if user with same email or phone number already exists
+    // Check if user with same email or cognitoId already exists
     const existingUser = await prisma.healthOfficial.findFirst({
       where: {
-        email: email,
+        OR: [{ email: email }, { cognitoId: cognitoId }],
       },
     });
 
     if (existingUser) {
       return res.status(409).json({
         message:
-          "Health Official with same email or phone number already exists.",
+          "Health Official with same email or cognito ID already exists.",
       });
     }
 
@@ -148,7 +154,7 @@ export const createHealthOfficial = async (req: Request, res: Response) => {
       throw new Error(
         `No location cluster found for constituency: ${
           clusterDetails?.constituency || "unknown"
-        }. Proceeding without cluster association.`
+        }. Please ensure a valid cluster exists.`
       );
     }
 
@@ -482,20 +488,41 @@ export const getHealthOfficialByFilter = async (
 
 export const deleteHealthOfficialById = async (req: Request, res: Response) => {
   try {
-    const { id } = req.params;
-    if (!id) {
+    const { cognitoId } = req.params;
+    if (!cognitoId) {
       return res
         .status(400)
-        .json({ message: "Health official ID is required." });
+        .json({ message: "Health official cognito ID is required." });
     }
 
-    const healthOfficial = await prisma.healthOfficial.delete({
-      where: { id: Number(id) },
+    // Get health official with cluster info before deletion
+    const healthOfficial = await prisma.healthOfficial.findUnique({
+      where: { cognitoId: String(cognitoId) },
+      include: {
+        cluster: true,
+      },
     });
+
+    if (!healthOfficial) {
+      return res.status(404).json({ message: "Health official not found." });
+    }
+
+    // Delete the health official (location will be cascade deleted)
+    const deletedHealthOfficial = await prisma.healthOfficial.delete({
+      where: { cognitoId: String(cognitoId) },
+    });
+
+    // Update cluster count
+    if (healthOfficial.cluster) {
+      await prisma.locationCluster.update({
+        where: { id: healthOfficial.clusterId },
+        data: { count: Math.max(0, healthOfficial.cluster.count - 1) },
+      });
+    }
 
     res.status(200).json({
       message: "Health official deleted successfully.",
-      healthOfficial,
+      deletedHealthOfficial,
     });
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
@@ -508,7 +535,255 @@ export const deleteHealthOfficialById = async (req: Request, res: Response) => {
 
 export const updateHealthOfficialById = async (req: Request, res: Response) => {
   try {
-    //
+    const { cognitoId } = req.params;
+    const {
+      name,
+      email,
+      phone,
+      age,
+      abhaId,
+      licenseNumber,
+      hospitalName,
+      bedsAvailable,
+      specialization,
+      doctorsAvailable,
+      emergencyContact,
+      emergencyWardsAvailable,
+      hosptialAddress,
+      hosptialCity,
+      hosptialState,
+      hosptialPostalCode,
+      address,
+      city,
+      state,
+      postalCode,
+    } = req.body;
+
+    if (!cognitoId) {
+      return res.status(400).json({ message: "Cognito ID is required." });
+    }
+
+    if (
+      !name &&
+      !email &&
+      !phone &&
+      !age &&
+      !abhaId &&
+      !licenseNumber &&
+      !hospitalName &&
+      !bedsAvailable &&
+      !specialization &&
+      !doctorsAvailable &&
+      !emergencyContact &&
+      !emergencyWardsAvailable &&
+      !hosptialAddress &&
+      !hosptialCity &&
+      !hosptialState &&
+      !hosptialPostalCode &&
+      !address &&
+      !city &&
+      !state &&
+      !postalCode
+    ) {
+      return res
+        .status(400)
+        .json({ message: "At least one field to update must be provided." });
+    }
+
+    const healthOfficial = await prisma.healthOfficial.findUnique({
+      where: { cognitoId: String(cognitoId) },
+      include: { cluster: true },
+    });
+
+    if (!healthOfficial) {
+      return res.status(404).json({ message: "Health official not found." });
+    }
+
+    let newLocation = null;
+    let newCluster = null;
+
+    // Handle location update if address fields are provided
+    if (address || city || state || postalCode) {
+      const oldCluster = healthOfficial.cluster;
+
+      const country = "India";
+
+      // Geocoding process (same as in create function)
+      const geocodingUrl1 = `https://nominatim.openstreetmap.org/search?${new URLSearchParams(
+        {
+          q: `${address}, ${city}, ${state}, ${country}, ${postalCode}`,
+          format: "json",
+          limit: "1",
+          addressdetails: "1",
+        }
+      ).toString()}`;
+
+      let geocodingResponse = await axios.get(geocodingUrl1, {
+        headers: {
+          "User-Agent": "JeevanDhara (testdesk.personal@gmail.com)",
+          "Accept-Language": "en",
+        },
+      });
+
+      if (!geocodingResponse.data || geocodingResponse.data.length === 0) {
+        const fallbackUrl = `https://nominatim.openstreetmap.org/search?${new URLSearchParams(
+          {
+            q: `${city}, ${state}, ${country}`,
+            format: "json",
+            limit: "1",
+          }
+        ).toString()}`;
+
+        geocodingResponse = await axios.get(fallbackUrl, {
+          headers: {
+            "User-Agent": "JeevanDhara (testdesk.personal@gmail.com)",
+            "Accept-Language": "en",
+          },
+        });
+      }
+
+      const result = geocodingResponse.data[0];
+
+      if (result && result.lon && result.lat) {
+        const longitude = parseFloat(result.lon);
+        const latitude = parseFloat(result.lat);
+
+        // Get new cluster details
+        const clusterDetails = getConstituencyByCoordinates(
+          latitude,
+          longitude
+        );
+
+        if (clusterDetails && clusterDetails.constituency) {
+          newCluster = await prisma.locationCluster.findFirst({
+            where: { name: clusterDetails.constituency },
+          });
+        }
+
+        // Create new location
+        const locationResult = await prisma.$queryRaw<any[]>`
+          INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates, "createdAt", "updatedAt")
+          VALUES (${address}, ${city}, ${state}, ${country}, ${postalCode}, 
+              ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326), NOW(), NOW())
+          RETURNING id, address, city, state, country, "postalCode";
+        `;
+        newLocation = locationResult[0];
+
+        // Update cluster counts
+        if (oldCluster && newCluster && oldCluster.id !== newCluster.id) {
+          // Decrease old cluster count
+          await prisma.locationCluster.update({
+            where: { id: oldCluster.id },
+            data: { count: Math.max(0, oldCluster.count - 1) },
+          });
+
+          // Increase new cluster count
+          await prisma.locationCluster.update({
+            where: { id: newCluster.id },
+            data: { count: newCluster.count + 1 },
+          });
+        }
+      }
+    }
+
+    // Handle hospital location update if hospital address fields are provided
+    let newHospitalLocation = null;
+    if (hosptialAddress || hosptialCity || hosptialState || hosptialPostalCode) {
+      // Delete old hospital location if it exists
+      if (healthOfficial.hospitalLocationId) {
+        await prisma.location.delete({
+          where: { id: healthOfficial.hospitalLocationId },
+        });
+      }
+
+      const country = "India";
+
+      // Geocoding for hospital location
+      const geocodingUrl1 = `https://nominatim.openstreetmap.org/search?${new URLSearchParams(
+        {
+          q: `${hosptialAddress}, ${hosptialCity}, ${hosptialState}, ${country}, ${hosptialPostalCode}`,
+          format: "json",
+          limit: "1",
+          addressdetails: "1",
+        }
+      ).toString()}`;
+
+      let geocodingResponse = await axios.get(geocodingUrl1, {
+        headers: {
+          "User-Agent": "JeevanDhara (testdesk.personal@gmail.com)",
+          "Accept-Language": "en",
+        },
+      });
+
+      if (!geocodingResponse.data || geocodingResponse.data.length === 0) {
+        const fallbackUrl = `https://nominatim.openstreetmap.org/search?${new URLSearchParams(
+          {
+            q: `${hosptialCity}, ${hosptialState}, ${country}`,
+            format: "json",
+            limit: "1",
+          }
+        ).toString()}`;
+
+        geocodingResponse = await axios.get(fallbackUrl, {
+          headers: {
+            "User-Agent": "JeevanDhara (testdesk.personal@gmail.com)",
+            "Accept-Language": "en",
+          },
+        });
+      }
+
+      const result = geocodingResponse.data[0];
+
+      if (result && result.lon && result.lat) {
+        const longitude = parseFloat(result.lon);
+        const latitude = parseFloat(result.lat);
+
+        // Create new hospital location
+        const hospitalLocationResult = await prisma.$queryRaw<any[]>`
+          INSERT INTO "Location" (address, city, state, country, "postalCode", coordinates, "createdAt", "updatedAt")
+          VALUES (${hosptialAddress}, ${hosptialCity}, ${hosptialState}, ${country}, ${hosptialPostalCode}, 
+              ST_SetSRID(ST_MakePoint(${longitude}, ${latitude}), 4326), NOW(), NOW())
+          RETURNING id, address, city, state, country, "postalCode";
+        `;
+        newHospitalLocation = hospitalLocationResult[0];
+      }
+    }
+
+    // Helper function to safely parse integers
+    const safeParseInt = (value: any): number | undefined => {
+      if (!value || value === "") return undefined;
+      const parsed = parseInt(value);
+      return isNaN(parsed) ? undefined : parsed;
+    };
+
+    const updatedHealthOfficial = await prisma.healthOfficial.update({
+      where: { cognitoId: String(cognitoId) },
+      data: {
+        ...(name && { name }),
+        ...(email && { email }),
+        ...(phone && { phone: phone }),
+        ...(safeParseInt(age) !== undefined && { age: safeParseInt(age) }),
+        ...(abhaId && { abhaId }),
+        ...(licenseNumber && { licenseNumber }),
+        ...(hospitalName && { hospitalName }),
+        ...(safeParseInt(bedsAvailable) !== undefined && {
+          bedsAvailable: safeParseInt(bedsAvailable),
+        }),
+        ...(specialization && { specialization }),
+        ...(safeParseInt(doctorsAvailable) !== undefined && {
+          doctorsAvailable: safeParseInt(doctorsAvailable),
+        }),
+        ...(emergencyContact && { emergencyContact }),
+        ...(safeParseInt(emergencyWardsAvailable) !== undefined && {
+          emergencyWardsAvailable: safeParseInt(emergencyWardsAvailable),
+        }),
+        ...(newLocation && { locationId: newLocation.id }),
+        ...(newCluster && { clusterId: newCluster.id }),
+        ...(newHospitalLocation && { hospitalLocationId: newHospitalLocation.id }),
+      },
+    });
+
+    res.status(200).json(updatedHealthOfficial);
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
     res.status(500).json({
@@ -518,12 +793,231 @@ export const updateHealthOfficialById = async (req: Request, res: Response) => {
   }
 };
 
+export const getUsersByDisease = async (req: Request, res: Response) => {
+  try {
+    const { disease, clusterId } = req.query;
+
+    if (!disease) {
+      return res
+        .status(400)
+        .json({ message: "Disease parameter is required." });
+    }
+
+    // Build where conditions
+    let whereConditions: any = {
+      diseasePredicted: disease as Disease,
+      status: "ACTIVE",
+    };
+
+    // If clusterId is provided, filter by cluster
+    if (clusterId) {
+      const clusterIdNum = parseInt(clusterId as string);
+      if (!isNaN(clusterIdNum)) {
+        whereConditions = {
+          ...whereConditions,
+          OR: [
+            {
+              communityUser: {
+                clusterId: clusterIdNum,
+              },
+            },
+            {
+              volunteer: {
+                clusterId: clusterIdNum,
+              },
+            },
+            {
+              healthOfficial: {
+                clusterId: clusterIdNum,
+              },
+            },
+          ],
+        };
+      }
+    }
+
+    const healthReports = await prisma.healthReportSelf.findMany({
+      where: whereConditions,
+      include: {
+        communityUser: {
+          select: {
+            cognitoId: true,
+            name: true,
+            email: true,
+            phone: true,
+            age: true,
+            role: true,
+            location: {
+              select: {
+                address: true,
+                city: true,
+                state: true,
+              },
+            },
+          },
+        },
+        volunteer: {
+          select: {
+            cognitoId: true,
+            name: true,
+            email: true,
+            phone: true,
+            age: true,
+            role: true,
+            location: {
+              select: {
+                address: true,
+                city: true,
+                state: true,
+              },
+            },
+          },
+        },
+        healthOfficial: {
+          select: {
+            cognitoId: true,
+            name: true,
+            email: true,
+            phone: true,
+            age: true,
+            role: true,
+            location: {
+              select: {
+                address: true,
+                city: true,
+                state: true,
+              },
+            },
+          },
+        },
+      },
+      orderBy: { createdAt: "desc" },
+    });
+
+    // Extract unique users from reports
+    const usersMap = new Map();
+    
+    healthReports.forEach((report) => {
+      const user = report.communityUser || report.volunteer || report.healthOfficial;
+      if (user && !usersMap.has(user.cognitoId)) {
+        usersMap.set(user.cognitoId, {
+          cognitoId: user.cognitoId,
+          name: user.name,
+          email: user.email,
+          phone: user.phone,
+          age: user.age,
+          role: user.role,
+          location: user.location,
+          diseasePredicted: report.diseasePredicted,
+          severity: report.severity,
+          latestReportDate: report.createdAt,
+        });
+      }
+    });
+
+    const users = Array.from(usersMap.values());
+
+    res.status(200).json({
+      message: "Users with disease fetched successfully.",
+      disease,
+      data: users,
+      count: users.length,
+    });
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    res.status(500).json({
+      message: "Failed to fetch users by disease.",
+      error: errorMessage,
+    });
+  }
+};
+
+export const fetchHealthOfficialsByClusterId = async (
+  req: Request,
+  res: Response
+) => {
+  try {
+    const {clusterId} = req.body;
+
+    const healthOfficials = await prisma.healthOfficial.findMany({
+      where: { clusterId: Number(clusterId) },
+    });
+
+    res.status(200).json(healthOfficials);
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    res.status(500).json({
+      message: "Failed to fetch health officials by cluster ID.",
+      error: errorMessage,
+    });
+  }
+};
+
 export const getTotalCasesByState = async (req: Request, res: Response) => {
   try {
     const { state } = req.query;
+
     if (!state) {
-      return res.status(400).json({ message: "State is required" });
+      return res.status(400).json({ message: "State parameter is required." });
     }
+
+    // Get all health reports for the state from both self and others reports
+    const [selfReports, othersReports] = await Promise.all([
+      prisma.healthReportSelf.findMany({
+        where: {
+          status: "ACTIVE",
+          OR: [
+            { communityUser: { location: { state: state as string } } },
+            { volunteer: { location: { state: state as string } } },
+            { healthOfficial: { location: { state: state as string } } },
+          ],
+        },
+        select: {
+          diseasePredicted: true,
+          severity: true,
+          createdAt: true,
+        },
+      }),
+      prisma.healthReportOthers.findMany({
+        where: {
+          status: "ACTIVE",
+          communityUser: { location: { state: state as string } },
+        },
+        select: {
+          diseasePredicted: true,
+          severity: true,
+          createdAt: true,
+        },
+      }),
+    ]);
+
+    const allReports = [...selfReports, ...othersReports];
+
+    // Group by disease and severity
+    const diseaseStats = allReports.reduce((acc: any, report: any) => {
+      const disease = report.diseasePredicted;
+      const severity = report.severity;
+      
+      if (!acc[disease]) {
+        acc[disease] = { total: 0, mild: 0, moderate: 0, severe: 0 };
+      }
+      
+      acc[disease].total++;
+      if (typeof severity === 'number') {
+        if (severity < 0.33) acc[disease].mild++;
+        else if (severity < 0.66) acc[disease].moderate++;
+        else acc[disease].severe++;
+      }
+      
+      return acc;
+    }, {});
+
+    res.status(200).json({
+      message: "Total cases by state fetched successfully.",
+      state,
+      totalCases: allReports.length,
+      diseaseBreakdown: diseaseStats,
+    });
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
     res.status(500).json({
@@ -535,7 +1029,76 @@ export const getTotalCasesByState = async (req: Request, res: Response) => {
 
 export const getTotalCasesByCity = async (req: Request, res: Response) => {
   try {
-    //
+    const { city, state } = req.query;
+
+    if (!city) {
+      return res.status(400).json({ message: "City parameter is required." });
+    }
+
+    // Build location filter
+    const locationFilter: any = { city: city as string };
+    if (state) {
+      locationFilter.state = state as string;
+    }
+
+    // Get all health reports for the city from both self and others reports
+    const [selfReports, othersReports] = await Promise.all([
+      prisma.healthReportSelf.findMany({
+        where: {
+          status: "ACTIVE",
+          OR: [
+            { communityUser: { location: locationFilter } },
+            { volunteer: { location: locationFilter } },
+            { healthOfficial: { location: locationFilter } },
+          ],
+        },
+        select: {
+          diseasePredicted: true,
+          severity: true,
+          createdAt: true,
+        },
+      }),
+      prisma.healthReportOthers.findMany({
+        where: {
+          status: "ACTIVE",
+          communityUser: { location: locationFilter },
+        },
+        select: {
+          diseasePredicted: true,
+          severity: true,
+          createdAt: true,
+        },
+      }),
+    ]);
+
+    const allReports = [...selfReports, ...othersReports];
+
+    // Group by disease and severity
+    const diseaseStats = allReports.reduce((acc: any, report: any) => {
+      const disease = report.diseasePredicted;
+      const severity = report.severity;
+      
+      if (!acc[disease]) {
+        acc[disease] = { total: 0, mild: 0, moderate: 0, severe: 0 };
+      }
+      
+      acc[disease].total++;
+      if (typeof severity === 'number') {
+        if (severity < 0.33) acc[disease].mild++;
+        else if (severity < 0.66) acc[disease].moderate++;
+        else acc[disease].severe++;
+      }
+      
+      return acc;
+    }, {});
+
+    res.status(200).json({
+      message: "Total cases by city fetched successfully.",
+      city,
+      state: state || "all",
+      totalCases: allReports.length,
+      diseaseBreakdown: diseaseStats,
+    });
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
     res.status(500).json({
@@ -544,282 +1107,3 @@ export const getTotalCasesByCity = async (req: Request, res: Response) => {
     });
   }
 };
-
-export const getUsersByDisease = async (req: Request, res: Response) => {
-  try {
-    //
-  } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : String(error);
-    res.status(500).json({
-      message: "Failed to fetch users by disease.",
-      error: errorMessage,
-    });
-  }
-};
-
-export const getHealthReportsOfUser = async (req: Request, res: Response) => {
-  try {
-    //
-  } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : String(error);
-    res.status(500).json({
-      message: "Failed to fetch health reports of user.",
-      error: errorMessage,
-    });
-  }
-};
-
-export const getTotalCasesByCluster = async (req: Request, res: Response) => {
-  try {
-    //
-  } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : String(error);
-    res.status(500).json({
-      message: "Failed to fetch total cases by cluster.",
-      error: errorMessage,
-    });
-  }
-};
-
-export const createTask = async (req: Request, res: Response) => {
-  try {
-    //
-  } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : String(error);
-    res.status(500).json({
-      message: "Failed to create task.",
-      error: errorMessage,
-    });
-  }
-};
-
-export const getVolunteerByTaskId = async (req: Request, res: Response) => {
-  try {
-    //
-  } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : String(error);
-    res.status(500).json({
-      message: "Failed to fetch volunteer by task ID.",
-      error: errorMessage,
-    });
-  }
-};
-
-export const getTaskCreatedByHealthOfficial = async (
-  req: Request,
-  res: Response
-) => {
-  try {
-    //
-  } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : String(error);
-    res.status(500).json({
-      message: "Failed to fetch tasks created by health official.",
-      error: errorMessage,
-    });
-  }
-};
-
-//Previous work on health officials (commented out)
-
-// // Get all health officials
-// export const getAllHealthOfficials = async (req: Request, res: Response) => {
-// 	try {
-// 		const healthOfficials = await prisma.user.findMany({
-// 			where: { role: 'HEALTH_OFFICIAL' },
-// 			include: {
-// 				location: true,
-// 			}
-// 		});
-
-// 		if (!healthOfficials || healthOfficials.length === 0) {
-// 			return res.status(404).json({ message: "No health officials found." });
-// 		}
-
-// 		res.status(200).json(healthOfficials);
-// 	} catch (error: any) {
-// 		res.status(500).json({ message: "Failed to fetch health officials.", error: error.message });
-// 	}
-// };
-
-// // Get health official by ID
-// export const getHealthOfficialById = async (req: Request, res: Response) => {
-// 	const { id } = req.params;
-// 	if (!id) {
-// 		return res.status(400).json({ message: "Health official ID is required." });
-// 	}
-
-// 	try {
-// 		const healthOfficial = await prisma.user.findFirst({
-// 			where: {
-// 				id: Number(id),
-// 				role: 'HEALTH_OFFICIAL'
-// 			},
-// 			include: {
-// 				location: true,
-// 				reports: {
-// 					orderBy: { createdAt: 'desc' }
-// 				},
-// 				waterReports: {
-// 					orderBy: { createdAt: 'desc' }
-// 				}
-// 			}
-// 		});
-
-// 		if (!healthOfficial) {
-// 			return res.status(404).json({ message: "Health official not found." });
-// 		}
-
-// 		res.status(200).json(healthOfficial);
-// 	} catch (error: any) {
-// 		res.status(500).json({ message: "Failed to fetch health official.", error: error.message });
-// 	}
-// };
-
-// // Get health reports overview for health official
-// export const getHealthReportsOverview = async (req: Request, res: Response) => {
-// 	const { id } = req.params;
-// 	if (!id) {
-// 		return res.status(400).json({ message: "Health official ID is required." });
-// 	}
-
-// 	try {
-// 		const healthOfficial = await prisma.user.findFirst({
-// 			where: {
-// 				id: Number(id),
-// 				role: 'HEALTH_OFFICIAL'
-// 			}
-// 		});
-
-// 		if (!healthOfficial) {
-// 			return res.status(404).json({ message: "Health official not found." });
-// 		}
-
-// 		// Get health reports in their location/area
-// 		const healthReports = await prisma.healthReport.findMany({
-// 			where: {
-// 				locationId: healthOfficial.locationId || undefined
-// 			},
-// 			include: {
-// 				user: {
-// 					select: {
-// 						id: true,
-// 						name: true,
-// 						email: true,
-// 						phone: true
-// 					}
-// 				},
-// 				location: true
-// 			},
-// 			orderBy: { createdAt: 'desc' },
-// 			take: 20
-// 		});
-
-// 		// Get summary statistics
-// 		const [totalReports, criticalReports, recentReports] = await Promise.all([
-// 			prisma.healthReport.count({
-// 				where: { locationId: healthOfficial.locationId || undefined }
-// 			}),
-// 			prisma.healthReport.count({
-// 				where: {
-// 					locationId: healthOfficial.locationId || undefined,
-// 					severity: { gte: 8.0 }
-// 				}
-// 			}),
-// 			prisma.healthReport.count({
-// 				where: {
-// 					locationId: healthOfficial.locationId || undefined,
-// 					createdAt: { gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) }
-// 				}
-// 			})
-// 		]);
-
-// 		const overview = {
-// 			healthOfficial: {
-// 				id: healthOfficial.id,
-// 				name: healthOfficial.name,
-// 				email: healthOfficial.email
-// 			},
-// 			statistics: {
-// 				totalReports,
-// 				criticalReports,
-// 				recentReports
-// 			},
-// 			reports: healthReports
-// 		};
-
-// 		res.status(200).json(overview);
-// 	} catch (error: any) {
-// 		res.status(500).json({ message: "Failed to fetch health reports overview.", error: error.message });
-// 	}
-// };
-
-// // Get disease outbreak analysis for health official
-// export const getDiseaseOutbreakAnalysis = async (req: Request, res: Response) => {
-// 	const { id } = req.params;
-// 	if (!id) {
-// 		return res.status(400).json({ message: "Health official ID is required." });
-// 	}
-
-// 	try {
-// 		const healthOfficial = await prisma.user.findFirst({
-// 			where: {
-// 				id: Number(id),
-// 				role: 'HEALTH_OFFICIAL'
-// 			}
-// 		});
-
-// 		if (!healthOfficial) {
-// 			return res.status(404).json({ message: "Health official not found." });
-// 		}
-
-// 		// Get disease frequency in their area
-// 		const diseaseAnalysis = await prisma.healthReport.groupBy({
-// 			by: ['diseasePred'],
-// 			where: {
-// 				locationId: healthOfficial.locationId || undefined,
-// 				createdAt: { gte: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000) } // Last 30 days
-// 			},
-// 			_count: {
-// 				diseasePred: true
-// 			},
-// 			orderBy: {
-// 				_count: {
-// 					diseasePred: 'desc'
-// 				}
-// 			}
-// 		});
-
-// 		// Get recent critical cases
-// 		const criticalCases = await prisma.healthReport.findMany({
-// 			where: {
-// 				locationId: healthOfficial.locationId || undefined,
-// 				severity: { gte: 8.0 },
-// 				createdAt: { gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) }
-// 			},
-// 			include: {
-// 				user: {
-// 					select: {
-// 						name: true,
-// 						phone: true
-// 					}
-// 				},
-// 				location: true
-// 			},
-// 			orderBy: { createdAt: 'desc' }
-// 		});
-
-// 		const analysis = {
-// 			healthOfficial: {
-// 				id: healthOfficial.id,
-// 				name: healthOfficial.name
-// 			},
-// 			diseaseFrequency: diseaseAnalysis,
-// 			criticalCases
-// 		};
-
-// 		res.status(200).json(analysis);
-// 	} catch (error: any) {
-// 		res.status(500).json({ message: "Failed to fetch disease outbreak analysis.", error: error.message });
-// 	}
-// };

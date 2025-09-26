@@ -8,13 +8,13 @@ import {
     getTotalCasesByState,
     getTotalCasesByCity,
     getUsersByDisease,
-    getHealthReportsOfUser,
-    getTotalCasesByCluster,
-    createTask,
-    getVolunteerByTaskId,
-    getTaskCreatedByHealthOfficial,
     getHealthOfficialByFilter
 } from "../controllers/healthOfficialControllers";
+
+// Import functions from other controllers
+import { getHealthReportsOfUserById } from "../controllers/healthReportControllers";
+import { getTotalCasesByCluster } from "../controllers/locationClusterControllers";
+import { AuthMiddleware } from "../middlewares/authMiddleware";
 
 const router = Router();
 
@@ -26,14 +26,11 @@ router.get("/:cognitoId", getHealthOfficialById);
 router.delete("/:cognitoId", deleteHealthOfficialById);
 router.post("/:cognitoId", updateHealthOfficialById);
 
-
+// Analytics routes
+router.get("/users/disease", getUsersByDisease);
 router.get("/cases/state", getTotalCasesByState);
 router.get("/cases/city", getTotalCasesByCity);
-router.get("/disease", getUsersByDisease);
-router.get("/user/:userId/reports", getHealthReportsOfUser);
-router.get("/cluster", getTotalCasesByCluster);
-router.post("/tasks", createTask);
-router.get("/tasks/:taskId", getVolunteerByTaskId);
-router.get("/tasks/:healthOfficialId", getTaskCreatedByHealthOfficial);
+router.get("/cases/cluster", getTotalCasesByCluster);
+router.get("/user/:userId/reports", getHealthReportsOfUserById);
 
 export default router;

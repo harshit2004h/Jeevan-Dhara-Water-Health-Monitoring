@@ -473,7 +473,65 @@ export const updateAdminById = async (req: Request, res: Response) => {
 
 export const getUsersByFilter = async (req: Request, res: Response) => {
   try {   
-    //
+    const {clusterId, role} = req.query;
+    
+    const allUsers: any[] = [];
+
+    // Build where condition for cluster filtering
+    const whereCondition: any = {};
+    if (clusterId && clusterId !== 'ALL' && clusterId !== 'all') {
+      whereCondition.clusterId = parseInt(clusterId as string);
+    }
+
+    // Fetch all user types based on role filter
+    if (!role || role === 'ALL' || role === 'all' || role === 'ADMIN' || role === 'admin') {
+      const admins = await prisma.admin.findMany({
+        where: whereCondition,
+        include: {
+          location: true,
+          cluster: true,
+        },
+      });
+      allUsers.push(...admins.map(admin => ({ ...admin, userType: 'ADMIN' })));
+    }
+
+    if (!role || role === 'ALL' || role === 'all' || role === 'VOLUNTEER' || role === 'volunteer') {
+      const volunteers = await prisma.volunteer.findMany({
+        where: whereCondition,
+        include: {
+          location: true,
+          cluster: true,
+        },
+      });
+      allUsers.push(...volunteers.map(volunteer => ({ ...volunteer, userType: 'VOLUNTEER' })));
+    }
+
+    if (!role || role === 'ALL' || role === 'all' || role === 'COMMUNITY_USER' || role === 'community_user') {
+      const communityUsers = await prisma.communityUser.findMany({
+        where: whereCondition,
+        include: {
+          location: true,
+          cluster: true,
+        },
+      });
+      allUsers.push(...communityUsers.map(user => ({ ...user, userType: 'COMMUNITY_USER' })));
+    }
+
+    if (!role || role === 'ALL' || role === 'all' || role === 'HEALTH_OFFICIAL' || role === 'health_official') {
+      const healthOfficials = await prisma.healthOfficial.findMany({
+        where: whereCondition,
+        include: {
+          location: true,
+          hospitalLocation: true,
+          cluster: true,
+        },
+      });
+      allUsers.push(...healthOfficials.map(official => ({ ...official, userType: 'HEALTH_OFFICIAL' })));
+    }
+
+    return res.status(200).json({
+      users: allUsers,
+    });
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
     return res

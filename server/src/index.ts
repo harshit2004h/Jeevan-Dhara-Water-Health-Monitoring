@@ -15,6 +15,7 @@ import communityUserRoutes from "./routes/communityUserRoutes";
 import healthOfficialRoutes from "./routes/healthOfficialRoutes";
 import volunteerRoutes from "./routes/volunteerRoutes";
 import locationClusterRoutes from "./routes/locationClusterRoutes";
+import tasksRoutes from "./routes/tasksRoutes";
 
 /*CONFIGURATION*/
 dotenv.config();
@@ -41,6 +42,7 @@ app.use("/api/communityUser", communityUserRoutes);
 app.use("/api/healthOfficial", healthOfficialRoutes);
 app.use("/api/volunteer", volunteerRoutes);
 app.use("/api/locationCluster", locationClusterRoutes);
+app.use("/api/tasks", tasksRoutes);
 
 /*SERVER*/
 const PORT = Number(process.env.PORT) || 3002;

@@ -116,6 +116,25 @@ export const api = createApi({
       },
     }),
 
+    //Health Official Endpoints
+    updateHealthOfficialOnboarding: build.mutation<
+      { cognitoId: string } & Partial<HealthOfficial>,
+      HealthOfficialOnboardingForm & { cognitoId: string }
+    >({
+      query: ({ cognitoId, ...updatedForm }) => ({
+        url: `/healthOfficial/${cognitoId}/onboarding`,
+        method: "PATCH",
+        body: updatedForm,
+      }),
+      invalidatesTags: ["HealthOfficial"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          success: "Health official profile created successfully!",
+          error: "Failed to create health official profile",
+        });
+      },
+    }),
+
     getHealthOfficialByFilter: build.query<
       HealthOfficial[],
       Partial<FiltersState>
@@ -145,6 +164,228 @@ export const api = createApi({
       },
     }),
 
+    useGetHealthOfficialById: build.query<HealthOfficial, string>({
+      query: (cognitoId) => ({
+        url: `/healthOfficial/${cognitoId}`,
+        method: "GET",
+      }),
+      providesTags: ["HealthOfficial"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch health official",
+        });
+      },
+    }),
+
+    deleteHealthOfficialById: build.mutation<HealthOfficial, string>({
+      query: (cognitoId) => ({
+        url: `/healthOfficial/${cognitoId}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["HealthOfficial"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          success: "Health official deleted successfully",
+          error: "Failed to delete health official",
+        });
+      },
+    }),
+
+    updateHealthOfficialById: build.mutation<
+      { cognitoId: string } & Partial<HealthOfficial>,
+      { cognitoId: string } & Partial<HealthOfficial>
+    >({
+      query: ({ cognitoId, ...updatedInfo }) => ({
+        url: `/healthOfficial/${cognitoId}`,
+        method: "POST",
+        body: updatedInfo,
+      }),
+      invalidatesTags: ["HealthOfficial"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          success: "Health official updated successfully",
+          error: "Failed to update health official",
+        });
+      },
+    }),
+
+    getUsersByDisease: build.query<
+      {
+        message: string;
+        disease: string;
+        data: Array<{
+          cognitoId: string;
+          name: string;
+          email: string;
+          phone: string;
+          age?: number;
+          role: string;
+          location: {
+            address: string;
+            city: string;
+            state: string;
+          };
+          diseasePredicted: string;
+          severity: number;
+          latestReportDate: string;
+        }>;
+        count: number;
+      },
+      { disease: string; clusterId?: number }
+    >({
+      query: (params) => ({
+        url: `/healthOfficial/users/disease`,
+        params: cleanParams(params),
+      }),
+      providesTags: ["HealthReport"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch users by disease",
+        });
+      },
+    }),
+
+    getHealthReportsOfUserById: build.query<
+      {
+        message: string;
+        data: Array<any>;
+        selfReports: number;
+        othersReports: number;
+        totalReports: number;
+      },
+      { userId: string; userType: "COMMUNITY_USER" | "VOLUNTEER" | "HEALTH_OFFICIAL" }
+    >({
+      query: ({ userId, userType }) => ({
+        url: `/health-reports/user/${userId}`,
+        params: { userType },
+      }),
+      providesTags: ["HealthReport"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch user health reports",
+        });
+      },
+    }),
+
+    createTask: build.mutation<
+      {
+        message: string;
+        task: any;
+      },
+      {
+        name: string;
+        description?: string;
+        type: string;
+        priority?: string;
+        address: string;
+        city: string;
+        state: string;
+        postalCode: string;
+        volunteerRequired: number;
+        healthOfficialId: string;
+      }
+    >({
+      query: (taskData) => ({
+        url: `/healthOfficial/tasks`,
+        method: "POST",
+        body: taskData,
+      }),
+      invalidatesTags: ["Tasks"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          success: "Task created successfully",
+          error: "Failed to create task",
+        });
+      },
+    }),
+
+    getVolunteerByTaskId: build.query<
+      {
+        message: string;
+        task: any;
+        volunteer?: any;
+      },
+      number
+    >({
+      query: (taskId) => ({
+        url: `/healthOfficial/tasks/${taskId}/volunteer`,
+      }),
+      providesTags: ["Tasks", "Volunteer"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch volunteer for task",
+        });
+      },
+    }),
+
+    getTasksByHealthOfficialId: build.query<
+      {
+        message: string;
+        summary: {
+          total: number;
+          active: number;
+          completed: number;
+          cancelled: number;
+          needingVolunteers: number;
+          assignedTasks: number;
+        };
+        data: Array<any>;
+      },
+      { 
+        cognitoId: string; 
+        status?: string; 
+        type?: string; 
+        priority?: string; 
+      }
+    >({
+      query: ({ cognitoId, ...filters }) => ({
+        url: `/healthOfficial/${cognitoId}/tasks`,
+        params: cleanParams(filters),
+      }),
+      providesTags: ["Tasks"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch tasks",
+        });
+      },
+    }),
+
+    getHealthReportsByCluster: build.query<
+      {
+        message: string;
+        cluster: any;
+        statistics: {
+          totalReports: number;
+          selfReports: number;
+          othersReports: number;
+          diseaseBreakdown: Record<string, number>;
+          severityBreakdown: {
+            high: number;
+            medium: number;
+            low: number;
+          };
+        };
+        data: Array<any>;
+      },
+      {
+        clusterId: number;
+        disease?: string;
+        severity?: number;
+      }
+    >({
+      query: ({ clusterId, ...filters }) => ({
+        url: `/healthOfficial/cluster/${clusterId}/health-reports`,
+        params: cleanParams(filters),
+      }),
+      providesTags: ["HealthReport"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch health reports by cluster",
+        });
+      },
+    }),
+
+    //Volunteer Endpoints
     getVolunteerByFilter: build.query<Volunteer[], Partial<FiltersState>>({
       query: (filters) => {
         const params = cleanParams({
@@ -171,6 +412,7 @@ export const api = createApi({
       },
     }),
 
+    //Community User Endpoints
     getCommunityUserByFilter: build.query<
       CommunityUser[],
       Partial<FiltersState>
@@ -200,25 +442,7 @@ export const api = createApi({
       },
     }),
 
-    // Health Official Onboarding
-    updateHealthOfficialOnboarding: build.mutation<
-      { cognitoId: string } & Partial<HealthOfficial>,
-      HealthOfficialOnboardingForm & { cognitoId: string }
-    >({
-      query: ({ cognitoId, ...updatedForm }) => ({
-        url: `/healthOfficial/${cognitoId}/onboarding`,
-        method: "PATCH",
-        body: updatedForm,
-      }),
-      invalidatesTags: ["HealthOfficial"],
-      async onQueryStarted(_, { queryFulfilled }) {
-        await withToast(queryFulfilled, {
-          success: "Health official profile created successfully!",
-          error: "Failed to create health official profile",
-        });
-      },
-    }),
-
+    // Health Report Endpoints
     getAllHealthReports: build.query<HealthReportSelf[], void>({
       query: () => ({
         url: `/health-reports`,
@@ -339,6 +563,7 @@ export const api = createApi({
       },
     }),
 
+    //Water Report EndPoints
     createWaterReport: build.mutation<
       { cognitoId: string } & Partial<WaterQualityReport>,
       { cognitoId: string } & WaterQualityReportForm
@@ -395,7 +620,8 @@ export const api = createApi({
         });
       },
     }),
-
+    
+    //Location Cluster Endpoints
     getLocationClustersByFilter: build.query<
       LocationCluster[],
       Partial<FiltersState>
@@ -481,6 +707,15 @@ export const {
   useGetAuthUserQuery,
   useUpdateHealthOfficialOnboardingMutation,
   useGetHealthOfficialByFilterQuery,
+  useUseGetHealthOfficialByIdQuery,
+  useDeleteHealthOfficialByIdMutation,
+  useUpdateHealthOfficialByIdMutation,
+  useGetUsersByDiseaseQuery,
+  useGetHealthReportsOfUserByIdQuery,
+  useCreateTaskMutation,
+  useGetVolunteerByTaskIdQuery,
+  useGetTasksByHealthOfficialIdQuery,
+  useGetHealthReportsByClusterQuery,
   useGetVolunteerByFilterQuery,
   useGetCommunityUserByFilterQuery,
   useGetAllHealthReportsQuery,

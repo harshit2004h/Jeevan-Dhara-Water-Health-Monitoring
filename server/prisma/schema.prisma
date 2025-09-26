@@ -210,6 +210,8 @@ model CommunityUser {
   location            Location             @relation(fields: [locationId], references: [id], onDelete: Restrict)
   reports             HealthReportSelf[]
   waterQualityReports WaterQualityReport[]
+
+  HealthReportOthers HealthReportOthers[]
 }
 
 model Admin {
@@ -244,7 +246,7 @@ model HealthReportSelf {
   symptomsDuration  Int
   symptomsOnset     SymptomsOnset
   currentMedication String?
-  cronicConditions  String[]
+  chronicConditions  String[]
   additionalNotes   String?
   status            ReportStatus
   createdAt         DateTime           @default(now())
@@ -262,13 +264,15 @@ model HealthReportOthers {
   patientAge        Int
   patientGender     Gender
   patientPhone      String
+  patientEmail      String
   patientLocationId Int
   symptoms          String[]
+  communityUserId   String
   symptomsSeverity  SymptomsSeverity[]
   symptomsDuration  Int
   symptomsOnset     SymptomsOnset
   currentMedication String?
-  cronicConditions  String[]
+  chronicConditions  String[]
   additionalNotes   String?
   diseasePredicted  Disease
   severity          Float
@@ -276,6 +280,7 @@ model HealthReportOthers {
   createdAt         DateTime           @default(now())
   updatedAt         DateTime           @updatedAt
 
+  communityUser   CommunityUser @relation(fields: [communityUserId], references: [cognitoId], onDelete: Cascade)
   reporter        Volunteer @relation(fields: [reporterId], references: [cognitoId], onDelete: Cascade)
   patientLocation Location  @relation(fields: [patientLocationId], references: [id])
 }

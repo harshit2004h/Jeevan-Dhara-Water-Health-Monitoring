@@ -9,15 +9,5 @@ router.get("/:cognitoId", adminControllers_1.getAdminById);
 router.delete("/:cognitoId", adminControllers_1.deleteAdminById);
 router.post("/:cognitoId", adminControllers_1.updateAdminById);
 //showing different types of users
-router.get("/", adminControllers_1.showAllUsers);
-router.get("/health-officials", adminControllers_1.showAllHealthOfficials);
-router.get("/volunteers", adminControllers_1.showAllVolunteers);
-router.get("/community-users", adminControllers_1.showAllCommunityUsers);
-//manage different types of users
-router.delete("/community-user/:cognitoId", adminControllers_1.deleteCommunityUserById);
-router.post("/community-user/:cognitoId", adminControllers_1.updateCommunityUserById);
-router.delete("/health-official/:cognitoId", adminControllers_1.deleteHealthOfficialById);
-router.post("/health-official/:cognitoId", adminControllers_1.updateHealthOfficialById);
-router.delete("/volunteer/:cognitoId", adminControllers_1.deleteVolunteerById);
-router.post("/volunteer/:cognitoId", adminControllers_1.updateVolunteerById);
+router.get("/user/filter", adminControllers_1.getUsersByFilter);
 exports.default = router;

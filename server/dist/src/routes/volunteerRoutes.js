@@ -2,15 +2,13 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
 const volunteerControllers_1 = require("../controllers/volunteerControllers");
+const tasksControllers_1 = require("../controllers/tasksControllers");
 const router = (0, express_1.Router)();
 router.post("/", volunteerControllers_1.createVolunteer);
 router.get("/", volunteerControllers_1.getVolunteerByFilter);
 router.get("/:cognitoId", volunteerControllers_1.getVolunteerById);
 router.delete("/:cognitoId", volunteerControllers_1.deleteVolunteerById);
 router.post("/:cognitoId", volunteerControllers_1.updateVolunteerById);
-router.post("/:cognitoId/accept-task/:taskId", volunteerControllers_1.acceptTaskByVolunteerId);
-router.post("/:cognitoId/change-task-status/:taskId", volunteerControllers_1.changeTaskStatus);
-router.get("/:cognitoId/tasks", volunteerControllers_1.getTasksByVolunteerId);
-router.post("/:cognitoId/health-report", volunteerControllers_1.createHealthReportForOthers);
+router.get("/:cognitoId/tasks", tasksControllers_1.getTasksByVolunteerId);
 router.get("/:cognitoId/people-surveyed", volunteerControllers_1.getPeopleSurveyedByVolunteerId);
 exports.default = router;

@@ -5,6 +5,7 @@ import {
   createWaterQualityReport,
   getWaterQualityReportById,
 } from "../controllers/waterQualityReportControllers";
+import { AuthMiddleware } from "../middlewares/authMiddleware";
 
 const router = Router();
 

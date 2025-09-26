@@ -4,5 +4,7 @@ const express_1 = require("express");
 const locationClusterControllers_1 = require("../controllers/locationClusterControllers");
 const router = (0, express_1.Router)();
 router.get("/all", locationClusterControllers_1.getAllLocationClusters);
+router.get("/cases", locationClusterControllers_1.getTotalCasesByCluster);
+router.get("/:id", locationClusterControllers_1.getLocationClusterById);
 router.get("/", locationClusterControllers_1.getLocationClustersByFilter);
 exports.default = router;

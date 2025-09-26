@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { Prisma, PrismaClient } from "@prisma/client";
+import { Prisma, PrismaClient, Disease } from "@prisma/client";
 import axios from "axios";
 import { getConstituencyByCoordinates } from "../services/constituencyService";
 const prisma = new PrismaClient();
@@ -38,13 +38,16 @@ export const createVolunteer = async (req: Request, res: Response) => {
     // Check if user already exists
     const existingUser = await prisma.volunteer.findFirst({
       where: {
-        email: email,
+        OR: [
+          { email: email },
+          { cognitoId: cognitoId },
+        ],
       },
     });
 
     if (existingUser) {
       return res.status(409).json({
-        message: "Volunteer with same email or phone number already exists.",
+        message: "Volunteer with same email or cognito ID already exists.",
       });
     }
 
@@ -297,9 +300,33 @@ export const deleteVolunteerById = async (req: Request, res: Response) => {
       return res.status(400).json({ message: "Cognito ID is required." });
     }
 
+    // Get volunteer with location and cluster info before deletion
+    const volunteer = await prisma.volunteer.findUnique({
+      where: { cognitoId: String(cognitoId) },
+      include: {
+        cluster: true,
+      },
+    });
+
+    if (!volunteer) {
+      return res.status(404).json({ message: "Volunteer not found." });
+    }
+
+    // Delete the volunteer (location will be cascade deleted)
     const deletedVolunteer = await prisma.volunteer.delete({
       where: { cognitoId: String(cognitoId) },
     });
+
+    // Update cluster count
+    if (volunteer.cluster) {
+      await prisma.locationCluster.update({
+        where: { id: volunteer.clusterId },
+        data: { count: Math.max(0, volunteer.cluster.count - 1) },
+      });
+      console.log(
+        `Decreased cluster ${volunteer.cluster.name} count to ${Math.max(0, volunteer.cluster.count - 1)}`
+      );
+    }
 
     res
       .status(200)
@@ -309,6 +336,97 @@ export const deleteVolunteerById = async (req: Request, res: Response) => {
     return res
       .status(500)
       .json({ message: "Failed to delete Volunteer.", error: errorMessage });
+  }
+};
+
+export const getVolunteerByTaskId = async (req: Request, res: Response) => {
+  try {
+    const { taskId } = req.params;
+
+    if (!taskId) {
+      return res.status(400).json({ message: "Task ID is required." });
+    }
+
+    const task = await prisma.task.findUnique({
+      where: { id: parseInt(taskId) },
+      include: {
+        volunteer: {
+          select: {
+            id: true,
+            cognitoId: true,
+            name: true,
+            email: true,
+            phone: true,
+            age: true,
+            activeAssignments: true,
+            tasksCompleted: true,
+            peopleHelped: true,
+            location: {
+              select: {
+                address: true,
+                city: true,
+                state: true,
+                country: true,
+                postalCode: true,
+              },
+            },
+          },
+        },
+        location: true,
+        cluster: true,
+        healthOfficial: {
+          select: {
+            name: true,
+            email: true,
+            phone: true,
+          },
+        },
+      },
+    });
+
+    if (!task) {
+      return res.status(404).json({ message: "Task not found." });
+    }
+
+    if (!task.volunteer) {
+      return res.status(404).json({
+        message: "No volunteer assigned to this task.",
+        task: {
+          id: task.id,
+          name: task.name,
+          description: task.description,
+          type: task.type,
+          priority: task.priority,
+          status: task.status,
+          volunteerRequired: task.volunteerRequired,
+        },
+      });
+    }
+
+    res.status(200).json({
+      message: "Volunteer details fetched successfully.",
+      task: {
+        id: task.id,
+        name: task.name,
+        description: task.description,
+        type: task.type,
+        priority: task.priority,
+        status: task.status,
+        volunteerRequired: task.volunteerRequired,
+        dateCompleted: task.dateCompleted,
+        createdAt: task.createdAt,
+        location: task.location,
+        cluster: task.cluster,
+        healthOfficial: task.healthOfficial,
+      },
+      volunteer: task.volunteer,
+    });
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    res.status(500).json({
+      message: "Failed to fetch volunteer by task ID.",
+      error: errorMessage,
+    });
   }
 };
 
@@ -346,7 +464,17 @@ export const updateVolunteerById = async (req: Request, res: Response) => {
     }
 
     let location;
+    let newLocationCluster = null;
     if (address || city || state || postalCode) {
+      // Get old cluster info before deleting location
+      const oldLocation = await prisma.location.findUnique({
+        where: { id: volunteer.locationId },
+      });
+      
+      const oldCluster = await prisma.locationCluster.findUnique({
+        where: { id: volunteer.clusterId },
+      });
+
       // delete old location
       if (volunteer.locationId) {
         await prisma.location.delete({
@@ -460,6 +588,8 @@ export const updateVolunteerById = async (req: Request, res: Response) => {
         );
       }
 
+      newLocationCluster = locationCluster;
+
       // Create location with better error handling
       console.log("Creating location...");
       try {
@@ -471,18 +601,28 @@ export const updateVolunteerById = async (req: Request, res: Response) => {
             `;
         location = locationResult[0];
         console.log("Location created successfully:", location);
-        const newCount = locationCluster.count + 1;
-
-        // Update cluster count if applicable
-        if (locationCluster) {
+        
+        // Update cluster counts properly
+        if (oldCluster && oldCluster.id !== locationCluster.id) {
+          // Decrease old cluster count
           await prisma.locationCluster.update({
-            where: { id: locationCluster.id },
-            data: { count: newCount },
+            where: { id: oldCluster.id },
+            data: { count: Math.max(0, oldCluster.count - 1) },
           });
           console.log(
-            `Updated cluster ${locationCluster.name} count to ${newCount}`
+            `Decreased old cluster ${oldCluster.name} count to ${Math.max(0, oldCluster.count - 1)}`
           );
         }
+
+        // Increase new cluster count
+        const newCount = locationCluster.count + 1;
+        await prisma.locationCluster.update({
+          where: { id: locationCluster.id },
+          data: { count: newCount },
+        });
+        console.log(
+          `Updated cluster ${locationCluster.name} count to ${newCount}`
+        );
       } catch (locationError: any) {
         console.error("Location creation error:", locationError);
         throw new Error(`Failed to create location: ${locationError.message}`);
@@ -498,6 +638,7 @@ export const updateVolunteerById = async (req: Request, res: Response) => {
         email: email || volunteer.email,
         phone: phone || volunteer.phone,
         locationId: location ? location.id : volunteer.locationId,
+        clusterId: newLocationCluster ? newLocationCluster.id : volunteer.clusterId,
       },
     });
 
@@ -510,130 +651,10 @@ export const updateVolunteerById = async (req: Request, res: Response) => {
   }
 };
 
-export const getTasksByClusterId = async (req: Request, res: Response) => {
-  try {
-    const { clusterId } = req.params;
-
-    if (!clusterId) {
-      return res.status(400).json({ message: "Cluster ID is required." });
-    }
-
-    const tasks = await prisma.task.findMany({
-      where: {
-        clusterId: Number(clusterId),
-        status: "ACTIVE",
-        volunteerRequired: { gt: 0 },
-      },
-      include: {
-        location: true,
-        healthOfficial: { select: { name: true, email: true, phone: true } },
-      },
-    });
-
-    res.status(200).json(tasks);
-  } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : String(error);
-    return res.status(500).json({
-      message: "Failed to fetch tasks by cluster.",
-      error: errorMessage,
-    });
-  }
-};
-
-export const enrollInTask = async (req: Request, res: Response) => {
-  try {
-    const { taskId, cognitoId } = req.body;
-
-    if (!taskId || !cognitoId) {
-      return res
-        .status(400)
-        .json({ message: "taskId, cogntioId and status are required." });
-    }
-
-    //get task
-    const task = await prisma.task.findFirst({
-      where: {
-        id: Number(taskId),
-      },
-    });
-
-    let updatedTask = null;
-    if (task?.status == "ACTIVE") {
-      //add volunteer to task and reduce volunteer Required by 1
-      updatedTask = await prisma.task.update({
-        where: {
-          id: Number(taskId),
-        },
-        data: {
-          volunteerId: cognitoId,
-          volunteerRequired: { decrement: 1 },
-        },
-        include: {
-          volunteer: true,
-        },
-      });
-    }
-
-    res
-      .status(200)
-      .json({ message: "Enrolled in task successfully.", updatedTask });
-  } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : String(error);
-    return res
-      .status(500)
-      .json({ message: "Failed to enroll in task", error: errorMessage });
-  }
-};
-
-export const completeTaskByVolunteerId = async (
+export const getPeopleSurveyedByVolunteerId = async (
   req: Request,
   res: Response
 ) => {
-  try {
-    const { taskId, cognitoId } = req.body;
-    if (!taskId || !cognitoId) {
-      return res
-        .status(400)
-        .json({ message: "taskId and cogntioId are required." });
-    }
-
-    const task = await prisma.task.findFirst({
-      where: {
-        id: Number(taskId),
-        volunteerId: cognitoId,
-      },
-    });
-
-    if (!task) {
-      return res.status(404).json({ message: "Task not found for volunteer." });
-    }
-
-    if (task.status !== "ACTIVE") {
-      return res
-        .status(400)
-        .json({ message: "Only ACTIVE tasks can be completed." });
-    }
-
-    const updatedTask = await prisma.task.update({
-      where: { id: Number(taskId) },
-      data: {
-        status: "COMPLETED",
-        dateCompleted: new Date(),
-      },
-    });
-
-    res
-      .status(200)
-      .json({ message: "Task completed successfully.", updatedTask });
-  } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : String(error);
-    return res
-      .status(500)
-      .json({ message: "Failed to complete task.", error: errorMessage });
-  }
-};
-
-export const getTasksByVolunteerId = async (req: Request, res: Response) => {
   try {
     const { cognitoId } = req.params;
 
@@ -641,46 +662,51 @@ export const getTasksByVolunteerId = async (req: Request, res: Response) => {
       return res.status(400).json({ message: "Cognito ID is required." });
     }
 
-    const tasks = await prisma.task.findMany({
+    // Get health reports submitted by the volunteer for others
+    const healthReports = await prisma.healthReportOthers.findMany({
       where: {
-        volunteerId: String(cognitoId),
+        reporterId: String(cognitoId),
       },
       include: {
-        location: true,
-        healthOfficial: { select: { name: true, email: true, phone: true } },
+        communityUser: {
+          select: {
+            name: true,
+            email: true,
+            phone: true,
+            age: true,
+          },
+        },
+        patientLocation: {
+          select: {
+            address: true,
+            city: true,
+            state: true,
+          },
+        },
       },
       orderBy: { createdAt: "desc" },
     });
-    res.status(200).json(tasks);
-  } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : String(error);
-    return res
-      .status(500)
-      .json({ message: "Failed to fetch tasks.", error: errorMessage });
-  }
-};
 
-export const createHealthReportForOthers = async (
-  req: Request,
-  res: Response
-) => {
-  try {
-    
-  } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : String(error);
-    return res.status(500).json({
-      message: "Failed to create health report.",
-      error: errorMessage,
+    const surveyedPeople = healthReports.map((report) => ({
+      reportId: report.id,
+      patientName: report.patientName,
+      patientAge: report.patientAge,
+      patientGender: report.patientGender,
+      patientEmail: report.patientEmail,
+      patientPhone: report.patientPhone,
+      diseasePredicted: report.diseasePredicted,
+      severity: report.severity,
+      status: report.status,
+      createdAt: report.createdAt,
+      location: report.patientLocation,
+      communityUser: report.communityUser,
+    }));
+
+    res.status(200).json({
+      message: "Surveyed people fetched successfully.",
+      data: surveyedPeople,
+      count: surveyedPeople.length,
     });
-  }
-};
-
-export const getPeopleSurveyedByVolunteerId = async (
-  req: Request,
-  res: Response
-) => {
-  try {
-    //
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
     return res.status(500).json({
