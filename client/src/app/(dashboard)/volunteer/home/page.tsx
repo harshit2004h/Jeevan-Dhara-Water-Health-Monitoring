@@ -1,6 +1,9 @@
 "use client";
 import React from 'react';
+import { useRouter } from 'next/navigation';
 import DashboardLayout from '@/components/DashboardLayout';
+import { useGetAuthUserQuery, useGetTaskByVolunteerIdQuery, useGetPeopleSurveyedByVolunteerIdQuery, useGetHealthReportsOfUserByIdQuery, useGetWaterReportsByUserQuery } from '@/state/api';
+import Loading from '@/components/Loading';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -21,7 +24,6 @@ import {
   Award,
   Target,
   Plus,
-  Upload,
   MessageSquare,
   Phone,
   BookOpen,
@@ -29,8 +31,52 @@ import {
 } from 'lucide-react';
 
 export default function VolunteerDashboard() {
+  const router = useRouter();
+  const { data: authUser, isLoading: authLoading } = useGetAuthUserQuery();
+  const { data: tasks = [], isLoading: tasksLoading } = useGetTaskByVolunteerIdQuery(
+    authUser?.userInfo?.cognitoId || '',
+    { skip: !authUser?.userInfo?.cognitoId }
+  );
+  const { data: surveyData, isLoading: surveyLoading } = useGetPeopleSurveyedByVolunteerIdQuery(
+    authUser?.userInfo?.cognitoId || '',
+    { skip: !authUser?.userInfo?.cognitoId }
+  );
+  const { data: healthReportsResponse, isLoading: healthLoading } = useGetHealthReportsOfUserByIdQuery(
+    {
+      userId: authUser?.userInfo?.cognitoId || '',
+      userType: 'VOLUNTEER'
+    },
+    { skip: !authUser?.userInfo?.cognitoId }
+  );
+  const { data: waterReports = [], isLoading: waterLoading } = useGetWaterReportsByUserQuery(
+    authUser?.userInfo?.cognitoId || '',
+    { skip: !authUser?.userInfo?.cognitoId }
+  );
+
+  if (authLoading || tasksLoading) {
+    return <Loading />;
+  }
+
+  // Extract health reports data from API response
+  const healthReports = healthReportsResponse?.data || [];
+  
+  // Calculate real statistics from API data
+  const stats = {
+    activeAssignments: tasks.filter(task => task.status === 'ACTIVE').length,
+    tasksCompleted: tasks.filter(task => task.status === 'COMPLETED').length,
+    peopleHelped: surveyData?.totalReports || 0,
+    volunteerScore: 4.8 // Would need feedback data to calculate
+  };
+
+  // Get today's activities
+  const today = new Date().toISOString().split('T')[0];
+  const todayTasks = tasks.filter(task => {
+    const taskDate = task.createdAt ? new Date(task.createdAt).toISOString().split('T')[0] : null;
+    return taskDate === today || task.status === 'ACTIVE';
+  });
+
   return (
-    <DashboardLayout userType="volunteer" userName="Amit Patel" userEmail="amit.volunteer@jeevandhara.org">
+    <DashboardLayout userType="volunteer">
       <div className="space-y-6">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
@@ -40,14 +86,13 @@ export default function VolunteerDashboard() {
               Manage field activities, collect data, and serve your community
             </p>
           </div>
-          <div className="mt-4 sm:mt-0 flex space-x-2">
-            <Button className="bg-blue-600 hover:bg-blue-700">
+          <div className="mt-4 sm:mt-0">
+            <Button 
+              className="bg-blue-600 hover:bg-blue-700"
+              onClick={() => router.push('/volunteer/assignments')}
+            >
               <Plus className="w-4 h-4 mr-2" />
               New Activity
-            </Button>
-            <Button variant="outline">
-              <Upload className="w-4 h-4 mr-2" />
-              Submit Data
             </Button>
           </div>
         </div>
@@ -60,11 +105,11 @@ export default function VolunteerDashboard() {
               <Target className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-blue-600">8</div>
+              <div className="text-2xl font-bold text-blue-600">{stats.activeAssignments}</div>
               <p className="text-xs text-muted-foreground">
                 <span className="text-green-600 flex items-center">
                   <TrendingUp className="w-3 h-3 mr-1" />
-                  3 new this week
+                  {tasks.length} total tasks
                 </span>
               </p>
             </CardContent>
@@ -76,11 +121,11 @@ export default function VolunteerDashboard() {
               <CheckCircle className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-green-600">127</div>
+              <div className="text-2xl font-bold text-green-600">{stats.tasksCompleted}</div>
               <p className="text-xs text-muted-foreground">
                 <span className="text-green-600 flex items-center">
                   <TrendingUp className="w-3 h-3 mr-1" />
-                  +15 this month
+                  Completed successfully
                 </span>
               </p>
             </CardContent>
@@ -92,11 +137,11 @@ export default function VolunteerDashboard() {
               <Users className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-purple-600">892</div>
+              <div className="text-2xl font-bold text-purple-600">{stats.peopleHelped}</div>
               <p className="text-xs text-muted-foreground">
                 <span className="text-purple-600 flex items-center">
                   <TrendingUp className="w-3 h-3 mr-1" />
-                  Direct impact
+                  People surveyed
                 </span>
               </p>
             </CardContent>
@@ -108,11 +153,11 @@ export default function VolunteerDashboard() {
               <Star className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-yellow-600">4.8</div>
+              <div className="text-2xl font-bold text-yellow-600">{stats.volunteerScore}</div>
               <p className="text-xs text-muted-foreground">
                 <span className="text-yellow-600 flex items-center">
                   <Star className="w-3 h-3 mr-1" />
-                  Excellent rating
+                  Volunteer rating
                 </span>
               </p>
             </CardContent>
@@ -132,41 +177,49 @@ export default function VolunteerDashboard() {
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                <div className="flex items-center justify-between p-3 bg-blue-50 rounded-lg border border-blue-200">
-                  <div className="flex items-center space-x-3">
-                    <Clock className="w-5 h-5 text-blue-500" />
-                    <div>
-                      <p className="font-medium text-blue-900">Water Quality Testing</p>
-                      <p className="text-sm text-blue-600">Sector 12, Delhi - 10:00 AM</p>
-                    </div>
+                {todayTasks.length > 0 ? (
+                  todayTasks.slice(0, 3).map((task: any, index: number) => {
+                    const isCompleted = task.status === 'COMPLETED';
+                    const isPending = task.status === 'ACTIVE';
+                    const bgColor = isCompleted ? 'bg-green-50 border-green-200' : isPending ? 'bg-blue-50 border-blue-200' : 'bg-orange-50 border-orange-200';
+                    const iconColor = isCompleted ? 'text-green-500' : isPending ? 'text-blue-500' : 'text-orange-500';
+                    const textColor = isCompleted ? 'text-green-900' : isPending ? 'text-blue-900' : 'text-orange-900';
+                    const subTextColor = isCompleted ? 'text-green-600' : isPending ? 'text-blue-600' : 'text-orange-600';
+                    const badgeColor = isCompleted ? 'bg-green-100 text-green-700' : isPending ? 'bg-blue-100 text-blue-700' : 'bg-orange-100 text-orange-700';
+                    
+                    return (
+                      <div key={task.id} className={`flex items-center justify-between p-3 rounded-lg border ${bgColor}`}>
+                        <div className="flex items-center space-x-3">
+                          {isCompleted ? (
+                            <CheckCircle className={`w-5 h-5 ${iconColor}`} />
+                          ) : isPending ? (
+                            <Clock className={`w-5 h-5 ${iconColor}`} />
+                          ) : (
+                            <Users className={`w-5 h-5 ${iconColor}`} />
+                          )}
+                          <div>
+                            <p className={`font-medium ${textColor}`}>{task.name || 'Volunteer Task'}</p>
+                            <p className={`text-sm ${subTextColor}`}>{task.location?.address || 'Location not specified'}</p>
+                          </div>
+                        </div>
+                        <Badge variant="secondary" className={badgeColor}>
+                          {isCompleted ? 'Completed' : isPending ? 'Active' : 'Pending'}
+                        </Badge>
+                      </div>
+                    );
+                  })
+                ) : (
+                  <div className="text-center py-8 text-gray-500">
+                    <Clock className="w-8 h-8 mx-auto mb-2 text-gray-400" />
+                    <p>No tasks scheduled for today</p>
                   </div>
-                  <Badge variant="secondary" className="bg-blue-100 text-blue-700">Pending</Badge>
-                </div>
-                
-                <div className="flex items-center justify-between p-3 bg-green-50 rounded-lg border border-green-200">
-                  <div className="flex items-center space-x-3">
-                    <CheckCircle className="w-5 h-5 text-green-500" />
-                    <div>
-                      <p className="font-medium text-green-900">Community Survey</p>
-                      <p className="text-sm text-green-600">Zone 4, Mumbai - 9:00 AM</p>
-                    </div>
-                  </div>
-                  <Badge variant="secondary" className="bg-green-100 text-green-700">Completed</Badge>
-                </div>
-                
-                <div className="flex items-center justify-between p-3 bg-orange-50 rounded-lg border border-orange-200">
-                  <div className="flex items-center space-x-3">
-                    <Users className="w-5 h-5 text-orange-500" />
-                    <div>
-                      <p className="font-medium text-orange-900">Health Awareness Drive</p>
-                      <p className="text-sm text-orange-600">Community Center - 2:00 PM</p>
-                    </div>
-                  </div>
-                  <Badge variant="secondary" className="bg-orange-100 text-orange-700">Upcoming</Badge>
-                </div>
+                )}
               </div>
               
-              <Button className="w-full mt-4">
+              <Button 
+                className="w-full mt-4"
+                onClick={() => router.push('/volunteer/assignments')}
+              >
                 <MapPin className="w-4 h-4 mr-2" />
                 View All Assignments
               </Button>
@@ -184,33 +237,49 @@ export default function VolunteerDashboard() {
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-2 gap-3">
-                <Button variant="outline" className="h-20 flex-col space-y-2 bg-blue-50 hover:bg-blue-100 border-blue-200">
+                <Button 
+                  variant="outline" 
+                  className="h-20 flex-col space-y-2 bg-blue-50 hover:bg-blue-100 border-blue-200"
+                  onClick={() => router.push('/volunteer/water-testing')}
+                >
                   <Droplets className="w-6 h-6 text-blue-600" />
                   <span className="text-sm font-medium text-blue-700">Water Testing Form</span>
                 </Button>
                 
-                <Button variant="outline" className="h-20 flex-col space-y-2 bg-green-50 hover:bg-green-100 border-green-200">
+                <Button 
+                  variant="outline" 
+                  className="h-20 flex-col space-y-2 bg-green-50 hover:bg-green-100 border-green-200"
+                  onClick={() => router.push('/volunteer/data-collection')}
+                >
                   <Heart className="w-6 h-6 text-green-600" />
                   <span className="text-sm font-medium text-green-700">Health Survey</span>
                 </Button>
                 
-                <Button variant="outline" className="h-20 flex-col space-y-2 bg-purple-50 hover:bg-purple-100 border-purple-200">
+                <Button 
+                  variant="outline" 
+                  className="h-20 flex-col space-y-2 bg-purple-50 hover:bg-purple-100 border-purple-200"
+                  onClick={() => router.push('/volunteer/activities')}
+                >
                   <Users className="w-6 h-6 text-purple-600" />
                   <span className="text-sm font-medium text-purple-700">Community Data</span>
                 </Button>
                 
-                <Button variant="outline" className="h-20 flex-col space-y-2 bg-yellow-50 hover:bg-yellow-100 border-yellow-200">
-                  <Camera className="w-6 h-6 text-yellow-600" />
-                  <span className="text-sm font-medium text-yellow-700">Photo Upload</span>
+                <Button 
+                  variant="outline" 
+                  className="h-20 flex-col space-y-2 bg-yellow-50 hover:bg-yellow-100 border-yellow-200"
+                  onClick={() => router.push('/volunteer/training')}
+                >
+                  <BookOpen className="w-6 h-6 text-yellow-600" />
+                  <span className="text-sm font-medium text-yellow-700">Training Resources</span>
                 </Button>
               </div>
               
-              <div className="mt-4 space-y-2">
-                <Button variant="outline" className="w-full justify-start">
-                  <Upload className="w-4 h-4 mr-2" />
-                  Upload Collected Data
-                </Button>
-                <Button variant="outline" className="w-full justify-start">
+              <div className="mt-4">
+                <Button 
+                  variant="outline" 
+                  className="w-full justify-start"
+                  onClick={() => router.push('/volunteer/activities')}
+                >
                   <MapPin className="w-4 h-4 mr-2" />
                   GPS Location Tracker
                 </Button>
@@ -366,38 +435,49 @@ export default function VolunteerDashboard() {
             </CardHeader>
             <CardContent>
               <div className="space-y-3">
-                <div className="flex items-center justify-between p-3 bg-green-50 rounded-lg border border-green-200">
-                  <div className="flex items-center space-x-3">
-                    <Droplets className="w-4 h-4 text-green-600" />
-                    <div>
-                      <p className="font-medium text-green-900 text-sm">Water Quality Report</p>
-                      <p className="text-xs text-green-600">Sector 12 - Submitted 2 hours ago</p>
+                {/* Water Reports */}
+                {waterReports.slice(0, 2).map((report: any, index: number) => (
+                  <div key={`water-${report.id}`} className="flex items-center justify-between p-3 bg-green-50 rounded-lg border border-green-200">
+                    <div className="flex items-center space-x-3">
+                      <Droplets className="w-4 h-4 text-green-600" />
+                      <div>
+                        <p className="font-medium text-green-900 text-sm">Water Quality Report</p>
+                        <p className="text-xs text-green-600">
+                          {report.cluster?.name || 'Location'} - {new Date(report.createdAt).toLocaleDateString()}
+                        </p>
+                      </div>
                     </div>
+                    <Badge variant="secondary" className="bg-green-100 text-green-700 text-xs">
+                      {report.status === 'ACTIVE' ? 'Approved' : 'Processing'}
+                    </Badge>
                   </div>
-                  <Badge variant="secondary" className="bg-green-100 text-green-700 text-xs">Approved</Badge>
-                </div>
+                ))}
                 
-                <div className="flex items-center justify-between p-3 bg-blue-50 rounded-lg border border-blue-200">
-                  <div className="flex items-center space-x-3">
-                    <Heart className="w-4 h-4 text-blue-600" />
-                    <div>
-                      <p className="font-medium text-blue-900 text-sm">Health Survey Data</p>
-                      <p className="text-xs text-blue-600">Zone 4 - Submitted yesterday</p>
+                {/* Health Reports */}
+                {healthReports.slice(0, 2).map((report: any, index: number) => (
+                  <div key={`health-${report.id}`} className="flex items-center justify-between p-3 bg-blue-50 rounded-lg border border-blue-200">
+                    <div className="flex items-center space-x-3">
+                      <Heart className="w-4 h-4 text-blue-600" />
+                      <div>
+                        <p className="font-medium text-blue-900 text-sm">Health Survey Data</p>
+                        <p className="text-xs text-blue-600">
+                          Patient: {report.patientName} - {new Date(report.createdAt).toLocaleDateString()}
+                        </p>
+                      </div>
                     </div>
+                    <Badge variant="secondary" className="bg-blue-100 text-blue-700 text-xs">
+                      {report.status === 'ACTIVE' ? 'Verified' : 'Processing'}
+                    </Badge>
                   </div>
-                  <Badge variant="secondary" className="bg-blue-100 text-blue-700 text-xs">Processing</Badge>
-                </div>
+                ))}
                 
-                <div className="flex items-center justify-between p-3 bg-purple-50 rounded-lg border border-purple-200">
-                  <div className="flex items-center space-x-3">
-                    <Camera className="w-4 h-4 text-purple-600" />
-                    <div>
-                      <p className="font-medium text-purple-900 text-sm">Field Photos</p>
-                      <p className="text-xs text-purple-600">Community Center - 3 days ago</p>
-                    </div>
+                {/* Show message if no data */}
+                {(!waterReports || waterReports.length === 0) && (!healthReports || healthReports.length === 0) && (
+                  <div className="text-center py-8 text-gray-500">
+                    <FileText className="w-8 h-8 mx-auto mb-2 text-gray-400" />
+                    <p>No recent submissions</p>
                   </div>
-                  <Badge variant="secondary" className="bg-purple-100 text-purple-700 text-xs">Verified</Badge>
-                </div>
+                )}
               </div>
               
               <Button variant="outline" className="w-full mt-4">
