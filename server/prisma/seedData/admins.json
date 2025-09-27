@@ -1,9 +1,9 @@
 [
   {
     "id": 1,
-    "cognitoId": "admin_cognito_001",
-    "name": "Prakash Jha",
-    "email": "prakash.jha@admin.com",
+    "cognitoId": "e4689488-90e1-7015-e432-c87d4a4f3d44",
+    "name": "Ash Ketchum",
+    "email": "testdesk.work@gmail.com",
     "role": "ADMIN",
     "phone": "9876543210",
     "age": 48,
@@ -14,9 +14,9 @@
   },
   {
     "id": 2,
-    "cognitoId": "admin_cognito_002",
-    "name": "Meenakshi Sundaram",
-    "email": "meenakshi.s@admin.com",
+    "cognitoId": "54e8e478-b0f1-70b2-362b-df31e4dedfa6",
+    "name": "Kachra Seth",
+    "email": "kachraseth820@gmail.com",
     "role": "ADMIN",
     "phone": "9876543211",
     "age": 52,

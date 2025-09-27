@@ -220,9 +220,43 @@ const Auth = ({ children }: { children: React.ReactNode }) => {
             "custom:role"
           ] as string;
 
-          // If user is a health official, redirect to onboarding
+          // If user is a health official, check if they need onboarding
           if (userRole === "healthOfficial") {
-            router.push("/onboarding");
+            try {
+              // Fetch health official data from the API
+              const response = await fetch(
+                `${process.env.NEXT_PUBLIC_API_BASE_URL}/healthOfficial/${user.userId}`,
+                {
+                  headers: {
+                    Authorization: `Bearer ${session.tokens?.idToken}`,
+                  },
+                }
+              );
+
+              if (response.ok) {
+                const healthOfficialData = await response.json();
+
+                // Check if onboarding is complete (required fields are filled)
+                const isOnboardingComplete =
+                  healthOfficialData.licenseNumber &&
+                  healthOfficialData.hospitalName &&
+                  healthOfficialData.specialization &&
+                  healthOfficialData.specialization.length > 0;
+
+                if (isOnboardingComplete) {
+                  router.push("/healthOfficial/home");
+                } else {
+                  router.push("/onboarding");
+                }
+              } else {
+                // If health official data doesn't exist, redirect to onboarding
+                router.push("/onboarding");
+              }
+            } catch (error) {
+              console.error("Error fetching health official data:", error);
+              // Fallback to onboarding for safety
+              router.push("/onboarding");
+            }
           } else if (userRole === "admin") {
             router.push("/admin/home");
           } else if (userRole === "volunteer") {
