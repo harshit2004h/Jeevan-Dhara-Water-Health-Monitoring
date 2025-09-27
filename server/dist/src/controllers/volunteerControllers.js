@@ -153,7 +153,7 @@ const createVolunteer = (req, res) => __awaiter(void 0, void 0, void 0, function
         }
         const newVolunteer = yield prisma.volunteer.create({
             data: {
-                cognitoId,
+                cognitoId: cognitoId,
                 name,
                 email,
                 role,

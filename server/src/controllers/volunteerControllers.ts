@@ -189,7 +189,7 @@ export const createVolunteer = async (req: Request, res: Response) => {
 
     const newVolunteer = await prisma.volunteer.create({
       data: {
-        cognitoId,
+        cognitoId : cognitoId,
         name,
         email,
         role,
