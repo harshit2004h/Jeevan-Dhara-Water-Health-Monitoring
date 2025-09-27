@@ -13,9 +13,8 @@ const router = Router();
 
 router.get("/", getHealthReports);
 router.get("/cluster/:clusterId", getHealthReportsByCluster);
-router.get("/user/:cognitoId",  getHealthReportsOfUserById);
-router.get("/:id",  getHealthReportById);
-router.post("/",  createHealthReport);
-router.post("/others",  createHealthReportForOthers);
-
+router.get("/user/:cognitoId", getHealthReportsOfUserById);
+router.get("/:id", getHealthReportById);
+router.post("/", createHealthReport);
+router.post("/others", createHealthReportForOthers);
 export default router;

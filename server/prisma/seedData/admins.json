@@ -1,0 +1,28 @@
+[
+  {
+    "id": 1,
+    "cognitoId": "admin_cognito_001",
+    "name": "Prakash Jha",
+    "email": "prakash.jha@admin.com",
+    "role": "ADMIN",
+    "phone": "9876543210",
+    "age": 48,
+    "locationId": 29,
+    "clusterId": 54,
+    "createdAt": "2024-01-10T10:00:00.000Z",
+    "updatedAt": "2024-01-10T10:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "cognitoId": "admin_cognito_002",
+    "name": "Meenakshi Sundaram",
+    "email": "meenakshi.s@admin.com",
+    "role": "ADMIN",
+    "phone": "9876543211",
+    "age": 52,
+    "locationId": 20,
+    "clusterId": 101,
+    "createdAt": "2024-01-15T11:00:00.000Z",
+    "updatedAt": "2024-01-15T11:00:00.000Z"
+  }
+]

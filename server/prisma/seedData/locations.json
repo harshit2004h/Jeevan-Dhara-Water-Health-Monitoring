@@ -1,0 +1,290 @@
+[
+  {
+    "id": 1,
+    "address": "123 Hillside Road, Tizit",
+    "city": "Tizit",
+    "state": "Nagaland",
+    "country": "India",
+    "postalCode": "798602",
+    "coordinates": "ST_SetSRID(ST_MakePoint(95.0303, 26.8934), 4326)"
+  },
+  {
+    "id": 2,
+    "address": "456 River View, Mon",
+    "city": "Mon",
+    "state": "Nagaland",
+    "country": "India",
+    "postalCode": "798621",
+    "coordinates": "ST_SetSRID(ST_MakePoint(95.1024, 26.7511), 4326)"
+  },
+  {
+    "id": 3,
+    "address": "789 Valley Path, Aboi",
+    "city": "Aboi",
+    "state": "Nagaland",
+    "country": "India",
+    "postalCode": "798621",
+    "coordinates": "ST_SetSRID(ST_MakePoint(95.1611, 26.6896), 4326)"
+  },
+  {
+    "id": 4,
+    "address": "101 Mountain Ave, Longleng",
+    "city": "Longleng",
+    "state": "Nagaland",
+    "country": "India",
+    "postalCode": "798625",
+    "coordinates": "ST_SetSRID(ST_MakePoint(94.8093, 26.4611), 4326)"
+  },
+  {
+    "id": 5,
+    "address": "212 PR Hill, Kohima",
+    "city": "Kohima",
+    "state": "Nagaland",
+    "country": "India",
+    "postalCode": "797001",
+    "coordinates": "ST_SetSRID(ST_MakePoint(94.1037, 25.6690), 4326)"
+  },
+  {
+    "id": 6,
+    "address": "333 Forest Lane, Zunheboto",
+    "city": "Zunheboto",
+    "state": "Nagaland",
+    "country": "India",
+    "postalCode": "798620",
+    "coordinates": "ST_SetSRID(ST_MakePoint(94.5222, 26.0000), 4326)"
+  },
+  {
+    "id": 7,
+    "address": "444 Ganga Market, Itanagar",
+    "city": "Itanagar",
+    "state": "Arunachal Pradesh",
+    "country": "India",
+    "postalCode": "791111",
+    "coordinates": "ST_SetSRID(ST_MakePoint(93.6077, 27.0844), 4326)"
+  },
+  {
+    "id": 8,
+    "address": "555 Bara Bazar, Aizawl",
+    "city": "Aizawl",
+    "state": "Mizoram",
+    "country": "India",
+    "postalCode": "796001",
+    "coordinates": "ST_SetSRID(ST_MakePoint(92.7176, 23.7338), 4326)"
+  },
+  {
+    "id": 9,
+    "address": "666 Paona Bazar, Imphal",
+    "city": "Imphal",
+    "state": "Manipur",
+    "country": "India",
+    "postalCode": "795001",
+    "coordinates": "ST_SetSRID(ST_MakePoint(93.9368, 24.8170), 4326)"
+  },
+  {
+    "id": 10,
+    "address": "777 Gol Bazar, Agartala",
+    "city": "Agartala",
+    "state": "Tripura",
+    "country": "India",
+    "postalCode": "799001",
+    "coordinates": "ST_SetSRID(ST_MakePoint(91.2868, 23.8315), 4326)"
+  },
+  {
+    "id": 11,
+    "address": "888 Police Bazar, Shillong",
+    "city": "Shillong",
+    "state": "Meghalaya",
+    "country": "India",
+    "postalCode": "793001",
+    "coordinates": "ST_SetSRID(ST_MakePoint(91.8933, 25.5788), 4326)"
+  },
+  {
+    "id": 12,
+    "address": "999 MG Marg, Gangtok",
+    "city": "Gangtok",
+    "state": "Sikkim",
+    "country": "India",
+    "postalCode": "737101",
+    "coordinates": "ST_SetSRID(ST_MakePoint(88.6065, 27.3389), 4326)"
+  },
+  {
+    "id": 13,
+    "address": "111 Bazar Road, Tizit",
+    "city": "Tizit",
+    "state": "Nagaland",
+    "country": "India",
+    "postalCode": "798602",
+    "coordinates": "ST_SetSRID(ST_MakePoint(95.0315, 26.8945), 4326)"
+  },
+  {
+    "id": 14,
+    "address": "222 Church Colony, Mon",
+    "city": "Mon",
+    "state": "Nagaland",
+    "country": "India",
+    "postalCode": "798621",
+    "coordinates": "ST_SetSRID(ST_MakePoint(95.1035, 26.7522), 4326)"
+  },
+  {
+    "id": 15,
+    "address": "333 School Road, Aboi",
+    "city": "Aboi",
+    "state": "Nagaland",
+    "country": "India",
+    "postalCode": "798621",
+    "coordinates": "ST_SetSRID(ST_MakePoint(95.1622, 26.6907), 4326)"
+  },
+  {
+    "id": 16,
+    "address": "444 Hospital Quarter, Longleng",
+    "city": "Longleng",
+    "state": "Nagaland",
+    "country": "India",
+    "postalCode": "798625",
+    "coordinates": "ST_SetSRID(ST_MakePoint(94.8104, 26.4622), 4326)"
+  },
+  {
+    "id": 17,
+    "address": "555 Ministers Hill, Kohima",
+    "city": "Kohima",
+    "state": "Nagaland",
+    "country": "India",
+    "postalCode": "797001",
+    "coordinates": "ST_SetSRID(ST_MakePoint(94.1048, 25.6701), 4326)"
+  },
+  {
+    "id": 18,
+    "address": "666 Project Colony, Zunheboto",
+    "city": "Zunheboto",
+    "state": "Nagaland",
+    "country": "India",
+    "postalCode": "798620",
+    "coordinates": "ST_SetSRID(ST_MakePoint(94.5233, 26.0011), 4326)"
+  },
+  {
+    "id": 19,
+    "address": "777 Chandmari, Itanagar",
+    "city": "Itanagar",
+    "state": "Arunachal Pradesh",
+    "country": "India",
+    "postalCode": "791111",
+    "coordinates": "ST_SetSRID(ST_MakePoint(93.6088, 27.0855), 4326)"
+  },
+  {
+    "id": 20,
+    "address": "888 Zarkawt, Aizawl",
+    "city": "Aizawl",
+    "state": "Mizoram",
+    "country": "India",
+    "postalCode": "796001",
+    "coordinates": "ST_SetSRID(ST_MakePoint(92.7187, 23.7349), 4326)"
+  },
+  {
+    "id": 21,
+    "address": "999 Thangal Bazar, Imphal",
+    "city": "Imphal",
+    "state": "Manipur",
+    "country": "India",
+    "postalCode": "795001",
+    "coordinates": "ST_SetSRID(ST_MakePoint(93.9379, 24.8181), 4326)"
+  },
+  {
+    "id": 22,
+    "address": "101 Battala, Agartala",
+    "city": "Agartala",
+    "state": "Tripura",
+    "country": "India",
+    "postalCode": "799001",
+    "coordinates": "ST_SetSRID(ST_MakePoint(91.2879, 23.8326), 4326)"
+  },
+  {
+    "id": 23,
+    "address": "212 Laitumkhrah, Shillong",
+    "city": "Shillong",
+    "state": "Meghalaya",
+    "country": "India",
+    "postalCode": "793003",
+    "coordinates": "ST_SetSRID(ST_MakePoint(91.8944, 25.5799), 4326)"
+  },
+  {
+    "id": 24,
+    "address": "321 Arithang, Gangtok",
+    "city": "Gangtok",
+    "state": "Sikkim",
+    "country": "India",
+    "postalCode": "737101",
+    "coordinates": "ST_SetSRID(ST_MakePoint(88.6076, 27.3399), 4326)"
+  },
+  {
+    "id": 25,
+    "address": "432 Main Market, Tizit",
+    "city": "Tizit",
+    "state": "Nagaland",
+    "country": "India",
+    "postalCode": "798602",
+    "coordinates": "ST_SetSRID(ST_MakePoint(95.0326, 26.8956), 4326)"
+  },
+  {
+    "id": 26,
+    "address": "543 Council Road, Mon",
+    "city": "Mon",
+    "state": "Nagaland",
+    "country": "India",
+    "postalCode": "798621",
+    "coordinates": "ST_SetSRID(ST_MakePoint(95.1046, 26.7533), 4326)"
+  },
+  {
+    "id": 27,
+    "address": "654 Near SBI, Aboi",
+    "city": "Aboi",
+    "state": "Nagaland",
+    "country": "India",
+    "postalCode": "798621",
+    "coordinates": "ST_SetSRID(ST_MakePoint(95.1633, 26.6918), 4326)"
+  },
+  {
+    "id": 28,
+    "address": "765 Phom Colony, Longleng",
+    "city": "Longleng",
+    "state": "Nagaland",
+    "country": "India",
+    "postalCode": "798625",
+    "coordinates": "ST_SetSRID(ST_MakePoint(94.8115, 26.4633), 4326)"
+  },
+  {
+    "id": 29,
+    "address": "876 Naga Hospital Colony, Kohima",
+    "city": "Kohima",
+    "state": "Nagaland",
+    "country": "India",
+    "postalCode": "797001",
+    "coordinates": "ST_SetSRID(ST_MakePoint(94.1059, 25.6712), 4326)"
+  },
+  {
+    "id": 30,
+    "address": "987 Old Town, Zunheboto",
+    "city": "Zunheboto",
+    "state": "Nagaland",
+    "country": "India",
+    "postalCode": "798620",
+    "coordinates": "ST_SetSRID(ST_MakePoint(94.5244, 26.0022), 4326)"
+  },
+  {
+    "id": 31,
+    "address": "121 VIP Road, Itanagar",
+    "city": "Itanagar",
+    "state": "Arunachal Pradesh",
+    "country": "India",
+    "postalCode": "791111",
+    "coordinates": "ST_SetSRID(ST_MakePoint(93.6099, 27.0866), 4326)"
+  },
+  {
+    "id": 32,
+    "address": "232 Chanmari, Aizawl",
+    "city": "Aizawl",
+    "state": "Mizoram",
+    "country": "India",
+    "postalCode": "796001",
+    "coordinates": "ST_SetSRID(ST_MakePoint(92.7198, 23.7359), 4326)"
+  }
+]

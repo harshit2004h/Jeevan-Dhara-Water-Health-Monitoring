@@ -21,24 +21,55 @@ export const getWaterQualityReportsByUser = async (
 ) => {
   try {
     const { cognitoId } = req.params;
-    let reports = await prisma.healthReportSelf.findMany({
+
+    // First try to find reports by communityUserId
+    let reports = await prisma.waterQualityReport.findMany({
       where: {
         communityUserId: cognitoId,
       },
+      include: {
+        cluster: true,
+        communityUser: true,
+        healthOfficial: true,
+        volunteer: true,
+      },
+      orderBy: {
+        createdAt: "desc",
+      },
     });
 
+    // If no reports found for community user, try healthOfficialId
     if (!reports || reports.length === 0) {
-      reports = await prisma.healthReportSelf.findMany({
+      reports = await prisma.waterQualityReport.findMany({
         where: {
           healthOfficialId: cognitoId,
+        },
+        include: {
+          cluster: true,
+          communityUser: true,
+          healthOfficial: true,
+          volunteer: true,
+        },
+        orderBy: {
+          createdAt: "desc",
         },
       });
     }
 
+    // If still no reports found, try volunteerId
     if (!reports || reports.length === 0) {
-      reports = await prisma.healthReportSelf.findMany({
+      reports = await prisma.waterQualityReport.findMany({
         where: {
           volunteerId: cognitoId,
+        },
+        include: {
+          cluster: true,
+          communityUser: true,
+          healthOfficial: true,
+          volunteer: true,
+        },
+        orderBy: {
+          createdAt: "desc",
         },
       });
     }
@@ -268,8 +299,8 @@ export const createWaterQualityReport = async (req: Request, res: Response) => {
       return res.status(404).json({ error: "User or user location not found" });
     }
 
-    const userType=user.role;
-    const status="ACTIVE";
+    const userType = user.role;
+    const status = "ACTIVE";
 
     //create water quality report
     console.log("Creating water quality report...");

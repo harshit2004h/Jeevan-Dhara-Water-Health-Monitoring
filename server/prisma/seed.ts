@@ -16,15 +16,60 @@ function toCamelCase(str: string): string {
   return str.charAt(0).toLowerCase() + str.slice(1);
 }
 
+function transformDataForModel(data: any, modelName: string): any {
+  // Create a deep copy to avoid modifying the original data
+  const transformedData = JSON.parse(JSON.stringify(data));
+
+  // Apply model-specific transformations
+  if (modelName === "WaterQualityReport") {
+    // Convert qualityPredicted from string to number if needed
+    if (typeof transformedData.qualityPredicted === "string") {
+      transformedData.qualityPredicted = parseFloat(
+        transformedData.qualityPredicted
+      );
+    }
+
+    // Convert other numeric fields from strings if needed
+    const numericFields = [
+      "turbidity",
+      "phLevel",
+      "hardness",
+      "tds",
+      "chloramines",
+      "sulfates",
+      "conductivity",
+      "organicCarbon",
+      "trihalomethanes",
+    ];
+    numericFields.forEach((field) => {
+      if (typeof transformedData[field] === "string") {
+        transformedData[field] = parseFloat(transformedData[field]);
+      }
+    });
+  }
+
+  if (modelName === "HealthReportSelf" || modelName === "HealthReportOthers") {
+    // Convert severity from string to number if needed
+    if (typeof transformedData.severity === "string") {
+      transformedData.severity = parseFloat(transformedData.severity);
+    }
+  }
+
+  return transformedData;
+}
+
 async function insertLocationData(locations: any[]) {
   for (const location of locations) {
     const { id, country, city, state, address, postalCode, coordinates } =
       location;
+    const now = new Date().toISOString();
     try {
-      await prisma.$executeRaw`
-        INSERT INTO "Location" ("id", "country", "city", "state", "address", "postalCode", "coordinates") 
-        VALUES (${id}, ${country}, ${city}, ${state}, ${address}, ${postalCode}, ST_GeomFromText(${coordinates}, 4326));
-      `;
+      await prisma.$executeRaw(
+        Prisma.raw(`
+          INSERT INTO "Location" ("id", "country", "city", "state", "address", "postalCode", "coordinates", "createdAt", "updatedAt") 
+          VALUES (${id}, '${country}', '${city}', '${state}', '${address}', '${postalCode}', ${coordinates}, '${now}', '${now}');
+        `)
+      );
       console.log(`Inserted location for ${city}`);
     } catch (error) {
       console.error(`Error inserting location for ${city}:`, error);
@@ -42,6 +87,7 @@ async function insertLocationClusterData(clusters: any[]) {
       createdAt,
       updatedAt,
       count,
+      affected,
       city,
       state,
     } = cluster;
@@ -49,8 +95,8 @@ async function insertLocationClusterData(clusters: any[]) {
     try {
       await prisma.$executeRaw(
         Prisma.raw(`
-          INSERT INTO "LocationCluster" ("id", "name", "description", "coordinates", "createdAt", "updatedAt", "count", "city", "state") 
-          VALUES (${id}, '${name}', '${description}', ${coordinates}, '${createdAt}', '${updatedAt}', ${count}, '${city}', '${state}');
+          INSERT INTO "LocationCluster" ("id", "name", "description", "coordinates", "createdAt", "updatedAt", "count", "affected", "city", "state") 
+          VALUES (${id}, '${name}', '${description}', ${coordinates}, '${createdAt}', '${updatedAt}', ${count}, ${affected}, '${city}', '${state}');
         `)
       );
       console.log(`Inserted location cluster: ${name}`);
@@ -60,18 +106,27 @@ async function insertLocationClusterData(clusters: any[]) {
   }
 }
 
-async function resetSequence(modelName: string) {
-  const quotedModelName = `"${toPascalCase(modelName)}"`;
+async function resetSequence(modelName: string, modelNameCamel: string) {
+  const quotedModelName = `"${modelName}"`;
 
-  const maxIdResult = await (
-    prisma[modelName as keyof PrismaClient] as any
-  ).findMany({
+  const model = (prisma as any)[modelNameCamel];
+  if (!model) {
+    console.log(
+      `Model ${modelNameCamel} not found for sequence reset, skipping...`
+    );
+    return;
+  }
+
+  const maxIdResult = await model.findMany({
     select: { id: true },
     orderBy: { id: "desc" },
     take: 1,
   });
 
-  if (maxIdResult.length === 0) return;
+  if (maxIdResult.length === 0) {
+    console.log(`No records found in ${modelName}, skipping sequence reset`);
+    return;
+  }
 
   const nextId = maxIdResult[0].id + 1;
   await prisma.$executeRaw(
@@ -83,22 +138,53 @@ async function resetSequence(modelName: string) {
 }
 
 async function deleteAllData(orderedFileNames: string[]) {
-  const modelNames = orderedFileNames.map((fileName) => {
-    return toPascalCase(path.basename(fileName, path.extname(fileName)));
-  });
+  const getModelNames = (fileName: string) => {
+    const baseName = path.basename(fileName, path.extname(fileName));
+    // Handle special cases for model names
+    switch (baseName) {
+      case "healthReportsSelf":
+        return { pascal: "HealthReportSelf", camel: "healthReportSelf" };
+      case "healthReportsOthers":
+        return { pascal: "HealthReportOthers", camel: "healthReportOthers" };
+      case "locations":
+        return { pascal: "Location", camel: "location" };
+      case "locationCluster":
+        return { pascal: "LocationCluster", camel: "locationCluster" };
+      case "admins":
+        return { pascal: "Admin", camel: "admin" };
+      case "healthOfficials":
+        return { pascal: "HealthOfficial", camel: "healthOfficial" };
+      case "volunteers":
+        return { pascal: "Volunteer", camel: "volunteer" };
+      case "communityUsers":
+        return { pascal: "CommunityUser", camel: "communityUser" };
+      case "tasks":
+        return { pascal: "Task", camel: "task" };
+      case "waterQualityReports":
+        return { pascal: "WaterQualityReport", camel: "waterQualityReport" };
+      case "alerts":
+        return { pascal: "Alert", camel: "alert" };
+      default:
+        return { pascal: toPascalCase(baseName), camel: toCamelCase(baseName) };
+    }
+  };
 
-  for (const modelName of modelNames.reverse()) {
-    const modelNameCamel = toCamelCase(modelName);
-    const model = (prisma as any)[modelNameCamel];
+  const modelInfos = orderedFileNames.map(getModelNames);
+
+  // Delete in reverse order to respect foreign key constraints
+  for (const modelInfo of modelInfos.reverse()) {
+    const model = (prisma as any)[modelInfo.camel];
     if (!model) {
-      console.error(`Model ${modelName} not found in Prisma client`);
+      console.log(
+        `Model ${modelInfo.camel} not found in Prisma client, skipping...`
+      );
       continue;
     }
     try {
-      await model.deleteMany({});
-      console.log(`Cleared data from ${modelName}`);
+      const result = await model.deleteMany({});
+      console.log(`Cleared ${result.count} records from ${modelInfo.pascal}`);
     } catch (error) {
-      console.error(`Error clearing data from ${modelName}:`, error);
+      console.error(`Error clearing data from ${modelInfo.pascal}:`, error);
     }
   }
 }
@@ -106,19 +192,74 @@ async function deleteAllData(orderedFileNames: string[]) {
 async function main() {
   const dataDirectory = path.join(__dirname, "seedData");
 
-  const orderedFileNames = ["locationCluster.json"];
+  // Define the correct order for seeding to respect foreign key constraints
+  const orderedFileNames = [
+    "locations.json",
+    "locationCluster.json",
+    "admins.json",
+    "healthOfficials.json",
+    "volunteers.json",
+    "communityUsers.json",
+    "healthReportsSelf.json",
+    "healthReportsOthers.json",
+    "tasks.json",
+    "waterQualityReports.json",
+    "alerts.json",
+  ];
 
-  // Delete all existing data
+  // Delete all existing data in reverse order
   await deleteAllData(orderedFileNames);
 
   // Seed data
   for (const fileName of orderedFileNames) {
     const filePath = path.join(dataDirectory, fileName);
+
+    // Check if file exists
+    if (!fs.existsSync(filePath)) {
+      console.log(`File ${fileName} not found, skipping...`);
+      continue;
+    }
+
     const jsonData = JSON.parse(fs.readFileSync(filePath, "utf-8"));
-    const modelName = toPascalCase(
-      path.basename(fileName, path.extname(fileName))
-    );
-    const modelNameCamel = toCamelCase(modelName);
+    const baseName = path.basename(fileName, path.extname(fileName));
+
+    const getModelInfo = (baseName: string) => {
+      switch (baseName) {
+        case "healthReportsSelf":
+          return { pascal: "HealthReportSelf", camel: "healthReportSelf" };
+        case "healthReportsOthers":
+          return { pascal: "HealthReportOthers", camel: "healthReportOthers" };
+        case "locations":
+          return { pascal: "Location", camel: "location" };
+        case "locationCluster":
+          return { pascal: "LocationCluster", camel: "locationCluster" };
+        case "admins":
+          return { pascal: "Admin", camel: "admin" };
+        case "healthOfficials":
+          return { pascal: "HealthOfficial", camel: "healthOfficial" };
+        case "volunteers":
+          return { pascal: "Volunteer", camel: "volunteer" };
+        case "communityUsers":
+          return { pascal: "CommunityUser", camel: "communityUser" };
+        case "tasks":
+          return { pascal: "Task", camel: "task" };
+        case "waterQualityReports":
+          return { pascal: "WaterQualityReport", camel: "waterQualityReport" };
+        case "alerts":
+          return { pascal: "Alert", camel: "alert" };
+        default:
+          return {
+            pascal: toPascalCase(baseName),
+            camel: toCamelCase(baseName),
+          };
+      }
+    };
+
+    const modelInfo = getModelInfo(baseName);
+    const modelName = modelInfo.pascal;
+    const modelNameCamel = modelInfo.camel;
+
+    console.log(`Seeding ${modelName}...`);
 
     if (modelName === "Location") {
       await insertLocationData(jsonData);
@@ -126,20 +267,28 @@ async function main() {
       await insertLocationClusterData(jsonData);
     } else {
       const model = (prisma as any)[modelNameCamel];
+      if (!model) {
+        console.error(`Model ${modelNameCamel} not found in Prisma client`);
+        continue;
+      }
+
       try {
         for (const item of jsonData) {
+          const transformedItem = transformDataForModel(item, modelName);
           await model.create({
-            data: item,
+            data: transformedItem,
           });
         }
-        console.log(`Seeded ${modelName} with data from ${fileName}`);
+        console.log(
+          `Seeded ${modelName} with ${jsonData.length} records from ${fileName}`
+        );
       } catch (error) {
         console.error(`Error seeding data for ${modelName}:`, error);
       }
     }
 
     // Reset the sequence after seeding each model
-    await resetSequence(modelName);
+    await resetSequence(modelName, modelNameCamel);
 
     await sleep(50);
   }

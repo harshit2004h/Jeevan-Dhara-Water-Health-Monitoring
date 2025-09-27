@@ -18,26 +18,238 @@ const axios_1 = __importDefault(require("axios"));
 const prisma = new client_1.PrismaClient();
 const getHealthReports = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
-        const reports = yield prisma.healthReportSelf.findMany();
-        res.status(200).json(reports);
+        // Get all self reports
+        const selfReports = yield prisma.healthReportSelf.findMany({
+            include: {
+                communityUser: {
+                    select: {
+                        name: true,
+                        email: true,
+                        phone: true,
+                        age: true,
+                        location: {
+                            select: {
+                                address: true,
+                                city: true,
+                                state: true,
+                            },
+                        },
+                    },
+                },
+                volunteer: {
+                    select: {
+                        name: true,
+                        email: true,
+                        phone: true,
+                        age: true,
+                        location: {
+                            select: {
+                                address: true,
+                                city: true,
+                                state: true,
+                            },
+                        },
+                    },
+                },
+                healthOfficial: {
+                    select: {
+                        name: true,
+                        email: true,
+                        phone: true,
+                        age: true,
+                        location: {
+                            select: {
+                                address: true,
+                                city: true,
+                                state: true,
+                            },
+                        },
+                    },
+                },
+            },
+            orderBy: { createdAt: "desc" },
+        });
+        // Get all reports created by volunteers for others
+        const othersReports = yield prisma.healthReportOthers.findMany({
+            include: {
+                communityUser: {
+                    select: {
+                        name: true,
+                        email: true,
+                        phone: true,
+                        age: true,
+                        location: {
+                            select: {
+                                address: true,
+                                city: true,
+                                state: true,
+                            },
+                        },
+                    },
+                },
+                reporter: {
+                    select: {
+                        name: true,
+                        email: true,
+                        phone: true,
+                        age: true,
+                    },
+                },
+                patientLocation: {
+                    select: {
+                        address: true,
+                        city: true,
+                        state: true,
+                    },
+                },
+            },
+            orderBy: { createdAt: "desc" },
+        });
+        // Format the reports with type indicators
+        const formattedSelfReports = selfReports.map((report) => (Object.assign(Object.assign({}, report), { reportType: "self", user: report.communityUser || report.volunteer || report.healthOfficial })));
+        const formattedOthersReports = othersReports.map((report) => (Object.assign(Object.assign({}, report), { reportType: "reported_by_volunteer", user: report.communityUser, reporter: report.reporter, patientLocation: report.patientLocation })));
+        // Combine all reports and sort by creation date
+        const allReports = [
+            ...formattedSelfReports,
+            ...formattedOthersReports,
+        ].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+        res.status(200).json({
+            message: "All health reports fetched successfully.",
+            data: allReports,
+            statistics: {
+                totalReports: allReports.length,
+                selfReports: formattedSelfReports.length,
+                othersReports: formattedOthersReports.length,
+            },
+        });
     }
     catch (error) {
         console.error("Error fetching health reports:", error);
-        res.status(500).json({ error: "Error getting Health Report" });
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        res.status(500).json({
+            message: "Error getting Health Reports",
+            error: errorMessage
+        });
     }
 });
 exports.getHealthReports = getHealthReports;
 const getHealthReportById = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
         const { id } = req.params;
-        const report = yield prisma.healthReportSelf.findUnique({
-            where: { id: Number(id) },
+        if (!id) {
+            return res.status(400).json({ message: "Report ID is required." });
+        }
+        const reportId = Number(id);
+        if (isNaN(reportId)) {
+            return res.status(400).json({ message: "Invalid report ID format." });
+        }
+        // Try to find the report in HealthReportSelf first
+        const selfReport = yield prisma.healthReportSelf.findUnique({
+            where: { id: reportId },
+            include: {
+                communityUser: {
+                    select: {
+                        name: true,
+                        email: true,
+                        phone: true,
+                        age: true,
+                        location: {
+                            select: {
+                                address: true,
+                                city: true,
+                                state: true,
+                            },
+                        },
+                    },
+                },
+                volunteer: {
+                    select: {
+                        name: true,
+                        email: true,
+                        phone: true,
+                        age: true,
+                        location: {
+                            select: {
+                                address: true,
+                                city: true,
+                                state: true,
+                            },
+                        },
+                    },
+                },
+                healthOfficial: {
+                    select: {
+                        name: true,
+                        email: true,
+                        phone: true,
+                        age: true,
+                        location: {
+                            select: {
+                                address: true,
+                                city: true,
+                                state: true,
+                            },
+                        },
+                    },
+                },
+            },
         });
-        res.status(200).json(report);
+        // If found in self reports, return it
+        if (selfReport) {
+            const formattedReport = Object.assign(Object.assign({}, selfReport), { reportType: "self", user: selfReport.communityUser || selfReport.volunteer || selfReport.healthOfficial });
+            return res.status(200).json(formattedReport);
+        }
+        // If not found in self reports, try HealthReportOthers
+        const othersReport = yield prisma.healthReportOthers.findUnique({
+            where: { id: reportId },
+            include: {
+                communityUser: {
+                    select: {
+                        name: true,
+                        email: true,
+                        phone: true,
+                        age: true,
+                        location: {
+                            select: {
+                                address: true,
+                                city: true,
+                                state: true,
+                            },
+                        },
+                    },
+                },
+                reporter: {
+                    select: {
+                        name: true,
+                        email: true,
+                        phone: true,
+                        age: true,
+                    },
+                },
+                patientLocation: {
+                    select: {
+                        address: true,
+                        city: true,
+                        state: true,
+                    },
+                },
+            },
+        });
+        // If found in others reports, return it
+        if (othersReport) {
+            const formattedReport = Object.assign(Object.assign({}, othersReport), { reportType: "reported_by_volunteer", user: othersReport.communityUser, reporter: othersReport.reporter, patientLocation: othersReport.patientLocation });
+            return res.status(200).json(formattedReport);
+        }
+        // If not found in either table
+        return res.status(404).json({ message: "Health report not found." });
     }
     catch (error) {
         console.error("Error fetching health report by ID:", error);
-        res.status(500).json({ error: "Error getting Health Report by ID" });
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        res.status(500).json({
+            message: "Error getting Health Report by ID",
+            error: errorMessage
+        });
     }
 });
 exports.getHealthReportById = getHealthReportById;
@@ -178,8 +390,9 @@ const createHealthReport = (req, res) => __awaiter(void 0, void 0, void 0, funct
 exports.createHealthReport = createHealthReport;
 const getHealthReportsOfUserById = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
-        const { userId } = req.params;
+        const { cognitoId } = req.params;
         const { userType } = req.query;
+        const userId = cognitoId;
         if (!userId) {
             return res.status(400).json({ message: "User ID is required." });
         }
@@ -190,9 +403,7 @@ const getHealthReportsOfUserById = (req, res) => __awaiter(void 0, void 0, void 
             });
         }
         // Build where conditions based on user type
-        let whereConditions = {
-            status: "ACTIVE",
-        };
+        let whereConditions = {};
         switch (userType) {
             case "COMMUNITY_USER":
                 whereConditions.communityUserId = userId;
@@ -241,7 +452,6 @@ const getHealthReportsOfUserById = (req, res) => __awaiter(void 0, void 0, void 
             othersReports = yield prisma.healthReportOthers.findMany({
                 where: {
                     communityUserId: userId,
-                    status: "ACTIVE",
                 },
                 include: {
                     reporter: {

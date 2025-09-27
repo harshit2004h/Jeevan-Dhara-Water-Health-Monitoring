@@ -5,8 +5,8 @@ import {
 	deleteCommunityUserById,
 	updateCommunityUserById,
 	getCommunityUserByFilter,
+	getAreaStatus,
 } from "../controllers/communityUserControllers";
-import { fetchHealthOfficialsByClusterId } from "../controllers/healthOfficialControllers";
 import { AuthMiddleware } from "../middlewares/authMiddleware";
 
 const router = Router();
@@ -17,8 +17,6 @@ router.get("/",  getCommunityUserByFilter);
 router.get("/:cognitoId", getCommunityUserById);
 router.delete("/:cognitoId", deleteCommunityUserById);
 router.post("/:cognitoId", updateCommunityUserById);
-
-// Fetch health officials by cluster ID
-router.get("/health-officials/:clusterId", fetchHealthOfficialsByClusterId);
+router.get("/area-status/:clusterId", getAreaStatus);
 
 export default router;

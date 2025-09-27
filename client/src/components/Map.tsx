@@ -177,7 +177,7 @@ const Map = () => {
     const mapCenter = filters.coordinates || [-74.5, 40];
     const view = new View({
       center: fromLonLat(mapCenter),
-      zoom: 15,
+      zoom: 10,
     });
 
     // Create an empty map with just the view

@@ -1,0 +1,502 @@
+[
+  {
+    "id": 1,
+    "message": "High number of Typhoid cases reported",
+    "description": "Over 15 new Typhoid cases reported in the Tizit cluster this week.",
+    "disease": "TYPHOID",
+    "severity": "HIGH",
+    "clusterId": 1,
+    "createdAt": "2025-09-27T11:00:00.000Z",
+    "updatedAt": "2025-09-27T11:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "message": "Water source contaminated",
+    "description": "The main river water source shows high levels of E. coli.",
+    "disease": "OTHER",
+    "severity": "MEDIUM",
+    "clusterId": 1,
+    "createdAt": "2025-09-25T10:00:00.000Z",
+    "updatedAt": "2025-09-25T10:00:00.000Z"
+  },
+  {
+    "id": 3,
+    "message": "Increase in Giardiasis cases",
+    "description": "A noticeable increase in Giardiasis cases among children.",
+    "disease": "GIARDIASIS",
+    "severity": "MEDIUM",
+    "clusterId": 1,
+    "createdAt": "2025-09-20T14:00:00.000Z",
+    "updatedAt": "2025-09-20T14:00:00.000Z"
+  },
+  {
+    "id": 4,
+    "message": "Reports of skin infections",
+    "description": "Several community members reported unusual skin rashes.",
+    "disease": "OTHER",
+    "severity": "LOW",
+    "clusterId": 1,
+    "createdAt": "2025-09-15T09:00:00.000Z",
+    "updatedAt": "2025-09-15T09:00:00.000Z"
+  },
+  {
+    "id": 5,
+    "message": "CRITICAL: Cholera Outbreak Confirmed",
+    "description": "Lab results confirm a Cholera outbreak in Mon. Immediate emergency response required.",
+    "disease": "CHOLERA",
+    "severity": "CRITICAL",
+    "clusterId": 2,
+    "createdAt": "2025-09-26T08:00:00.000Z",
+    "updatedAt": "2025-09-26T08:00:00.000Z"
+  },
+  {
+    "id": 6,
+    "message": "Suspected Cholera cases rising",
+    "description": "Sharp increase in patients with severe watery diarrhea.",
+    "disease": "CHOLERA",
+    "severity": "HIGH",
+    "clusterId": 2,
+    "createdAt": "2025-09-24T16:00:00.000Z",
+    "updatedAt": "2025-09-24T16:00:00.000Z"
+  },
+  {
+    "id": 7,
+    "message": "Urgent need for medical supplies",
+    "description": "Local clinics in Mon report a shortage of ORS and antibiotics.",
+    "disease": "CHOLERA",
+    "severity": "HIGH",
+    "clusterId": 2,
+    "createdAt": "2025-09-25T11:00:00.000Z",
+    "updatedAt": "2025-09-25T11:00:00.000Z"
+  },
+  {
+    "id": 8,
+    "message": "Reports of contaminated community well",
+    "description": "The community well near the market is suspected to be the source of the outbreak.",
+    "disease": "OTHER",
+    "severity": "MEDIUM",
+    "clusterId": 2,
+    "createdAt": "2025-09-23T13:00:00.000Z",
+    "updatedAt": "2025-09-23T13:00:00.000Z"
+  },
+  {
+    "id": 9,
+    "message": "Increase in Typhoid cases in Aboi",
+    "description": "Aboi cluster reports a 50% increase in Typhoid cases over the last two weeks.",
+    "disease": "TYPHOID",
+    "severity": "HIGH",
+    "clusterId": 3,
+    "createdAt": "2025-09-27T09:00:00.000Z",
+    "updatedAt": "2025-09-27T09:00:00.000Z"
+  },
+  {
+    "id": 10,
+    "message": "Poor sanitation reported",
+    "description": "Multiple reports of poor sanitation and waste disposal in the Aboi market area.",
+    "disease": "OTHER",
+    "severity": "MEDIUM",
+    "clusterId": 3,
+    "createdAt": "2025-09-26T10:00:00.000Z",
+    "updatedAt": "2025-09-26T10:00:00.000Z"
+  },
+  {
+    "id": 11,
+    "message": "Dysentery cases on the rise",
+    "description": "A few cases of Dysentery have been confirmed in the Aboi cluster.",
+    "disease": "DYSENTERY",
+    "severity": "MEDIUM",
+    "clusterId": 3,
+    "createdAt": "2025-09-24T11:00:00.000Z",
+    "updatedAt": "2025-09-24T11:00:00.000Z"
+  },
+  {
+    "id": 12,
+    "message": "Low stock of water purification tablets",
+    "description": "Health centers in Aboi are running low on water purification tablets.",
+    "disease": "OTHER",
+    "severity": "LOW",
+    "clusterId": 3,
+    "createdAt": "2025-09-22T12:00:00.000Z",
+    "updatedAt": "2025-09-22T12:00:00.000Z"
+  },
+  {
+    "id": 13,
+    "message": "Hepatitis A cases confirmed in Longleng",
+    "description": "Several cases of Hepatitis A have been confirmed in the Longleng cluster.",
+    "disease": "HEPATITIS_A",
+    "severity": "HIGH",
+    "clusterId": 4,
+    "createdAt": "2025-09-26T14:00:00.000Z",
+    "updatedAt": "2025-09-26T14:00:00.000Z"
+  },
+  {
+    "id": 14,
+    "message": "Contaminated water suspected",
+    "description": "The primary water source in Longleng is suspected to be contaminated.",
+    "disease": "OTHER",
+    "severity": "HIGH",
+    "clusterId": 4,
+    "createdAt": "2025-09-25T15:00:00.000Z",
+    "updatedAt": "2025-09-25T15:00:00.000Z"
+  },
+  {
+    "id": 15,
+    "message": "Reports of jaundice-like symptoms",
+    "description": "Several people have reported jaundice-like symptoms in the Longleng cluster.",
+    "disease": "HEPATITIS_A",
+    "severity": "MEDIUM",
+    "clusterId": 4,
+    "createdAt": "2025-09-23T16:00:00.000Z",
+    "updatedAt": "2025-09-23T16:00:00.000Z"
+  },
+  {
+    "id": 16,
+    "message": "Health advisory issued",
+    "description": "A health advisory has been issued for Longleng regarding food and water safety.",
+    "disease": "OTHER",
+    "severity": "LOW",
+    "clusterId": 4,
+    "createdAt": "2025-09-20T17:00:00.000Z",
+    "updatedAt": "2025-09-20T17:00:00.000Z"
+  },
+  {
+    "id": 17,
+    "message": "Rise in respiratory infections in Kohima",
+    "description": "An unusual rise in respiratory infections has been noted in the Kohima cluster.",
+    "disease": "OTHER",
+    "severity": "HIGH",
+    "clusterId": 54,
+    "createdAt": "2025-09-27T08:00:00.000Z",
+    "updatedAt": "2025-09-27T08:00:00.000Z"
+  },
+  {
+    "id": 18,
+    "message": "Air quality deteriorating",
+    "description": "Air quality in Kohima has dropped to unhealthy levels.",
+    "disease": "OTHER",
+    "severity": "MEDIUM",
+    "clusterId": 54,
+    "createdAt": "2025-09-26T09:00:00.000Z",
+    "updatedAt": "2025-09-26T09:00:00.000Z"
+  },
+  {
+    "id": 19,
+    "message": "Increase in asthma-related hospital visits",
+    "description": "Hospitals in Kohima have reported an increase in asthma-related visits.",
+    "disease": "OTHER",
+    "severity": "MEDIUM",
+    "clusterId": 54,
+    "createdAt": "2025-09-25T10:00:00.000Z",
+    "updatedAt": "2025-09-25T10:00:00.000Z"
+  },
+  {
+    "id": 20,
+    "message": "Public advisory on air pollution",
+    "description": "A public advisory has been issued in Kohima regarding air pollution.",
+    "disease": "OTHER",
+    "severity": "LOW",
+    "clusterId": 54,
+    "createdAt": "2025-09-24T11:00:00.000Z",
+    "updatedAt": "2025-09-24T11:00:00.000Z"
+  },
+  {
+    "id": 21,
+    "message": "Several cases of Giardiasis reported in Zunheboto",
+    "description": "Multiple cases of Giardiasis have been confirmed in the Zunheboto cluster.",
+    "disease": "GIARDIASIS",
+    "severity": "HIGH",
+    "clusterId": 60,
+    "createdAt": "2025-09-23T07:00:00.000Z",
+    "updatedAt": "2025-09-23T07:00:00.000Z"
+  },
+  {
+    "id": 22,
+    "message": "Contaminated well water suspected",
+    "description": "A community well in Zunheboto is suspected to be the source of the Giardiasis outbreak.",
+    "disease": "OTHER",
+    "severity": "MEDIUM",
+    "clusterId": 60,
+    "createdAt": "2025-09-22T08:00:00.000Z",
+    "updatedAt": "2025-09-22T08:00:00.000Z"
+  },
+  {
+    "id": 23,
+    "message": "Increase in stomach-related complaints",
+    "description": "There has been an increase in stomach-related complaints in the Zunheboto cluster.",
+    "disease": "GIARDIASIS",
+    "severity": "MEDIUM",
+    "clusterId": 60,
+    "createdAt": "2025-09-21T09:00:00.000Z",
+    "updatedAt": "2025-09-21T09:00:00.000Z"
+  },
+  {
+    "id": 24,
+    "message": "Health camp being organized",
+    "description": "A health camp is being organized in Zunheboto to address the Giardiasis outbreak.",
+    "disease": "OTHER",
+    "severity": "LOW",
+    "clusterId": 60,
+    "createdAt": "2025-09-20T10:00:00.000Z",
+    "updatedAt": "2025-09-20T10:00:00.000Z"
+  },
+  {
+    "id": 25,
+    "message": "Dengue cases on the rise in Itanagar",
+    "description": "A significant rise in Dengue cases has been reported in the Itanagar cluster.",
+    "disease": "OTHER",
+    "severity": "HIGH",
+    "clusterId": 80,
+    "createdAt": "2025-09-27T10:00:00.000Z",
+    "updatedAt": "2025-09-27T10:00:00.000Z"
+  },
+  {
+    "id": 26,
+    "message": "Mosquito breeding sites found",
+    "description": "Several mosquito breeding sites have been identified in and around Itanagar.",
+    "disease": "OTHER",
+    "severity": "MEDIUM",
+    "clusterId": 80,
+    "createdAt": "2025-09-26T11:00:00.000Z",
+    "updatedAt": "2025-09-26T11:00:00.000Z"
+  },
+  {
+    "id": 27,
+    "message": "Fogging operations underway",
+    "description": "Fogging operations are underway in Itanagar to control the mosquito population.",
+    "disease": "OTHER",
+    "severity": "MEDIUM",
+    "clusterId": 80,
+    "createdAt": "2025-09-25T12:00:00.000Z",
+    "updatedAt": "2025-09-25T12:00:00.000Z"
+  },
+  {
+    "id": 28,
+    "message": "Public awareness campaign launched",
+    "description": "A public awareness campaign has been launched in Itanagar about Dengue prevention.",
+    "disease": "OTHER",
+    "severity": "LOW",
+    "clusterId": 80,
+    "createdAt": "2025-09-24T13:00:00.000Z",
+    "updatedAt": "2025-09-24T13:00:00.000Z"
+  },
+  {
+    "id": 29,
+    "message": "Malaria outbreak in Aizawl",
+    "description": "A Malaria outbreak has been confirmed in the Aizawl cluster.",
+    "disease": "OTHER",
+    "severity": "CRITICAL",
+    "clusterId": 101,
+    "createdAt": "2025-09-27T11:00:00.000Z",
+    "updatedAt": "2025-09-27T11:00:00.000Z"
+  },
+  {
+    "id": 30,
+    "message": "Urgent need for mosquito nets",
+    "description": "There is an urgent need for mosquito nets in the Aizawl cluster.",
+    "disease": "OTHER",
+    "severity": "HIGH",
+    "clusterId": 101,
+    "createdAt": "2025-09-26T12:00:00.000Z",
+    "updatedAt": "2025-09-26T12:00:00.000Z"
+  },
+  {
+    "id": 31,
+    "message": "Medical teams dispatched",
+    "description": "Medical teams have been dispatched to the Aizawl cluster to control the Malaria outbreak.",
+    "disease": "OTHER",
+    "severity": "HIGH",
+    "clusterId": 101,
+    "createdAt": "2025-09-25T13:00:00.000Z",
+    "updatedAt": "2025-09-25T13:00:00.000Z"
+  },
+  {
+    "id": 32,
+    "message": "Blood donation camps organized",
+    "description": "Blood donation camps are being organized in Aizawl.",
+    "disease": "OTHER",
+    "severity": "MEDIUM",
+    "clusterId": 101,
+    "createdAt": "2025-09-24T14:00:00.000Z",
+    "updatedAt": "2025-09-24T14:00:00.000Z"
+  },
+  {
+    "id": 33,
+    "message": "Scrub Typhus cases in Imphal",
+    "description": "Several cases of Scrub Typhus have been reported in the Imphal cluster.",
+    "disease": "OTHER",
+    "severity": "HIGH",
+    "clusterId": 120,
+    "createdAt": "2025-09-27T12:00:00.000Z",
+    "updatedAt": "2025-09-27T12:00:00.000Z"
+  },
+  {
+    "id": 34,
+    "message": "Rodent control measures initiated",
+    "description": "Rodent control measures have been initiated in Imphal to control the spread of Scrub Typhus.",
+    "disease": "OTHER",
+    "severity": "MEDIUM",
+    "clusterId": 120,
+    "createdAt": "2025-09-26T13:00:00.000Z",
+    "updatedAt": "2025-09-26T13:00:00.000Z"
+  },
+  {
+    "id": 35,
+    "message": "Public advisory on personal hygiene",
+    "description": "A public advisory has been issued in Imphal on maintaining personal hygiene.",
+    "disease": "OTHER",
+    "severity": "MEDIUM",
+    "clusterId": 120,
+    "createdAt": "2025-09-25T14:00:00.000Z",
+    "updatedAt": "2025-09-25T14:00:00.000Z"
+  },
+  {
+    "id": 36,
+    "message": "Health screening camps set up",
+    "description": "Health screening camps have been set up in Imphal to detect Scrub Typhus cases early.",
+    "disease": "OTHER",
+    "severity": "LOW",
+    "clusterId": 120,
+    "createdAt": "2025-09-24T15:00:00.000Z",
+    "updatedAt": "2025-09-24T15:00:00.000Z"
+  },
+  {
+    "id": 37,
+    "message": "Chikungunya cases in Agartala",
+    "description": "A rise in Chikungunya cases has been reported in the Agartala cluster.",
+    "disease": "OTHER",
+    "severity": "HIGH",
+    "clusterId": 150,
+    "createdAt": "2025-09-27T13:00:00.000Z",
+    "updatedAt": "2025-09-27T13:00:00.000Z"
+  },
+  {
+    "id": 38,
+    "message": "Awareness drive on mosquito control",
+    "description": "An awareness drive on mosquito control has been launched in Agartala.",
+    "disease": "OTHER",
+    "severity": "MEDIUM",
+    "clusterId": 150,
+    "createdAt": "2025-09-26T14:00:00.000Z",
+    "updatedAt": "2025-09-26T14:00:00.000Z"
+  },
+  {
+    "id": 39,
+    "message": "Free medical camps in affected areas",
+    "description": "Free medical camps are being organized in the areas of Agartala affected by Chikungunya.",
+    "disease": "OTHER",
+    "severity": "MEDIUM",
+    "clusterId": 150,
+    "createdAt": "2025-09-25T15:00:00.000Z",
+    "updatedAt": "2025-09-25T15:00:00.000Z"
+  },
+  {
+    "id": 40,
+    "message": "Vector control measures intensified",
+    "description": "Vector control measures have been intensified in Agartala.",
+    "disease": "OTHER",
+    "severity": "LOW",
+    "clusterId": 150,
+    "createdAt": "2025-09-24T16:00:00.000Z",
+    "updatedAt": "2025-09-24T16:00:00.000Z"
+  },
+  {
+    "id": 41,
+    "message": "Japanese Encephalitis case in Shillong",
+    "description": "A case of Japanese Encephalitis has been confirmed in the Shillong cluster.",
+    "disease": "OTHER",
+    "severity": "CRITICAL",
+    "clusterId": 11,
+    "createdAt": "2025-09-27T14:00:00.000Z",
+    "updatedAt": "2025-09-27T14:00:00.000Z"
+  },
+  {
+    "id": 42,
+    "message": "Vaccination drive for JE",
+    "description": "A vaccination drive for Japanese Encephalitis is being planned in Shillong.",
+    "disease": "OTHER",
+    "severity": "HIGH",
+    "clusterId": 11,
+    "createdAt": "2025-09-26T15:00:00.000Z",
+    "updatedAt": "2025-09-26T15:00:00.000Z"
+  },
+  {
+    "id": 43,
+    "message": "Pig farms under surveillance",
+    "description": "Pig farms in and around Shillong are under surveillance for Japanese Encephalitis.",
+    "disease": "OTHER",
+    "severity": "MEDIUM",
+    "clusterId": 11,
+    "createdAt": "2025-09-25T16:00:00.000Z",
+    "updatedAt": "2025-09-25T16:00:00.000Z"
+  },
+  {
+    "id": 44,
+    "message": "Public advisory on JE",
+    "description": "A public advisory has been issued in Shillong on the symptoms and prevention of Japanese Encephalitis.",
+    "disease": "OTHER",
+    "severity": "LOW",
+    "clusterId": 11,
+    "createdAt": "2025-09-24T17:00:00.000Z",
+    "updatedAt": "2025-09-24T17:00:00.000Z"
+  },
+  {
+    "id": 45,
+    "message": "Leptospirosis cases in Gangtok",
+    "description": "A few cases of Leptospirosis have been reported in the Gangtok cluster.",
+    "disease": "OTHER",
+    "severity": "HIGH",
+    "clusterId": 12,
+    "createdAt": "2025-09-27T15:00:00.000Z",
+    "updatedAt": "2025-09-27T15:00:00.000Z"
+  },
+  {
+    "id": 46,
+    "message": "Advisory against wading in stagnant water",
+    "description": "An advisory has been issued in Gangtok against wading in stagnant water.",
+    "disease": "OTHER",
+    "severity": "MEDIUM",
+    "clusterId": 12,
+    "createdAt": "2025-09-26T16:00:00.000Z",
+    "updatedAt": "2025-09-26T16:00:00.000Z"
+  },
+  {
+    "id": 47,
+    "message": "Rodent control in Gangtok",
+    "description": "Rodent control measures are being implemented in Gangtok.",
+    "disease": "OTHER",
+    "severity": "MEDIUM",
+    "clusterId": 12,
+    "createdAt": "2025-09-25T17:00:00.000Z",
+    "updatedAt": "2025-09-25T17:00:00.000Z"
+  },
+  {
+    "id": 48,
+    "message": "Free health check-ups in Gangtok",
+    "description": "Free health check-ups are being offered in Gangtok to screen for Leptospirosis.",
+    "disease": "OTHER",
+    "severity": "LOW",
+    "clusterId": 12,
+    "createdAt": "2025-09-24T18:00:00.000Z",
+    "updatedAt": "2025-09-24T18:00:00.000Z"
+  },
+  {
+    "id": 49,
+    "message": "Measles cases in rural Mon",
+    "description": "A cluster of Measles cases has been reported in a rural area of the Mon cluster.",
+    "disease": "OTHER",
+    "severity": "HIGH",
+    "clusterId": 2,
+    "createdAt": "2025-09-27T16:00:00.000Z",
+    "updatedAt": "2025-09-27T16:00:00.000Z"
+  },
+  {
+    "id": 50,
+    "message": "Vaccination drive for Measles",
+    "description": "A vaccination drive for Measles is being organized in the Mon cluster.",
+    "disease": "OTHER",
+    "severity": "HIGH",
+    "clusterId": 2,
+    "createdAt": "2025-09-26T17:00:00.000Z",
+    "updatedAt": "2025-09-26T17:00:00.000Z"
+  }
+]

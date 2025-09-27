@@ -31,22 +31,52 @@ exports.getWaterQualityReports = getWaterQualityReports;
 const getWaterQualityReportsByUser = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
         const { cognitoId } = req.params;
-        let reports = yield prisma.healthReportSelf.findMany({
+        // First try to find reports by communityUserId
+        let reports = yield prisma.waterQualityReport.findMany({
             where: {
                 communityUserId: cognitoId,
             },
+            include: {
+                cluster: true,
+                communityUser: true,
+                healthOfficial: true,
+                volunteer: true,
+            },
+            orderBy: {
+                createdAt: "desc",
+            },
         });
+        // If no reports found for community user, try healthOfficialId
         if (!reports || reports.length === 0) {
-            reports = yield prisma.healthReportSelf.findMany({
+            reports = yield prisma.waterQualityReport.findMany({
                 where: {
                     healthOfficialId: cognitoId,
                 },
+                include: {
+                    cluster: true,
+                    communityUser: true,
+                    healthOfficial: true,
+                    volunteer: true,
+                },
+                orderBy: {
+                    createdAt: "desc",
+                },
             });
         }
+        // If still no reports found, try volunteerId
         if (!reports || reports.length === 0) {
-            reports = yield prisma.healthReportSelf.findMany({
+            reports = yield prisma.waterQualityReport.findMany({
                 where: {
                     volunteerId: cognitoId,
+                },
+                include: {
+                    cluster: true,
+                    communityUser: true,
+                    healthOfficial: true,
+                    volunteer: true,
+                },
+                orderBy: {
+                    createdAt: "desc",
                 },
             });
         }

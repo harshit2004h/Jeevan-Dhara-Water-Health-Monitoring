@@ -534,3 +534,30 @@ export const sendAlertByClusterId = async (req: Request, res: Response) => {
     });
   }
 };
+
+export const getAlertByClusterId = async (req: Request, res: Response) => {
+  try {
+    const { clusterId } = req.params;
+    if (!clusterId) {
+      return res.status(400).json({ message: "clusterId is required." });
+    }
+
+    const clusterIdNum = parseInt(clusterId);
+    if (isNaN(clusterIdNum)) {
+      return res.status(400).json({ message: "Invalid clusterId format." });
+    }
+
+    const alerts = await prisma.alert.findMany({
+      where: { clusterId: clusterIdNum },
+      orderBy: { createdAt: "desc" },
+    });
+
+    res.status(200).json(alerts);
+  } catch (error) {
+    console.error("Error in getAlertByClusterId:", error);
+    res.status(500).json({
+      success: false,
+      message: "Failed to retrieve alerts due to server error",
+    });
+  }
+};

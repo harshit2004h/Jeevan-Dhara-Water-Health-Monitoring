@@ -27,16 +27,15 @@ Amplify.configure({
 const components = {
   Header() {
     return (
-      <View className="mt-2 mb-2 flex items-center flex-col">
+      <View className="mt-10 mb-2 flex items-center flex-col">
         <Heading
           level={3}
           className="!text-2xl !font-bold !flex !justify-center"
         >
-          <Image src="/file.svg" alt="SwiftStay" width={37} height={37} />
           <Image
-            src="/logoTextNoBg.png"
-            alt="SwiftStay"
-            width={115}
+            src="/LogoText-NoBg.png"
+            alt="JeevanJhara"
+            width={250}
             height={116}
           />
         </Heading>

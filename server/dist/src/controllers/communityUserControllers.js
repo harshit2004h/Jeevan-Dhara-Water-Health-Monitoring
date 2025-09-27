@@ -12,7 +12,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.updateCommunityUserById = exports.deleteCommunityUserById = exports.getCommunityUserByFilter = exports.getCommunityUserById = exports.createCommunityUser = void 0;
+exports.getAreaStatus = exports.updateCommunityUserById = exports.deleteCommunityUserById = exports.getCommunityUserByFilter = exports.getCommunityUserById = exports.createCommunityUser = void 0;
 const client_1 = require("@prisma/client");
 const axios_1 = __importDefault(require("axios"));
 const constituencyService_1 = require("../services/constituencyService");
@@ -249,7 +249,9 @@ const deleteCommunityUserById = (req, res) => __awaiter(void 0, void 0, void 0, 
     try {
         const { cognitoId } = req.params;
         if (!cognitoId) {
-            return res.status(400).json({ message: "Community user cognitoId is required." });
+            return res
+                .status(400)
+                .json({ message: "Community user cognitoId is required." });
         }
         const communityUser = yield prisma.communityUser.findUnique({
             where: { cognitoId: String(cognitoId) },
@@ -274,7 +276,10 @@ const deleteCommunityUserById = (req, res) => __awaiter(void 0, void 0, void 0, 
         const deletedCommunityUser = yield prisma.communityUser.delete({
             where: { cognitoId: String(cognitoId) },
         });
-        return res.status(200).json({ message: "Community user deleted successfully.", deletedCommunityUser });
+        return res.status(200).json({
+            message: "Community user deleted successfully.",
+            deletedCommunityUser,
+        });
     }
     catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);
@@ -289,7 +294,9 @@ const updateCommunityUserById = (req, res) => __awaiter(void 0, void 0, void 0, 
     try {
         const { cognitoId } = req.params;
         if (!cognitoId) {
-            return res.status(400).json({ message: "Community user cognitoId is required." });
+            return res
+                .status(400)
+                .json({ message: "Community user cognitoId is required." });
         }
         const { name, email, phone, age, address, state, city, postalCode } = req.body;
         if (!name &&
@@ -442,3 +449,137 @@ const updateCommunityUserById = (req, res) => __awaiter(void 0, void 0, void 0, 
     }
 });
 exports.updateCommunityUserById = updateCommunityUserById;
+const getAreaStatus = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    var _a, _b, _c, _d, _e;
+    try {
+        const { clusterId } = req.params;
+        if (!clusterId) {
+            return res.status(400).json({ message: "Cluster ID is required." });
+        }
+        // Get active health report count in cluster with date within 7 days from today
+        // Combining both self reports and reports about others
+        const activeReportCountResult = yield prisma.$queryRaw `
+      SELECT 
+        (COALESCE(self_reports.count, 0) + COALESCE(other_reports.count, 0)) as "activeReportCount"
+      FROM (
+        SELECT COUNT(*) as count
+        FROM "HealthReportSelf" hrs
+        JOIN "CommunityUser" cu ON hrs."communityUserId" = cu."cognitoId"
+        WHERE cu."clusterId" = ${parseInt(clusterId, 10)}
+        AND hrs."createdAt" >= NOW() - INTERVAL '7 days'
+        AND hrs.status = 'ACTIVE'
+      ) self_reports
+      FULL OUTER JOIN (
+        SELECT COUNT(*) as count
+        FROM "HealthReportOthers" hro
+        JOIN "CommunityUser" cu ON hro."communityUserId" = cu."cognitoId"
+        WHERE cu."clusterId" = ${parseInt(clusterId, 10)}
+        AND hro."createdAt" >= NOW() - INTERVAL '7 days'
+        AND hro.status = 'ACTIVE'
+      ) other_reports ON true;
+    `;
+        const activeReportCount = parseInt(((_a = activeReportCountResult[0]) === null || _a === void 0 ? void 0 : _a.activeReportCount) || "0", 10);
+        // Get cluster details
+        const cluster = yield prisma.locationCluster.findUnique({
+            where: { id: parseInt(clusterId, 10) },
+        });
+        if (!cluster) {
+            return res.status(404).json({ message: "Cluster not found." });
+        }
+        const threshold = Math.ceil(cluster.count * 0.02); //HIGH
+        const threshold2 = Math.ceil(cluster.count * 0.01); //MEDIUM
+        let healthRisk = "LOW";
+        // Get high severity reports count (combining both self and other reports)
+        const highSeverityReportsResult = yield prisma.$queryRaw `
+      SELECT 
+        (COALESCE(self_reports.count, 0) + COALESCE(other_reports.count, 0)) as "highSeverityCount"
+      FROM (
+        SELECT COUNT(*) as count
+        FROM "HealthReportSelf" hrs
+        JOIN "CommunityUser" cu ON hrs."communityUserId" = cu."cognitoId"
+        WHERE cu."clusterId" = ${parseInt(clusterId, 10)}
+        AND hrs."createdAt" >= NOW() - INTERVAL '7 days'
+        AND hrs.severity > 0.65
+      ) self_reports
+      FULL OUTER JOIN (
+        SELECT COUNT(*) as count
+        FROM "HealthReportOthers" hro
+        JOIN "CommunityUser" cu ON hro."communityUserId" = cu."cognitoId"
+        WHERE cu."clusterId" = ${parseInt(clusterId, 10)}
+        AND hro."createdAt" >= NOW() - INTERVAL '7 days'
+        AND hro.severity > 0.65
+      ) other_reports ON true;
+    `;
+        const highSeverityCount = parseInt(((_b = highSeverityReportsResult[0]) === null || _b === void 0 ? void 0 : _b.highSeverityCount) || "0", 10);
+        // Determine health risk level
+        if (highSeverityCount >= threshold) {
+            healthRisk = "HIGH";
+        }
+        else if (highSeverityCount >= threshold2) {
+            healthRisk = "MEDIUM";
+        }
+        // Get water quality status based on recent water quality reports
+        const recentWaterQualityResult = yield prisma.$queryRaw `
+      SELECT AVG(wqr."qualityPredicted") as "avgQualityScore", COUNT(*) as "reportCount"
+      FROM "WaterQualityReport" wqr
+      WHERE wqr."clusterId" = ${parseInt(clusterId, 10)}
+      AND wqr."createdAt" >= NOW() - INTERVAL '7 days';
+    `;
+        const avgQualityScore = parseFloat(((_c = recentWaterQualityResult[0]) === null || _c === void 0 ? void 0 : _c.avgQualityScore) || "0");
+        const reportCount = parseInt(((_d = recentWaterQualityResult[0]) === null || _d === void 0 ? void 0 : _d.reportCount) || "0");
+        let waterQuality = "GOOD";
+        // Only classify if there are reports, otherwise default to GOOD
+        if (reportCount > 0) {
+            console.log(`Cluster ${clusterId} - Found ${reportCount} reports with avgQualityScore: ${avgQualityScore}`);
+            // avgQualityScore is already between 0 and 1, so we compare directly
+            if (avgQualityScore < 0.5) {
+                waterQuality = "POOR";
+            }
+            else if (avgQualityScore < 0.7) {
+                waterQuality = "MODERATE";
+            }
+            console.log(`Cluster ${clusterId} - Water quality determined as: ${waterQuality}`);
+        }
+        else {
+            console.log(`Cluster ${clusterId} - No recent water quality reports, defaulting to GOOD`);
+        }
+        // Get last updated time from both health reports and water quality reports
+        const lastUpdatedResult = yield prisma.$queryRaw `
+      SELECT MAX(latest_update) as "lastUpdated"
+      FROM (
+        SELECT MAX(hrs."updatedAt") as latest_update
+        FROM "HealthReportSelf" hrs
+        JOIN "CommunityUser" cu ON hrs."communityUserId" = cu."cognitoId"
+        WHERE cu."clusterId" = ${parseInt(clusterId, 10)}
+        UNION ALL
+        SELECT MAX(hro."updatedAt") as latest_update
+        FROM "HealthReportOthers" hro
+        JOIN "CommunityUser" cu ON hro."communityUserId" = cu."cognitoId"
+        WHERE cu."clusterId" = ${parseInt(clusterId, 10)}
+        UNION ALL
+        SELECT MAX(wqr."createdAt") as latest_update
+        FROM "WaterQualityReport" wqr
+        WHERE wqr."clusterId" = ${parseInt(clusterId, 10)}
+      ) all_updates;
+    `;
+        const lastUpdated = ((_e = lastUpdatedResult[0]) === null || _e === void 0 ? void 0 : _e.lastUpdated) || new Date();
+        const areaStatus = {
+            clusterId: parseInt(clusterId, 10),
+            clusterName: cluster.name,
+            waterQuality,
+            healthRisk,
+            activeReports: activeReportCount,
+            totalPopulation: cluster.count,
+            lastUpdated,
+        };
+        res.status(200).json(areaStatus);
+    }
+    catch (error) {
+        console.error("Error fetching area status:", error);
+        res.status(500).json({
+            message: "Failed to fetch area status.",
+            error: error instanceof Error ? error.message : String(error),
+        });
+    }
+});
+exports.getAreaStatus = getAreaStatus;

@@ -159,6 +159,7 @@ CREATE TABLE "public"."HealthReportOthers" (
     "patientEmail" TEXT NOT NULL,
     "patientLocationId" INTEGER NOT NULL,
     "symptoms" TEXT[],
+    "communityUserId" TEXT NOT NULL,
     "symptomsSeverity" "public"."SymptomsSeverity"[],
     "symptomsDuration" INTEGER NOT NULL,
     "symptomsOnset" "public"."SymptomsOnset" NOT NULL,
@@ -332,6 +333,9 @@ ALTER TABLE "public"."HealthReportSelf" ADD CONSTRAINT "HealthReportSelf_volunte
 
 -- AddForeignKey
 ALTER TABLE "public"."HealthReportSelf" ADD CONSTRAINT "HealthReportSelf_communityUserId_fkey" FOREIGN KEY ("communityUserId") REFERENCES "public"."CommunityUser"("cognitoId") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "public"."HealthReportOthers" ADD CONSTRAINT "HealthReportOthers_communityUserId_fkey" FOREIGN KEY ("communityUserId") REFERENCES "public"."CommunityUser"("cognitoId") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "public"."HealthReportOthers" ADD CONSTRAINT "HealthReportOthers_reporterId_fkey" FOREIGN KEY ("reporterId") REFERENCES "public"."Volunteer"("cognitoId") ON DELETE CASCADE ON UPDATE CASCADE;

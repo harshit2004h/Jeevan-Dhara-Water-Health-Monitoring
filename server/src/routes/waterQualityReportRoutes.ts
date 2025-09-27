@@ -10,7 +10,7 @@ import { AuthMiddleware } from "../middlewares/authMiddleware";
 const router = Router();
 
 router.get("/", getWaterQualityReports);
-router.get("/user/:userId", getWaterQualityReportsByUser);
+router.get("/user/:cognitoId", getWaterQualityReportsByUser);
 router.get("/:id", getWaterQualityReportById);
 router.post("/", createWaterQualityReport);
 

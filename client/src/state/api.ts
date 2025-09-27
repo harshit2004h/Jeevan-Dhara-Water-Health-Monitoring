@@ -665,7 +665,62 @@ export const api = createApi({
     }),
 
     // Health Report Endpoints
-    getAllHealthReports: build.query<HealthReportSelf[], void>({
+    getAllHealthReports: build.query<
+      {
+        message: string;
+        data: Array<{
+          id: number;
+          reportType: "self" | "reported_by_volunteer";
+          age: number;
+          gender: string;
+          symptoms: string[];
+          diseasePredicted: string;
+          severity: number;
+          symptomsSeverity: string[];
+          symptomsDuration: number;
+          symptomsOnset: string;
+          currentMedication?: string;
+          chronicConditions: string[];
+          additionalNotes?: string;
+          status: string;
+          createdAt: string;
+          updatedAt: string;
+          user?: {
+            name: string;
+            email: string;
+            phone: string;
+            age?: number;
+            location?: {
+              address: string;
+              city: string;
+              state: string;
+            };
+          };
+          reporter?: {
+            name: string;
+            email: string;
+            phone: string;
+            age?: number;
+          };
+          patientLocation?: {
+            address: string;
+            city: string;
+            state: string;
+          };
+          patientName?: string;
+          patientAge?: number;
+          patientGender?: string;
+          patientPhone?: string;
+          patientEmail?: string;
+        }>;
+        statistics: {
+          totalReports: number;
+          selfReports: number;
+          othersReports: number;
+        };
+      },
+      void
+    >({
       query: () => ({
         url: `/health-reports`,
         method: "GET",
@@ -678,7 +733,54 @@ export const api = createApi({
       },
     }),
 
-    getHealthReportById: build.query<HealthReportSelf, number>({
+    getHealthReportById: build.query<
+      {
+        id: number;
+        reportType: "self" | "reported_by_volunteer";
+        age: number;
+        gender: string;
+        symptoms: string[];
+        diseasePredicted: string;
+        severity: number;
+        symptomsSeverity: string[];
+        symptomsDuration: number;
+        symptomsOnset: string;
+        currentMedication?: string;
+        chronicConditions: string[];
+        additionalNotes?: string;
+        status: string;
+        createdAt: string;
+        updatedAt: string;
+        user?: {
+          name: string;
+          email: string;
+          phone: string;
+          age?: number;
+          location?: {
+            address: string;
+            city: string;
+            state: string;
+          };
+        };
+        reporter?: {
+          name: string;
+          email: string;
+          phone: string;
+          age?: number;
+        };
+        patientLocation?: {
+          address: string;
+          city: string;
+          state: string;
+        };
+        patientName?: string;
+        patientAge?: number;
+        patientGender?: string;
+        patientPhone?: string;
+        patientEmail?: string;
+      },
+      number
+    >({
       query: (id) => ({
         url: `/health-reports/${id}`,
         method: "GET",
@@ -1231,6 +1333,61 @@ export const api = createApi({
         });
       },
     }),
+
+    getActiveAlerts: build.query<Alert[], void>({
+      query: () => ({
+        url: `/alert/active`,
+        method: "GET",
+      }),
+      providesTags: ["Alert"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch active alerts",
+        });
+      },
+    }),
+
+    //Community User Specific endpoints
+    getAreaStatus: build.query<
+      {
+        clusterId: number;
+        clusterName: string;
+        waterQuality: "GOOD" | "MODERATE" | "POOR";
+        healthRisk: "LOW" | "MEDIUM" | "HIGH";
+        activeReports: number;
+        totalPopulation: number;
+        lastUpdated: string;
+      },
+      number
+    >({
+      query: (clusterId) => ({
+        url: `/communityUser/area-status/${clusterId}`,
+        method: "GET",
+      }),
+      providesTags: (result, error, clusterId) => [
+        { type: "LocationCluster", id: clusterId },
+        { type: "HealthReport", id: "CLUSTER" },
+        { type: "WaterQualityReport", id: "CLUSTER" },
+      ],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch area status",
+        });
+      },
+    }),
+
+    getAlertByClusterId: build.query<Alert[], number>({
+      query: (clusterId) => ({
+        url: `/alerts/${clusterId}`,
+        method: "GET",
+      }),
+      providesTags: ["Alert"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch alerts for cluster",
+        });
+      },
+    }),
   }),
 });
 
@@ -1245,11 +1402,13 @@ export const {
   useGetHealthReportsOfUserByIdQuery,
   useGetTotalCasesByStateQuery,
   useGetTotalCasesByCityQuery,
+
   useCreateTaskMutation,
   useGetTaskByClusterIdQuery,
   useEnrollInTaskMutation,
   useGetTaskByVolunteerIdQuery,
   useCompleteTaskByVolunteerIdMutation,
+
   useGetVolunteerByTaskIdQuery,
   useGetTasksByHealthOfficialIdQuery,
   useGetVolunteerByFilterQuery,
@@ -1257,6 +1416,7 @@ export const {
   useDeleteVolunteerByIdMutation,
   useUpdateVolunteerByIdMutation,
   useGetPeopleSurveyedByVolunteerIdQuery,
+
   useGetHealthReportsByClusterQuery,
   useGetCommunityUserByFilterQuery,
   useGetCommunityUserByIdQuery,
@@ -1281,4 +1441,7 @@ export const {
   useGetHealthOfficialsByClusterIdQuery,
   useSendAlertByClusterIdsByAdminMutation,
   useSendAlertByClusterIdMutation,
+  useGetActiveAlertsQuery,
+  useGetAreaStatusQuery,
+  useGetAlertByClusterIdQuery,
 } = api;

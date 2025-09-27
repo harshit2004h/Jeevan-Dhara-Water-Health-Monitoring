@@ -12,7 +12,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.sendAlertByClusterId = exports.sendAlertByClusterIdsByAdmin = void 0;
+exports.getAlertByClusterId = exports.sendAlertByClusterId = exports.sendAlertByClusterIdsByAdmin = void 0;
 const client_1 = require("@prisma/client");
 const twilio_1 = __importDefault(require("twilio"));
 const prisma = new client_1.PrismaClient();
@@ -442,3 +442,28 @@ const sendAlertByClusterId = (req, res) => __awaiter(void 0, void 0, void 0, fun
     }
 });
 exports.sendAlertByClusterId = sendAlertByClusterId;
+const getAlertByClusterId = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        const { clusterId } = req.params;
+        if (!clusterId) {
+            return res.status(400).json({ message: "clusterId is required." });
+        }
+        const clusterIdNum = parseInt(clusterId);
+        if (isNaN(clusterIdNum)) {
+            return res.status(400).json({ message: "Invalid clusterId format." });
+        }
+        const alerts = yield prisma.alert.findMany({
+            where: { clusterId: clusterIdNum },
+            orderBy: { createdAt: "desc" },
+        });
+        res.status(200).json(alerts);
+    }
+    catch (error) {
+        console.error("Error in getAlertByClusterId:", error);
+        res.status(500).json({
+            success: false,
+            message: "Failed to retrieve alerts due to server error",
+        });
+    }
+});
+exports.getAlertByClusterId = getAlertByClusterId;
