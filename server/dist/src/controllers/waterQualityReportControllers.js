@@ -12,7 +12,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.createWaterQualityReport = exports.getWaterQualityReportById = exports.getWaterQualityReportsByUser = exports.getWaterQualityReports = void 0;
+exports.createWaterQualityReport = exports.getWaterQualityReportsByCluster = exports.getWaterQualityReportById = exports.getWaterQualityReportsByUser = exports.getWaterQualityReports = void 0;
 const client_1 = require("@prisma/client");
 const axios_1 = __importDefault(require("axios"));
 const constituencyService_1 = require("../services/constituencyService");
@@ -38,9 +38,22 @@ const getWaterQualityReportsByUser = (req, res) => __awaiter(void 0, void 0, voi
             },
             include: {
                 cluster: true,
-                communityUser: true,
-                healthOfficial: true,
-                volunteer: true,
+                communityUser: {
+                    include: {
+                        location: true,
+                    },
+                },
+                healthOfficial: {
+                    include: {
+                        location: true,
+                        hospitalLocation: true,
+                    },
+                },
+                volunteer: {
+                    include: {
+                        location: true,
+                    },
+                },
             },
             orderBy: {
                 createdAt: "desc",
@@ -54,9 +67,22 @@ const getWaterQualityReportsByUser = (req, res) => __awaiter(void 0, void 0, voi
                 },
                 include: {
                     cluster: true,
-                    communityUser: true,
-                    healthOfficial: true,
-                    volunteer: true,
+                    communityUser: {
+                        include: {
+                            location: true,
+                        },
+                    },
+                    healthOfficial: {
+                        include: {
+                            location: true,
+                            hospitalLocation: true,
+                        },
+                    },
+                    volunteer: {
+                        include: {
+                            location: true,
+                        },
+                    },
                 },
                 orderBy: {
                     createdAt: "desc",
@@ -71,9 +97,22 @@ const getWaterQualityReportsByUser = (req, res) => __awaiter(void 0, void 0, voi
                 },
                 include: {
                     cluster: true,
-                    communityUser: true,
-                    healthOfficial: true,
-                    volunteer: true,
+                    communityUser: {
+                        include: {
+                            location: true,
+                        },
+                    },
+                    healthOfficial: {
+                        include: {
+                            location: true,
+                            hospitalLocation: true,
+                        },
+                    },
+                    volunteer: {
+                        include: {
+                            location: true,
+                        },
+                    },
                 },
                 orderBy: {
                     createdAt: "desc",
@@ -104,6 +143,125 @@ const getWaterQualityReportById = (req, res) => __awaiter(void 0, void 0, void 0
     }
 });
 exports.getWaterQualityReportById = getWaterQualityReportById;
+const getWaterQualityReportsByCluster = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        const { clusterId } = req.params;
+        const { waterSource, waterTaste, waterLooks } = req.query;
+        if (!clusterId || isNaN(Number(clusterId))) {
+            return res.status(400).json({ error: "Valid cluster ID is required" });
+        }
+        let whereConditions = {
+            clusterId: Number(clusterId),
+        };
+        // Add filters if provided
+        if (waterSource) {
+            whereConditions.waterSource = waterSource;
+        }
+        if (waterTaste) {
+            whereConditions.waterTaste = waterTaste;
+        }
+        if (waterLooks) {
+            whereConditions.waterLooks = waterLooks;
+        }
+        // Get cluster details
+        const cluster = yield prisma.locationCluster.findUnique({
+            where: { id: Number(clusterId) },
+        });
+        if (!cluster) {
+            return res.status(404).json({ error: "Cluster not found" });
+        }
+        // Get water quality reports for the cluster with user details
+        const reports = yield prisma.waterQualityReport.findMany({
+            where: whereConditions,
+            include: {
+                cluster: true,
+                communityUser: {
+                    include: {
+                        location: true,
+                    },
+                },
+                healthOfficial: {
+                    include: {
+                        location: true,
+                        hospitalLocation: true,
+                    },
+                },
+                volunteer: {
+                    include: {
+                        location: true,
+                    },
+                },
+            },
+            orderBy: {
+                createdAt: "desc",
+            },
+        });
+        // Get statistics
+        const totalReports = reports.length;
+        const safeReports = reports.filter((report) => report.qualityPredicted >= 0.7).length;
+        const moderateReports = reports.filter((report) => report.qualityPredicted >= 0.5 && report.qualityPredicted < 0.7).length;
+        const poorReports = reports.filter((report) => report.qualityPredicted < 0.5).length;
+        // Water source breakdown
+        const sourceBreakdown = reports.reduce((acc, report) => {
+            acc[report.waterSource] = (acc[report.waterSource] || 0) + 1;
+            return acc;
+        }, {});
+        // Water taste breakdown
+        const tasteBreakdown = reports.reduce((acc, report) => {
+            acc[report.waterTaste] = (acc[report.waterTaste] || 0) + 1;
+            return acc;
+        }, {});
+        // Water looks breakdown
+        const looksBreakdown = reports.reduce((acc, report) => {
+            acc[report.waterLooks] = (acc[report.waterLooks] || 0) + 1;
+            return acc;
+        }, {});
+        // Average values
+        const avgPH = reports.length > 0
+            ? reports.reduce((sum, report) => sum + report.phLevel, 0) /
+                reports.length
+            : 0;
+        const avgTDS = reports.length > 0
+            ? reports.reduce((sum, report) => sum + report.tds, 0) / reports.length
+            : 0;
+        const avgTurbidity = reports.length > 0
+            ? reports.reduce((sum, report) => sum + report.turbidity, 0) /
+                reports.length
+            : 0;
+        res.status(200).json({
+            message: "Water quality reports by cluster fetched successfully",
+            cluster: {
+                id: cluster.id,
+                name: cluster.name,
+                city: cluster.city,
+                state: cluster.state,
+                count: cluster.count,
+            },
+            statistics: {
+                totalReports,
+                safeReports,
+                moderateReports,
+                poorReports,
+                sourceBreakdown,
+                tasteBreakdown,
+                looksBreakdown,
+                averages: {
+                    phLevel: Number(avgPH.toFixed(2)),
+                    tds: Number(avgTDS.toFixed(2)),
+                    turbidity: Number(avgTurbidity.toFixed(2)),
+                },
+            },
+            data: reports,
+        });
+    }
+    catch (error) {
+        console.error("Error fetching water quality reports by cluster:", error);
+        res.status(500).json({
+            error: "Error fetching water quality reports by cluster",
+        });
+    }
+});
+exports.getWaterQualityReportsByCluster = getWaterQualityReportsByCluster;
 const createWaterQualityReport = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
         const { cognitoId, phLevel, hardness, tds, chloramines, sulfates, conductivity, organicCarbon, trihalomethanes, turbidity, waterTaste, waterLooks, waterSource, deviceId, address, city, state, postalCode, } = req.body;

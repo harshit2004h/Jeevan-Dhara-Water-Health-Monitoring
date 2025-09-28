@@ -188,3 +188,57 @@ export const waterQualityReportSchema = z.object({
 });
 
 export type WaterQualityReportForm = z.infer<typeof waterQualityReportSchema>;
+
+// Task Creation Schema
+export const taskCreationSchema = z.object({
+  name: z
+    .string()
+    .min(1, "Task name is required")
+    .max(200, "Task name must be less than 200 characters"),
+  description: z
+    .string()
+    .max(1000, "Description must be less than 1000 characters")
+    .optional(),
+  type: z.enum([
+    "HEALTH_ASSESSMENT",
+    "WATER_QUALITY_CHECK", 
+    "DISEASE_OUTBREAK_INVESTIGATION",
+    "COMMUNITY_EDUCATION",
+    "EMERGENCY_RESPONSE",
+    "DATA_COLLECTION",
+    "EQUIPMENT_MAINTENANCE",
+    "OTHER"
+  ], {
+    required_error: "Task type is required",
+  }),
+  priority: z.enum([
+    "LOW",
+    "MEDIUM", 
+    "HIGH",
+    "URGENT",
+    "CRITICAL"
+  ]).default("MEDIUM"),
+  address: z
+    .string()
+    .min(5, "Address must be at least 5 characters")
+    .max(500, "Address must be less than 500 characters"),
+  city: z
+    .string()
+    .min(2, "City must be at least 2 characters")
+    .max(100, "City must be less than 100 characters"),
+  state: z
+    .string()
+    .min(2, "State must be at least 2 characters")
+    .max(100, "State must be less than 100 characters"),
+  postalCode: z
+    .string()
+    .min(5, "Postal code must be at least 5 characters")
+    .max(10, "Postal code must be less than 10 characters"),
+  volunteerRequired: z
+    .number()
+    .min(1, "At least 1 volunteer is required")
+    .max(50, "Cannot require more than 50 volunteers")
+    .default(1),
+});
+
+export type TaskCreationForm = z.infer<typeof taskCreationSchema>;
