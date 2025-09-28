@@ -1,8 +1,42 @@
 import { Request, Response } from "express";
 import { Disease, PrismaClient } from "@prisma/client";
 import axios from "axios";
+import { sendAlertByClusterId } from "./alertControllers";
 
 const prisma = new PrismaClient();
+
+// Helper function to trigger alert checking when a health report is created
+const triggerAlertCheck = async (clusterId: number, severity: number) => {
+  try {
+    // Only check for alerts if severity is high enough (>= 0.65)
+    if (severity >= 0.65) {
+      console.log(`Checking alert conditions for cluster ${clusterId} due to high severity report (${severity})`);
+      
+      // Create a mock request and response for the sendAlertByClusterId function
+      const mockReq = {
+        params: { clusterId: clusterId.toString() }
+      } as unknown as Request;
+      
+      const mockRes = {
+        status: (code: number) => ({
+          json: (data: any) => {
+            console.log(`Alert check result for cluster ${clusterId}:`, {
+              statusCode: code,
+              data
+            });
+            return mockRes;
+          }
+        })
+      } as unknown as Response;
+      
+      // Call the sendAlertByClusterId function
+      await sendAlertByClusterId(mockReq, mockRes);
+    }
+  } catch (error) {
+    console.error(`Error triggering alert check for cluster ${clusterId}:`, error);
+    // Don't throw the error to avoid interrupting the health report creation process
+  }
+};
 
 export const getHealthReports = async (req: Request, res: Response) => {
   try {
@@ -420,6 +454,9 @@ export const createHealthReport = async (req: Request, res: Response) => {
               `User already counted as affected in cluster ${clusterId}, skipping increment`
             );
           }
+
+          // Trigger alert check for the cluster after updating affected count
+          await triggerAlertCheck(clusterId, severity);
         }
       }
     } catch (reportError: any) {
@@ -995,6 +1032,9 @@ export const createHealthReportForOthers = async (
           `User already counted as affected in cluster ${communityUser.clusterId}, skipping increment`
         );
       }
+
+      // Trigger alert check for the cluster after updating affected count
+      await triggerAlertCheck(communityUser.clusterId, severity);
     }
 
     res.status(201).json({

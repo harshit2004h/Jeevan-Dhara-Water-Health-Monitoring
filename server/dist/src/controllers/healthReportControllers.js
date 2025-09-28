@@ -15,7 +15,38 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.createHealthReportForOthers = exports.getHealthReportsByCluster = exports.getHealthReportsOfUserById = exports.createHealthReport = exports.getHealthReportById = exports.getHealthReports = void 0;
 const client_1 = require("@prisma/client");
 const axios_1 = __importDefault(require("axios"));
+const alertControllers_1 = require("./alertControllers");
 const prisma = new client_1.PrismaClient();
+// Helper function to trigger alert checking when a health report is created
+const triggerAlertCheck = (clusterId, severity) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        // Only check for alerts if severity is high enough (>= 0.65)
+        if (severity >= 0.65) {
+            console.log(`Checking alert conditions for cluster ${clusterId} due to high severity report (${severity})`);
+            // Create a mock request and response for the sendAlertByClusterId function
+            const mockReq = {
+                params: { clusterId: clusterId.toString() }
+            };
+            const mockRes = {
+                status: (code) => ({
+                    json: (data) => {
+                        console.log(`Alert check result for cluster ${clusterId}:`, {
+                            statusCode: code,
+                            data
+                        });
+                        return mockRes;
+                    }
+                })
+            };
+            // Call the sendAlertByClusterId function
+            yield (0, alertControllers_1.sendAlertByClusterId)(mockReq, mockRes);
+        }
+    }
+    catch (error) {
+        console.error(`Error triggering alert check for cluster ${clusterId}:`, error);
+        // Don't throw the error to avoid interrupting the health report creation process
+    }
+});
 const getHealthReports = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
         // Get all self reports
@@ -373,6 +404,8 @@ const createHealthReport = (req, res) => __awaiter(void 0, void 0, void 0, funct
                     else {
                         console.log(`User already counted as affected in cluster ${clusterId}, skipping increment`);
                     }
+                    // Trigger alert check for the cluster after updating affected count
+                    yield triggerAlertCheck(clusterId, severity);
                 }
             }
         }
@@ -844,6 +877,8 @@ const createHealthReportForOthers = (req, res) => __awaiter(void 0, void 0, void
             else {
                 console.log(`User already counted as affected in cluster ${communityUser.clusterId}, skipping increment`);
             }
+            // Trigger alert check for the cluster after updating affected count
+            yield triggerAlertCheck(communityUser.clusterId, severity);
         }
         res.status(201).json({
             message: "Health report for others created successfully.",

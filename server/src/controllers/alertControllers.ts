@@ -257,7 +257,7 @@ export const sendAlertByClusterId = async (req: Request, res: Response) => {
         currentDateTime.getTime() - lastAlertDate.getTime();
       const daysDifference = timeDifference / (1000 * 3600 * 24);
 
-      if (daysDifference < 2) {
+      if (daysDifference <=2) {
         return res.status(200).json({
           success: false,
           message:
@@ -269,25 +269,25 @@ export const sendAlertByClusterId = async (req: Request, res: Response) => {
     }
 
     // Calculate cluster threshold based on state population (20% of population)
-    const clusterThreshold =
-      0.02 *
-      (cluster.state === "Assam"
-        ? 200000
-        : cluster.state === "Arunachal Pradesh"
-        ? 20000
-        : cluster.state === "Manipur"
-        ? 40000
-        : cluster.state === "Meghalaya"
-        ? 45000
-        : cluster.state === "Mizoram"
-        ? 25000
-        : cluster.state === "Nagaland"
-        ? 30000
-        : cluster.state === "Sikkim"
-        ? 15000
-        : cluster.state === "Tripura"
-        ? 50000
-        : 250000);
+    const clusterThreshold = 10;
+      // 0.02 *
+      // (cluster.state === "Assam"
+      //   ? 200000
+      //   : cluster.state === "Arunachal Pradesh"
+      //   ? 20000
+      //   : cluster.state === "Manipur"
+      //   ? 40000
+      //   : cluster.state === "Meghalaya"
+      //   ? 45000
+      //   : cluster.state === "Mizoram"
+      //   ? 25000
+      //   : cluster.state === "Nagaland"
+      //   ? 30000
+      //   : cluster.state === "Sikkim"
+      //   ? 15000
+      //   : cluster.state === "Tripura"
+      //   ? 50000
+      //   : 250000);
 
     // Check if affected count meets or exceeds the threshold
     if ((cluster as any).affected >= clusterThreshold) {
