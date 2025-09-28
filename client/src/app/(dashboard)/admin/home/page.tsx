@@ -19,10 +19,141 @@ import {
   CheckCircle,
   XCircle,
 } from 'lucide-react';
+import {
+  useGetAuthUserQuery,
+  useGetUsersByFilterQuery,
+  useGetAllWaterReportsQuery,
+  useGetActiveAlertsQuery,
+  useGetAllHealthReportsQuery,
+  useGetAllLocationClustersQuery,
+} from '@/state/api';
+import Loading from '@/components/Loading';
+import MapClusters from '@/components/MapClusters';
+import FiltersBar from '@/components/FiltersBar';
+import { useAppDispatch } from '@/state/redux';
+import { setFilters } from '@/state';
 
 export default function AdminDashboard() {
+  const { data: authUser } = useGetAuthUserQuery();
+  const dispatch = useAppDispatch();
+  
+  // Initialize filters for map
+  React.useEffect(() => {
+    dispatch(setFilters({})); // Set default filters for map
+  }, [dispatch]);
+  
+  // Get all users count
+  const { data: usersData, isLoading: isLoadingUsers } = useGetUsersByFilterQuery({ role: 'ALL' });
+  
+  // Get water quality reports
+  const { data: waterReports, isLoading: isLoadingWaterReports } = useGetAllWaterReportsQuery();
+  
+  // Get active alerts
+  const { data: activeAlerts, isLoading: isLoadingAlerts } = useGetActiveAlertsQuery();
+  
+  // Get health reports
+  const { data: healthReportsData, isLoading: isLoadingHealthReports } = useGetAllHealthReportsQuery();
+  
+  // Get all clusters
+  const { data: clusters, isLoading: isLoadingClusters, error: clustersError } = useGetAllLocationClustersQuery({});
+  
+  // Debug logging
+  React.useEffect(() => {
+    console.log('Clusters loading:', isLoadingClusters);
+    console.log('Clusters error:', clustersError);
+    console.log('Clusters data:', clusters);
+  }, [isLoadingClusters, clustersError, clusters]);
+  
+  // Debug active alerts
+  React.useEffect(() => {
+    console.log('Active alerts loading:', isLoadingAlerts);
+    console.log('Active alerts data:', activeAlerts);
+  }, [isLoadingAlerts, activeAlerts]);
+  
+  // Log cluster data for debugging
+  React.useEffect(() => {
+    console.log('Clusters data:', clusters);
+    console.log('Clusters loading:', isLoadingClusters);
+    console.log('Clusters error:', clustersError);
+  }, [clusters, isLoadingClusters, clustersError]);
+  
+  // Calculate statistics
+  const totalUsers = usersData?.users?.length || 0;
+  const totalWaterReports = waterReports?.length || 0;
+  const totalActiveAlerts = activeAlerts?.length || 0;
+  const totalHealthReports = healthReportsData?.data?.length || 0;
+  const totalClusters = clusters?.length || 0;
+  
+  // Recent water reports (last 7 days)
+  const recentWaterReports = React.useMemo(() => {
+    if (!waterReports) return 0;
+    const oneWeekAgo = new Date();
+    oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+    return waterReports.filter(report => new Date(report.createdAt) > oneWeekAgo).length;
+  }, [waterReports]);
+  
+  // Recent health reports (last 7 days)
+  const recentHealthReports = React.useMemo(() => {
+    if (!healthReportsData?.data) return 0;
+    const oneWeekAgo = new Date();
+    oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+    return healthReportsData.data.filter(report => new Date(report.createdAt) > oneWeekAgo).length;
+  }, [healthReportsData]);
+  
+  // Critical alerts count
+  const criticalAlerts = React.useMemo(() => {
+    if (!activeAlerts) return 0;
+    return activeAlerts.filter(alert => alert.severity === 'CRITICAL').length;
+  }, [activeAlerts]);
+  
+  // Calculate user distribution
+  const userDistribution = React.useMemo(() => {
+    if (!usersData?.users) return {
+      communityUsers: 0,
+      volunteers: 0,
+      healthOfficials: 0,
+      admins: 0,
+      total: 0
+    };
+    
+    const distribution = usersData.users.reduce((acc, user) => {
+      acc.total++;
+      switch (user.userType) {
+        case 'COMMUNITY_USER':
+          acc.communityUsers++;
+          break;
+        case 'VOLUNTEER':
+          acc.volunteers++;
+          break;
+        case 'HEALTH_OFFICIAL':
+          acc.healthOfficials++;
+          break;
+        case 'ADMIN':
+          acc.admins++;
+          break;
+      }
+      return acc;
+    }, {
+      communityUsers: 0,
+      volunteers: 0,
+      healthOfficials: 0,
+      admins: 0,
+      total: 0
+    });
+    
+    return distribution;
+  }, [usersData]);
+  
+  if (isLoadingUsers || isLoadingWaterReports || isLoadingAlerts || isLoadingHealthReports) {
+    return <Loading />;
+  }
+  
   return (
-    <DashboardLayout userType="admin" userName="Admin User" userEmail="admin@jeevandhara.gov.in">
+    <DashboardLayout 
+      userType="admin" 
+      userName={authUser?.userInfo?.name || "Admin User"} 
+      userEmail={authUser?.userInfo?.email || "admin@jeevandhara.gov.in"}
+    >
       <div className="space-y-6">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
@@ -48,13 +179,13 @@ export default function AdminDashboard() {
               <Users className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">2,847</div>
+              <div className="text-2xl font-bold">{totalUsers.toLocaleString()}</div>
               <p className="text-xs text-muted-foreground">
-                <span className="text-green-600 flex items-center">
-                  <TrendingUp className="w-3 h-3 mr-1" />
-                  +12.5%
+                <span className="text-blue-600 flex items-center">
+                  <Users className="w-3 h-3 mr-1" />
+                  Active users
                 </span>
-                from last month
+                across {totalClusters} clusters
               </p>
             </CardContent>
           </Card>
@@ -65,11 +196,11 @@ export default function AdminDashboard() {
               <Droplets className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">1,234</div>
+              <div className="text-2xl font-bold">{totalWaterReports.toLocaleString()}</div>
               <p className="text-xs text-muted-foreground">
                 <span className="text-green-600 flex items-center">
                   <TrendingUp className="w-3 h-3 mr-1" />
-                  +8.2%
+                  +{recentWaterReports}
                 </span>
                 this week
               </p>
@@ -82,12 +213,15 @@ export default function AdminDashboard() {
               <AlertTriangle className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">23</div>
+              <div className="text-2xl font-bold">{totalActiveAlerts}</div>
               <p className="text-xs text-muted-foreground">
-                <span className="text-red-600 flex items-center">
-                  <TrendingUp className="w-3 h-3 mr-1" />
-                  +5 new today
+                <span className={`flex items-center ${
+                  criticalAlerts > 0 ? 'text-red-600' : 'text-yellow-600'
+                }`}>
+                  <AlertTriangle className="w-3 h-3 mr-1" />
+                  {criticalAlerts} critical
                 </span>
+                {criticalAlerts > 0 ? 'immediate attention' : 'monitoring'}
               </p>
             </CardContent>
           </Card>
@@ -98,13 +232,13 @@ export default function AdminDashboard() {
               <Heart className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">567</div>
+              <div className="text-2xl font-bold">{totalHealthReports.toLocaleString()}</div>
               <p className="text-xs text-muted-foreground">
-                <span className="text-yellow-600 flex items-center">
-                  <TrendingDown className="w-3 h-3 mr-1" />
-                  -2.1%
+                <span className="text-blue-600 flex items-center">
+                  <TrendingUp className="w-3 h-3 mr-1" />
+                  +{recentHealthReports}
                 </span>
-                from last week
+                this week
               </p>
             </CardContent>
           </Card>
@@ -137,46 +271,35 @@ export default function AdminDashboard() {
                 </div>
               </div>
             </CardHeader>
-            <CardContent>
-              {/* Map Container */}
-              <div className="relative h-96 bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg border-2 border-dashed border-blue-200">
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="text-center">
-                    <MapPin className="w-12 h-12 mx-auto text-blue-400 mb-4" />
-                    <h3 className="text-lg font-semibold text-gray-700 mb-2">Interactive Map View</h3>
-                    <p className="text-gray-500 mb-4">Map will display affected areas with coordinates</p>
-                    <Button>
-                      <MapPin className="w-4 h-4 mr-2" />
-                      Load Map Data
-                    </Button>
-                  </div>
-                </div>
-                
-                {/* Sample Map Markers - Simulated affected areas */}
-                <div className="absolute top-4 left-4 bg-red-500 w-4 h-4 rounded-full animate-pulse"></div>
-                <div className="absolute top-12 right-8 bg-orange-500 w-3 h-3 rounded-full animate-pulse"></div>
-                <div className="absolute bottom-8 left-12 bg-yellow-500 w-3 h-3 rounded-full animate-pulse"></div>
-                <div className="absolute bottom-4 right-4 bg-red-500 w-4 h-4 rounded-full animate-pulse"></div>
-                <div className="absolute top-1/3 left-1/3 bg-orange-500 w-3 h-3 rounded-full animate-pulse"></div>
+            <CardContent className="space-y-4">
+              <FiltersBar />
+              <div className="flex justify-between flex-1 overflow-hidden gap-3 mb-5" style={{ height: '500px' }}>
+                <MapClusters />
               </div>
               
               {/* Map Legend */}
-              <div className="mt-4 flex flex-wrap gap-4">
-                <div className="flex items-center space-x-2">
-                  <div className="w-3 h-3 bg-red-500 rounded-full"></div>
-                  <span className="text-sm text-gray-600">Critical Areas (Medical Teams Required)</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <div className="w-3 h-3 bg-orange-500 rounded-full"></div>
-                  <span className="text-sm text-gray-600">High Risk (Sanitation Priority)</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
-                  <span className="text-sm text-gray-600">Moderate Risk (Monitoring)</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                  <span className="text-sm text-gray-600">Safe Areas</span>
+              <div className="bg-white p-4 rounded-lg border shadow-sm">
+                <h4 className="text-sm font-semibold text-gray-700 mb-3 flex items-center">
+                  <div className="w-2 h-2 bg-blue-500 rounded-full mr-2"></div>
+                  Cluster Risk Levels
+                </h4>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                  <div className="flex items-center space-x-2 p-2 rounded-lg bg-red-50">
+                    <div className="w-3 h-3 bg-red-500 rounded-full shadow-sm"></div>
+                    <span className="text-sm font-medium text-gray-700">High Risk</span>
+                  </div>
+                  <div className="flex items-center space-x-2 p-2 rounded-lg bg-orange-50">
+                    <div className="w-3 h-3 bg-orange-500 rounded-full shadow-sm"></div>
+                    <span className="text-sm font-medium text-gray-700">Medium Risk</span>
+                  </div>
+                  <div className="flex items-center space-x-2 p-2 rounded-lg bg-yellow-50">
+                    <div className="w-3 h-3 bg-yellow-500 rounded-full shadow-sm"></div>
+                    <span className="text-sm font-medium text-gray-700">Low Risk</span>
+                  </div>
+                  <div className="flex items-center space-x-2 p-2 rounded-lg bg-green-50">
+                    <div className="w-3 h-3 bg-green-500 rounded-full shadow-sm"></div>
+                    <span className="text-sm font-medium text-gray-700">Safe Areas</span>
+                  </div>
                 </div>
               </div>
             </CardContent>
@@ -423,9 +546,12 @@ export default function AdminDashboard() {
                 <span className="text-sm font-medium">Community Users</span>
                 <div className="flex items-center space-x-2">
                   <div className="w-20 h-2 bg-gray-200 rounded-full">
-                    <div className="w-16 h-2 bg-blue-500 rounded-full"></div>
+                    <div 
+                      className="h-2 bg-blue-500 rounded-full" 
+                      style={{ width: `${userDistribution.total > 0 ? (userDistribution.communityUsers / userDistribution.total) * 100 : 0}%` }}
+                    ></div>
                   </div>
-                  <span className="text-sm text-gray-600">2,145</span>
+                  <span className="text-sm text-gray-600">{userDistribution.communityUsers.toLocaleString()}</span>
                 </div>
               </div>
               
@@ -433,9 +559,12 @@ export default function AdminDashboard() {
                 <span className="text-sm font-medium">Volunteers</span>
                 <div className="flex items-center space-x-2">
                   <div className="w-20 h-2 bg-gray-200 rounded-full">
-                    <div className="w-12 h-2 bg-green-500 rounded-full"></div>
+                    <div 
+                      className="h-2 bg-green-500 rounded-full" 
+                      style={{ width: `${userDistribution.total > 0 ? (userDistribution.volunteers / userDistribution.total) * 100 : 0}%` }}
+                    ></div>
                   </div>
-                  <span className="text-sm text-gray-600">456</span>
+                  <span className="text-sm text-gray-600">{userDistribution.volunteers.toLocaleString()}</span>
                 </div>
               </div>
               
@@ -443,9 +572,12 @@ export default function AdminDashboard() {
                 <span className="text-sm font-medium">Health Officials</span>
                 <div className="flex items-center space-x-2">
                   <div className="w-20 h-2 bg-gray-200 rounded-full">
-                    <div className="w-8 h-2 bg-purple-500 rounded-full"></div>
+                    <div 
+                      className="h-2 bg-purple-500 rounded-full" 
+                      style={{ width: `${userDistribution.total > 0 ? (userDistribution.healthOfficials / userDistribution.total) * 100 : 0}%` }}
+                    ></div>
                   </div>
-                  <span className="text-sm text-gray-600">234</span>
+                  <span className="text-sm text-gray-600">{userDistribution.healthOfficials.toLocaleString()}</span>
                 </div>
               </div>
               
@@ -453,9 +585,12 @@ export default function AdminDashboard() {
                 <span className="text-sm font-medium">Admins</span>
                 <div className="flex items-center space-x-2">
                   <div className="w-20 h-2 bg-gray-200 rounded-full">
-                    <div className="w-2 h-2 bg-red-500 rounded-full"></div>
+                    <div 
+                      className="h-2 bg-red-500 rounded-full" 
+                      style={{ width: `${userDistribution.total > 0 ? (userDistribution.admins / userDistribution.total) * 100 : 0}%` }}
+                    ></div>
                   </div>
-                  <span className="text-sm text-gray-600">12</span>
+                  <span className="text-sm text-gray-600">{userDistribution.admins.toLocaleString()}</span>
                 </div>
               </div>
             </CardContent>

@@ -5,90 +5,87 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Input } from '@/components/ui/input';
-import { AlertTriangle, Bell, CheckCircle, Clock, Users, MapPin, Search, Filter, Send, Volume2 } from 'lucide-react';
-
-const mockAlerts = [
-  { 
-    id: 'ALT001', 
-    title: 'Critical Water Contamination Detected',
-    description: 'High levels of bacterial contamination found in Sector 15 borewell, Gurgaon',
-    location: 'Sector 15, Gurgaon, Haryana',
-    severity: 'critical',
-    type: 'water-quality',
-    affectedUsers: 2340,
-    timestamp: '2025-09-22 14:30',
-    status: 'active',
-    sentTo: ['Health Officials', 'Local Authorities', 'Community Users'],
-    reportedBy: 'Automated System'
-  },
-  { 
-    id: 'ALT002', 
-    title: 'Disease Outbreak Alert - Stomach Illness',
-    description: 'Multiple cases of gastroenteritis reported in Mumbai region',
-    location: 'Andheri, Mumbai, Maharashtra',
-    severity: 'high',
-    type: 'health-outbreak',
-    affectedUsers: 890,
-    timestamp: '2025-09-22 11:15',
-    status: 'investigating',
-    sentTo: ['Health Officials', 'Volunteers'],
-    reportedBy: 'Dr. Priya Sharma'
-  },
-  { 
-    id: 'ALT003', 
-    title: 'Water Supply Disruption',
-    description: 'Municipal water supply interrupted due to pipeline maintenance',
-    location: 'MG Road, Bangalore, Karnataka',
-    severity: 'medium',
-    type: 'supply-disruption',
-    affectedUsers: 1250,
-    timestamp: '2025-09-22 09:00',
-    status: 'resolved',
-    sentTo: ['Community Users', 'Local Authorities'],
-    reportedBy: 'Municipal Corporation'
-  },
-  { 
-    id: 'ALT004', 
-    title: 'Cholera Risk Alert',
-    description: 'Suspected cholera cases reported in rural areas - immediate attention required',
-    location: 'Rural Bihar',
-    severity: 'critical',
-    type: 'health-outbreak',
-    affectedUsers: 5670,
-    timestamp: '2025-09-21 16:45',
-    status: 'active',
-    sentTo: ['Health Officials', 'Emergency Response Team'],
-    reportedBy: 'District Health Officer'
-  },
-  { 
-    id: 'ALT005', 
-    title: 'Water Quality Warning',
-    description: 'Elevated TDS levels detected in community well',
-    location: 'Rajkot, Gujarat',
-    severity: 'low',
-    type: 'water-quality',
-    affectedUsers: 340,
-    timestamp: '2025-09-21 14:20',
-    status: 'monitoring',
-    sentTo: ['Local Volunteers', 'Community Users'],
-    reportedBy: 'Volunteer Team'
-  },
-];
-
-const alertStats = {
-  totalAlerts: 2847,
-  activeAlerts: 28,
-  criticalAlerts: 8,
-  resolvedToday: 15,
-  usersNotified: 45670,
-  responseTime: '12 min',
-};
+import { AlertTriangle, Bell, CheckCircle, MapPin, Search, Filter, Send, Volume2 } from 'lucide-react';
+import {
+  useGetAuthUserQuery,
+  useGetActiveAlertsQuery,
+  useSendAlertByClusterIdsByAdminMutation,
+  useGetAllLocationClustersQuery,
+} from '@/state/api';
+import Loading from '@/components/Loading';
+import React from 'react';
 
 export default function AlertsPage() {
+  const { data: authUser } = useGetAuthUserQuery();
+  const { data: activeAlerts, isLoading: isLoadingAlerts, error: alertsError } = useGetActiveAlertsQuery();
+  const { data: clusters } = useGetAllLocationClustersQuery({});
+  const [sendAlert] = useSendAlertByClusterIdsByAdminMutation();
+
+  // Calculate alert statistics
+  const alertStats = React.useMemo(() => {
+    if (!activeAlerts) return {
+      totalActive: 0,
+      criticalAlerts: 0,
+      highAlerts: 0,
+      mediumAlerts: 0,
+      lowAlerts: 0,
+    };
+
+    return {
+      totalActive: activeAlerts.length,
+      criticalAlerts: activeAlerts.filter(a => a.severity === 'CRITICAL').length,
+      highAlerts: activeAlerts.filter(a => a.severity === 'HIGH').length,
+      mediumAlerts: activeAlerts.filter(a => a.severity === 'MEDIUM').length,
+      lowAlerts: activeAlerts.filter(a => a.severity === 'LOW').length,
+    };
+  }, [activeAlerts]);
+
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+    return date.toLocaleString();
+  };
+
+  const getSeverityColor = (severity: string) => {
+    switch (severity) {
+      case 'CRITICAL': return 'bg-red-100 text-red-700 border-red-200';
+      case 'HIGH': return 'bg-orange-100 text-orange-700 border-orange-200';
+      case 'MEDIUM': return 'bg-yellow-100 text-yellow-700 border-yellow-200';
+      case 'LOW': return 'bg-blue-100 text-blue-700 border-blue-200';
+      default: return 'bg-gray-100 text-gray-700 border-gray-200';
+    }
+  };
+
+  if (isLoadingAlerts) return <Loading />;
+
+  if (alertsError) {
+    return (
+      <DashboardLayout 
+        userType="admin"
+        userName={authUser?.userInfo?.name || "Admin User"}
+        userEmail={authUser?.userInfo?.email || "admin@jeevandhara.gov.in"}
+      >
+        <div className="flex items-center justify-center h-96">
+          <div className="text-center">
+            <AlertTriangle className="w-12 h-12 text-red-500 mx-auto mb-4" />
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">Error Loading Alerts</h3>
+            <p className="text-gray-600 mb-4">
+              {(alertsError as any)?.message || 'Unable to fetch alerts data'}
+            </p>
+            <p className="text-sm text-gray-500">
+              Please check if the server is running and try refreshing the page.
+            </p>
+          </div>
+        </div>
+      </DashboardLayout>
+    );
+  }
+
   return (
-    <DashboardLayout userType="admin">
+    <DashboardLayout 
+      userType="admin"
+      userName={authUser?.userInfo?.name || "Admin User"}
+      userEmail={authUser?.userInfo?.email || "admin@jeevandhara.gov.in"}
+    >
       <div className="space-y-6">
         <div className="flex justify-between items-center">
           <div>
@@ -108,70 +105,59 @@ export default function AlertsPage() {
         </div>
 
         {/* Alert Statistics */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Alerts</CardTitle>
-              <Bell className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{alertStats.totalAlerts.toLocaleString()}</div>
-              <p className="text-xs text-muted-foreground">All time</p>
-            </CardContent>
-          </Card>
-
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Active Alerts</CardTitle>
-              <AlertTriangle className="h-4 w-4 text-red-600" />
+              <Bell className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-red-600">{alertStats.activeAlerts}</div>
-              <p className="text-xs text-muted-foreground">Needs attention</p>
+              <div className="text-2xl font-bold">{alertStats.totalActive}</div>
+              <p className="text-xs text-muted-foreground">Currently active</p>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Critical Alerts</CardTitle>
-              <AlertTriangle className="h-4 w-4 text-red-700" />
+              <CardTitle className="text-sm font-medium">Critical</CardTitle>
+              <AlertTriangle className="h-4 w-4 text-red-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-red-700">{alertStats.criticalAlerts}</div>
+              <div className="text-2xl font-bold text-red-600">{alertStats.criticalAlerts}</div>
+              <p className="text-xs text-muted-foreground">Immediate action</p>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">High Priority</CardTitle>
+              <AlertTriangle className="h-4 w-4 text-orange-600" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold text-orange-600">{alertStats.highAlerts}</div>
               <p className="text-xs text-muted-foreground">High priority</p>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Resolved Today</CardTitle>
-              <CheckCircle className="h-4 w-4 text-green-600" />
+              <CardTitle className="text-sm font-medium">Medium</CardTitle>
+              <AlertTriangle className="h-4 w-4 text-yellow-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-green-600">{alertStats.resolvedToday}</div>
-              <p className="text-xs text-muted-foreground">Today's resolution</p>
+              <div className="text-2xl font-bold text-yellow-600">{alertStats.mediumAlerts}</div>
+              <p className="text-xs text-muted-foreground">Medium priority</p>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Users Notified</CardTitle>
-              <Users className="h-4 w-4 text-blue-600" />
+              <CardTitle className="text-sm font-medium">Low Priority</CardTitle>
+              <CheckCircle className="h-4 w-4 text-blue-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-blue-600">{alertStats.usersNotified.toLocaleString()}</div>
-              <p className="text-xs text-muted-foreground">This month</p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Avg Response Time</CardTitle>
-              <Clock className="h-4 w-4 text-purple-600" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-purple-600">{alertStats.responseTime}</div>
-              <p className="text-xs text-muted-foreground">Average response</p>
+              <div className="text-2xl font-bold text-blue-600">{alertStats.lowAlerts}</div>
+              <p className="text-xs text-muted-foreground">Monitoring</p>
             </CardContent>
           </Card>
         </div>
@@ -181,133 +167,84 @@ export default function AlertsPage() {
           <CardHeader>
             <div className="flex justify-between items-center">
               <div>
-                <CardTitle>Alert Management Dashboard</CardTitle>
+                <CardTitle>Active Alerts Dashboard</CardTitle>
                 <CardDescription>Monitor and manage all system alerts and notifications</CardDescription>
               </div>
               <div className="flex space-x-2">
-                <div className="relative">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-                  <Input placeholder="Search alerts..." className="pl-10 w-64" />
-                </div>
                 <Button variant="outline">
                   <Filter className="w-4 h-4 mr-2" />
                   Filter
+                </Button>
+                <Button className="bg-red-600 hover:bg-red-700">
+                  <Send className="w-4 h-4 mr-2" />
+                  Send New Alert
                 </Button>
               </div>
             </div>
           </CardHeader>
           <CardContent>
-            <Tabs defaultValue="all" className="w-full">
-              <TabsList className="grid w-full grid-cols-6">
-                <TabsTrigger value="all">All Alerts</TabsTrigger>
-                <TabsTrigger value="critical">Critical</TabsTrigger>
-                <TabsTrigger value="active">Active</TabsTrigger>
-                <TabsTrigger value="water">Water Quality</TabsTrigger>
-                <TabsTrigger value="health">Health</TabsTrigger>
-                <TabsTrigger value="resolved">Resolved</TabsTrigger>
-              </TabsList>
-              
-              <TabsContent value="all" className="mt-6">
-                <Table>
-                  <TableHeader>
+            <div className="rounded-md border">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Alert Message</TableHead>
+                    <TableHead>Severity</TableHead>
+                    <TableHead>Disease</TableHead>
+                    <TableHead>Cluster</TableHead>
+                    <TableHead>Created</TableHead>
+                    <TableHead>Status</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {!activeAlerts || activeAlerts.length === 0 ? (
                     <TableRow>
-                      <TableHead>Alert ID</TableHead>
-                      <TableHead>Title & Description</TableHead>
-                      <TableHead>Location</TableHead>
-                      <TableHead>Severity</TableHead>
-                      <TableHead>Type</TableHead>
-                      <TableHead>Affected Users</TableHead>
-                      <TableHead>Status</TableHead>
-                      <TableHead>Sent To</TableHead>
-                      <TableHead>Time</TableHead>
-                      <TableHead>Actions</TableHead>
+                      <TableCell colSpan={6} className="text-center py-8 text-muted-foreground">
+                        No active alerts found
+                      </TableCell>
                     </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {mockAlerts.map((alert) => (
-                      <TableRow key={alert.id}>
-                        <TableCell className="font-medium">{alert.id}</TableCell>
+                  ) : (
+                    activeAlerts.map((alert: any) => (
+                      <TableRow key={`alert-${alert.id}-${alert.createdAt}`}>
                         <TableCell>
-                          <div className="max-w-64">
-                            <div className="font-medium text-sm">{alert.title}</div>
-                            <div className="text-xs text-gray-500 mt-1">{alert.description}</div>
-                            <div className="text-xs text-gray-400 mt-1">By: {alert.reportedBy}</div>
+                          <div className="max-w-96">
+                            <div className="font-medium text-sm">{alert.message}</div>
+                            <div className="text-xs text-gray-500 mt-1">
+                              Alert ID: {alert.id}
+                            </div>
                           </div>
                         </TableCell>
                         <TableCell>
-                          <div className="flex items-center space-x-2">
-                            <MapPin className="w-4 h-4 text-gray-400" />
-                            <span className="text-sm">{alert.location}</span>
-                          </div>
-                        </TableCell>
-                        <TableCell>
-                          <Badge 
-                            variant={alert.severity === 'critical' ? 'destructive' : 
-                                   alert.severity === 'high' ? 'secondary' : 
-                                   alert.severity === 'medium' ? 'outline' : 'default'}
-                            className={
-                              alert.severity === 'critical' ? 'bg-red-100 text-red-800' :
-                              alert.severity === 'high' ? 'bg-orange-100 text-orange-800' :
-                              alert.severity === 'medium' ? 'bg-yellow-100 text-yellow-800' :
-                              'bg-green-100 text-green-800'
-                            }
-                          >
-                            {alert.severity.charAt(0).toUpperCase() + alert.severity.slice(1)}
+                          <Badge className={getSeverityColor(alert.severity)}>
+                            {alert.severity}
                           </Badge>
                         </TableCell>
                         <TableCell>
                           <span className="text-sm">
-                            {alert.type.replace('-', ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                            {alert.disease || 'N/A'}
                           </span>
                         </TableCell>
                         <TableCell>
                           <div className="flex items-center space-x-2">
-                            <Users className="w-4 h-4 text-gray-400" />
-                            <span className="font-medium">{alert.affectedUsers.toLocaleString()}</span>
+                            <MapPin className="w-4 h-4 text-gray-400" />
+                            <span className="text-sm">
+                              {alert.locationCluster?.name || 'Unknown'}
+                            </span>
                           </div>
                         </TableCell>
+                        <TableCell className="text-sm text-gray-500">
+                          {formatDate(alert.createdAt)}
+                        </TableCell>
                         <TableCell>
-                          <Badge 
-                            variant={alert.status === 'resolved' ? 'default' : 
-                                   alert.status === 'active' ? 'destructive' : 'secondary'}
-                            className={
-                              alert.status === 'resolved' ? 'bg-green-100 text-green-800' :
-                              alert.status === 'active' ? 'bg-red-100 text-red-800' :
-                              alert.status === 'investigating' ? 'bg-blue-100 text-blue-800' :
-                              'bg-yellow-100 text-yellow-800'
-                            }
-                          >
-                            {alert.status.charAt(0).toUpperCase() + alert.status.slice(1)}
+                          <Badge variant="outline" className="bg-orange-100 text-orange-800">
+                            Active
                           </Badge>
                         </TableCell>
-                        <TableCell>
-                          <div className="max-w-32">
-                            {alert.sentTo.slice(0, 2).map((recipient, index) => (
-                              <span key={index} className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full mr-1 mb-1 inline-block">
-                                {recipient}
-                              </span>
-                            ))}
-                            {alert.sentTo.length > 2 && (
-                              <span className="text-xs text-gray-500">+{alert.sentTo.length - 2} more</span>
-                            )}
-                          </div>
-                        </TableCell>
-                        <TableCell className="text-sm text-gray-500">{alert.timestamp}</TableCell>
-                        <TableCell>
-                          <div className="flex space-x-2">
-                            <Button variant="outline" size="sm">
-                              <Send className="w-3 h-3 mr-1" />
-                              Resend
-                            </Button>
-                            <Button variant="outline" size="sm">View</Button>
-                          </div>
-                        </TableCell>
                       </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </TabsContent>
-            </Tabs>
+                    ))
+                  )}
+                </TableBody>
+              </Table>
+            </div>
           </CardContent>
         </Card>
       </div>

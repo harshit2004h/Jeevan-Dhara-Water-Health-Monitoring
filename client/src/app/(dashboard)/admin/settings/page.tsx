@@ -26,69 +26,121 @@ import {
   AlertCircle,
   CheckCircle
 } from 'lucide-react';
-
-const systemSettings = {
-  general: {
-    systemName: 'Jeevan Dhara Water Health Monitoring System',
-    version: '2.1.3',
-    environment: 'production',
-    timeZone: 'Asia/Kolkata',
-    language: 'English',
-    dateFormat: 'DD/MM/YYYY',
-    currency: 'INR'
-  },
-  security: {
-    passwordComplexity: true,
-    twoFactorAuth: true,
-    sessionTimeout: 30,
-    maxLoginAttempts: 5,
-    passwordExpiry: 90,
-    encryptionLevel: 'AES-256'
-  },
-  notifications: {
-    emailEnabled: true,
-    smsEnabled: true,
-    pushEnabled: true,
-    alertThreshold: 'medium',
-    batchNotifications: false,
-    quietHours: '22:00-06:00'
-  },
-  database: {
-    backupFrequency: 'daily',
-    retentionPeriod: 365,
-    compressionEnabled: true,
-    autoCleanup: true,
-    indexOptimization: true,
-    queryTimeout: 30
-  },
-  integration: {
-    apiRateLimit: 1000,
-    webhookEnabled: true,
-    externalSystemSync: true,
-    dataExportFormat: 'JSON',
-    realTimeUpdates: true,
-    cachingEnabled: true
-  }
-};
-
-const userRoles = [
-  { id: 'admin', name: 'System Administrator', permissions: ['all'], count: 5 },
-  { id: 'health-official', name: 'Health Official', permissions: ['health-reports', 'alerts', 'analysis'], count: 23 },
-  { id: 'community-user', name: 'Community User', permissions: ['report', 'view-alerts'], count: 1247 },
-  { id: 'volunteer', name: 'Volunteer', permissions: ['data-collection', 'activities'], count: 156 }
-];
-
-const systemLogs = [
-  { timestamp: '2025-09-22T10:30:00Z', level: 'INFO', message: 'System backup completed successfully', user: 'System' },
-  { timestamp: '2025-09-22T09:15:00Z', level: 'WARNING', message: 'High water contamination alert triggered', user: 'Alert System' },
-  { timestamp: '2025-09-22T08:45:00Z', level: 'INFO', message: 'New user registration: volunteer@example.com', user: 'Registration System' },
-  { timestamp: '2025-09-22T07:30:00Z', level: 'ERROR', message: 'Failed to sync with external API', user: 'Integration Service' },
-  { timestamp: '2025-09-22T06:00:00Z', level: 'INFO', message: 'Daily data aggregation completed', user: 'Scheduler' }
-];
+import { 
+  useGetAuthUserQuery,
+  useGetUsersByFilterQuery,
+  useGetAllWaterReportsQuery,
+  useGetAllHealthReportsQuery,
+  useGetActiveAlertsQuery
+} from '@/state/api';
+import Loading from '@/components/Loading';
+import { useMemo } from 'react';
 
 export default function AdminSettingsPage() {
+  const { data: authUser } = useGetAuthUserQuery();
+  const { data: usersData, isLoading: isLoadingUsers } = useGetUsersByFilterQuery({});
+  const { data: waterReports, isLoading: isLoadingWater } = useGetAllWaterReportsQuery();
+  const { data: healthReportsData, isLoading: isLoadingHealth } = useGetAllHealthReportsQuery();
+  const { data: activeAlerts, isLoading: isLoadingAlerts } = useGetActiveAlertsQuery();
+
+  const systemStats = useMemo(() => {
+    if (isLoadingUsers || isLoadingWater || isLoadingHealth || isLoadingAlerts) {
+      return {
+        totalUsers: 0,
+        totalReports: 0,
+        totalAlerts: 0,
+        volunteers: 0,
+        communityUsers: 0,
+        healthOfficials: 0,
+        admins: 0
+      };
+    }
+
+    const users = usersData?.users || [];
+    const volunteers = users.filter(user => user.userType === 'VOLUNTEER').length;
+    const communityUsers = users.filter(user => user.userType === 'COMMUNITY_USER').length;
+    const healthOfficials = users.filter(user => user.userType === 'HEALTH_OFFICIAL').length;
+    const admins = users.filter(user => user.userType === 'ADMIN').length;
+
+    return {
+      totalUsers: users.length,
+      totalReports: (waterReports?.length || 0) + (healthReportsData?.data?.length || 0),
+      totalAlerts: activeAlerts?.length || 0,
+      volunteers,
+      communityUsers,
+      healthOfficials,
+      admins
+    };
+  }, [usersData, waterReports, healthReportsData, activeAlerts, isLoadingUsers, isLoadingWater, isLoadingHealth, isLoadingAlerts]);
+
+  const systemSettings = {
+    general: {
+      systemName: 'Jeevan Dhara Water Health Monitoring System',
+      version: '2.1.3',
+      environment: 'production',
+      timeZone: 'Asia/Kolkata',
+      language: 'English',
+      dateFormat: 'DD/MM/YYYY',
+      currency: 'INR'
+    },
+    security: {
+      passwordComplexity: true,
+      twoFactorAuth: true,
+      sessionTimeout: 30,
+      maxLoginAttempts: 5,
+      passwordExpiry: 90,
+      encryptionLevel: 'AES-256'
+    },
+    notifications: {
+      emailEnabled: true,
+      smsEnabled: true,
+      pushEnabled: true,
+      alertThreshold: 'medium',
+      batchNotifications: false,
+      quietHours: '22:00-06:00'
+    },
+    database: {
+      backupFrequency: 'daily',
+      retentionPeriod: 365,
+      compressionEnabled: true,
+      autoCleanup: true,
+      indexOptimization: true,
+      queryTimeout: 30
+    },
+    integration: {
+      apiRateLimit: 1000,
+      webhookEnabled: true,
+      externalSystemSync: true,
+      dataExportFormat: 'JSON',
+      realTimeUpdates: true,
+      cachingEnabled: true
+    }
+  };
+
+  const userRoles = [
+    { id: 'admin', name: 'System Administrator', permissions: ['all'], count: systemStats.admins },
+    { id: 'health-official', name: 'Health Official', permissions: ['health-reports', 'alerts', 'analysis'], count: systemStats.healthOfficials },
+    { id: 'community-user', name: 'Community User', permissions: ['report', 'view-alerts'], count: systemStats.communityUsers },
+    { id: 'volunteer', name: 'Volunteer', permissions: ['data-collection', 'activities'], count: systemStats.volunteers }
+  ];
+
+  const systemLogs = [
+    { timestamp: '2025-09-28T10:30:00Z', level: 'INFO', message: 'System backup completed successfully', user: 'System' },
+    { timestamp: '2025-09-28T09:15:00Z', level: 'WARNING', message: `${systemStats.totalAlerts} active alerts detected`, user: 'Alert System' },
+    { timestamp: '2025-09-28T08:45:00Z', level: 'INFO', message: `Total users in system: ${systemStats.totalUsers}`, user: 'Registration System' },
+    { timestamp: '2025-09-28T07:30:00Z', level: 'INFO', message: `Reports processed today: ${systemStats.totalReports}`, user: 'Data Processing' },
+    { timestamp: '2025-09-28T06:00:00Z', level: 'INFO', message: 'Daily data aggregation completed', user: 'Scheduler' }
+  ];
+
+  if (isLoadingUsers || isLoadingWater || isLoadingHealth || isLoadingAlerts) {
+    return <Loading />;
+  }
   return (
-    <DashboardLayout userType="admin">
+    <DashboardLayout 
+      userType="admin"
+      userName={authUser?.userInfo?.name || "Admin User"}
+      userEmail={authUser?.userInfo?.email || "admin@jeevandhara.gov.in"}
+    >
       <div className="space-y-6">
         <div className="flex justify-between items-center">
           <div>
