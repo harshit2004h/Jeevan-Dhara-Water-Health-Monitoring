@@ -61,8 +61,6 @@ export default function AlertsPage() {
     return (
       <DashboardLayout 
         userType="admin"
-        userName={authUser?.userInfo?.name || "Admin User"}
-        userEmail={authUser?.userInfo?.email || "admin@jeevandhara.gov.in"}
       >
         <div className="flex items-center justify-center h-96">
           <div className="text-center">
@@ -83,8 +81,6 @@ export default function AlertsPage() {
   return (
     <DashboardLayout 
       userType="admin"
-      userName={authUser?.userInfo?.name || "Admin User"}
-      userEmail={authUser?.userInfo?.email || "admin@jeevandhara.gov.in"}
     >
       <div className="space-y-6">
         <div className="flex justify-between items-center">

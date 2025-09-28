@@ -7,11 +7,21 @@ const prisma = new PrismaClient();
 
 export const getWaterQualityReports = async (req: Request, res: Response) => {
   try {
-    const reports = await prisma.waterQualityReport.findMany();
+    const reports = await prisma.waterQualityReport.findMany({
+      include: {
+        cluster: true,
+        communityUser: true,
+        healthOfficial: true,
+        volunteer: true,
+      },
+      orderBy: {
+        createdAt: "desc",
+      },
+    });
     res.status(200).json(reports);
   } catch (error) {
     console.error("Error fetching water quality reports:", error);
-    res.status(500).json({ error: "Error fetching " });
+    res.status(500).json({ error: "Error fetching water quality reports" });
   }
 };
 

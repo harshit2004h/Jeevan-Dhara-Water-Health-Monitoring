@@ -138,8 +138,6 @@ export default function AdminSettingsPage() {
   return (
     <DashboardLayout 
       userType="admin"
-      userName={authUser?.userInfo?.name || "Admin User"}
-      userEmail={authUser?.userInfo?.email || "admin@jeevandhara.gov.in"}
     >
       <div className="space-y-6">
         <div className="flex justify-between items-center">

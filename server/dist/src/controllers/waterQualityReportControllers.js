@@ -19,12 +19,22 @@ const constituencyService_1 = require("../services/constituencyService");
 const prisma = new client_1.PrismaClient();
 const getWaterQualityReports = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
-        const reports = yield prisma.waterQualityReport.findMany();
+        const reports = yield prisma.waterQualityReport.findMany({
+            include: {
+                cluster: true,
+                communityUser: true,
+                healthOfficial: true,
+                volunteer: true,
+            },
+            orderBy: {
+                createdAt: "desc",
+            },
+        });
         res.status(200).json(reports);
     }
     catch (error) {
         console.error("Error fetching water quality reports:", error);
-        res.status(500).json({ error: "Error fetching " });
+        res.status(500).json({ error: "Error fetching water quality reports" });
     }
 });
 exports.getWaterQualityReports = getWaterQualityReports;
