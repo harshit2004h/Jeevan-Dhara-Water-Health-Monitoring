@@ -20,6 +20,8 @@ export default function AlertsPage() {
   const { data: activeAlerts, isLoading: isLoadingAlerts, error: alertsError } = useGetActiveAlertsQuery();
   const { data: clusters } = useGetAllLocationClustersQuery({});
   const [sendAlert] = useSendAlertByClusterIdsByAdminMutation();
+  const [currentPage, setCurrentPage] = React.useState(1);
+  const alertsPerPage = 40;
 
   // Calculate alert statistics
   const alertStats = React.useMemo(() => {
@@ -38,6 +40,17 @@ export default function AlertsPage() {
       mediumAlerts: activeAlerts.filter(a => a.severity === 'MEDIUM').length,
       lowAlerts: activeAlerts.filter(a => a.severity === 'LOW').length,
     };
+  }, [activeAlerts]);
+
+  // Pagination logic
+  const totalPages = Math.ceil((activeAlerts?.length || 0) / alertsPerPage);
+  const startIndex = (currentPage - 1) * alertsPerPage;
+  const endIndex = startIndex + alertsPerPage;
+  const paginatedAlerts = activeAlerts?.slice(startIndex, endIndex) || [];
+
+  // Reset to first page when alerts change
+  React.useEffect(() => {
+    setCurrentPage(1);
   }, [activeAlerts]);
 
   const formatDate = (dateString: string) => {
@@ -192,14 +205,14 @@ export default function AlertsPage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {!activeAlerts || activeAlerts.length === 0 ? (
+                  {!paginatedAlerts || paginatedAlerts.length === 0 ? (
                     <TableRow>
                       <TableCell colSpan={6} className="text-center py-8 text-muted-foreground">
-                        No active alerts found
+                        {!activeAlerts || activeAlerts.length === 0 ? 'No active alerts found' : 'No alerts on this page'}
                       </TableCell>
                     </TableRow>
                   ) : (
-                    activeAlerts.map((alert: any) => (
+                    paginatedAlerts.map((alert: any) => (
                       <TableRow key={`alert-${alert.id}-${alert.createdAt}`}>
                         <TableCell>
                           <div className="max-w-96">
@@ -222,9 +235,16 @@ export default function AlertsPage() {
                         <TableCell>
                           <div className="flex items-center space-x-2">
                             <MapPin className="w-4 h-4 text-gray-400" />
-                            <span className="text-sm">
-                              {alert.locationCluster?.name || 'Unknown'}
-                            </span>
+                            <div>
+                              <div className="text-sm font-medium">
+                                {alert.cluster?.name || clusters?.find(c => c.id === alert.clusterId)?.name || 'Unknown Location'}
+                              </div>
+                              {alert.cluster && (
+                                <div className="text-xs text-gray-500">
+                                  {alert.cluster.city}, {alert.cluster.state}
+                                </div>
+                              )}
+                            </div>
                           </div>
                         </TableCell>
                         <TableCell className="text-sm text-gray-500">
@@ -241,6 +261,36 @@ export default function AlertsPage() {
                 </TableBody>
               </Table>
             </div>
+            
+            {/* Simple Pagination Controls */}
+            {activeAlerts && activeAlerts.length > alertsPerPage && (
+              <div className="flex items-center justify-between px-4 py-4 border-t">
+                <div className="text-sm text-gray-600">
+                  Showing {startIndex + 1}-{Math.min(endIndex, activeAlerts.length)} of {activeAlerts.length} alerts
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                    disabled={currentPage === 1}
+                  >
+                    Previous
+                  </Button>
+                  <span className="text-sm text-gray-600">
+                    Page {currentPage} of {totalPages}
+                  </span>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                    disabled={currentPage === totalPages}
+                  >
+                    Next
+                  </Button>
+                </div>
+              </div>
+            )}
           </CardContent>
         </Card>
       </div>

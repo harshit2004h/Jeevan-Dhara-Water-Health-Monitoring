@@ -31,6 +31,8 @@ export default function UserManagementPage() {
   const [editingUser, setEditingUser] = React.useState<any>(null);
   const [editFormData, setEditFormData] = React.useState<any>({});
   const [isEditDialogOpen, setIsEditDialogOpen] = React.useState(false);
+  const [currentPage, setCurrentPage] = React.useState(1);
+  const usersPerPage = 30;
   
   const { data: authUser } = useGetAuthUserQuery();
   
@@ -67,6 +69,17 @@ export default function UserManagementPage() {
       user.phone?.includes(searchTerm)
     );
   }, [usersData, searchTerm]);
+
+  // Calculate pagination
+  const totalPages = Math.ceil(filteredUsers.length / usersPerPage);
+  const startIndex = (currentPage - 1) * usersPerPage;
+  const endIndex = startIndex + usersPerPage;
+  const paginatedUsers = filteredUsers.slice(startIndex, endIndex);
+
+  // Reset to first page when search term or active tab changes
+  React.useEffect(() => {
+    setCurrentPage(1);
+  }, [searchTerm, activeTab]);
   
   // Calculate user statistics
   const userStats = React.useMemo(() => {
@@ -330,14 +343,14 @@ export default function UserManagementPage() {
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {filteredUsers.length === 0 ? (
+                      {paginatedUsers.length === 0 ? (
                         <TableRow>
                           <TableCell colSpan={7} className="text-center py-8 text-muted-foreground">
                             {searchTerm ? `No users found matching "${searchTerm}"` : 'No users found'}
                           </TableCell>
                         </TableRow>
                       ) : (
-                        filteredUsers.map((user: any) => (
+                        paginatedUsers.map((user: any) => (
                           <TableRow key={`${user.userType}-${user.id}-${user.cognitoId}`}>
                             <TableCell className="font-medium">{user.name}</TableCell>
                             <TableCell>{user.email}</TableCell>
@@ -379,6 +392,36 @@ export default function UserManagementPage() {
                     </TableBody>
                   </Table>
                 </div>
+                
+                {/* Simple Pagination Controls */}
+                {filteredUsers.length > usersPerPage && (
+                  <div className="flex items-center justify-between px-4 py-4 border-t">
+                    <div className="text-sm text-gray-600">
+                      Showing {startIndex + 1}-{Math.min(endIndex, filteredUsers.length)} of {filteredUsers.length} users
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                        disabled={currentPage === 1}
+                      >
+                        Previous
+                      </Button>
+                      <span className="text-sm text-gray-600">
+                        Page {currentPage} of {totalPages}
+                      </span>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                        disabled={currentPage === totalPages}
+                      >
+                        Next
+                      </Button>
+                    </div>
+                  </div>
+                )}
               </div>
             </Tabs>
           </CardContent>
