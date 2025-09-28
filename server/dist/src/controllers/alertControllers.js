@@ -225,27 +225,37 @@ const sendAlertByClusterId = (req, res) => __awaiter(void 0, void 0, void 0, fun
         // Calculate cluster threshold based on state population (20% of population)
         const clusterThreshold = 10;
         // 0.02 *
-        // (cluster.state === "Assam"
+        // (cluster.state === "Assam"                 //Assamese
         //   ? 200000
-        //   : cluster.state === "Arunachal Pradesh"
+        //   : cluster.state === "Arunachal Pradesh"  //Tibetan
         //   ? 20000
-        //   : cluster.state === "Manipur"
+        //   : cluster.state === "Manipur"            //Meitei
         //   ? 40000
-        //   : cluster.state === "Meghalaya"
+        //   : cluster.state === "Meghalaya"          //Khasi
         //   ? 45000
-        //   : cluster.state === "Mizoram"
+        //   : cluster.state === "Mizoram"            //Mizo
         //   ? 25000
-        //   : cluster.state === "Nagaland"
+        //   : cluster.state === "Nagaland"           //Tibetan, Hindi
         //   ? 30000
-        //   : cluster.state === "Sikkim"
+        //   : cluster.state === "Sikkim"             //Nepali
         //   ? 15000
-        //   : cluster.state === "Tripura"
+        //   : cluster.state === "Tripura"            //Kokborok
         //   ? 50000
         //   : 250000);
         // Check if affected count meets or exceeds the threshold
         if (cluster.affected >= clusterThreshold) {
             // Predefined values
-            const message = "CRITICAL Health Alert: Chances of water-borne disease outbreak in your area. Boil all drinking water. If you have diarrhea or vomiting, visit the nearest health center immediately.";
+            const message = {
+                English: "CRITICAL Health Alert: Chances of water-borne disease outbreak in your area. Boil all drinking water. If you have diarrhoea or vomiting, visit the nearest health center immediately. Health is Important. Team Jeevan Dhara.",
+                Assamese: "jatil swasthya satarkabanee: aaponar ansolot panijonit rugor praadurvawor samvawona. sakalo khowa pani utlai lauk. diaria ba bomi hoele lage lage osarar swasthya kendroloi jauk. swasthya gurutwopurn. tim jibon dhora.",
+                Hindi: "gambheer svaasthy chetaavanee: aapake kshetr mein jal-janit rog phailane kee sambhaavana hai. peene ka saara paanee ubaalakar pien. agar aapako dast ya ultee ho rahee hai, to turant nazadeekee svaasthy kendr jaen. svaasthy mahatvapoorn hai. teem jeevan dhaara.",
+                Meitei: "Critical Health Alert: Nahakki lamda nungshibi ngasi ishing-na hanna khudongchaba thokpa matam lei. Nattraga ishing pumnamak thabak-gi matamda ahanba phao oiraba oina khudongchak touru. Nahakna diarrhoea amadi vomiting leitana, madu phangba matamda chingmi leiriba health center-gi mamangda chatlu. Nahakki houbok ama oirabadi saharuk-u. Team Jeevan Dhara.",
+                Khasi: "KA JINGPYNBNA BA KHRAW shaphang ka koit ka khiah: Ka jingma jong ka jingpang ba mih na ka um ha ka thain jong phi. Pynkhluit ia ka um dih baroh. Lada phi don ka jingpang jyrhoh ne jyrhoh, leit mardor sha ki jaka ai jingsumar kiba jan tam. Ka Koit ka Khiah ka long kaba Kongsan. Team jeevan dhara.",
+                Mizo: "CRITICAL Health Alert: I awmna hmunah tui atanga natna kai theihna a awm. Tui in tur zawng zawng chu chhum rawh. Diarrhea emaw, luak chhuak emaw i neih chuan health centre hnai ber pan nghal rawh. Hriselna a Pawimawh. Team Jeevan Dhara chuan a rawn ti a.",
+                Tibetan: "phrod bsten nyen brda khyed rang gi sa khul du chu las byung bi nad yams gos khyab kyi go skabs yod thung chu tshang ma bskol dgos bshal nad dang bshal nad byung tshe myur du nye gram gyi phrod bsten khang du bskyod dgos phrod bsten gal chen po red ru khag ji wan dha ra",
+                Nepali: "Gambhira swasthya chetawani: Tapaiko kshetrama panijanya roga phailine sambhawana cha. Sabai piune pani umalera piunuhos. Yadi tapailai jhadapakhala wa banta bhaeko cha bhane, turuntai najikako swasthya kendrama januhos. Swasthya mahattwapurna cha. Team Jeevan Dhara.",
+                Kokborok: "KHUMULWNG KHLAIMUNG: Nini amchaio twi bai wngwi bemar wngwi mano. Joto nungnai twi no boil khai di. Nwng thwngwi eba thwngwi tongkhe, dakti dakti khe ganani health center o thangdi. Hospital ni kok belai nangkukmani kok. Team jeevan dhara.",
+            };
             const severity = "CRITICAL";
             const disease = client_1.Disease.OTHER;
             // Fetch all user types from the specified cluster (send to ALL by default)
@@ -310,10 +320,27 @@ const sendAlertByClusterId = (req, res) => __awaiter(void 0, void 0, void 0, fun
                 });
             }
             console.log(`Sending alerts to ${usersWithValidPhones.length} users with valid phone numbers`);
+            const messageFinal = cluster.state === "Assam"
+                ? message.Assamese
+                : cluster.state === "Arunachal Pradesh"
+                    ? message.Tibetan
+                    : cluster.state === "Manipur"
+                        ? message.Meitei
+                        : cluster.state === "Meghalaya"
+                            ? message.Khasi
+                            : cluster.state === "Mizoram"
+                                ? message.Mizo
+                                : cluster.state === "Nagaland"
+                                    ? message.Tibetan
+                                    : cluster.state === "Sikkim"
+                                        ? message.Nepali
+                                        : cluster.state === "Tripura"
+                                            ? message.Kokborok
+                                            : message.Hindi;
             // Create alert in the database for the cluster
             const alertCreated = yield prisma.alert.create({
                 data: {
-                    message: message,
+                    message: message.English,
                     description: `Critical health alert sent to all users in cluster ${clusterIdNum}`,
                     disease: disease,
                     severity: severity,
@@ -324,7 +351,7 @@ const sendAlertByClusterId = (req, res) => __awaiter(void 0, void 0, void 0, fun
             const smsResults = yield Promise.allSettled(usersWithValidPhones.map((user) => __awaiter(void 0, void 0, void 0, function* () {
                 try {
                     const result = yield twilioClient.messages.create({
-                        body: `${severity} Alert: ${message} - Health Authority`,
+                        body: `${severity} Alert: ${messageFinal} - Health Authority`,
                         from: process.env.TWILIO_PHONE_NUMBER,
                         to: user.phone,
                     });
@@ -352,7 +379,7 @@ const sendAlertByClusterId = (req, res) => __awaiter(void 0, void 0, void 0, fun
                     const result = yield twilioClient.calls.create({
                         twiml: `<Response>
                       <Say language="hi-IN">
-                        ${severity} Alert: ${message} - Health Authority
+                        ${severity} Alert: ${messageFinal} - Health Authority
                       </Say>
                     </Response>`,
                         from: process.env.TWILIO_PHONE_NUMBER,
@@ -553,13 +580,11 @@ const getAllAlerts = (req, res) => __awaiter(void 0, void 0, void 0, function* (
                     },
                 },
             },
-            orderBy: [
-                { severity: "desc" },
-                { createdAt: "desc" },
-            ],
+            orderBy: [{ severity: "desc" }, { createdAt: "desc" }],
         });
         // Transform alerts to include additional computed fields
-        const transformedAlerts = alerts.map((alert) => {
+        const transformedAlerts = alerts
+            .map((alert) => {
             const createdAt = new Date(alert.createdAt);
             const now = new Date();
             const timeDiff = now.getTime() - createdAt.getTime();
@@ -579,30 +604,37 @@ const getAllAlerts = (req, res) => __awaiter(void 0, void 0, void 0, function* (
             if (status && status !== "all" && status !== alertStatus) {
                 return null;
             }
-            return Object.assign(Object.assign({}, alert), { status: alertStatus, estimatedAffectedPopulation: alert.cluster.affected, resolutionTime: daysSinceCreation > 0 ? daysSinceCreation * 24 : null, assignedTeam: alert.severity === "CRITICAL" ? "Emergency Response Team Alpha" :
-                    alert.severity === "HIGH" ? "Disease Surveillance Unit" :
-                        alert.severity === "MEDIUM" ? "Environmental Health Unit" :
-                            "Community Health Team", actionsTaken: [
+            return Object.assign(Object.assign({}, alert), { status: alertStatus, estimatedAffectedPopulation: alert.cluster.affected, resolutionTime: daysSinceCreation > 0 ? daysSinceCreation * 24 : null, assignedTeam: alert.severity === "CRITICAL"
+                    ? "Emergency Response Team Alpha"
+                    : alert.severity === "HIGH"
+                        ? "Disease Surveillance Unit"
+                        : alert.severity === "MEDIUM"
+                            ? "Environmental Health Unit"
+                            : "Community Health Team", actionsTaken: [
                     "Initial assessment completed",
                     "Notifications sent to relevant authorities",
-                    alert.severity === "CRITICAL" ? "Emergency response activated" : "Standard monitoring initiated",
+                    alert.severity === "CRITICAL"
+                        ? "Emergency response activated"
+                        : "Standard monitoring initiated",
                     "Community alert issued",
                 ] });
-        }).filter(Boolean);
+        })
+            .filter(Boolean);
         // Calculate statistics
         const now = new Date();
         const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
         const validAlerts = transformedAlerts.filter((a) => a !== null);
         const statistics = {
             totalAlerts: validAlerts.length,
-            activeAlerts: validAlerts.filter(a => a.status === "active").length,
-            resolvedToday: validAlerts.filter(a => {
+            activeAlerts: validAlerts.filter((a) => a.status === "active").length,
+            resolvedToday: validAlerts.filter((a) => {
                 return a.status === "resolved" && new Date(a.createdAt) >= todayStart;
             }).length,
-            criticalAlerts: validAlerts.filter(a => a.severity === "CRITICAL").length,
-            highAlerts: validAlerts.filter(a => a.severity === "HIGH").length,
-            mediumAlerts: validAlerts.filter(a => a.severity === "MEDIUM").length,
-            lowAlerts: validAlerts.filter(a => a.severity === "LOW").length,
+            criticalAlerts: validAlerts.filter((a) => a.severity === "CRITICAL")
+                .length,
+            highAlerts: validAlerts.filter((a) => a.severity === "HIGH").length,
+            mediumAlerts: validAlerts.filter((a) => a.severity === "MEDIUM").length,
+            lowAlerts: validAlerts.filter((a) => a.severity === "LOW").length,
             avgResolutionTime: 18.4, // This would be calculated from actual resolution times
         };
         res.status(200).json({
@@ -662,23 +694,36 @@ const getAlertById = (req, res) => __awaiter(void 0, void 0, void 0, function* (
         else {
             alertStatus = "monitoring";
         }
-        const detailedAlert = Object.assign(Object.assign({}, alert), { status: alertStatus, estimatedAffectedPopulation: alert.cluster.affected, resolutionTime: daysSinceCreation > 0 ? daysSinceCreation * 24 : null, assignedTeam: alert.severity === "CRITICAL" ? "Emergency Response Team Alpha" :
-                alert.severity === "HIGH" ? "Disease Surveillance Unit" :
-                    alert.severity === "MEDIUM" ? "Environmental Health Unit" :
-                        "Community Health Team", actionsTaken: [
+        const detailedAlert = Object.assign(Object.assign({}, alert), { status: alertStatus, estimatedAffectedPopulation: alert.cluster.affected, resolutionTime: daysSinceCreation > 0 ? daysSinceCreation * 24 : null, assignedTeam: alert.severity === "CRITICAL"
+                ? "Emergency Response Team Alpha"
+                : alert.severity === "HIGH"
+                    ? "Disease Surveillance Unit"
+                    : alert.severity === "MEDIUM"
+                        ? "Environmental Health Unit"
+                        : "Community Health Team", actionsTaken: [
                 "Initial assessment completed",
                 "Community notifications sent",
                 "Health officials alerted",
-                alert.severity === "CRITICAL" ? "Emergency protocols activated" : "Standard monitoring procedures initiated",
+                alert.severity === "CRITICAL"
+                    ? "Emergency protocols activated"
+                    : "Standard monitoring procedures initiated",
                 "Water quality testing scheduled",
-            ], healthRisk: alert.severity === "CRITICAL" ? "immediate" :
-                alert.severity === "HIGH" ? "high" :
-                    alert.severity === "MEDIUM" ? "moderate" :
-                        "low", sourceType: "Automated Health Monitoring System", coordinates: `${alert.cluster.city}, ${alert.cluster.state}`, reportedBy: "Health Monitoring System", estimatedResolution: new Date(createdAt.getTime() + (alert.severity === "CRITICAL" ? 2 * 24 * 60 * 60 * 1000 :
-                alert.severity === "HIGH" ? 5 * 24 * 60 * 60 * 1000 :
-                    7 * 24 * 60 * 60 * 1000)).toISOString(), category: alert.disease === "CHOLERA" || alert.disease === "DYSENTERY" ? "disease-outbreak" :
-                alert.disease === "OTHER" ? "water-contamination" :
-                    "health-alert" });
+            ], healthRisk: alert.severity === "CRITICAL"
+                ? "immediate"
+                : alert.severity === "HIGH"
+                    ? "high"
+                    : alert.severity === "MEDIUM"
+                        ? "moderate"
+                        : "low", sourceType: "Automated Health Monitoring System", coordinates: `${alert.cluster.city}, ${alert.cluster.state}`, reportedBy: "Health Monitoring System", estimatedResolution: new Date(createdAt.getTime() +
+                (alert.severity === "CRITICAL"
+                    ? 2 * 24 * 60 * 60 * 1000
+                    : alert.severity === "HIGH"
+                        ? 5 * 24 * 60 * 60 * 1000
+                        : 7 * 24 * 60 * 60 * 1000)).toISOString(), category: alert.disease === "CHOLERA" || alert.disease === "DYSENTERY"
+                ? "disease-outbreak"
+                : alert.disease === "OTHER"
+                    ? "water-contamination"
+                    : "health-alert" });
         res.status(200).json(detailedAlert);
     }
     catch (error) {

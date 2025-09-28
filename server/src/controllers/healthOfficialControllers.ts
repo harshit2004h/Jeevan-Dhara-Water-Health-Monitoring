@@ -688,7 +688,12 @@ export const updateHealthOfficialById = async (req: Request, res: Response) => {
 
     // Handle hospital location update if hospital address fields are provided
     let newHospitalLocation = null;
-    if (hosptialAddress || hosptialCity || hosptialState || hosptialPostalCode) {
+    if (
+      hosptialAddress ||
+      hosptialCity ||
+      hosptialState ||
+      hosptialPostalCode
+    ) {
       // Delete old hospital location if it exists
       if (healthOfficial.hospitalLocationId) {
         await prisma.location.delete({
@@ -779,7 +784,9 @@ export const updateHealthOfficialById = async (req: Request, res: Response) => {
         }),
         ...(newLocation && { locationId: newLocation.id }),
         ...(newCluster && { clusterId: newCluster.id }),
-        ...(newHospitalLocation && { hospitalLocationId: newHospitalLocation.id }),
+        ...(newHospitalLocation && {
+          hospitalLocationId: newHospitalLocation.id,
+        }),
       },
     });
 
@@ -896,9 +903,10 @@ export const getUsersByDisease = async (req: Request, res: Response) => {
 
     // Extract unique users from reports
     const usersMap = new Map();
-    
+
     healthReports.forEach((report) => {
-      const user = report.communityUser || report.volunteer || report.healthOfficial;
+      const user =
+        report.communityUser || report.volunteer || report.healthOfficial;
       if (user && !usersMap.has(user.cognitoId)) {
         usersMap.set(user.cognitoId, {
           cognitoId: user.cognitoId,
@@ -937,15 +945,59 @@ export const fetchHealthOfficialsByClusterId = async (
   res: Response
 ) => {
   try {
-    const {clusterId} = req.body;
+    const { clusterId } = req.params;
+
+    if (!clusterId) {
+      return res.status(400).json({
+        message: "Cluster ID parameter is required.",
+      });
+    }
+
+    const clusterIdNumber = parseInt(clusterId);
+    if (isNaN(clusterIdNumber)) {
+      return res.status(400).json({
+        message: "Cluster ID must be a valid number.",
+      });
+    }
 
     const healthOfficials = await prisma.healthOfficial.findMany({
-      where: { clusterId: Number(clusterId) },
+      where: { clusterId: clusterIdNumber },
+      include: {
+        location: {
+          select: {
+            id: true,
+            address: true,
+            city: true,
+            state: true,
+            country: true,
+            postalCode: true,
+          },
+        },
+        hospitalLocation: {
+          select: {
+            id: true,
+            address: true,
+            city: true,
+            state: true,
+            country: true,
+            postalCode: true,
+          },
+        },
+        cluster: {
+          select: {
+            id: true,
+            name: true,
+            city: true,
+            state: true,
+          },
+        },
+      },
     });
 
     res.status(200).json(healthOfficials);
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
+    console.error("Error fetching health officials by cluster:", error);
     res.status(500).json({
       message: "Failed to fetch health officials by cluster ID.",
       error: errorMessage,
@@ -997,18 +1049,18 @@ export const getTotalCasesByState = async (req: Request, res: Response) => {
     const diseaseStats = allReports.reduce((acc: any, report: any) => {
       const disease = report.diseasePredicted;
       const severity = report.severity;
-      
+
       if (!acc[disease]) {
         acc[disease] = { total: 0, mild: 0, moderate: 0, severe: 0 };
       }
-      
+
       acc[disease].total++;
-      if (typeof severity === 'number') {
+      if (typeof severity === "number") {
         if (severity < 0.33) acc[disease].mild++;
         else if (severity < 0.66) acc[disease].moderate++;
         else acc[disease].severe++;
       }
-      
+
       return acc;
     }, {});
 
@@ -1077,18 +1129,18 @@ export const getTotalCasesByCity = async (req: Request, res: Response) => {
     const diseaseStats = allReports.reduce((acc: any, report: any) => {
       const disease = report.diseasePredicted;
       const severity = report.severity;
-      
+
       if (!acc[disease]) {
         acc[disease] = { total: 0, mild: 0, moderate: 0, severe: 0 };
       }
-      
+
       acc[disease].total++;
-      if (typeof severity === 'number') {
+      if (typeof severity === "number") {
         if (severity < 0.33) acc[disease].mild++;
         else if (severity < 0.66) acc[disease].moderate++;
         else acc[disease].severe++;
       }
-      
+
       return acc;
     }, {});
 

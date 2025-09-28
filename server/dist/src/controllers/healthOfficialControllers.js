@@ -525,7 +525,10 @@ const updateHealthOfficialById = (req, res) => __awaiter(void 0, void 0, void 0,
         }
         // Handle hospital location update if hospital address fields are provided
         let newHospitalLocation = null;
-        if (hosptialAddress || hosptialCity || hosptialState || hosptialPostalCode) {
+        if (hosptialAddress ||
+            hosptialCity ||
+            hosptialState ||
+            hosptialPostalCode) {
             // Delete old hospital location if it exists
             if (healthOfficial.hospitalLocationId) {
                 yield prisma.location.delete({
@@ -588,7 +591,9 @@ const updateHealthOfficialById = (req, res) => __awaiter(void 0, void 0, void 0,
                 doctorsAvailable: safeParseInt(doctorsAvailable),
             })), (emergencyContact && { emergencyContact })), (safeParseInt(emergencyWardsAvailable) !== undefined && {
                 emergencyWardsAvailable: safeParseInt(emergencyWardsAvailable),
-            })), (newLocation && { locationId: newLocation.id })), (newCluster && { clusterId: newCluster.id })), (newHospitalLocation && { hospitalLocationId: newHospitalLocation.id })),
+            })), (newLocation && { locationId: newLocation.id })), (newCluster && { clusterId: newCluster.id })), (newHospitalLocation && {
+                hospitalLocationId: newHospitalLocation.id,
+            })),
         });
         res.status(200).json(updatedHealthOfficial);
     }
@@ -732,14 +737,56 @@ const getUsersByDisease = (req, res) => __awaiter(void 0, void 0, void 0, functi
 exports.getUsersByDisease = getUsersByDisease;
 const fetchHealthOfficialsByClusterId = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
-        const { clusterId } = req.body;
+        const { clusterId } = req.params;
+        if (!clusterId) {
+            return res.status(400).json({
+                message: "Cluster ID parameter is required.",
+            });
+        }
+        const clusterIdNumber = parseInt(clusterId);
+        if (isNaN(clusterIdNumber)) {
+            return res.status(400).json({
+                message: "Cluster ID must be a valid number.",
+            });
+        }
         const healthOfficials = yield prisma.healthOfficial.findMany({
-            where: { clusterId: Number(clusterId) },
+            where: { clusterId: clusterIdNumber },
+            include: {
+                location: {
+                    select: {
+                        id: true,
+                        address: true,
+                        city: true,
+                        state: true,
+                        country: true,
+                        postalCode: true,
+                    },
+                },
+                hospitalLocation: {
+                    select: {
+                        id: true,
+                        address: true,
+                        city: true,
+                        state: true,
+                        country: true,
+                        postalCode: true,
+                    },
+                },
+                cluster: {
+                    select: {
+                        id: true,
+                        name: true,
+                        city: true,
+                        state: true,
+                    },
+                },
+            },
         });
         res.status(200).json(healthOfficials);
     }
     catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);
+        console.error("Error fetching health officials by cluster:", error);
         res.status(500).json({
             message: "Failed to fetch health officials by cluster ID.",
             error: errorMessage,
@@ -791,7 +838,7 @@ const getTotalCasesByState = (req, res) => __awaiter(void 0, void 0, void 0, fun
                 acc[disease] = { total: 0, mild: 0, moderate: 0, severe: 0 };
             }
             acc[disease].total++;
-            if (typeof severity === 'number') {
+            if (typeof severity === "number") {
                 if (severity < 0.33)
                     acc[disease].mild++;
                 else if (severity < 0.66)
@@ -866,7 +913,7 @@ const getTotalCasesByCity = (req, res) => __awaiter(void 0, void 0, void 0, func
                 acc[disease] = { total: 0, mild: 0, moderate: 0, severe: 0 };
             }
             acc[disease].total++;
-            if (typeof severity === 'number') {
+            if (typeof severity === "number") {
                 if (severity < 0.33)
                     acc[disease].mild++;
                 else if (severity < 0.66)

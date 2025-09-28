@@ -14,8 +14,8 @@ interface InitialStateTypes {
 export const initialState: InitialStateTypes = {
   isFiltersFullOpen: false,
   filters: {
-    location: "Assam",
-    coordinates: [91.73180119876639, 26.158919509327944],
+    location: "Tamlu",
+    coordinates: [94.7451, 26.6729],
   },
   viewMode: "grid",
 };

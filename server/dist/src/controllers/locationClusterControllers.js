@@ -81,6 +81,7 @@ const getLocationClustersByFilter = (req, res) => __awaiter(void 0, void 0, void
             lc."createdAt",
             lc."updatedAt",
             lc.count,
+            lc.affected,
             lc.city,
             lc.state,
             json_build_object(
@@ -143,6 +144,7 @@ const getAllLocationClusters = (req, res) => __awaiter(void 0, void 0, void 0, f
             lc."createdAt",
             lc."updatedAt",
             lc.count,
+            lc.affected,
             lc.city,
             lc.state,
             json_build_object(

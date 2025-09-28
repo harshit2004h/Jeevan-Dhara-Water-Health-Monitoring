@@ -97,17 +97,17 @@ const MapClusters = () => {
           ]);
 
           // Create cluster marker style with count
-          const count = cluster.count || 1;
+          const affectedCount = cluster.affected || 0;
           const markerStyle = new Style({
             image: new Circle({
-              radius: Math.max(15, Math.min(30, 10 + count)), // Size based on count
+              radius: Math.max(15, Math.min(30, 10 + affectedCount * 0.5)), // Size based on affected count
               fill: new Fill({
                 color:
-                  count > 50
-                    ? "rgba(239, 68, 68, 0.8)" // Red for high count
-                    : count > 20
-                    ? "rgba(251, 146, 60, 0.8)" // Orange for medium count
-                    : "rgba(34, 197, 94, 0.8)", // Green for low count
+                  affectedCount >= 10
+                    ? "rgba(239, 68, 68, 0.8)" // Red for high affected count (>=10)
+                    : affectedCount >= 5
+                    ? "rgba(251, 146, 60, 0.8)" // Orange for medium affected count (>=5)
+                    : "rgba(34, 197, 94, 0.8)", // Green for low affected count (<5)
               }),
               stroke: new Stroke({
                 color: "white",
@@ -115,7 +115,7 @@ const MapClusters = () => {
               }),
             }),
             text: new Text({
-              text: count.toString(),
+              text: affectedCount.toString(),
               fill: new Fill({
                 color: "white",
               }),
@@ -211,7 +211,7 @@ const MapClusters = () => {
                 <p class="text-sm">Location: ${cluster.city || "Unknown"}, ${
               cluster.state || "Unknown"
             }</p>
-                <p class="text-sm">Count: ${cluster.count || 0} records</p>
+                <p class="text-sm">Affected: ${cluster.affected || 0} people</p>
                 <p class="text-sm text-gray-600">${
                   cluster.description || "No description available"
                 }</p>
@@ -298,19 +298,19 @@ const MapClusters = () => {
     <div className="basis-5/12 grow relative rounded-xl">
       {/* Info panel */}
       <div className="absolute top-4 right-4 z-10 bg-white rounded-md shadow-md p-3 max-w-xs">
-        <h3 className="font-semibold text-sm mb-2">Location Clusters</h3>
+        <h3 className="font-semibold text-sm mb-2">Affected Count</h3>
         <div className="text-xs space-y-1">
           <div className="flex items-center gap-2">
             <div className="w-4 h-4 bg-green-500 rounded-full"></div>
-            <span>Low density (&lt;20)</span>
+            <span>Low (&lt;5 affected)</span>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-4 h-4 bg-orange-500 rounded-full"></div>
-            <span>Medium density (20-50)</span>
+            <span>Medium (5-9 affected)</span>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-4 h-4 bg-red-500 rounded-full"></div>
-            <span>High density (&gt;50)</span>
+            <span>High (≥10 affected)</span>
           </div>
         </div>
         {locationClusters && (

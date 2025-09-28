@@ -93,6 +93,7 @@ export const getLocationClustersByFilter = async (
             lc."createdAt",
             lc."updatedAt",
             lc.count,
+            lc.affected,
             lc.city,
             lc.state,
             json_build_object(
@@ -168,6 +169,7 @@ export const getAllLocationClusters = async (req: Request, res: Response) => {
             lc."createdAt",
             lc."updatedAt",
             lc.count,
+            lc.affected,
             lc.city,
             lc.state,
             json_build_object(

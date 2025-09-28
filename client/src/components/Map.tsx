@@ -13,9 +13,8 @@ import { useAppSelector } from "@/state/redux";
 import {
   useGetHealthOfficialByFilterQuery,
   useGetVolunteerByFilterQuery,
-  useGetCommunityUserByFilterQuery,
 } from "@/state/api";
-import { HealthOfficial, Volunteer, CommunityUser } from "@/types/prismaTypes";
+import { HealthOfficial, Volunteer } from "@/types/prismaTypes";
 // Import required modules for MapTiler integration
 import olms from "ol-mapbox-style";
 import Loading from "./Loading";
@@ -28,10 +27,10 @@ import {
 } from "@/components/ui/select";
 
 // Define union type for all user types
-type UserType = HealthOfficial | Volunteer | CommunityUser;
+type UserType = HealthOfficial | Volunteer;
 
 // Define user type options
-type UserTypeOption = "healthOfficial" | "volunteer" | "communityUser" | "all";
+type UserTypeOption = "healthOfficial" | "volunteer" | "all";
 
 const Map = () => {
   const mapRef = useRef<HTMLDivElement>(null);
@@ -58,14 +57,6 @@ const Map = () => {
     skip: selectedUserType !== "volunteer" && selectedUserType !== "all",
   });
 
-  const {
-    data: communityUsers,
-    isLoading: isCommunityUsersLoading,
-    isError: isCommunityUsersError,
-  } = useGetCommunityUserByFilterQuery(filters, {
-    skip: selectedUserType !== "communityUser" && selectedUserType !== "all",
-  });
-
   // Determine current data based on selected user type
   const getCurrentData = (): Array<UserType & { userType: UserTypeOption }> => {
     switch (selectedUserType) {
@@ -79,11 +70,6 @@ const Map = () => {
           ...user,
           userType: "volunteer" as UserTypeOption,
         }));
-      case "communityUser":
-        return (communityUsers || []).map((user) => ({
-          ...user,
-          userType: "communityUser" as UserTypeOption,
-        }));
       case "all":
         return [
           ...(healthOfficials || []).map((user) => ({
@@ -94,10 +80,6 @@ const Map = () => {
             ...user,
             userType: "volunteer" as UserTypeOption,
           })),
-          ...(communityUsers || []).map((user) => ({
-            ...user,
-            userType: "communityUser" as UserTypeOption,
-          })),
         ];
       default:
         return [];
@@ -105,12 +87,10 @@ const Map = () => {
   };
 
   // Determine loading state
-  const isLoading =
-    isHealthOfficialsLoading || isVolunteersLoading || isCommunityUsersLoading;
+  const isLoading = isHealthOfficialsLoading || isVolunteersLoading;
 
   // Determine error state
-  const isError =
-    isHealthOfficialsError || isVolunteersError || isCommunityUsersError;
+  const isError = isHealthOfficialsError || isVolunteersError;
 
   const users = getCurrentData();
 
@@ -129,8 +109,6 @@ const Map = () => {
             return "rgba(34, 197, 94, 0.7)"; // Green translucent
           case "volunteer":
             return "rgba(59, 130, 246, 0.7)"; // Blue translucent
-          case "communityUser":
-            return "rgba(239, 68, 68, 0.7)"; // Red translucent
           default:
             return "rgba(107, 114, 128, 0.7)"; // Gray translucent
         }
@@ -174,7 +152,7 @@ const Map = () => {
       });
     };
 
-    const mapCenter = filters.coordinates || [-74.5, 40];
+    const mapCenter = filters.coordinates || [-74.5];
     const view = new View({
       center: fromLonLat(mapCenter),
       zoom: 10,
@@ -190,7 +168,7 @@ const Map = () => {
 
     // Apply the MapTiler style using olms
     const apiKey = process.env.NEXT_PUBLIC_MAPTILER_API_KEY;
-    const mapTilerStyleUrl = `https://api.maptiler.com/maps/satellite/style.json?key=${apiKey}`;
+    const mapTilerStyleUrl = `https://api.maptiler.com/maps/openstreetmap/style.json?key=${apiKey}`;
 
     // Apply the style to the map
     olms(map, mapTilerStyleUrl).then(() => {
@@ -255,10 +233,6 @@ const Map = () => {
                 <p class="text-sm">Tasks Completed: ${volunteer.tasksCompleted}</p>
                 <p class="text-sm">People Helped: ${volunteer.peopleHelped}</p>
               `;
-            } else if (actualUserType === "communityUser") {
-              popupContent += `
-                <p class="text-sm">Role: Community User</p>
-              `;
             }
 
             popupContent += `</div>`;
@@ -306,7 +280,6 @@ const Map = () => {
             <SelectItem value="all">Show All</SelectItem>
             <SelectItem value="healthOfficial">Health Officials</SelectItem>
             <SelectItem value="volunteer">Volunteers</SelectItem>
-            <SelectItem value="communityUser">Community Users</SelectItem>
           </SelectContent>
         </Select>
       </div>

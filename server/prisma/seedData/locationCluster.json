@@ -36362,7 +36362,7 @@
   {
     "id": 3031,
     "name": "Constituency_3080",
-    "description": "Constituency area for Constituency_3080 in 'N' Thingdawl, Unknown State",
+    "description": "Constituency area for Constituency_3080 in N Thingdawl, Unknown State",
     "coordinates": "ST_SetSRID(ST_MakePoint(92.71016560825626, 24.041959472451737), 4326)",
     "createdAt": "2025-09-22T07:54:25.530Z",
     "updatedAt": "2025-09-22T07:54:25.530Z",
