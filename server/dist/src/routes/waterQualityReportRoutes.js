@@ -5,6 +5,7 @@ const waterQualityReportControllers_1 = require("../controllers/waterQualityRepo
 const router = (0, express_1.Router)();
 router.get("/", waterQualityReportControllers_1.getWaterQualityReports);
 router.get("/user/:cognitoId", waterQualityReportControllers_1.getWaterQualityReportsByUser);
+router.get("/cluster/:clusterId", waterQualityReportControllers_1.getWaterQualityReportsByCluster);
 router.get("/:id", waterQualityReportControllers_1.getWaterQualityReportById);
 router.post("/", waterQualityReportControllers_1.createWaterQualityReport);
 exports.default = router;

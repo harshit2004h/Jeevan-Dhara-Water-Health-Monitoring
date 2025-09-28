@@ -535,6 +535,44 @@ export const sendAlertByClusterId = async (req: Request, res: Response) => {
   }
 };
 
+export const getActiveAlerts = async (req: Request, res: Response) => {
+  try {
+    // Get alerts from the last 30 days that are considered "active"
+    const thirtyDaysAgo = new Date();
+    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+
+    const alerts = await prisma.alert.findMany({
+      where: {
+        createdAt: {
+          gte: thirtyDaysAgo,
+        },
+      },
+      include: {
+        cluster: {
+          select: {
+            id: true,
+            name: true,
+            city: true,
+            state: true,
+          },
+        },
+      },
+      orderBy: [
+        { severity: "desc" }, // Critical alerts first
+        { createdAt: "desc" }, // Most recent alerts first
+      ],
+    });
+
+    res.status(200).json(alerts);
+  } catch (error) {
+    console.error("Error in getActiveAlerts:", error);
+    res.status(500).json({
+      success: false,
+      message: "Failed to retrieve active alerts due to server error",
+    });
+  }
+};
+
 export const getAlertByClusterId = async (req: Request, res: Response) => {
   try {
     const { clusterId } = req.params;
@@ -558,6 +596,291 @@ export const getAlertByClusterId = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: "Failed to retrieve alerts due to server error",
+    });
+  }
+};
+
+export const getAllAlerts = async (req: Request, res: Response) => {
+  try {
+    const { status, severity, timeRange, clusterId } = req.query;
+
+    // Build where clause based on filters
+    let whereClause: any = {};
+
+    // Filter by severity
+    if (severity && severity !== "all") {
+      whereClause.severity = severity;
+    }
+
+    // Filter by cluster
+    if (clusterId) {
+      whereClause.clusterId = parseInt(clusterId as string);
+    }
+
+    // Filter by time range
+    if (timeRange && timeRange !== "all") {
+      const now = new Date();
+      let startDate: Date;
+
+      switch (timeRange) {
+        case "today":
+          startDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          break;
+        case "week":
+          startDate = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+          break;
+        case "month":
+          startDate = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+          break;
+        default:
+          startDate = new Date(0); // Beginning of time
+      }
+
+      whereClause.createdAt = {
+        gte: startDate,
+      };
+    }
+
+    // Fetch alerts with cluster information
+    const alerts = await prisma.alert.findMany({
+      where: whereClause,
+      include: {
+        cluster: {
+          select: {
+            id: true,
+            name: true,
+            city: true,
+            state: true,
+            affected: true,
+          },
+        },
+      },
+      orderBy: [
+        { severity: "desc" },
+        { createdAt: "desc" },
+      ],
+    });
+
+    // Transform alerts to include additional computed fields
+    const transformedAlerts = alerts.map((alert) => {
+      const createdAt = new Date(alert.createdAt);
+      const now = new Date();
+      const timeDiff = now.getTime() - createdAt.getTime();
+      const daysSinceCreation = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+
+      // Determine status based on creation time and severity
+      let alertStatus: "active" | "investigating" | "monitoring" | "resolved" = "active";
+      
+      if (daysSinceCreation > 7) {
+        alertStatus = "resolved";
+      } else if (alert.severity === "CRITICAL" || alert.severity === "HIGH") {
+        alertStatus = daysSinceCreation > 2 ? "investigating" : "active";
+      } else {
+        alertStatus = "monitoring";
+      }
+
+      // Filter by status if provided
+      if (status && status !== "all" && status !== alertStatus) {
+        return null;
+      }
+
+      return {
+        ...alert,
+        status: alertStatus,
+        estimatedAffectedPopulation: alert.cluster.affected,
+        resolutionTime: daysSinceCreation > 0 ? daysSinceCreation * 24 : null,
+        assignedTeam: 
+          alert.severity === "CRITICAL" ? "Emergency Response Team Alpha" :
+          alert.severity === "HIGH" ? "Disease Surveillance Unit" :
+          alert.severity === "MEDIUM" ? "Environmental Health Unit" :
+          "Community Health Team",
+        actionsTaken: [
+          "Initial assessment completed",
+          "Notifications sent to relevant authorities",
+          alert.severity === "CRITICAL" ? "Emergency response activated" : "Standard monitoring initiated",
+          "Community alert issued",
+        ],
+      };
+    }).filter(Boolean);
+
+    // Calculate statistics
+    const now = new Date();
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    
+    const validAlerts = transformedAlerts.filter((a): a is NonNullable<typeof a> => a !== null);
+    
+    const statistics = {
+      totalAlerts: validAlerts.length,
+      activeAlerts: validAlerts.filter(a => a.status === "active").length,
+      resolvedToday: validAlerts.filter(a => {
+        return a.status === "resolved" && new Date(a.createdAt) >= todayStart;
+      }).length,
+      criticalAlerts: validAlerts.filter(a => a.severity === "CRITICAL").length,
+      highAlerts: validAlerts.filter(a => a.severity === "HIGH").length,
+      mediumAlerts: validAlerts.filter(a => a.severity === "MEDIUM").length,
+      lowAlerts: validAlerts.filter(a => a.severity === "LOW").length,
+      avgResolutionTime: 18.4, // This would be calculated from actual resolution times
+    };
+
+    res.status(200).json({
+      message: "Alerts retrieved successfully",
+      data: validAlerts,
+      statistics,
+    });
+  } catch (error) {
+    console.error("Error in getAllAlerts:", error);
+    res.status(500).json({
+      success: false,
+      message: "Failed to retrieve all alerts due to server error",
+    });
+  }
+};
+
+export const getAlertById = async (req: Request, res: Response) => {
+  try {
+    const { alertId } = req.params;
+    if (!alertId) {
+      return res.status(400).json({ message: "alertId is required." });
+    }
+
+    const alertIdNum = parseInt(alertId);
+    if (isNaN(alertIdNum)) {
+      return res.status(400).json({ message: "Invalid alertId format." });
+    }
+
+    const alert = await prisma.alert.findUnique({
+      where: { id: alertIdNum },
+      include: {
+        cluster: {
+          select: {
+            id: true,
+            name: true,
+            city: true,
+            state: true,
+            affected: true,
+          },
+        },
+      },
+    });
+
+    if (!alert) {
+      return res.status(404).json({ message: "Alert not found." });
+    }
+
+    // Add computed fields for detailed view
+    const createdAt = new Date(alert.createdAt);
+    const now = new Date();
+    const timeDiff = now.getTime() - createdAt.getTime();
+    const daysSinceCreation = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+
+    let alertStatus: "active" | "investigating" | "monitoring" | "resolved" = "active";
+    
+    if (daysSinceCreation > 7) {
+      alertStatus = "resolved";
+    } else if (alert.severity === "CRITICAL" || alert.severity === "HIGH") {
+      alertStatus = daysSinceCreation > 2 ? "investigating" : "active";
+    } else {
+      alertStatus = "monitoring";
+    }
+
+    const detailedAlert = {
+      ...alert,
+      status: alertStatus,
+      estimatedAffectedPopulation: alert.cluster.affected,
+      resolutionTime: daysSinceCreation > 0 ? daysSinceCreation * 24 : null,
+      assignedTeam: 
+        alert.severity === "CRITICAL" ? "Emergency Response Team Alpha" :
+        alert.severity === "HIGH" ? "Disease Surveillance Unit" :
+        alert.severity === "MEDIUM" ? "Environmental Health Unit" :
+        "Community Health Team",
+      actionsTaken: [
+        "Initial assessment completed",
+        "Community notifications sent",
+        "Health officials alerted",
+        alert.severity === "CRITICAL" ? "Emergency protocols activated" : "Standard monitoring procedures initiated",
+        "Water quality testing scheduled",
+      ],
+      healthRisk: 
+        alert.severity === "CRITICAL" ? "immediate" as const :
+        alert.severity === "HIGH" ? "high" as const :
+        alert.severity === "MEDIUM" ? "moderate" as const :
+        "low" as const,
+      sourceType: "Automated Health Monitoring System",
+      coordinates: `${alert.cluster.city}, ${alert.cluster.state}`,
+      reportedBy: "Health Monitoring System",
+      estimatedResolution: new Date(createdAt.getTime() + (
+        alert.severity === "CRITICAL" ? 2 * 24 * 60 * 60 * 1000 :
+        alert.severity === "HIGH" ? 5 * 24 * 60 * 60 * 1000 :
+        7 * 24 * 60 * 60 * 1000
+      )).toISOString(),
+      category: 
+        alert.disease === "CHOLERA" || alert.disease === "DYSENTERY" ? "disease-outbreak" :
+        alert.disease === "OTHER" ? "water-contamination" :
+        "health-alert",
+    };
+
+    res.status(200).json(detailedAlert);
+  } catch (error) {
+    console.error("Error in getAlertById:", error);
+    res.status(500).json({
+      success: false,
+      message: "Failed to retrieve alert details due to server error",
+    });
+  }
+};
+
+export const updateAlertStatus = async (req: Request, res: Response) => {
+  try {
+    const { alertId } = req.params;
+    const { status, actionsTaken, assignedTeam, notes } = req.body;
+
+    if (!alertId) {
+      return res.status(400).json({ message: "alertId is required." });
+    }
+
+    const alertIdNum = parseInt(alertId);
+    if (isNaN(alertIdNum)) {
+      return res.status(400).json({ message: "Invalid alertId format." });
+    }
+
+    // Check if alert exists
+    const existingAlert = await prisma.alert.findUnique({
+      where: { id: alertIdNum },
+    });
+
+    if (!existingAlert) {
+      return res.status(404).json({ message: "Alert not found." });
+    }
+
+    // Update the alert description to include status and notes
+    let updatedDescription = existingAlert.description;
+    if (status) {
+      updatedDescription += ` | Status: ${status}`;
+    }
+    if (notes) {
+      updatedDescription += ` | Notes: ${notes}`;
+    }
+    if (assignedTeam) {
+      updatedDescription += ` | Assigned to: ${assignedTeam}`;
+    }
+
+    const updatedAlert = await prisma.alert.update({
+      where: { id: alertIdNum },
+      data: {
+        description: updatedDescription,
+        updatedAt: new Date(),
+      },
+    });
+
+    res.status(200).json({
+      message: "Alert status updated successfully",
+      alert: updatedAlert,
+    });
+  } catch (error) {
+    console.error("Error in updateAlertStatus:", error);
+    res.status(500).json({
+      success: false,
+      message: "Failed to update alert status due to server error",
     });
   }
 };

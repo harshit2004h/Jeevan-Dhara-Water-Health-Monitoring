@@ -149,16 +149,16 @@ const getTasksByHealthOfficialId = (req, res) => __awaiter(void 0, void 0, void 
         }
         // Build where conditions
         let whereConditions = {
-            cognitoId: String(cognitoId),
+            healthOfficialId: String(cognitoId),
         };
         if (status) {
-            whereConditions.status = status;
+            whereConditions.status = status.toUpperCase();
         }
         if (type) {
-            whereConditions.type = type;
+            whereConditions.type = type.toUpperCase();
         }
         if (priority) {
-            whereConditions.priority = priority;
+            whereConditions.priority = priority.toUpperCase();
         }
         const tasks = yield prisma.task.findMany({
             where: whereConditions,

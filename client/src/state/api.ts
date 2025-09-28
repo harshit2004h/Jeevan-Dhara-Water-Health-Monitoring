@@ -1019,6 +1019,45 @@ export const api = createApi({
       },
     }),
 
+    getWaterReportsByCluster: build.query<
+      {
+        message: string;
+        cluster: any;
+        statistics: {
+          totalReports: number;
+          safeReports: number;
+          moderateReports: number;
+          poorReports: number;
+          sourceBreakdown: Record<string, number>;
+          tasteBreakdown: Record<string, number>;
+          looksBreakdown: Record<string, number>;
+          averages: {
+            phLevel: number;
+            tds: number;
+            turbidity: number;
+          };
+        };
+        data: Array<any>;
+      },
+      {
+        clusterId: number;
+        waterSource?: string;
+        waterTaste?: string;
+        waterLooks?: string;
+      }
+    >({
+      query: ({ clusterId, ...filters }) => ({
+        url: `/water-quality-reports/cluster/${clusterId}`,
+        params: cleanParams(filters),
+      }),
+      providesTags: ["WaterQualityReport"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch water quality reports by cluster",
+        });
+      },
+    }),
+
     getWaterReportbyId: build.query<WaterQualityReport, number>({
       query: (id) => ({
         url: `/water-quality-reports/${id}`,
@@ -1270,7 +1309,7 @@ export const api = createApi({
       }
     >({
       query: (alertData) => ({
-        url: `/alert/send-alert`,
+        url: `/alerts/send-alert`,
         method: "POST",
         body: alertData,
       }),
@@ -1322,7 +1361,7 @@ export const api = createApi({
       number
     >({
       query: (clusterId) => ({
-        url: `/alert/send-alert/${clusterId}`,
+        url: `/alerts/send-alert/${clusterId}`,
         method: "POST",
       }),
       invalidatesTags: ["Alert", "LocationCluster"],
@@ -1336,7 +1375,7 @@ export const api = createApi({
 
     getActiveAlerts: build.query<Alert[], void>({
       query: () => ({
-        url: `/alert/active`,
+        url: `/alerts/active`,
         method: "GET",
       }),
       providesTags: ["Alert"],
@@ -1388,6 +1427,119 @@ export const api = createApi({
         });
       },
     }),
+
+    getAllAlerts: build.query<
+      {
+        message: string;
+        data: Array<
+          Alert & {
+            cluster: {
+              id: number;
+              name: string;
+              city: string;
+              state: string;
+              affected: number;
+            };
+            estimatedAffectedPopulation?: number;
+            resolutionTime?: number;
+            status: "active" | "investigating" | "monitoring" | "resolved";
+            assignedTeam?: string;
+            actionsTaken?: string[];
+          }
+        >;
+        statistics: {
+          totalAlerts: number;
+          activeAlerts: number;
+          resolvedToday: number;
+          criticalAlerts: number;
+          highAlerts: number;
+          mediumAlerts: number;
+          lowAlerts: number;
+          avgResolutionTime: number;
+        };
+      },
+      {
+        status?: "active" | "investigating" | "monitoring" | "resolved" | "all";
+        severity?: "LOW" | "MEDIUM" | "HIGH" | "CRITICAL" | "all";
+        timeRange?: "today" | "week" | "month" | "all";
+        clusterId?: number;
+      }
+    >({
+      query: (filters = {}) => ({
+        url: `/alerts/all`,
+        params: cleanParams(filters),
+      }),
+      providesTags: ["Alert"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch alerts",
+        });
+      },
+    }),
+
+    getAlertById: build.query<
+      Alert & {
+        cluster: {
+          id: number;
+          name: string;
+          city: string;
+          state: string;
+          affected: number;
+        };
+        estimatedAffectedPopulation?: number;
+        resolutionTime?: number;
+        status: "active" | "investigating" | "monitoring" | "resolved";
+        assignedTeam?: string;
+        actionsTaken?: string[];
+        healthRisk?: "immediate" | "high" | "moderate" | "low" | "long-term";
+        sourceType?: string;
+        coordinates?: string;
+        reportedBy?: string;
+        estimatedResolution?: string;
+        category?: string;
+      },
+      number
+    >({
+      query: (alertId) => ({
+        url: `/alerts/details/${alertId}`,
+        method: "GET",
+      }),
+      providesTags: (result, error, alertId) => [
+        { type: "Alert", id: alertId },
+      ],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          error: "Could not fetch alert details",
+        });
+      },
+    }),
+
+    updateAlertStatus: build.mutation<
+      {
+        message: string;
+        alert: Alert;
+      },
+      {
+        alertId: number;
+        status: "active" | "investigating" | "monitoring" | "resolved";
+        actionsTaken?: string[];
+        assignedTeam?: string;
+        notes?: string;
+      }
+    >({
+      query: ({ alertId, ...updateData }) => ({
+        url: `/alerts/${alertId}/status`,
+        method: "PATCH",
+        body: updateData,
+      }),
+      invalidatesTags: ["Alert"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          success: "Alert status updated successfully",
+          error: "Failed to update alert status",
+        });
+      },
+    }),
   }),
 });
 
@@ -1429,6 +1581,7 @@ export const {
   useCreateWaterReportMutation,
   useGetWaterReportsByUserQuery,
   useGetAllWaterReportsQuery,
+  useGetWaterReportsByClusterQuery,
   useGetWaterReportbyIdQuery,
   useGetLocationClustersByFilterQuery,
   useGetAllLocationClustersQuery,
@@ -1444,4 +1597,7 @@ export const {
   useGetActiveAlertsQuery,
   useGetAreaStatusQuery,
   useGetAlertByClusterIdQuery,
+  useGetAllAlertsQuery,
+  useGetAlertByIdQuery,
+  useUpdateAlertStatusMutation,
 } = api;

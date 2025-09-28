@@ -1,227 +1,299 @@
 "use client";
 
-import DashboardLayout from '@/components/DashboardLayout';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Droplets, TrendingUp, TrendingDown, AlertCircle, CheckCircle, Search, Download, Filter, MapPin, Calendar } from 'lucide-react';
-
-const mockWaterAnalysis = [
-  {
-    id: 'WA001',
-    sampleId: 'WS2025001',
-    location: 'Borewell - Sector 15, Gurgaon',
-    collectionDate: '2025-09-22',
-    analysisDate: '2025-09-22',
-    collectedBy: 'Field Team Alpha',
-    analysedBy: 'Dr. Environmental Lab',
-    sourceType: 'Groundwater',
-    physicalParams: {
-      color: 'Colorless',
-      odor: 'Odorless',
-      taste: 'Normal',
-      turbidity: 2.1
-    },
-    chemicalParams: {
-      ph: 7.2,
-      tds: 280,
-      totalHardness: 150,
-      chloride: 45,
-      fluoride: 0.8,
-      nitrate: 12,
-      sulfate: 35,
-      iron: 0.2,
-      arsenic: 0.005
-    },
-    bacteriologicalParams: {
-      totalColiforms: 0,
-      fecalColiforms: 0,
-      ecoli: 0,
-      totalViableCount: 50
-    },
-    overallQuality: 'safe',
-    healthRisk: 'low',
-    recommendations: [
-      'Water is safe for consumption',
-      'Regular monitoring recommended',
-      'Maintain proper storage conditions'
-    ],
-    complianceStatus: 'compliant',
-    standardsReference: 'WHO/BIS 10500:2012'
-  },
-  {
-    id: 'WA002',
-    sampleId: 'WS2025002',
-    location: 'Municipal Tank - MG Road, Bangalore',
-    collectionDate: '2025-09-22',
-    analysisDate: '2025-09-22',
-    collectedBy: 'Field Team Beta',
-    analysedBy: 'Municipal Lab',
-    sourceType: 'Treated Surface Water',
-    physicalParams: {
-      color: 'Slightly Yellow',
-      odor: 'Chlorine',
-      taste: 'Chlorinated',
-      turbidity: 4.2
-    },
-    chemicalParams: {
-      ph: 6.8,
-      tds: 450,
-      totalHardness: 280,
-      chloride: 89,
-      fluoride: 1.2,
-      nitrate: 25,
-      sulfate: 67,
-      iron: 0.8,
-      arsenic: 0.01
-    },
-    bacteriologicalParams: {
-      totalColiforms: 3,
-      fecalColiforms: 1,
-      ecoli: 0,
-      totalViableCount: 150
-    },
-    overallQuality: 'warning',
-    healthRisk: 'medium',
-    recommendations: [
-      'Boil water before consumption',
-      'Increase chlorination',
-      'Monitor bacterial levels closely',
-      'Check distribution system for contamination'
-    ],
-    complianceStatus: 'non-compliant',
-    standardsReference: 'WHO/BIS 10500:2012'
-  },
-  {
-    id: 'WA003',
-    sampleId: 'WS2025003',
-    location: 'River Sample - Yamuna, Delhi',
-    collectionDate: '2025-09-21',
-    analysisDate: '2025-09-21',
-    collectedBy: 'Environmental Team',
-    analysedBy: 'Central Pollution Lab',
-    sourceType: 'Surface Water',
-    physicalParams: {
-      color: 'Brown',
-      odor: 'Foul',
-      taste: 'Not Tested',
-      turbidity: 12.5
-    },
-    chemicalParams: {
-      ph: 8.9,
-      tds: 850,
-      totalHardness: 450,
-      chloride: 150,
-      fluoride: 0.3,
-      nitrate: 85,
-      sulfate: 120,
-      iron: 2.5,
-      arsenic: 0.08
-    },
-    bacteriologicalParams: {
-      totalColiforms: 2400,
-      fecalColiforms: 800,
-      ecoli: 450,
-      totalViableCount: 5000
-    },
-    overallQuality: 'critical',
-    healthRisk: 'high',
-    recommendations: [
-      'Immediate treatment required before any use',
-      'Not suitable for consumption without extensive treatment',
-      'Investigate pollution sources',
-      'Implement water treatment measures'
-    ],
-    complianceStatus: 'severely-non-compliant',
-    standardsReference: 'WHO/BIS 10500:2012'
-  },
-  {
-    id: 'WA004',
-    sampleId: 'WS2025004',
-    location: 'Community Well - Rajkot, Gujarat',
-    collectionDate: '2025-09-21',
-    analysisDate: '2025-09-21',
-    collectedBy: 'Volunteer Team',
-    analysedBy: 'District Lab',
-    sourceType: 'Groundwater',
-    physicalParams: {
-      color: 'Colorless',
-      odor: 'Odorless',
-      taste: 'Normal',
-      turbidity: 1.8
-    },
-    chemicalParams: {
-      ph: 7.5,
-      tds: 220,
-      totalHardness: 120,
-      chloride: 35,
-      fluoride: 0.6,
-      nitrate: 8,
-      sulfate: 25,
-      iron: 0.1,
-      arsenic: 0.003
-    },
-    bacteriologicalParams: {
-      totalColiforms: 0,
-      fecalColiforms: 0,
-      ecoli: 0,
-      totalViableCount: 30
-    },
-    overallQuality: 'excellent',
-    healthRisk: 'very-low',
-    recommendations: [
-      'Excellent water quality',
-      'Continue current maintenance practices',
-      'Regular testing every 3 months'
-    ],
-    complianceStatus: 'fully-compliant',
-    standardsReference: 'WHO/BIS 10500:2012'
-  }
-];
-
-const analysisStats = {
-  totalSamples: 2847,
-  samplesThisWeek: 45,
-  safeSamples: 1823,
-  warningSamples: 678,
-  criticalSamples: 346,
-  complianceRate: 64.1,
-  avgProcessingTime: '4.2 hours'
-};
-
-const waterQualityStandards = {
-  ph: { min: 6.5, max: 8.5, unit: '' },
-  tds: { min: 0, max: 500, unit: 'mg/L' },
-  turbidity: { min: 0, max: 5, unit: 'NTU' },
-  totalHardness: { min: 0, max: 300, unit: 'mg/L' },
-  chloride: { min: 0, max: 250, unit: 'mg/L' },
-  fluoride: { min: 0.5, max: 1.5, unit: 'mg/L' },
-  nitrate: { min: 0, max: 45, unit: 'mg/L' },
-  iron: { min: 0, max: 0.3, unit: 'mg/L' },
-  arsenic: { min: 0, max: 0.01, unit: 'mg/L' }
-};
+import DashboardLayout from "@/components/DashboardLayout";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Droplets,
+  TrendingUp,
+  TrendingDown,
+  AlertCircle,
+  CheckCircle,
+  Search,
+  Download,
+  Filter,
+  MapPin,
+  Calendar,
+} from "lucide-react";
+import {
+  useGetAuthUserQuery,
+  useGetAllWaterReportsQuery,
+  useGetWaterReportsByClusterQuery,
+  useGetWaterReportsByUserQuery,
+} from "@/state/api";
+import { useMemo, useState, useCallback } from "react";
+import Loading from "@/components/Loading";
+import WaterQualityReportForm from "@/components/WaterQualityReportForm";
 
 export default function WaterAnalysisPage() {
+  const { data: authUser, isLoading: isLoadingAuthUser } =
+    useGetAuthUserQuery();
+  const user = authUser?.userInfo;
+  const clusterId = user?.clusterId || null;
+
+  const {
+    data: userWaterReportsData,
+    error: userWaterReportsError,
+    isLoading: isUserWaterReportsLoading,
+  } = useGetWaterReportsByUserQuery(authUser?.cognitoInfo.userId || "", {
+    skip: !authUser?.cognitoInfo.userId,
+  });
+
+  const {
+    data: clusterWaterReportsData,
+    error: clusterWaterReportsError,
+    isLoading: isClusterWaterReportsLoading,
+  } = useGetWaterReportsByClusterQuery(
+    { clusterId: clusterId! },
+    { skip: !clusterId }
+  );
+
+  const [searchTerm, setSearchTerm] = useState("");
+  const [sourceFilter, setSourceFilter] = useState<string>("all");
+  const [selectedReport, setSelectedReport] = useState<any>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [viewMode, setViewMode] = useState<"cluster" | "personal">("cluster");
+
+  // Transform API data to required format with simplified structure
+  const transformedReports = useMemo(() => {
+    // Choose data source based on viewMode
+    const sourceData =
+      viewMode === "personal"
+        ? userWaterReportsData
+        : clusterWaterReportsData?.data;
+
+    if (!sourceData || !Array.isArray(sourceData)) return [];
+
+    return sourceData.map((report: any) => {
+      // Get user information based on userType
+      let reportedBy = "Unknown User";
+      let userLocation = null;
+
+      if (report.communityUser) {
+        reportedBy = report.communityUser.name || "Community User";
+        userLocation = report.communityUser.location;
+      } else if (report.healthOfficial) {
+        reportedBy = report.healthOfficial.name || "Health Official";
+        userLocation = report.healthOfficial.location;
+      } else if (report.volunteer) {
+        reportedBy = report.volunteer.name || "Volunteer";
+        userLocation = report.volunteer.location;
+      }
+
+      // Use cluster location if user location is not available
+      const clusterInfo =
+        viewMode === "cluster"
+          ? clusterWaterReportsData?.cluster
+          : report.cluster;
+      const city = userLocation?.city || clusterInfo?.city || "N/A";
+      const state = userLocation?.state || clusterInfo?.state || "N/A";
+
+      // Try to get constituency from user location or cluster location
+      const constituency =
+        userLocation?.constituency ||
+        clusterInfo?.constituency ||
+        clusterInfo?.city ||
+        "N/A";
+
+      return {
+        id: report.id,
+        waterColor: report.waterLooks || "N/A",
+        waterSource: report.waterSource || "N/A",
+        waterAppearance: report.waterTaste || "N/A",
+        constituency,
+        city,
+        state,
+        reportedBy,
+        // Include more location details for better display
+        fullLocation: {
+          constituency,
+          city,
+          state,
+          area: clusterInfo?.name, // Use cluster name as area
+          district: city, // District is typically the same as city in this context
+          pincode: userLocation?.postalCode, // Now this should work with proper API include
+          address: userLocation?.address, // Now this should work with proper API include
+          country: userLocation?.country, // Now this should work with proper API include
+          clusterName: clusterInfo?.name,
+          clusterDescription: clusterInfo?.description,
+        },
+        qualityPredicted: report.qualityPredicted
+          ? report.qualityPredicted > 0.7
+            ? "Safe"
+            : report.qualityPredicted > 0.4
+            ? "Moderate"
+            : "Poor"
+          : "Pending",
+        submittedDate: report.createdAt
+          ? new Date(report.createdAt).toLocaleDateString()
+          : "N/A",
+        // Include all raw data for the modal
+        rawData: {
+          ...report,
+          userLocation,
+          clusterInfo,
+          reporterDetails: {
+            name: reportedBy,
+            type: report.userType || "N/A",
+            id:
+              report.communityUserId ||
+              report.healthOfficialId ||
+              report.volunteerId ||
+              "N/A",
+          },
+        },
+      };
+    });
+  }, [clusterWaterReportsData, userWaterReportsData, viewMode]);
+
+  // Filter reports based on search and filters
+  const filteredReports = useMemo(() => {
+    return transformedReports.filter((report: any) => {
+      const matchesSearch =
+        report.id.toString().includes(searchTerm) ||
+        report.constituency.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        report.city.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        report.state.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        report.reportedBy.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        report.waterSource.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        report.waterColor.toLowerCase().includes(searchTerm.toLowerCase());
+
+      const matchesSource =
+        sourceFilter === "all" || report.waterSource === sourceFilter;
+
+      return matchesSearch && matchesSource;
+    });
+  }, [transformedReports, searchTerm, sourceFilter]);
+
+  // Calculate statistics
+  const analysisStats = useMemo(() => {
+    if (transformedReports.length === 0)
+      return {
+        totalSamples: 0,
+        samplesThisWeek: 0,
+        pendingSamples: 0,
+        completedSamples: 0,
+      };
+
+    const pendingReports = transformedReports.filter(
+      (r: any) => r.qualityPredicted === "Pending"
+    );
+    const completedReports = transformedReports.filter(
+      (r: any) => r.qualityPredicted !== "Pending"
+    );
+
+    // Calculate samples from this week
+    const oneWeekAgo = new Date();
+    oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+    const thisWeekReports = transformedReports.filter((r: any) => {
+      if (r.submittedDate === "N/A") return false;
+      const reportDate = new Date(r.submittedDate);
+      return reportDate >= oneWeekAgo;
+    });
+
+    return {
+      totalSamples: transformedReports.length,
+      samplesThisWeek: thisWeekReports.length,
+      pendingSamples: pendingReports.length,
+      completedSamples: completedReports.length,
+    };
+  }, [transformedReports]);
+
   const getParameterStatus = (param: string, value: number) => {
-    const standard = waterQualityStandards[param as keyof typeof waterQualityStandards];
-    if (!standard) return 'unknown';
-    
-    if (value >= standard.min && value <= standard.max) return 'safe';
-    if (value > standard.max * 1.5 || value < standard.min * 0.5) return 'critical';
-    return 'warning';
+    // Simplified status check for basic parameters
+    if (param === "ph") {
+      if (value >= 6.5 && value <= 8.5) return "safe";
+      if (value < 6.0 || value > 9.0) return "critical";
+      return "warning";
+    }
+    return "unknown";
   };
+
+  const handleViewReport = (report: any) => {
+    setSelectedReport(report);
+    setIsModalOpen(true);
+  };
+
+  const formatParameterValue = (value: any, unit?: string) => {
+    if (value === null || value === undefined) return "N/A";
+    if (typeof value === "number") {
+      return `${value.toFixed(2)}${unit ? ` ${unit}` : ""}`;
+    }
+    return value.toString();
+  };
+
+  if (
+    isLoadingAuthUser ||
+    (viewMode === "cluster" && isClusterWaterReportsLoading) ||
+    (viewMode === "personal" && isUserWaterReportsLoading)
+  ) {
+    return <Loading />;
+  }
+
+  const currentError =
+    viewMode === "cluster" ? clusterWaterReportsError : userWaterReportsError;
+
+  if (currentError) {
+    return (
+      <DashboardLayout userType="healthOfficial">
+        <div className="flex items-center justify-center min-h-[400px]">
+          <div className="text-center">
+            <AlertCircle className="h-12 w-12 text-red-500 mx-auto mb-4" />
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">
+              Error Loading Water Reports
+            </h3>
+            <p className="text-gray-600">
+              Unable to load water quality reports. Please try again later.
+            </p>
+          </div>
+        </div>
+      </DashboardLayout>
+    );
+  }
 
   return (
     <DashboardLayout userType="healthOfficial">
       <div className="space-y-6">
         <div className="flex justify-between items-center">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">Water Quality Analysis</h1>
-            <p className="text-gray-600 mt-1">Comprehensive laboratory analysis and quality assessment of water samples</p>
+            <h1 className="text-3xl font-bold text-gray-900">
+              Water Quality Analysis
+            </h1>
+            <p className="text-gray-600 mt-1">
+              Comprehensive laboratory analysis and quality assessment of water
+              samples
+            </p>
           </div>
           <div className="flex space-x-2">
             <Button variant="outline">
@@ -236,15 +308,19 @@ export default function WaterAnalysisPage() {
         </div>
 
         {/* Analysis Statistics */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-7 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Samples</CardTitle>
+              <CardTitle className="text-sm font-medium">
+                Total Reports
+              </CardTitle>
               <Droplets className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{analysisStats.totalSamples.toLocaleString()}</div>
-              <p className="text-xs text-muted-foreground">All time</p>
+              <div className="text-2xl font-bold">
+                {analysisStats.totalSamples.toLocaleString()}
+              </div>
+              <p className="text-xs text-muted-foreground">From your cluster</p>
             </CardContent>
           </Card>
 
@@ -254,65 +330,239 @@ export default function WaterAnalysisPage() {
               <TrendingUp className="h-4 w-4 text-blue-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-blue-600">{analysisStats.samplesThisWeek}</div>
-              <p className="text-xs text-muted-foreground">New analyses</p>
+              <div className="text-2xl font-bold text-blue-600">
+                {analysisStats.samplesThisWeek}
+              </div>
+              <p className="text-xs text-muted-foreground">New reports</p>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Safe Samples</CardTitle>
+              <CardTitle className="text-sm font-medium">Completed</CardTitle>
               <CheckCircle className="h-4 w-4 text-green-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-green-600">{analysisStats.safeSamples.toLocaleString()}</div>
-              <p className="text-xs text-muted-foreground">64.0% of total</p>
+              <div className="text-2xl font-bold text-green-600">
+                {analysisStats.completedSamples}
+              </div>
+              <p className="text-xs text-muted-foreground">
+                {transformedReports.length > 0
+                  ? Math.round(
+                      (analysisStats.completedSamples /
+                        transformedReports.length) *
+                        100
+                    )
+                  : 0}
+                % analyzed
+              </p>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Warning</CardTitle>
+              <CardTitle className="text-sm font-medium">Pending</CardTitle>
               <AlertCircle className="h-4 w-4 text-yellow-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-yellow-600">{analysisStats.warningSamples}</div>
-              <p className="text-xs text-muted-foreground">23.8% of total</p>
+              <div className="text-2xl font-bold text-yellow-600">
+                {analysisStats.pendingSamples}
+              </div>
+              <p className="text-xs text-muted-foreground">Awaiting analysis</p>
             </CardContent>
           </Card>
+        </div>
 
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Critical</CardTitle>
-              <AlertCircle className="h-4 w-4 text-red-600" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-red-600">{analysisStats.criticalSamples}</div>
-              <p className="text-xs text-muted-foreground">12.2% of total</p>
-            </CardContent>
-          </Card>
+        {/* Water Quality Report Form */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="lg:col-span-2">
+            <WaterQualityReportForm />
+          </div>
+          <div className="space-y-4">
+            {/* Quick Guidelines */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg flex items-center">
+                  <CheckCircle className="w-5 h-5 mr-2 text-green-600" />
+                  Testing Guidelines
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="text-sm space-y-2">
+                  <div className="p-3 bg-blue-50 rounded-lg">
+                    <div className="font-medium text-blue-800">
+                      pH Level (6.5-8.5)
+                    </div>
+                    <div className="text-blue-600 text-xs">
+                      Test immediately after collection
+                    </div>
+                  </div>
+                  <div className="p-3 bg-green-50 rounded-lg">
+                    <div className="font-medium text-green-800">
+                      Turbidity (&lt;5 NTU)
+                    </div>
+                    <div className="text-green-600 text-xs">
+                      Clear water should be &lt;1 NTU
+                    </div>
+                  </div>
+                  <div className="p-3 bg-orange-50 rounded-lg">
+                    <div className="font-medium text-orange-800">
+                      TDS (&lt;500 mg/L)
+                    </div>
+                    <div className="text-orange-600 text-xs">
+                      Higher values may affect taste
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
 
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Compliance Rate</CardTitle>
-              <TrendingDown className="h-4 w-4 text-orange-600" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-orange-600">{analysisStats.complianceRate}%</div>
-              <p className="text-xs text-muted-foreground">Within standards</p>
-            </CardContent>
-          </Card>
+            {/* Sample Collection Tips */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg flex items-center">
+                  <Droplets className="w-5 h-5 mr-2 text-blue-600" />
+                  Collection Tips
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <ul className="text-sm space-y-2">
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5 flex-shrink-0" />
+                    <span>Collect from running tap after 2-3 minutes</span>
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5 flex-shrink-0" />
+                    <span>Use sterile containers for bacterial testing</span>
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5 flex-shrink-0" />
+                    <span>Test within 6 hours of collection</span>
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5 flex-shrink-0" />
+                    <span>Record exact location coordinates</span>
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle className="w-4 h-4 mr-2 text-green-500 mt-0.5 flex-shrink-0" />
+                    <span>Note weather conditions if relevant</span>
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
 
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Processing Time</CardTitle>
-              <TrendingUp className="h-4 w-4 text-purple-600" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-purple-600">{analysisStats.avgProcessingTime}</div>
-              <p className="text-xs text-muted-foreground">Average</p>
-            </CardContent>
-          </Card>
+            {/* Risk Indicators */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg flex items-center">
+                  <AlertCircle className="w-5 h-5 mr-2 text-red-600" />
+                  Risk Indicators
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="space-y-2 text-sm">
+                  <div className="flex items-center justify-between p-2 bg-red-50 rounded">
+                    <span className="font-medium text-red-800">
+                      Cloudy/Murky Water
+                    </span>
+                    <Badge variant="destructive">High Risk</Badge>
+                  </div>
+                  <div className="flex items-center justify-between p-2 bg-yellow-50 rounded">
+                    <span className="font-medium text-yellow-800">
+                      Unusual Odor
+                    </span>
+                    <Badge className="bg-yellow-100 text-yellow-800">
+                      Caution
+                    </Badge>
+                  </div>
+                  <div className="flex items-center justify-between p-2 bg-orange-50 rounded">
+                    <span className="font-medium text-orange-800">
+                      Metallic Taste
+                    </span>
+                    <Badge className="bg-orange-100 text-orange-800">
+                      Monitor
+                    </Badge>
+                  </div>
+                  <div className="flex items-center justify-between p-2 bg-red-50 rounded">
+                    <span className="font-medium text-red-800">
+                      pH &lt;6.0 or &gt;9.0
+                    </span>
+                    <Badge variant="destructive">Critical</Badge>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Quick Stats */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg flex items-center">
+                  <TrendingUp className="w-5 h-5 mr-2 text-purple-600" />
+                  Best Practices
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="space-y-2 text-sm">
+                  <div className="p-3 bg-purple-50 rounded-lg">
+                    <div className="font-medium text-purple-800">
+                      Regular Testing
+                    </div>
+                    <div className="text-purple-600 text-xs">
+                      Test water sources weekly for consistency
+                    </div>
+                  </div>
+                  <div className="p-3 bg-indigo-50 rounded-lg">
+                    <div className="font-medium text-indigo-800">
+                      Document Everything
+                    </div>
+                    <div className="text-indigo-600 text-xs">
+                      Keep detailed records of all observations
+                    </div>
+                  </div>
+                  <div className="p-3 bg-teal-50 rounded-lg">
+                    <div className="font-medium text-teal-800">
+                      Follow Standards
+                    </div>
+                    <div className="text-teal-600 text-xs">
+                      Adhere to WHO/BIS water quality guidelines
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Quality Standards Reference */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg flex items-center">
+                  <CheckCircle className="w-5 h-5 mr-2 text-green-600" />
+                  Quality Standards
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="text-sm space-y-2">
+                  <div className="border-l-4 border-blue-500 pl-3">
+                    <div className="font-medium">WHO Guidelines</div>
+                    <div className="text-gray-600 text-xs">
+                      World Health Organization standards
+                    </div>
+                  </div>
+                  <div className="border-l-4 border-green-500 pl-3">
+                    <div className="font-medium">BIS 10500:2012</div>
+                    <div className="text-gray-600 text-xs">
+                      Indian Standard for Drinking Water
+                    </div>
+                  </div>
+                  <div className="border-l-4 border-orange-500 pl-3">
+                    <div className="font-medium">EPA Standards</div>
+                    <div className="text-gray-600 text-xs">
+                      Environmental Protection Agency
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
         </div>
 
         {/* Water Analysis Results */}
@@ -321,24 +571,61 @@ export default function WaterAnalysisPage() {
             <div className="flex justify-between items-center">
               <div>
                 <CardTitle>Laboratory Analysis Results</CardTitle>
-                <CardDescription>Comprehensive water quality testing results and compliance assessment</CardDescription>
+                <CardDescription>
+                  Comprehensive water quality testing results and compliance
+                  assessment
+                </CardDescription>
               </div>
               <div className="flex space-x-2">
                 <div className="relative">
                   <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-                  <Input placeholder="Search samples..." className="pl-10 w-64" />
+                  <Input
+                    placeholder="Search by ID, location, reporter..."
+                    className="pl-10 w-64"
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                  />
                 </div>
-                <Select defaultValue="all-sources">
+                <Select value={sourceFilter} onValueChange={setSourceFilter}>
                   <SelectTrigger className="w-48">
-                    <SelectValue />
+                    <SelectValue placeholder="Filter by source" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all-sources">All Sources</SelectItem>
-                    <SelectItem value="groundwater">Groundwater</SelectItem>
-                    <SelectItem value="surface-water">Surface Water</SelectItem>
-                    <SelectItem value="treated-water">Treated Water</SelectItem>
+                    <SelectItem value="all">All Sources</SelectItem>
+                    <SelectItem value="TAP_WATER">Tap Water</SelectItem>
+                    <SelectItem value="WELL_WATER">Well Water</SelectItem>
+                    <SelectItem value="BOREHOLE">Borehole</SelectItem>
+                    <SelectItem value="SPRING_WATER">Spring Water</SelectItem>
+                    <SelectItem value="RIVER_WATER">River Water</SelectItem>
+                    <SelectItem value="LAKE_WATER">Lake Water</SelectItem>
+                    <SelectItem value="RAINWATER">Rainwater</SelectItem>
+                    <SelectItem value="BOTTLED_WATER">Bottled Water</SelectItem>
+                    <SelectItem value="TANKER_WATER">Tanker Water</SelectItem>
+                    <SelectItem value="OTHER">Other</SelectItem>
                   </SelectContent>
                 </Select>
+                <Button
+                  variant={viewMode === "personal" ? "default" : "outline"}
+                  onClick={() => setViewMode("personal")}
+                  className={
+                    viewMode === "personal"
+                      ? "bg-blue-600 hover:bg-blue-700 text-white"
+                      : ""
+                  }
+                >
+                  My Reports
+                </Button>
+                <Button
+                  variant={viewMode === "cluster" ? "default" : "outline"}
+                  onClick={() => setViewMode("cluster")}
+                  className={
+                    viewMode === "cluster"
+                      ? "bg-blue-600 hover:bg-blue-700 text-white"
+                      : ""
+                  }
+                >
+                  Cluster Reports
+                </Button>
                 <Button variant="outline">
                   <Filter className="w-4 h-4 mr-2" />
                   Filter
@@ -347,231 +634,508 @@ export default function WaterAnalysisPage() {
             </div>
           </CardHeader>
           <CardContent>
-            <Tabs defaultValue="results" className="w-full">
-              <TabsList className="grid w-full grid-cols-4">
-                <TabsTrigger value="results">Analysis Results</TabsTrigger>
-                <TabsTrigger value="chemical">Chemical Parameters</TabsTrigger>
-                <TabsTrigger value="bacteriological">Bacteriological</TabsTrigger>
-                <TabsTrigger value="compliance">Compliance Report</TabsTrigger>
-              </TabsList>
-              
-              <TabsContent value="results" className="mt-6">
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Sample ID</TableHead>
-                      <TableHead>Location</TableHead>
-                      <TableHead>Source Type</TableHead>
-                      <TableHead>Collection Date</TableHead>
-                      <TableHead>Overall Quality</TableHead>
-                      <TableHead>Health Risk</TableHead>
-                      <TableHead>Compliance</TableHead>
-                      <TableHead>Analyzed By</TableHead>
-                      <TableHead>Actions</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {mockWaterAnalysis.map((analysis) => (
-                      <TableRow key={analysis.id}>
-                        <TableCell className="font-medium">{analysis.sampleId}</TableCell>
+            <div className="space-y-4">
+              <div className="flex justify-between items-center text-sm text-muted-foreground">
+                <span>
+                  Showing {filteredReports.length}{" "}
+                  {viewMode === "personal" ? "personal" : "cluster"} reports
+                </span>
+                <span className="text-xs bg-muted px-2 py-1 rounded">
+                  {viewMode === "personal"
+                    ? "My Reports"
+                    : "All Cluster Reports"}
+                </span>
+              </div>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>ID</TableHead>
+                    <TableHead>Water Color</TableHead>
+                    <TableHead>Source</TableHead>
+                    <TableHead>Appearance</TableHead>
+                    <TableHead>Location</TableHead>
+                    <TableHead>Reported By</TableHead>
+                    <TableHead>Quality Predicted</TableHead>
+                    <TableHead>Submitted Date</TableHead>
+                    <TableHead>Actions</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {filteredReports.length > 0 ? (
+                    filteredReports.map((report: any) => (
+                      <TableRow key={report.id}>
+                        <TableCell className="font-medium">
+                          #{report.id}
+                        </TableCell>
+                        <TableCell className="font-medium">
+                          {report.waterColor}
+                        </TableCell>
+                        <TableCell>{report.waterSource}</TableCell>
+                        <TableCell>{report.waterAppearance}</TableCell>
                         <TableCell>
                           <div className="max-w-48">
                             <div className="flex items-center space-x-2">
                               <MapPin className="w-4 h-4 text-gray-400" />
-                              <span className="text-sm">{analysis.location}</span>
+                              <div className="text-sm">
+                                <div className="font-medium">
+                                  {report.constituency !== "N/A"
+                                    ? report.constituency
+                                    : report.fullLocation?.area ||
+                                      "Cluster Area"}
+                                </div>
+                                <div className="text-gray-500">
+                                  {report.city}, {report.state}
+                                </div>
+                                {report.fullLocation?.district &&
+                                  report.fullLocation.district !==
+                                    report.city && (
+                                    <div className="text-xs text-gray-400">
+                                      {report.fullLocation.district}
+                                    </div>
+                                  )}
+                              </div>
                             </div>
                           </div>
                         </TableCell>
-                        <TableCell>{analysis.sourceType}</TableCell>
+                        <TableCell>{report.reportedBy}</TableCell>
+                        <TableCell>
+                          <Badge
+                            variant={
+                              report.qualityPredicted === "Safe"
+                                ? "default"
+                                : report.qualityPredicted === "Pending"
+                                ? "secondary"
+                                : "destructive"
+                            }
+                            className={
+                              report.qualityPredicted === "Safe"
+                                ? "bg-green-100 text-green-800"
+                                : report.qualityPredicted === "Pending"
+                                ? "bg-yellow-100 text-yellow-800"
+                                : report.qualityPredicted === "Moderate"
+                                ? "bg-orange-100 text-orange-800"
+                                : "bg-red-100 text-red-800"
+                            }
+                          >
+                            {report.qualityPredicted}
+                          </Badge>
+                        </TableCell>
                         <TableCell>
                           <div className="flex items-center space-x-2">
                             <Calendar className="w-4 h-4 text-gray-400" />
-                            <span className="text-sm">{analysis.collectionDate}</span>
+                            <span className="text-sm">
+                              {report.submittedDate}
+                            </span>
                           </div>
                         </TableCell>
                         <TableCell>
-                          <Badge 
-                            variant={analysis.overallQuality === 'excellent' || analysis.overallQuality === 'safe' ? 'default' : 
-                                   analysis.overallQuality === 'warning' ? 'secondary' : 'destructive'}
-                            className={
-                              analysis.overallQuality === 'excellent' ? 'bg-green-100 text-green-800' :
-                              analysis.overallQuality === 'safe' ? 'bg-green-100 text-green-800' :
-                              analysis.overallQuality === 'warning' ? 'bg-yellow-100 text-yellow-800' :
-                              'bg-red-100 text-red-800'
-                            }
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => handleViewReport(report)}
                           >
-                            {analysis.overallQuality.charAt(0).toUpperCase() + analysis.overallQuality.slice(1)}
-                          </Badge>
-                        </TableCell>
-                        <TableCell>
-                          <Badge 
-                            variant={analysis.healthRisk === 'very-low' || analysis.healthRisk === 'low' ? 'default' : 
-                                   analysis.healthRisk === 'medium' ? 'secondary' : 'destructive'}
-                            className={
-                              analysis.healthRisk === 'very-low' || analysis.healthRisk === 'low' ? 'bg-green-100 text-green-800' :
-                              analysis.healthRisk === 'medium' ? 'bg-yellow-100 text-yellow-800' :
-                              'bg-red-100 text-red-800'
-                            }
-                          >
-                            {analysis.healthRisk.replace('-', ' ').toUpperCase()}
-                          </Badge>
-                        </TableCell>
-                        <TableCell>
-                          <Badge 
-                            variant={analysis.complianceStatus.includes('compliant') && !analysis.complianceStatus.includes('non') ? 'default' : 'destructive'}
-                            className={
-                              analysis.complianceStatus.includes('compliant') && !analysis.complianceStatus.includes('non') ? 
-                              'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
-                            }
-                          >
-                            {analysis.complianceStatus.replace('-', ' ').replace(/\b\w/g, l => l.toUpperCase())}
-                          </Badge>
-                        </TableCell>
-                        <TableCell className="text-sm">{analysis.analysedBy}</TableCell>
-                        <TableCell>
-                          <div className="flex space-x-2">
-                            <Button variant="outline" size="sm">View Report</Button>
-                            <Button variant="outline" size="sm">Download</Button>
-                          </div>
+                            View
+                          </Button>
                         </TableCell>
                       </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </TabsContent>
-
-              <TabsContent value="chemical" className="mt-6">
-                <div className="space-y-6">
-                  {mockWaterAnalysis.map((analysis) => (
-                    <Card key={analysis.id}>
-                      <CardHeader>
-                        <CardTitle className="text-lg">{analysis.sampleId} - Chemical Analysis</CardTitle>
-                        <CardDescription>{analysis.location}</CardDescription>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                          {Object.entries(analysis.chemicalParams).map(([param, value]) => {
-                            const status = getParameterStatus(param, value);
-                            const standard = waterQualityStandards[param as keyof typeof waterQualityStandards];
-                            return (
-                              <div key={param} className="text-center p-3 border rounded-lg">
-                                <div className="text-sm font-medium text-gray-700 mb-1">
-                                  {param.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}
-                                </div>
-                                <div className={`text-lg font-bold ${
-                                  status === 'safe' ? 'text-green-600' :
-                                  status === 'warning' ? 'text-yellow-600' : 'text-red-600'
-                                }`}>
-                                  {value} {standard?.unit}
-                                </div>
-                                <div className="text-xs text-gray-500">
-                                  Std: {standard?.min}-{standard?.max} {standard?.unit}
-                                </div>
-                                <Badge 
-                                  variant={status === 'safe' ? 'default' : status === 'warning' ? 'secondary' : 'destructive'}
-                                  className={`text-xs mt-1 ${
-                                    status === 'safe' ? 'bg-green-100 text-green-800' :
-                                    status === 'warning' ? 'bg-yellow-100 text-yellow-800' :
-                                    'bg-red-100 text-red-800'
-                                  }`}
-                                >
-                                  {status.toUpperCase()}
-                                </Badge>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
-              </TabsContent>
-
-              <TabsContent value="bacteriological" className="mt-6">
-                <div className="space-y-6">
-                  {mockWaterAnalysis.map((analysis) => (
-                    <Card key={analysis.id}>
-                      <CardHeader>
-                        <CardTitle className="text-lg">{analysis.sampleId} - Bacteriological Analysis</CardTitle>
-                        <CardDescription>{analysis.location}</CardDescription>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                          {Object.entries(analysis.bacteriologicalParams).map(([param, value]) => (
-                            <div key={param} className="text-center p-3 border rounded-lg">
-                              <div className="text-sm font-medium text-gray-700 mb-1">
-                                {param.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}
-                              </div>
-                              <div className={`text-lg font-bold ${
-                                value === 0 ? 'text-green-600' :
-                                value < 10 ? 'text-yellow-600' : 'text-red-600'
-                              }`}>
-                                {value}
-                              </div>
-                              <div className="text-xs text-gray-500">CFU/100ml</div>
-                              <Badge 
-                                variant={value === 0 ? 'default' : value < 10 ? 'secondary' : 'destructive'}
-                                className={`text-xs mt-1 ${
-                                  value === 0 ? 'bg-green-100 text-green-800' :
-                                  value < 10 ? 'bg-yellow-100 text-yellow-800' :
-                                  'bg-red-100 text-red-800'
-                                }`}
-                              >
-                                {value === 0 ? 'SAFE' : value < 10 ? 'CAUTION' : 'UNSAFE'}
-                              </Badge>
-                            </div>
-                          ))}
-                        </div>
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
-              </TabsContent>
-
-              <TabsContent value="compliance" className="mt-6">
-                <div className="space-y-4">
-                  {mockWaterAnalysis.map((analysis) => (
-                    <Card key={analysis.id} className={`${
-                      analysis.complianceStatus.includes('compliant') && !analysis.complianceStatus.includes('non') ? 
-                      'border-green-200 bg-green-50' : 'border-red-200 bg-red-50'
-                    }`}>
-                      <CardContent className="pt-6">
-                        <div className="flex justify-between items-start">
-                          <div className="flex-1">
-                            <h3 className="text-lg font-semibold">{analysis.sampleId} - Compliance Report</h3>
-                            <p className="text-gray-600">{analysis.location}</p>
-                            <div className="mt-4">
-                              <h4 className="font-semibold mb-2">Recommendations:</h4>
-                              <ul className="space-y-1">
-                                {analysis.recommendations.map((rec, index) => (
-                                  <li key={index} className="flex items-start space-x-2">
-                                    <CheckCircle className="w-4 h-4 text-green-600 mt-0.5" />
-                                    <span className="text-sm">{rec}</span>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          </div>
-                          <div className="ml-4">
-                            <Badge 
-                              variant={analysis.complianceStatus.includes('compliant') && !analysis.complianceStatus.includes('non') ? 'default' : 'destructive'}
-                              className={
-                                analysis.complianceStatus.includes('compliant') && !analysis.complianceStatus.includes('non') ? 
-                                'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
-                              }
-                            >
-                              {analysis.complianceStatus.replace('-', ' ').toUpperCase()}
-                            </Badge>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
-              </TabsContent>
-            </Tabs>
+                    ))
+                  ) : (
+                    <TableRow>
+                      <TableCell
+                        colSpan={9}
+                        className="text-center py-8 text-gray-500"
+                      >
+                        {transformedReports.length === 0
+                          ? "No water quality reports found in your cluster."
+                          : "No reports match your current filters."}
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </TableBody>
+              </Table>
+            </div>
           </CardContent>
         </Card>
+
+        {/* Detailed Report Modal */}
+        <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
+          <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="text-xl font-bold">
+                Water Quality Report Details - #{selectedReport?.id}
+              </DialogTitle>
+              <DialogDescription>
+                Comprehensive analysis and testing results
+              </DialogDescription>
+            </DialogHeader>
+
+            {selectedReport && (
+              <div className="space-y-6 mt-4">
+                {/* Basic Information */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-lg">
+                        Report Information
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="font-medium">Report ID:</span>
+                        <span>#{selectedReport.id}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="font-medium">Submitted Date:</span>
+                        <span>{selectedReport.submittedDate}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="font-medium">Device ID:</span>
+                        <span>{selectedReport.rawData?.deviceId || "N/A"}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="font-medium">Status:</span>
+                        <Badge variant="outline">
+                          {selectedReport.rawData?.status || "ACTIVE"}
+                        </Badge>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="font-medium">Cluster ID:</span>
+                        <span>
+                          {selectedReport.rawData?.clusterId || "N/A"}
+                        </span>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-lg">
+                        Reporter Details
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="font-medium">Name:</span>
+                        <span>{selectedReport.reportedBy}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="font-medium">User Type:</span>
+                        <Badge variant="secondary">
+                          {selectedReport.rawData?.reporterDetails?.type?.replace(
+                            "_",
+                            " "
+                          )}
+                        </Badge>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="font-medium">User ID:</span>
+                        <span className="text-sm font-mono">
+                          {selectedReport.rawData?.reporterDetails?.id?.substring(
+                            0,
+                            8
+                          )}
+                          ...
+                        </span>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Location Information */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-lg">Location Details</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div className="space-y-2">
+                        <span className="font-medium text-sm">
+                          Primary Location
+                        </span>
+                        <div className="text-sm space-y-1">
+                          <div>
+                            <strong>Constituency:</strong>{" "}
+                            {selectedReport.constituency}
+                          </div>
+                          <div>
+                            <strong>City:</strong> {selectedReport.city}
+                          </div>
+                          <div>
+                            <strong>State:</strong> {selectedReport.state}
+                          </div>
+                          {selectedReport.fullLocation?.district && (
+                            <div>
+                              <strong>District:</strong>{" "}
+                              {selectedReport.fullLocation.district}
+                            </div>
+                          )}
+                          {selectedReport.fullLocation?.pincode && (
+                            <div>
+                              <strong>Pincode:</strong>{" "}
+                              {selectedReport.fullLocation.pincode}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <span className="font-medium text-sm">
+                          Detailed Address
+                        </span>
+                        <div className="text-sm space-y-1">
+                          <div>
+                            <strong>Address:</strong>{" "}
+                            {selectedReport.fullLocation?.address || "N/A"}
+                          </div>
+                          <div>
+                            <strong>Area/Cluster:</strong>{" "}
+                            {selectedReport.fullLocation?.area ||
+                              selectedReport.fullLocation?.clusterName ||
+                              "N/A"}
+                          </div>
+                          <div>
+                            <strong>Postal Code:</strong>{" "}
+                            {selectedReport.fullLocation?.pincode || "N/A"}
+                          </div>
+                          {selectedReport.fullLocation?.clusterDescription && (
+                            <div>
+                              <strong>Cluster Description:</strong>{" "}
+                              <span className="text-xs text-gray-500">
+                                {selectedReport.fullLocation.clusterDescription}
+                              </span>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <span className="font-medium text-sm">
+                          Administrative
+                        </span>
+                        <div className="text-sm space-y-1">
+                          <div>
+                            <strong>Cluster:</strong>{" "}
+                            {selectedReport.rawData?.clusterInfo?.name || "N/A"}
+                          </div>
+                          <div>
+                            <strong>Country:</strong>{" "}
+                            {selectedReport.rawData?.userLocation?.country ||
+                              "India"}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Water Characteristics */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-lg">
+                      Water Characteristics
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div className="space-y-2">
+                        <div className="flex justify-between">
+                          <span className="font-medium">Water Color:</span>
+                          <Badge variant="outline">
+                            {selectedReport.waterColor}
+                          </Badge>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="font-medium">Water Source:</span>
+                          <Badge variant="outline">
+                            {selectedReport.waterSource}
+                          </Badge>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="font-medium">Water Taste:</span>
+                          <Badge variant="outline">
+                            {selectedReport.waterAppearance}
+                          </Badge>
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex justify-between">
+                          <span className="font-medium">
+                            Quality Predicted:
+                          </span>
+                          <Badge
+                            className={
+                              selectedReport.qualityPredicted === "Safe"
+                                ? "bg-green-100 text-green-800"
+                                : selectedReport.qualityPredicted === "Moderate"
+                                ? "bg-orange-100 text-orange-800"
+                                : selectedReport.qualityPredicted === "Poor"
+                                ? "bg-red-100 text-red-800"
+                                : "bg-yellow-100 text-yellow-800"
+                            }
+                          >
+                            {selectedReport.qualityPredicted}
+                          </Badge>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="font-medium">Quality Score:</span>
+                          <span>
+                            {formatParameterValue(
+                              selectedReport.rawData?.qualityPredicted
+                            )}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Chemical Parameters */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-lg">Chemical Analysis</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                      <div className="p-3 border rounded-lg">
+                        <div className="text-sm font-medium text-gray-600">
+                          pH Level
+                        </div>
+                        <div className="text-lg font-bold">
+                          {formatParameterValue(
+                            selectedReport.rawData?.phLevel
+                          )}
+                        </div>
+                        <div className="text-xs text-gray-500">
+                          Range: 6.5 - 8.5
+                        </div>
+                      </div>
+                      <div className="p-3 border rounded-lg">
+                        <div className="text-sm font-medium text-gray-600">
+                          Turbidity
+                        </div>
+                        <div className="text-lg font-bold">
+                          {formatParameterValue(
+                            selectedReport.rawData?.turbidity,
+                            "NTU"
+                          )}
+                        </div>
+                        <div className="text-xs text-gray-500">Max: 5 NTU</div>
+                      </div>
+                      <div className="p-3 border rounded-lg">
+                        <div className="text-sm font-medium text-gray-600">
+                          TDS
+                        </div>
+                        <div className="text-lg font-bold">
+                          {formatParameterValue(
+                            selectedReport.rawData?.tds,
+                            "mg/L"
+                          )}
+                        </div>
+                        <div className="text-xs text-gray-500">
+                          Max: 500 mg/L
+                        </div>
+                      </div>
+                      <div className="p-3 border rounded-lg">
+                        <div className="text-sm font-medium text-gray-600">
+                          Hardness
+                        </div>
+                        <div className="text-lg font-bold">
+                          {formatParameterValue(
+                            selectedReport.rawData?.hardness,
+                            "mg/L"
+                          )}
+                        </div>
+                        <div className="text-xs text-gray-500">
+                          Max: 300 mg/L
+                        </div>
+                      </div>
+                      <div className="p-3 border rounded-lg">
+                        <div className="text-sm font-medium text-gray-600">
+                          Chloramines
+                        </div>
+                        <div className="text-lg font-bold">
+                          {formatParameterValue(
+                            selectedReport.rawData?.chloramines,
+                            "mg/L"
+                          )}
+                        </div>
+                        <div className="text-xs text-gray-500">Max: 4 mg/L</div>
+                      </div>
+                      <div className="p-3 border rounded-lg">
+                        <div className="text-sm font-medium text-gray-600">
+                          Sulfates
+                        </div>
+                        <div className="text-lg font-bold">
+                          {formatParameterValue(
+                            selectedReport.rawData?.sulfates,
+                            "mg/L"
+                          )}
+                        </div>
+                        <div className="text-xs text-gray-500">
+                          Max: 250 mg/L
+                        </div>
+                      </div>
+                      <div className="p-3 border rounded-lg">
+                        <div className="text-sm font-medium text-gray-600">
+                          Conductivity
+                        </div>
+                        <div className="text-lg font-bold">
+                          {formatParameterValue(
+                            selectedReport.rawData?.conductivity,
+                            "μS/cm"
+                          )}
+                        </div>
+                        <div className="text-xs text-gray-500">
+                          Electrical conductivity
+                        </div>
+                      </div>
+                      <div className="p-3 border rounded-lg">
+                        <div className="text-sm font-medium text-gray-600">
+                          Organic Carbon
+                        </div>
+                        <div className="text-lg font-bold">
+                          {formatParameterValue(
+                            selectedReport.rawData?.organicCarbon,
+                            "mg/L"
+                          )}
+                        </div>
+                        <div className="text-xs text-gray-500">
+                          Total organic carbon
+                        </div>
+                      </div>
+                      <div className="p-3 border rounded-lg">
+                        <div className="text-sm font-medium text-gray-600">
+                          Trihalomethanes
+                        </div>
+                        <div className="text-lg font-bold">
+                          {formatParameterValue(
+                            selectedReport.rawData?.trihalomethanes,
+                            "μg/L"
+                          )}
+                        </div>
+                        <div className="text-xs text-gray-500">
+                          Max: 100 μg/L
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Actions */}
+                <div className="flex justify-end space-x-2">
+                  <Button
+                    variant="outline"
+                    onClick={() => setIsModalOpen(false)}
+                  >
+                    Close
+                  </Button>
+                  <Button className="bg-blue-600 hover:bg-blue-700">
+                    <Download className="w-4 h-4 mr-2" />
+                    Export Report
+                  </Button>
+                </div>
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
       </div>
     </DashboardLayout>
   );
