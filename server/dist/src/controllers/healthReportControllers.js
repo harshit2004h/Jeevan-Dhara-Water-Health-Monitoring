@@ -25,18 +25,18 @@ const triggerAlertCheck = (clusterId, severity) => __awaiter(void 0, void 0, voi
             console.log(`Checking alert conditions for cluster ${clusterId} due to high severity report (${severity})`);
             // Create a mock request and response for the sendAlertByClusterId function
             const mockReq = {
-                params: { clusterId: clusterId.toString() }
+                params: { clusterId: clusterId.toString() },
             };
             const mockRes = {
                 status: (code) => ({
                     json: (data) => {
                         console.log(`Alert check result for cluster ${clusterId}:`, {
                             statusCode: code,
-                            data
+                            data,
                         });
                         return mockRes;
-                    }
-                })
+                    },
+                }),
             };
             // Call the sendAlertByClusterId function
             yield (0, alertControllers_1.sendAlertByClusterId)(mockReq, mockRes);
@@ -159,7 +159,7 @@ const getHealthReports = (req, res) => __awaiter(void 0, void 0, void 0, functio
         const errorMessage = error instanceof Error ? error.message : String(error);
         res.status(500).json({
             message: "Error getting Health Reports",
-            error: errorMessage
+            error: errorMessage,
         });
     }
 });
@@ -227,7 +227,9 @@ const getHealthReportById = (req, res) => __awaiter(void 0, void 0, void 0, func
         });
         // If found in self reports, return it
         if (selfReport) {
-            const formattedReport = Object.assign(Object.assign({}, selfReport), { reportType: "self", user: selfReport.communityUser || selfReport.volunteer || selfReport.healthOfficial });
+            const formattedReport = Object.assign(Object.assign({}, selfReport), { reportType: "self", user: selfReport.communityUser ||
+                    selfReport.volunteer ||
+                    selfReport.healthOfficial });
             return res.status(200).json(formattedReport);
         }
         // If not found in self reports, try HealthReportOthers
@@ -279,7 +281,7 @@ const getHealthReportById = (req, res) => __awaiter(void 0, void 0, void 0, func
         const errorMessage = error instanceof Error ? error.message : String(error);
         res.status(500).json({
             message: "Error getting Health Report by ID",
-            error: errorMessage
+            error: errorMessage,
         });
     }
 });
@@ -318,22 +320,18 @@ const createHealthReport = (req, res) => __awaiter(void 0, void 0, void 0, funct
         if (!user || !user.location) {
             return res.status(404).json({ error: "User or user location not found" });
         }
+        const symptomsLower = symptoms.map((symptom) => symptom.toLowerCase());
         // use ml model to predict disease and severity
-        // const mlResponse = await axios.post("http://fastapi:8000/predictDisease", {
-        //   age,
-        //   gender,
-        //   symptoms,
-        // });
-        // const { diseasePredicted, severity, matchedSymptoms, precautions } = mlResponse.data;
-        const { diseasePredicted, severity, matchedSymptoms } = {
-            diseasePredicted: "CHOLERA",
-            severity: 0.9,
-            matchedSymptoms: symptoms || [],
-        };
-        const precautions = [
-            "Drink plenty of fluids",
-            "Use oral rehydration salts"
-        ];
+        const mlResponse = yield axios_1.default.post("http://localhost:5000/predict/health-report", {
+            symptoms: symptomsLower,
+        });
+        let { disease, confidence, matched_symptoms } = mlResponse.data;
+        const precautionsResponse = yield axios_1.default.post("http://localhost:5000/predict/disease-precaution", {
+            disease,
+        });
+        const precautions = precautionsResponse.data.precautions || [];
+        disease = disease.toUpperCase();
+        matched_symptoms = matched_symptoms.map((symptom) => symptom.toUpperCase());
         // create health report
         console.log("Creating health report...");
         let newReport;
@@ -341,12 +339,16 @@ const createHealthReport = (req, res) => __awaiter(void 0, void 0, void 0, funct
             // Determine user type and set appropriate field
             let reportData = {
                 symptoms: symptoms || [],
-                diseasePredicted,
-                severity,
-                matchedSymptoms: matchedSymptoms || [],
+                diseasePredicted: disease,
+                severity: confidence,
+                matchedSymptoms: matched_symptoms || [],
                 precautions: precautions || [],
                 currentMedication: currentMedication,
-                chronicConditions: Array.isArray(chronicConditions) ? chronicConditions : (chronicConditions ? [chronicConditions] : []),
+                chronicConditions: Array.isArray(chronicConditions)
+                    ? chronicConditions
+                    : chronicConditions
+                        ? [chronicConditions]
+                        : [],
                 additionalNotes,
                 status: "ACTIVE",
                 userType: user.role,
@@ -373,7 +375,7 @@ const createHealthReport = (req, res) => __awaiter(void 0, void 0, void 0, funct
             });
             console.log("Health report created successfully:", newReport);
             // If severity > 0.65, increase affected count in the cluster if user is not already affected
-            if (severity > 0.65) {
+            if (confidence > 0.65) {
                 // Get user's cluster ID
                 const clusterId = user.clusterId;
                 if (clusterId) {
@@ -400,13 +402,13 @@ const createHealthReport = (req, res) => __awaiter(void 0, void 0, void 0, funct
                                 },
                             },
                         });
-                        console.log(`Increased affected count for cluster ${clusterId} due to high severity (${severity}) - new affected user`);
+                        console.log(`Increased affected count for cluster ${clusterId} due to high severity (${confidence}) - new affected user`);
                     }
                     else {
                         console.log(`User already counted as affected in cluster ${clusterId}, skipping increment`);
                     }
                     // Trigger alert check for the cluster after updating affected count
-                    yield triggerAlertCheck(clusterId, severity);
+                    yield triggerAlertCheck(clusterId, confidence);
                 }
             }
         }
@@ -792,18 +794,18 @@ const createHealthReportForOthers = (req, res) => __awaiter(void 0, void 0, void
     `;
         const patientLocation = locationResult[0];
         console.log("Patient location created successfully:", patientLocation);
-        // Use ML model to predict disease and severity (commented out for now)
-        // const mlResponse = await axios.post("http://fastapi:8000/predictDisease", {
-        //   age: patientAge,
-        //   gender: patientGender,
-        //   symptoms,
-        //   symptomsSeverity,
-        //   symptomsDuration,
-        //   symptomsOnset,
-        // });
-        // const { diseasePredicted, severity } = mlResponse.data;
-        const diseasePredicted = "CHOLERA";
-        const severity = 0.9;
+        const symptomsLower = symptoms.map((symptom) => symptom.toLowerCase());
+        // use ml model to predict disease and severity
+        const mlResponse = yield axios_1.default.post("http://localhost:5000/predict/health-report", {
+            symptoms: symptomsLower,
+        });
+        let { disease, confidence, matched_symptoms } = mlResponse.data;
+        const precautionsResponse = yield axios_1.default.post("http://localhost:5000/predict/disease-precaution", {
+            disease,
+        });
+        const precautions = precautionsResponse.data.precautions || [];
+        disease = disease.toUpperCase();
+        matched_symptoms = matched_symptoms.map((symptom) => symptom.toUpperCase());
         // Create health report for OTHER
         const newReport = yield prisma.healthReportOthers.create({
             data: {
@@ -819,8 +821,9 @@ const createHealthReportForOthers = (req, res) => __awaiter(void 0, void 0, void
                 currentMedication: currentMedications,
                 chronicConditions: chronicConditions ? [chronicConditions] : [],
                 additionalNotes,
-                diseasePredicted,
-                severity,
+                diseasePredicted: disease,
+                matchedSymptoms: matched_symptoms || [],
+                severity: confidence,
                 status: "ACTIVE",
             },
             include: {
@@ -842,7 +845,7 @@ const createHealthReportForOthers = (req, res) => __awaiter(void 0, void 0, void
             },
         });
         // If severity > 0.65, increase affected count in the cluster if user is not already affected
-        if (severity > 0.65) {
+        if (confidence > 0.65) {
             // Check if community user already has a high-severity report
             const existingHighSeverityReport = yield prisma.healthReportOthers.findFirst({
                 where: {
@@ -870,13 +873,13 @@ const createHealthReportForOthers = (req, res) => __awaiter(void 0, void 0, void
                         },
                     },
                 });
-                console.log(`Increased affected count for cluster ${communityUser.clusterId} due to high severity (${severity}) - new affected user`);
+                console.log(`Increased affected count for cluster ${communityUser.clusterId} due to high severity (${confidence}) - new affected user`);
             }
             else {
                 console.log(`User already counted as affected in cluster ${communityUser.clusterId}, skipping increment`);
             }
             // Trigger alert check for the cluster after updating affected count
-            yield triggerAlertCheck(communityUser.clusterId, severity);
+            yield triggerAlertCheck(communityUser.clusterId, confidence);
         }
         res.status(201).json({
             message: "Health report for OTHER created successfully.",

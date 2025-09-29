@@ -366,25 +366,22 @@ const createWaterQualityReport = (req, res) => __awaiter(void 0, void 0, void 0,
         if (!locationCluster) {
             throw new Error(`No location cluster found for constituency: ${(clusterDetails === null || clusterDetails === void 0 ? void 0 : clusterDetails.constituency) || "unknown"}. Please ensure a valid cluster exists.`);
         }
-        // const qualityPred = await axios.post(
-        //   "http://fastapi:8000/predictWaterQuality",
-        //   {
-        //     pHlevel,
-        //     hardness,
-        //     tds,
-        //     chloramines,
-        //     sulfates,
-        //     conductivity,
-        //     organicCarbon,
-        //     trihalomethanes,
-        //     turbidity,
-        //     waterSource,
-        //     waterTaste,
-        //     waterLooks,
-        //   }
-        // );
-        const { potaility, confidence } = { potaility: 0, confidence: 0.45 };
-        const qualityPredicted = potaility === 1 ? confidence : 1 - confidence;
+        const qualityPredResponse = yield axios_1.default.post("http://localhost:5000/predict/water-report", {
+            ph: phLevel,
+            hardness,
+            solids,
+            chloramines,
+            sulfate: sulfates,
+            conductivity,
+            organic_carbon: organicCarbon,
+            trihalomethanes,
+            turbidity,
+            city: locationCluster.city,
+            state: locationCluster.state,
+            month: new Date().toLocaleString('default', { month: 'short' }).toUpperCase(),
+        });
+        const { potability, confidence } = qualityPredResponse.data;
+        const qualityPredicted = potability === 1 ? confidence : 1 - confidence;
         //find user
         let user = null;
         // Try to find user in CommunityUser table first
