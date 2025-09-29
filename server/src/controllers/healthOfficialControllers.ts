@@ -3,8 +3,6 @@ import {
   Prisma,
   PrismaClient,
   Disease,
-  TaskType,
-  TaskPriority,
 } from "@prisma/client";
 import axios from "axios";
 import { getConstituencyByCoordinates } from "../services/constituencyService";
@@ -1013,7 +1011,7 @@ export const getTotalCasesByState = async (req: Request, res: Response) => {
       return res.status(400).json({ message: "State parameter is required." });
     }
 
-    // Get all health reports for the state from both self and others reports
+    // Get all health reports for the state from both self and OTHER reports
     const [selfReports, othersReports] = await Promise.all([
       prisma.healthReportSelf.findMany({
         where: {
@@ -1093,7 +1091,7 @@ export const getTotalCasesByCity = async (req: Request, res: Response) => {
       locationFilter.state = state as string;
     }
 
-    // Get all health reports for the city from both self and others reports
+    // Get all health reports for the city from both self and OTHER reports
     const [selfReports, othersReports] = await Promise.all([
       prisma.healthReportSelf.findMany({
         where: {

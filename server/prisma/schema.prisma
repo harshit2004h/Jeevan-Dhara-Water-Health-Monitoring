@@ -6,7 +6,7 @@ generator client {
 datasource db {
   provider   = "postgresql"
   url        = env("DATABASE_URL")
-  directUrl  = env("DIRECT_URL")
+  // directUrl  = env("DIRECT_URL")
   extensions = [postgis]
 }
 
@@ -18,15 +18,41 @@ enum Role {
 }
 
 enum Disease {
+  GASTROENTERITIS
   CHOLERA
-  DYSENTERY
-  TYPHOID
   HEPATITIS_A
-  GIARDIASIS
-  CRYPTOSPORIDIOSIS
+  HEPATITIS_E
+  JAUNDICE
+  TYPHOID
   OTHER
 }
 
+enum Symptoms {
+  ACIDITY
+  CHILLS
+  ITCHING
+  JOINT_PAIN
+  STOMACH_PAIN
+  SUNKEN_EYES
+  VOMITING
+  DEHYDRATION
+  FATIGUE
+  ULCERS_ON_TONGUE
+  YELLOWISH_SKIN
+  DARK_URINE
+  DIARRHOEA
+  HIGH_FEVER
+  WEIGHT_LOSS
+  COUGH
+  NAUSEA
+  ABDOMINAL_PAIN
+  CONSTIPATION
+  LOSS_OF_APPETITE
+  MILD_FEVER
+  BELLY_PAIN
+  MUSCLE_PAIN
+  STOMACH_BLEEDING
+}
 enum Severity {
   LOW
   MEDIUM
@@ -125,20 +151,6 @@ enum WaterSource {
   OTHER
 }
 
-enum SymptomsSeverity {
-  LOW
-  VERY_MILD
-  MILD
-  MODERATE
-  SEVERE
-  VERY_SEVERE
-}
-
-enum SymptomsOnset {
-  SUDDEN
-  GRADUAL
-}
-
 model HealthOfficial {
   id                      Int              @id @default(autoincrement())
   cognitoId               String           @unique
@@ -232,25 +244,24 @@ model Admin {
 }
 
 model HealthReportSelf {
-  id                Int                @id @default(autoincrement())
+  id                Int          @id @default(autoincrement())
   communityUserId   String?
   healthOfficialId  String?
   volunteerId       String?
   age               Int
   gender            Gender
   userType          Role
-  symptoms          String[]
+  symptoms          Symptoms[]
   diseasePredicted  Disease
   severity          Float
-  symptomsSeverity  SymptomsSeverity[]
-  symptomsDuration  Int
-  symptomsOnset     SymptomsOnset
   currentMedication String?
-  chronicConditions  String[]
+  chronicConditions String[]
   additionalNotes   String?
+  matchedSymptoms   Symptoms[]
+  precautions       String[]
   status            ReportStatus
-  createdAt         DateTime           @default(now())
-  updatedAt         DateTime           @updatedAt
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
 
   healthOfficial HealthOfficial? @relation(fields: [healthOfficialId], references: [cognitoId], onDelete: Cascade)
   volunteer      Volunteer?      @relation(fields: [volunteerId], references: [cognitoId], onDelete: Cascade)
@@ -258,7 +269,7 @@ model HealthReportSelf {
 }
 
 model HealthReportOthers {
-  id                Int                @id @default(autoincrement())
+  id                Int          @id @default(autoincrement())
   reporterId        String
   patientName       String
   patientAge        Int
@@ -266,23 +277,22 @@ model HealthReportOthers {
   patientPhone      String
   patientEmail      String
   patientLocationId Int
-  symptoms          String[]
+  symptoms          Symptoms[]
+  matchedSymptoms   Symptoms[]
   communityUserId   String
-  symptomsSeverity  SymptomsSeverity[]
-  symptomsDuration  Int
-  symptomsOnset     SymptomsOnset
   currentMedication String?
-  chronicConditions  String[]
+  chronicConditions String[]
   additionalNotes   String?
   diseasePredicted  Disease
+  precautions       String[]
   severity          Float
   status            ReportStatus
-  createdAt         DateTime           @default(now())
-  updatedAt         DateTime           @updatedAt
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
 
   communityUser   CommunityUser @relation(fields: [communityUserId], references: [cognitoId], onDelete: Cascade)
-  reporter        Volunteer @relation(fields: [reporterId], references: [cognitoId], onDelete: Cascade)
-  patientLocation Location  @relation(fields: [patientLocationId], references: [id])
+  reporter        Volunteer     @relation(fields: [reporterId], references: [cognitoId], onDelete: Cascade)
+  patientLocation Location      @relation(fields: [patientLocationId], references: [id])
 }
 
 model Task {
@@ -336,7 +346,7 @@ model WaterQualityReport {
   turbidity        Float
   phLevel          Float
   hardness         Float
-  tds              Float
+  solids           Float
   chloramines      Float
   sulfates         Float
   conductivity     Float

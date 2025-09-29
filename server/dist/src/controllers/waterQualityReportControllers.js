@@ -231,9 +231,6 @@ const getWaterQualityReportsByCluster = (req, res) => __awaiter(void 0, void 0, 
             ? reports.reduce((sum, report) => sum + report.phLevel, 0) /
                 reports.length
             : 0;
-        const avgTDS = reports.length > 0
-            ? reports.reduce((sum, report) => sum + report.tds, 0) / reports.length
-            : 0;
         const avgTurbidity = reports.length > 0
             ? reports.reduce((sum, report) => sum + report.turbidity, 0) /
                 reports.length
@@ -257,7 +254,6 @@ const getWaterQualityReportsByCluster = (req, res) => __awaiter(void 0, void 0, 
                 looksBreakdown,
                 averages: {
                     phLevel: Number(avgPH.toFixed(2)),
-                    tds: Number(avgTDS.toFixed(2)),
                     turbidity: Number(avgTurbidity.toFixed(2)),
                 },
             },
@@ -274,12 +270,12 @@ const getWaterQualityReportsByCluster = (req, res) => __awaiter(void 0, void 0, 
 exports.getWaterQualityReportsByCluster = getWaterQualityReportsByCluster;
 const createWaterQualityReport = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
-        const { cognitoId, phLevel, hardness, tds, chloramines, sulfates, conductivity, organicCarbon, trihalomethanes, turbidity, waterTaste, waterLooks, waterSource, deviceId, address, city, state, postalCode, } = req.body;
+        const { cognitoId, phLevel, hardness, solids, chloramines, sulfates, conductivity, organicCarbon, trihalomethanes, turbidity, waterTaste, waterLooks, waterSource, deviceId, address, city, state, postalCode, } = req.body;
         // Validate required fields
         if (!cognitoId ||
             phLevel === undefined ||
             hardness === undefined ||
-            tds === undefined ||
+            solids === undefined ||
             chloramines === undefined ||
             sulfates === undefined ||
             conductivity === undefined ||
@@ -387,7 +383,8 @@ const createWaterQualityReport = (req, res) => __awaiter(void 0, void 0, void 0,
         //     waterLooks,
         //   }
         // );
-        const qualityPredicted = 0.99; // Extract the prediction value
+        const { potaility, confidence } = { potaility: 0, confidence: 0.45 };
+        const qualityPredicted = potaility === 1 ? confidence : 1 - confidence;
         //find user
         let user = null;
         // Try to find user in CommunityUser table first
@@ -421,7 +418,7 @@ const createWaterQualityReport = (req, res) => __awaiter(void 0, void 0, void 0,
             let reportData = {
                 phLevel,
                 hardness,
-                tds,
+                solids,
                 userType,
                 status,
                 chloramines,

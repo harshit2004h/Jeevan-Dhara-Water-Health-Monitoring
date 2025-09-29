@@ -294,13 +294,13 @@ export const sendAlertByClusterId = async (req: Request, res: Response) => {
       // Predefined values
       const message = {
         English:
-          "CRITICAL Health Alert: Chances of water-borne disease outbreak in your area. Boil all drinking water. If you have diarrhoea or vomiting, visit the nearest health center immediately. Health is Important. Team Jeevan Dhara.",
+          "CRITICAL Health Alert: Chances of water-borne disease outbreak in your area. Boil all drinking water. If you have DIARRHOEA or VOMITING, visit the nearest health center immediately. Health is Important. Team Jeevan Dhara.",
         Assamese:
           "jatil swasthya satarkabanee: aaponar ansolot panijonit rugor praadurvawor samvawona. sakalo khowa pani utlai lauk. diaria ba bomi hoele lage lage osarar swasthya kendroloi jauk. swasthya gurutwopurn. tim jibon dhora.",
         Hindi:
           "gambheer svaasthy chetaavanee: aapake kshetr mein jal-janit rog phailane kee sambhaavana hai. peene ka saara paanee ubaalakar pien. agar aapako dast ya ultee ho rahee hai, to turant nazadeekee svaasthy kendr jaen. svaasthy mahatvapoorn hai. teem jeevan dhaara.",
         Meitei:
-          "Critical Health Alert: Nahakki lamda nungshibi ngasi ishing-na hanna khudongchaba thokpa matam lei. Nattraga ishing pumnamak thabak-gi matamda ahanba phao oiraba oina khudongchak touru. Nahakna diarrhoea amadi vomiting leitana, madu phangba matamda chingmi leiriba health center-gi mamangda chatlu. Nahakki houbok ama oirabadi saharuk-u. Team Jeevan Dhara.",
+          "Critical Health Alert: Nahakki lamda nungshibi ngasi ishing-na hanna khudongchaba thokpa matam lei. Nattraga ishing pumnamak thabak-gi matamda ahanba phao oiraba oina khudongchak touru. Nahakna DIARRHOEA amadi VOMITING leitana, madu phangba matamda chingmi leiriba health center-gi mamangda chatlu. Nahakki houbok ama oirabadi saharuk-u. Team Jeevan Dhara.",
         Khasi:
           "KA JINGPYNBNA BA KHRAW shaphang ka koit ka khiah: Ka jingma jong ka jingpang ba mih na ka um ha ka thain jong phi. Pynkhluit ia ka um dih baroh. Lada phi don ka jingpang jyrhoh ne jyrhoh, leit mardor sha ki jaka ai jingsumar kiba jan tam. Ka Koit ka Khiah ka long kaba Kongsan. Team jeevan dhara.",
         Mizo: "CRITICAL Health Alert: I awmna hmunah tui atanga natna kai theihna a awm. Tui in tur zawng zawng chu chhum rawh. Diarrhea emaw, luak chhuak emaw i neih chuan health centre hnai ber pan nghal rawh. Hriselna a Pawimawh. Team Jeevan Dhara chuan a rawn ti a.",
@@ -881,7 +881,7 @@ export const getAlertById = async (req: Request, res: Response) => {
             : 7 * 24 * 60 * 60 * 1000)
       ).toISOString(),
       category:
-        alert.disease === "CHOLERA" || alert.disease === "DYSENTERY"
+        alert.disease === "CHOLERA" || alert.disease === "HEPATITIS_E"
           ? "disease-outbreak"
           : alert.disease === "OTHER"
           ? "water-contamination"

@@ -144,7 +144,7 @@ export default function HealthOfficialDashboard() {
         border: "border-orange-200",
         text: "text-orange-900",
         accent: "text-orange-600",
-        description: "Acute gastroenteritis",
+        description: "Acute GASTROENTERITIS",
       },
       TYPHOID: {
         bg: "bg-yellow-50",
@@ -160,7 +160,7 @@ export default function HealthOfficialDashboard() {
         accent: "text-blue-600",
         description: "Viral liver infection",
       },
-      DYSENTERY: {
+      HEPATITIS_E: {
         bg: "bg-purple-50",
         border: "border-purple-200",
         text: "text-purple-900",

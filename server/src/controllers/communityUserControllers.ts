@@ -553,7 +553,7 @@ export const getAreaStatus = async (req: Request, res: Response) => {
     }
 
     // Get active health report count in cluster with date within 7 days from today
-    // Combining both self reports and reports about others
+    // Combining both self reports and reports about OTHER
     const activeReportCountResult = await prisma.$queryRaw<any[]>`
       SELECT 
         (COALESCE(self_reports.count, 0) + COALESCE(other_reports.count, 0)) as "activeReportCount"

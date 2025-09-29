@@ -553,7 +553,7 @@ const getPeopleSurveyedByVolunteerId = (req, res) => __awaiter(void 0, void 0, v
         if (!cognitoId) {
             return res.status(400).json({ message: "Cognito ID is required." });
         }
-        // Get health reports submitted by the volunteer for others
+        // Get health reports submitted by the volunteer for OTHER
         const healthReports = yield prisma.healthReportOthers.findMany({
             where: {
                 reporterId: String(cognitoId),

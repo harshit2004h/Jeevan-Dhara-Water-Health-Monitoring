@@ -16,7 +16,7 @@ declare global {
 
   enum Disease {
     CHOLERA = "CHOLERA",
-    DYSENTERY = "DYSENTERY",
+    HEPATITIS_E = "HEPATITIS_E",
     TYPHOID = "TYPHOID",
     HEPATITIS_A = "HEPATITIS_A",
     GIARDIASIS = "GIARDIASIS",

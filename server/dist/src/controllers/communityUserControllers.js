@@ -457,7 +457,7 @@ const getAreaStatus = (req, res) => __awaiter(void 0, void 0, void 0, function* 
             return res.status(400).json({ message: "Cluster ID is required." });
         }
         // Get active health report count in cluster with date within 7 days from today
-        // Combining both self reports and reports about others
+        // Combining both self reports and reports about OTHER
         const activeReportCountResult = yield prisma.$queryRaw `
       SELECT 
         (COALESCE(self_reports.count, 0) + COALESCE(other_reports.count, 0)) as "activeReportCount"

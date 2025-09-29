@@ -62,8 +62,8 @@
   },
   {
     "id": 5,
-    "name": "Investigate Mon Cholera Outbreak",
-    "description": "Lead the investigation into the suspected Cholera outbreak in Mon.",
+    "name": "Investigate Mon CHOLERA Outbreak",
+    "description": "Lead the investigation into the suspected CHOLERA outbreak in Mon.",
     "type": "DISEASE_OUTBREAK_INVESTIGATION",
     "priority": "CRITICAL",
     "status": "ACTIVE",

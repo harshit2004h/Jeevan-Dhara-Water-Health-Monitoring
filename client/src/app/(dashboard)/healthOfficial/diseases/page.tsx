@@ -19,9 +19,9 @@ import Loading from '@/components/Loading';
 
 // Disease name mapping for better display
 const diseaseDisplayNames: Record<string, string> = {
-  'CHOLERA': 'Cholera',
-  'DYSENTERY': 'Dysentery', 
-  'TYPHOID': 'Typhoid Fever',
+  'CHOLERA': 'CHOLERA',
+  'HEPATITIS_E': 'HEPATITIS_E', 
+  'TYPHOID': 'TYPHOID Fever',
   'HEPATITIS_A': 'Hepatitis A',
   'GIARDIASIS': 'Giardiasis',
   'CRYPTOSPORIDIOSIS': 'Cryptosporidiosis',
@@ -30,11 +30,11 @@ const diseaseDisplayNames: Record<string, string> = {
 
 // Symptom mapping for diseases
 const diseaseSymptoms: Record<string, string[]> = {
-  'CHOLERA': ['Severe Diarrhea', 'Vomiting', 'Dehydration', 'Shock'],
-  'DYSENTERY': ['Bloody Diarrhea', 'Abdominal Pain', 'Fever', 'Tenesmus'],
+  'CHOLERA': ['Severe Diarrhea', 'VOMITING', 'DEHYDRATION', 'Shock'],
+  'HEPATITIS_E': ['Bloody Diarrhea', 'Abdominal Pain', 'Fever', 'Tenesmus'],
   'TYPHOID': ['High Fever', 'Headache', 'Weakness', 'Stomach Pain'],
-  'HEPATITIS_A': ['Jaundice', 'Fatigue', 'Nausea', 'Loss of Appetite'],
-  'GIARDIASIS': ['Diarrhea', 'Stomach Cramps', 'Nausea', 'Dehydration'],
+  'HEPATITIS_A': ['JAUNDICE', 'FATIGUE', 'NAUSEA', 'Loss of Appetite'],
+  'GIARDIASIS': ['Diarrhea', 'Stomach Cramps', 'NAUSEA', 'DEHYDRATION'],
   'CRYPTOSPORIDIOSIS': ['Watery Diarrhea', 'Stomach Cramps', 'Low-grade Fever'],
   'OTHER': ['Various symptoms depending on condition']
 };

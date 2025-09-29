@@ -5,12 +5,13 @@
     "age": 30,
     "gender": "MALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["fever", "headache", "body ache"],
-    "diseasePredicted": "TYPHOID",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.75,
-    "symptomsSeverity": ["MODERATE", "MILD"],
-    "symptomsDuration": 4,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-20T10:00:00.000Z",
     "updatedAt": "2025-09-20T10:00:00.000Z"
@@ -21,12 +22,12 @@
     "age": 30,
     "gender": "MALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["runny nose", "sore throat"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.2,
-    "symptomsSeverity": ["VERY_MILD"],
-    "symptomsDuration": 2,
-    "symptomsOnset": "SUDDEN",
     "status": "OBSOLETE",
     "createdAt": "2025-06-15T14:00:00.000Z",
     "updatedAt": "2025-06-18T14:00:00.000Z"
@@ -37,12 +38,12 @@
     "age": 30,
     "gender": "MALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["stomach cramps", "diarrhea"],
-    "diseasePredicted": "GIARDIASIS",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.6,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 5,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-08-01T11:00:00.000Z",
     "updatedAt": "2025-08-01T11:00:00.000Z"
@@ -53,12 +54,12 @@
     "age": 30,
     "gender": "MALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["skin rash", "itching"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "ITCHING"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.4,
-    "symptomsSeverity": ["MILD"],
-    "symptomsDuration": 7,
-    "symptomsOnset": "SUDDEN",
     "status": "OBSOLETE",
     "createdAt": "2025-03-10T09:00:00.000Z",
     "updatedAt": "2025-03-17T09:00:00.000Z"
@@ -69,12 +70,13 @@
     "age": 25,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["severe diarrhea", "vomiting", "dehydration"],
-    "diseasePredicted": "CHOLERA",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "VOMITING",
+      "DEHYDRATION"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.95,
-    "symptomsSeverity": ["SEVERE", "VERY_SEVERE"],
-    "symptomsDuration": 1,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-25T08:30:00.000Z",
     "updatedAt": "2025-09-25T08:30:00.000Z"
@@ -85,12 +87,12 @@
     "age": 25,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["fever", "chills"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "CHILLS"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.5,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 3,
-    "symptomsOnset": "SUDDEN",
     "status": "OBSOLETE",
     "createdAt": "2025-05-20T18:00:00.000Z",
     "updatedAt": "2025-05-23T18:00:00.000Z"
@@ -101,12 +103,13 @@
     "age": 25,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["jaundice", "fatigue", "nausea"],
-    "diseasePredicted": "HEPATITIS_A",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "FATIGUE",
+      "NAUSEA"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.8,
-    "symptomsSeverity": ["SEVERE", "MODERATE"],
-    "symptomsDuration": 10,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-10T16:00:00.000Z",
     "updatedAt": "2025-09-10T16:00:00.000Z"
@@ -117,12 +120,12 @@
     "age": 25,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["bloody diarrhea", "stomach pain"],
-    "diseasePredicted": "DYSENTERY",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.85,
-    "symptomsSeverity": ["SEVERE"],
-    "symptomsDuration": 4,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-07-22T13:00:00.000Z",
     "updatedAt": "2025-07-22T13:00:00.000Z"
@@ -133,12 +136,13 @@
     "age": 32,
     "gender": "MALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["fever", "cough", "shortness of breath"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "COUGH",
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.6,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 6,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-22T14:00:00.000Z",
     "updatedAt": "2025-09-22T14:00:00.000Z"
@@ -149,12 +153,12 @@
     "age": 32,
     "gender": "MALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["abdominal pain", "nausea"],
-    "diseasePredicted": "CRYPTOSPORIDIOSIS",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "NAUSEA"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.55,
-    "symptomsSeverity": ["MILD"],
-    "symptomsDuration": 3,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-08-11T12:00:00.000Z",
     "updatedAt": "2025-08-11T12:00:00.000Z"
@@ -165,12 +169,12 @@
     "age": 32,
     "gender": "MALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["headache", "dizziness"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.25,
-    "symptomsSeverity": ["MILD"],
-    "symptomsDuration": 1,
-    "symptomsOnset": "SUDDEN",
     "status": "OBSOLETE",
     "createdAt": "2025-04-05T10:00:00.000Z",
     "updatedAt": "2025-04-06T10:00:00.000Z"
@@ -181,12 +185,12 @@
     "age": 32,
     "gender": "MALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["fever", "body ache"],
-    "diseasePredicted": "TYPHOID",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.7,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 5,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-19T11:00:00.000Z",
     "updatedAt": "2025-09-19T11:00:00.000Z"
@@ -197,12 +201,12 @@
     "age": 45,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["headache", "fatigue"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "FATIGUE"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.3,
-    "symptomsSeverity": ["MILD"],
-    "symptomsDuration": 5,
-    "symptomsOnset": "GRADUAL",
     "status": "OBSOLETE",
     "createdAt": "2025-04-15T09:00:00.000Z",
     "updatedAt": "2025-04-20T09:00:00.000Z"
@@ -213,12 +217,12 @@
     "age": 45,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["fever", "rash"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.4,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 4,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-18T10:30:00.000Z",
     "updatedAt": "2025-09-18T10:30:00.000Z"
@@ -229,12 +233,12 @@
     "age": 45,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["diarrhea", "vomiting"],
-    "diseasePredicted": "CHOLERA",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "VOMITING"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.9,
-    "symptomsSeverity": ["SEVERE"],
-    "symptomsDuration": 1,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-08-20T14:00:00.000Z",
     "updatedAt": "2025-08-20T14:00:00.000Z"
@@ -245,12 +249,12 @@
     "age": 45,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["jaundice", "nausea"],
-    "diseasePredicted": "HEPATITIS_A",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "NAUSEA"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.75,
-    "symptomsSeverity": ["MODERATE", "SEVERE"],
-    "symptomsDuration": 11,
-    "symptomsOnset": "GRADUAL",
     "status": "OBSOLETE",
     "createdAt": "2025-01-25T13:00:00.000Z",
     "updatedAt": "2025-02-05T13:00:00.000Z"
@@ -261,12 +265,12 @@
     "age": 28,
     "gender": "MALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["diarrhea", "stomach cramps"],
-    "diseasePredicted": "GIARDIASIS",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.65,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 8,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-24T18:00:00.000Z",
     "updatedAt": "2025-09-24T18:00:00.000Z"
@@ -277,12 +281,12 @@
     "age": 28,
     "gender": "MALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["cough", "sore throat"],
+    "symptoms": [
+      "COUGH",
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.25,
-    "symptomsSeverity": ["VERY_MILD"],
-    "symptomsDuration": 3,
-    "symptomsOnset": "SUDDEN",
     "status": "OBSOLETE",
     "createdAt": "2025-02-01T11:00:00.000Z",
     "updatedAt": "2025-02-04T11:00:00.000Z"
@@ -293,12 +297,12 @@
     "age": 28,
     "gender": "MALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["fever", "fatigue"],
-    "diseasePredicted": "TYPHOID",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "FATIGUE"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.68,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 6,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-08-15T16:00:00.000Z",
     "updatedAt": "2025-08-15T16:00:00.000Z"
@@ -309,12 +313,11 @@
     "age": 28,
     "gender": "MALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["bloody diarrhea"],
-    "diseasePredicted": "DYSENTERY",
+    "symptoms": [
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.8,
-    "symptomsSeverity": ["SEVERE"],
-    "symptomsDuration": 3,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-26T19:00:00.000Z",
     "updatedAt": "2025-09-26T19:00:00.000Z"
@@ -325,12 +328,13 @@
     "age": 35,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["fever", "body ache", "fatigue"],
-    "diseasePredicted": "TYPHOID",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN",
+      "FATIGUE"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.7,
-    "symptomsSeverity": ["MODERATE", "SEVERE"],
-    "symptomsDuration": 7,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-26T09:45:00.000Z",
     "updatedAt": "2025-09-26T09:45:00.000Z"
@@ -341,12 +345,12 @@
     "age": 35,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["vomiting", "nausea"],
+    "symptoms": [
+      "VOMITING",
+      "NAUSEA"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.45,
-    "symptomsSeverity": ["MILD"],
-    "symptomsDuration": 2,
-    "symptomsOnset": "SUDDEN",
     "status": "OBSOLETE",
     "createdAt": "2025-01-20T15:00:00.000Z",
     "updatedAt": "2025-01-22T15:00:00.000Z"
@@ -357,12 +361,12 @@
     "age": 35,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["diarrhea", "dehydration"],
-    "diseasePredicted": "CHOLERA",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "DEHYDRATION"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.92,
-    "symptomsSeverity": ["SEVERE", "VERY_SEVERE"],
-    "symptomsDuration": 1,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-07-10T11:00:00.000Z",
     "updatedAt": "2025-07-10T11:00:00.000Z"
@@ -373,12 +377,12 @@
     "age": 35,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["jaundice", "fatigue"],
-    "diseasePredicted": "HEPATITIS_A",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "FATIGUE"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.76,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 14,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-12T10:00:00.000Z",
     "updatedAt": "2025-09-12T10:00:00.000Z"
@@ -389,12 +393,12 @@
     "age": 40,
     "gender": "MALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["diarrhea", "dehydration"],
-    "diseasePredicted": "CHOLERA",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "DEHYDRATION"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.9,
-    "symptomsSeverity": ["SEVERE"],
-    "symptomsDuration": 2,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-23T11:00:00.000Z",
     "updatedAt": "2025-09-23T11:00:00.000Z"
@@ -405,12 +409,13 @@
     "age": 40,
     "gender": "MALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["fever", "chills", "headache"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "CHILLS",
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.55,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 4,
-    "symptomsOnset": "SUDDEN",
     "status": "OBSOLETE",
     "createdAt": "2025-03-22T09:00:00.000Z",
     "updatedAt": "2025-03-26T09:00:00.000Z"
@@ -421,12 +426,12 @@
     "age": 40,
     "gender": "MALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["bloody diarrhea", "stomach cramps"],
-    "diseasePredicted": "DYSENTERY",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.82,
-    "symptomsSeverity": ["SEVERE"],
-    "symptomsDuration": 3,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-08-25T15:00:00.000Z",
     "updatedAt": "2025-08-25T15:00:00.000Z"
@@ -437,12 +442,12 @@
     "age": 40,
     "gender": "MALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["watery diarrhea", "nausea"],
-    "diseasePredicted": "CRYPTOSPORIDIOSIS",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "NAUSEA"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.6,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 7,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-16T12:00:00.000Z",
     "updatedAt": "2025-09-16T12:00:00.000Z"
@@ -453,12 +458,12 @@
     "age": 22,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["fever", "jaundice"],
-    "diseasePredicted": "HEPATITIS_A",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.78,
-    "symptomsSeverity": ["MODERATE", "SEVERE"],
-    "symptomsDuration": 9,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-21T17:00:00.000Z",
     "updatedAt": "2025-09-21T17:00:00.000Z"
@@ -469,12 +474,12 @@
     "age": 22,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["sore throat", "cough"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "COUGH"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.22,
-    "symptomsSeverity": ["VERY_MILD"],
-    "symptomsDuration": 5,
-    "symptomsOnset": "SUDDEN",
     "status": "OBSOLETE",
     "createdAt": "2025-06-05T18:00:00.000Z",
     "updatedAt": "2025-06-10T18:00:00.000Z"
@@ -485,12 +490,12 @@
     "age": 22,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["stomach cramps", "diarrhea"],
-    "diseasePredicted": "GIARDIASIS",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.58,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 6,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-08-12T20:00:00.000Z",
     "updatedAt": "2025-08-12T20:00:00.000Z"
@@ -501,12 +506,12 @@
     "age": 22,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["fever", "headache"],
-    "diseasePredicted": "TYPHOID",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.72,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 4,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-25T14:00:00.000Z",
     "updatedAt": "2025-09-25T14:00:00.000Z"
@@ -517,12 +522,13 @@
     "age": 50,
     "gender": "MALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["bloody diarrhea", "stomach pain", "fever"],
-    "diseasePredicted": "DYSENTERY",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.88,
-    "symptomsSeverity": ["SEVERE"],
-    "symptomsDuration": 3,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-19T08:00:00.000Z",
     "updatedAt": "2025-09-19T08:00:00.000Z"
@@ -533,12 +539,12 @@
     "age": 50,
     "gender": "MALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["chest pain", "shortness of breath"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.85,
-    "symptomsSeverity": ["SEVERE"],
-    "symptomsDuration": 1,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-27T10:00:00.000Z",
     "updatedAt": "2025-09-27T10:00:00.000Z"
@@ -549,12 +555,12 @@
     "age": 50,
     "gender": "MALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["fatigue", "weight loss"],
+    "symptoms": [
+      "FATIGUE",
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.5,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 30,
-    "symptomsOnset": "GRADUAL",
     "status": "OBSOLETE",
     "createdAt": "2025-07-01T09:00:00.000Z",
     "updatedAt": "2025-07-31T09:00:00.000Z"
@@ -565,12 +571,12 @@
     "age": 50,
     "gender": "MALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["diarrhea", "vomiting"],
-    "diseasePredicted": "CHOLERA",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "VOMITING"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.91,
-    "symptomsSeverity": ["SEVERE"],
-    "symptomsDuration": 2,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-08-30T13:00:00.000Z",
     "updatedAt": "2025-08-30T13:00:00.000Z"
@@ -581,12 +587,12 @@
     "age": 19,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["watery diarrhea", "nausea"],
-    "diseasePredicted": "CRYPTOSPORIDIOSIS",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "NAUSEA"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.62,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 6,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-17T20:00:00.000Z",
     "updatedAt": "2025-09-17T20:00:00.000Z"
@@ -597,12 +603,12 @@
     "age": 19,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["fever", "sore throat"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.35,
-    "symptomsSeverity": ["MILD"],
-    "symptomsDuration": 4,
-    "symptomsOnset": "SUDDEN",
     "status": "OBSOLETE",
     "createdAt": "2025-05-10T19:00:00.000Z",
     "updatedAt": "2025-05-14T19:00:00.000Z"
@@ -613,12 +619,12 @@
     "age": 19,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["headache", "sensitivity to light"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.4,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 1,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-26T21:00:00.000Z",
     "updatedAt": "2025-09-26T21:00:00.000Z"
@@ -629,12 +635,12 @@
     "age": 19,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["jaundice", "abdominal pain"],
-    "diseasePredicted": "HEPATITIS_A",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.7,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 10,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-08-22T10:00:00.000Z",
     "updatedAt": "2025-08-22T10:00:00.000Z"
@@ -645,12 +651,12 @@
     "age": 60,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["fever", "headache"],
-    "diseasePredicted": "TYPHOID",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.72,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 5,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-25T13:00:00.000Z",
     "updatedAt": "2025-09-25T13:00:00.000Z"
@@ -661,12 +667,12 @@
     "age": 60,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["joint pain", "stiffness"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.6,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 100,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-01T08:00:00.000Z",
     "updatedAt": "2025-09-01T08:00:00.000Z"
@@ -677,12 +683,12 @@
     "age": 60,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["diarrhea", "nausea"],
-    "diseasePredicted": "GIARDIASIS",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "NAUSEA"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.5,
-    "symptomsSeverity": ["MILD"],
-    "symptomsDuration": 3,
-    "symptomsOnset": "SUDDEN",
     "status": "OBSOLETE",
     "createdAt": "2025-07-18T14:00:00.000Z",
     "updatedAt": "2025-07-21T14:00:00.000Z"
@@ -693,12 +699,12 @@
     "age": 60,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["cough", "wheezing"],
+    "symptoms": [
+      "COUGH",
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.45,
-    "symptomsSeverity": ["MILD"],
-    "symptomsDuration": 10,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-10T15:00:00.000Z",
     "updatedAt": "2025-09-10T15:00:00.000Z"
@@ -709,12 +715,12 @@
     "age": 33,
     "gender": "MALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["diarrhea", "vomiting"],
-    "diseasePredicted": "CHOLERA",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "VOMITING"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.92,
-    "symptomsSeverity": ["VERY_SEVERE"],
-    "symptomsDuration": 1,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-26T16:00:00.000Z",
     "updatedAt": "2025-09-26T16:00:00.000Z"
@@ -725,12 +731,13 @@
     "age": 33,
     "gender": "MALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["fever", "fatigue", "muscle ache"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "FATIGUE",
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.6,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 5,
-    "symptomsOnset": "GRADUAL",
     "status": "OBSOLETE",
     "createdAt": "2025-03-15T12:00:00.000Z",
     "updatedAt": "2025-03-20T12:00:00.000Z"
@@ -741,12 +748,12 @@
     "age": 33,
     "gender": "MALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["jaundice", "dark urine"],
-    "diseasePredicted": "HEPATITIS_A",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.77,
-    "symptomsSeverity": ["MODERATE", "SEVERE"],
-    "symptomsDuration": 8,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-08-28T11:00:00.000Z",
     "updatedAt": "2025-08-28T11:00:00.000Z"
@@ -757,12 +764,12 @@
     "age": 33,
     "gender": "MALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["bloody diarrhea", "fever"],
-    "diseasePredicted": "DYSENTERY",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.84,
-    "symptomsSeverity": ["SEVERE"],
-    "symptomsDuration": 2,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-24T22:00:00.000Z",
     "updatedAt": "2025-09-24T22:00:00.000Z"
@@ -773,12 +780,12 @@
     "age": 42,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["jaundice", "fatigue"],
-    "diseasePredicted": "HEPATITIS_A",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "FATIGUE"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.81,
-    "symptomsSeverity": ["SEVERE"],
-    "symptomsDuration": 12,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-15T10:00:00.000Z",
     "updatedAt": "2025-09-15T10:00:00.000Z"
@@ -789,12 +796,11 @@
     "age": 42,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["back pain"],
+    "symptoms": [
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.4,
-    "symptomsSeverity": ["MILD"],
-    "symptomsDuration": 15,
-    "symptomsOnset": "GRADUAL",
     "status": "OBSOLETE",
     "createdAt": "2025-02-10T16:00:00.000Z",
     "updatedAt": "2025-02-25T16:00:00.000Z"
@@ -805,12 +811,13 @@
     "age": 42,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["fever", "headache", "chills"],
-    "diseasePredicted": "TYPHOID",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN",
+      "CHILLS"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.74,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 4,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-26T08:00:00.000Z",
     "updatedAt": "2025-09-26T08:00:00.000Z"
@@ -821,12 +828,11 @@
     "age": 42,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["watery diarrhea"],
-    "diseasePredicted": "CRYPTOSPORIDIOSIS",
+    "symptoms": [
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.55,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 5,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-08-18T22:00:00.000Z",
     "updatedAt": "2025-08-18T22:00:00.000Z"
@@ -837,12 +843,11 @@
     "age": 29,
     "gender": "MALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["bloody diarrhea"],
-    "diseasePredicted": "DYSENTERY",
+    "symptoms": [
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.86,
-    "symptomsSeverity": ["SEVERE"],
-    "symptomsDuration": 2,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-20T22:00:00.000Z",
     "updatedAt": "2025-09-20T22:00:00.000Z"
@@ -853,12 +858,12 @@
     "age": 29,
     "gender": "MALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["runny nose", "sneezing"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.1,
-    "symptomsSeverity": ["VERY_MILD"],
-    "symptomsDuration": 3,
-    "symptomsOnset": "SUDDEN",
     "status": "OBSOLETE",
     "createdAt": "2025-04-20T17:00:00.000Z",
     "updatedAt": "2025-04-23T17:00:00.000Z"
@@ -869,12 +874,13 @@
     "age": 29,
     "gender": "MALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["diarrhea", "vomiting", "fever"],
-    "diseasePredicted": "CHOLERA",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "VOMITING",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.93,
-    "symptomsSeverity": ["SEVERE", "VERY_SEVERE"],
-    "symptomsDuration": 1,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-27T07:00:00.000Z",
     "updatedAt": "2025-09-27T07:00:00.000Z"
@@ -885,12 +891,12 @@
     "age": 29,
     "gender": "MALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["stomach cramps", "nausea"],
-    "diseasePredicted": "GIARDIASIS",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "NAUSEA"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.6,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 7,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-08-14T21:00:00.000Z",
     "updatedAt": "2025-08-14T21:00:00.000Z"
@@ -901,12 +907,12 @@
     "age": 38,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["stomach cramps", "bloating"],
-    "diseasePredicted": "GIARDIASIS",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.58,
-    "symptomsSeverity": ["MILD", "MODERATE"],
-    "symptomsDuration": 7,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-12T19:00:00.000Z",
     "updatedAt": "2025-09-12T19:00:00.000Z"
@@ -917,12 +923,13 @@
     "age": 38,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["fever", "rash", "joint pain"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.65,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 5,
-    "symptomsOnset": "SUDDEN",
     "status": "OBSOLETE",
     "createdAt": "2025-06-25T13:00:00.000Z",
     "updatedAt": "2025-06-30T13:00:00.000Z"
@@ -933,12 +940,13 @@
     "age": 38,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["jaundice", "fatigue", "abdominal pain"],
-    "diseasePredicted": "HEPATITIS_A",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "FATIGUE",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.83,
-    "symptomsSeverity": ["SEVERE"],
-    "symptomsDuration": 15,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-05T17:00:00.000Z",
     "updatedAt": "2025-09-05T17:00:00.000Z"
@@ -949,12 +957,13 @@
     "age": 38,
     "gender": "FEMALE",
     "userType": "COMMUNITY_USER",
-    "symptoms": ["fever", "headache", "fatigue"],
-    "diseasePredicted": "TYPHOID",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN",
+      "FATIGUE"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.73,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 6,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-08-08T18:00:00.000Z",
     "updatedAt": "2025-08-08T18:00:00.000Z"
@@ -965,12 +974,12 @@
     "age": 42,
     "gender": "FEMALE",
     "userType": "HEALTH_OFFICIAL",
-    "symptoms": ["headache", "mild fever"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.2,
-    "symptomsSeverity": ["MILD"],
-    "symptomsDuration": 3,
-    "symptomsOnset": "GRADUAL",
     "status": "OBSOLETE",
     "createdAt": "2025-08-10T14:30:00.000Z",
     "updatedAt": "2025-08-13T14:30:00.000Z"
@@ -981,12 +990,11 @@
     "age": 42,
     "gender": "FEMALE",
     "userType": "HEALTH_OFFICIAL",
-    "symptoms": ["fatigue"],
+    "symptoms": [
+      "FATIGUE"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.1,
-    "symptomsSeverity": ["VERY_MILD"],
-    "symptomsDuration": 10,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-27T09:00:00.000Z",
     "updatedAt": "2025-09-27T09:00:00.000Z"
@@ -997,12 +1005,11 @@
     "age": 42,
     "gender": "FEMALE",
     "userType": "HEALTH_OFFICIAL",
-    "symptoms": ["stomach ache"],
-    "diseasePredicted": "GIARDIASIS",
+    "symptoms": [
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.5,
-    "symptomsSeverity": ["MILD"],
-    "symptomsDuration": 2,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-22T15:00:00.000Z",
     "updatedAt": "2025-09-22T15:00:00.000Z"
@@ -1013,12 +1020,12 @@
     "age": 42,
     "gender": "FEMALE",
     "userType": "HEALTH_OFFICIAL",
-    "symptoms": ["cough", "runny nose"],
+    "symptoms": [
+      "COUGH",
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.15,
-    "symptomsSeverity": ["VERY_MILD"],
-    "symptomsDuration": 4,
-    "symptomsOnset": "SUDDEN",
     "status": "OBSOLETE",
     "createdAt": "2025-04-10T11:00:00.000Z",
     "updatedAt": "2025-04-14T11:00:00.000Z"
@@ -1029,12 +1036,11 @@
     "age": 35,
     "gender": "MALE",
     "userType": "HEALTH_OFFICIAL",
-    "symptoms": ["sore throat"],
+    "symptoms": [
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.15,
-    "symptomsSeverity": ["VERY_MILD"],
-    "symptomsDuration": 4,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-24T11:20:00.000Z",
     "updatedAt": "2025-09-24T11:20:00.000Z"
@@ -1045,12 +1051,11 @@
     "age": 35,
     "gender": "MALE",
     "userType": "HEALTH_OFFICIAL",
-    "symptoms": ["headache"],
+    "symptoms": [
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.2,
-    "symptomsSeverity": ["MILD"],
-    "symptomsDuration": 1,
-    "symptomsOnset": "SUDDEN",
     "status": "OBSOLETE",
     "createdAt": "2025-05-01T10:00:00.000Z",
     "updatedAt": "2025-05-02T10:00:00.000Z"
@@ -1061,12 +1066,11 @@
     "age": 35,
     "gender": "MALE",
     "userType": "HEALTH_OFFICIAL",
-    "symptoms": ["diarrhea"],
-    "diseasePredicted": "GIARDIASIS",
+    "symptoms": [
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.55,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 3,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-20T09:00:00.000Z",
     "updatedAt": "2025-09-20T09:00:00.000Z"
@@ -1077,12 +1081,11 @@
     "age": 35,
     "gender": "MALE",
     "userType": "HEALTH_OFFICIAL",
-    "symptoms": ["fatigue"],
+    "symptoms": [
+      "FATIGUE"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.3,
-    "symptomsSeverity": ["MILD"],
-    "symptomsDuration": 7,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-08-25T14:00:00.000Z",
     "updatedAt": "2025-08-25T14:00:00.000Z"
@@ -1093,12 +1096,12 @@
     "age": 48,
     "gender": "FEMALE",
     "userType": "HEALTH_OFFICIAL",
-    "symptoms": ["muscle aches", "fatigue"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "FATIGUE"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.35,
-    "symptomsSeverity": ["MILD"],
-    "symptomsDuration": 6,
-    "symptomsOnset": "GRADUAL",
     "status": "OBSOLETE",
     "createdAt": "2025-03-05T16:00:00.000Z",
     "updatedAt": "2025-03-11T16:00:00.000Z"
@@ -1109,12 +1112,12 @@
     "age": 48,
     "gender": "FEMALE",
     "userType": "HEALTH_OFFICIAL",
-    "symptoms": ["fever", "chills"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "CHILLS"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.5,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 3,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-23T10:00:00.000Z",
     "updatedAt": "2025-09-23T10:00:00.000Z"
@@ -1125,12 +1128,12 @@
     "age": 48,
     "gender": "FEMALE",
     "userType": "HEALTH_OFFICIAL",
-    "symptoms": ["jaundice", "nausea"],
-    "diseasePredicted": "HEPATITIS_A",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "NAUSEA"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.7,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 9,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-08-19T11:00:00.000Z",
     "updatedAt": "2025-08-19T11:00:00.000Z"
@@ -1141,12 +1144,12 @@
     "age": 48,
     "gender": "FEMALE",
     "userType": "HEALTH_OFFICIAL",
-    "symptoms": ["headache", "eye strain"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.2,
-    "symptomsSeverity": ["MILD"],
-    "symptomsDuration": 2,
-    "symptomsOnset": "GRADUAL",
     "status": "OBSOLETE",
     "createdAt": "2025-01-15T18:00:00.000Z",
     "updatedAt": "2025-01-17T18:00:00.000Z"
@@ -1157,12 +1160,11 @@
     "age": 55,
     "gender": "MALE",
     "userType": "HEALTH_OFFICIAL",
-    "symptoms": ["cough"],
+    "symptoms": [
+      "COUGH"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.1,
-    "symptomsSeverity": ["VERY_MILD"],
-    "symptomsDuration": 8,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-26T18:10:00.000Z",
     "updatedAt": "2025-09-26T18:10:00.000Z"
@@ -1173,12 +1175,12 @@
     "age": 55,
     "gender": "MALE",
     "userType": "HEALTH_OFFICIAL",
-    "symptoms": ["chest pain", "dizziness"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.7,
-    "symptomsSeverity": ["SEVERE"],
-    "symptomsDuration": 1,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-27T11:30:00.000Z",
     "updatedAt": "2025-09-27T11:30:00.000Z"
@@ -1189,12 +1191,12 @@
     "age": 55,
     "gender": "MALE",
     "userType": "HEALTH_OFFICIAL",
-    "symptoms": ["bloody diarrhea", "fever"],
-    "diseasePredicted": "DYSENTERY",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.8,
-    "symptomsSeverity": ["SEVERE"],
-    "symptomsDuration": 3,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-08-29T09:00:00.000Z",
     "updatedAt": "2025-08-29T09:00:00.000Z"
@@ -1205,12 +1207,12 @@
     "age": 55,
     "gender": "MALE",
     "userType": "HEALTH_OFFICIAL",
-    "symptoms": ["shortness of breath", "fatigue"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "FATIGUE"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.6,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 15,
-    "symptomsOnset": "GRADUAL",
     "status": "OBSOLETE",
     "createdAt": "2025-06-20T12:00:00.000Z",
     "updatedAt": "2025-07-05T12:00:00.000Z"
@@ -1221,12 +1223,12 @@
     "age": 40,
     "gender": "FEMALE",
     "userType": "HEALTH_OFFICIAL",
-    "symptoms": ["fever", "cough"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "COUGH"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.4,
-    "symptomsSeverity": ["MILD"],
-    "symptomsDuration": 5,
-    "symptomsOnset": "GRADUAL",
     "status": "OBSOLETE",
     "createdAt": "2025-04-01T10:00:00.000Z",
     "updatedAt": "2025-04-06T10:00:00.000Z"
@@ -1237,12 +1239,11 @@
     "age": 40,
     "gender": "FEMALE",
     "userType": "HEALTH_OFFICIAL",
-    "symptoms": ["headache"],
+    "symptoms": [
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.1,
-    "symptomsSeverity": ["VERY_MILD"],
-    "symptomsDuration": 1,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-26T15:00:00.000Z",
     "updatedAt": "2025-09-26T15:00:00.000Z"
@@ -1253,12 +1254,12 @@
     "age": 40,
     "gender": "FEMALE",
     "userType": "HEALTH_OFFICIAL",
-    "symptoms": ["abdominal cramps", "nausea"],
-    "diseasePredicted": "CRYPTOSPORIDIOSIS",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "NAUSEA"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.65,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 8,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-08-18T12:00:00.000Z",
     "updatedAt": "2025-08-18T12:00:00.000Z"
@@ -1269,12 +1270,12 @@
     "age": 40,
     "gender": "FEMALE",
     "userType": "HEALTH_OFFICIAL",
-    "symptoms": ["fatigue", "muscle aches"],
+    "symptoms": [
+      "FATIGUE",
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.3,
-    "symptomsSeverity": ["MILD"],
-    "symptomsDuration": 4,
-    "symptomsOnset": "GRADUAL",
     "status": "OBSOLETE",
     "createdAt": "2025-02-11T11:00:00.000Z",
     "updatedAt": "2025-02-15T11:00:00.000Z"
@@ -1285,12 +1286,12 @@
     "age": 28,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["fever", "chills"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "CHILLS"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.5,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 2,
-    "symptomsOnset": "SUDDEN",
     "status": "OBSOLETE",
     "createdAt": "2025-06-02T20:00:00.000Z",
     "updatedAt": "2025-06-04T20:00:00.000Z"
@@ -1301,12 +1302,11 @@
     "age": 28,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["headache"],
+    "symptoms": [
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.2,
-    "symptomsSeverity": ["MILD"],
-    "symptomsDuration": 1,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-27T12:00:00.000Z",
     "updatedAt": "2025-09-27T12:00:00.000Z"
@@ -1317,12 +1317,12 @@
     "age": 28,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["diarrhea", "vomiting"],
-    "diseasePredicted": "CHOLERA",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "VOMITING"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.88,
-    "symptomsSeverity": ["SEVERE"],
-    "symptomsDuration": 1,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-25T16:00:00.000Z",
     "updatedAt": "2025-09-25T16:00:00.000Z"
@@ -1333,12 +1333,12 @@
     "age": 28,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["fever", "body ache"],
-    "diseasePredicted": "TYPHOID",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.65,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 5,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-08-21T10:00:00.000Z",
     "updatedAt": "2025-08-21T10:00:00.000Z"
@@ -1349,12 +1349,11 @@
     "age": 35,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["diarrhea"],
-    "diseasePredicted": "GIARDIASIS",
+    "symptoms": [
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.5,
-    "symptomsSeverity": ["MILD"],
-    "symptomsDuration": 4,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-14T13:00:00.000Z",
     "updatedAt": "2025-09-14T13:00:00.000Z"
@@ -1365,12 +1364,12 @@
     "age": 35,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["cough", "chest congestion"],
+    "symptoms": [
+      "COUGH",
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.4,
-    "symptomsSeverity": ["MILD"],
-    "symptomsDuration": 6,
-    "symptomsOnset": "GRADUAL",
     "status": "OBSOLETE",
     "createdAt": "2025-03-20T14:00:00.000Z",
     "updatedAt": "2025-03-26T14:00:00.000Z"
@@ -1381,12 +1380,12 @@
     "age": 35,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["jaundice", "fatigue"],
-    "diseasePredicted": "HEPATITIS_A",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "FATIGUE"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.72,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 10,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-02T11:00:00.000Z",
     "updatedAt": "2025-09-02T11:00:00.000Z"
@@ -1397,12 +1396,11 @@
     "age": 35,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["bloody diarrhea"],
-    "diseasePredicted": "DYSENTERY",
+    "symptoms": [
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.78,
-    "symptomsSeverity": ["SEVERE"],
-    "symptomsDuration": 3,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-26T13:00:00.000Z",
     "updatedAt": "2025-09-26T13:00:00.000Z"
@@ -1413,12 +1411,12 @@
     "age": 25,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["fatigue", "nausea"],
-    "diseasePredicted": "HEPATITIS_A",
+    "symptoms": [
+      "FATIGUE",
+      "NAUSEA"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.6,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 7,
-    "symptomsOnset": "GRADUAL",
     "status": "OBSOLETE",
     "createdAt": "2025-07-30T10:00:00.000Z",
     "updatedAt": "2025-08-06T10:00:00.000Z"
@@ -1429,12 +1427,12 @@
     "age": 25,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["fever", "sore throat"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.3,
-    "symptomsSeverity": ["MILD"],
-    "symptomsDuration": 3,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-27T09:30:00.000Z",
     "updatedAt": "2025-09-27T09:30:00.000Z"
@@ -1445,12 +1443,13 @@
     "age": 25,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["diarrhea", "vomiting", "dehydration"],
-    "diseasePredicted": "CHOLERA",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "VOMITING",
+      "DEHYDRATION"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.9,
-    "symptomsSeverity": ["SEVERE"],
-    "symptomsDuration": 2,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-26T15:00:00.000Z",
     "updatedAt": "2025-09-26T15:00:00.000Z"
@@ -1461,12 +1460,13 @@
     "age": 25,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["fever", "body ache", "headache"],
-    "diseasePredicted": "TYPHOID",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.75,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 6,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-08-10T13:00:00.000Z",
     "updatedAt": "2025-08-10T13:00:00.000Z"
@@ -1477,12 +1477,12 @@
     "age": 40,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["fever", "body ache"],
-    "diseasePredicted": "TYPHOID",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.65,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 3,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-23T16:45:00.000Z",
     "updatedAt": "2025-09-23T16:45:00.000Z"
@@ -1493,12 +1493,12 @@
     "age": 40,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["runny nose", "sore throat"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.18,
-    "symptomsSeverity": ["VERY_MILD"],
-    "symptomsDuration": 2,
-    "symptomsOnset": "SUDDEN",
     "status": "OBSOLETE",
     "createdAt": "2025-02-15T18:00:00.000Z",
     "updatedAt": "2025-02-17T18:00:00.000Z"
@@ -1509,12 +1509,13 @@
     "age": 40,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["jaundice", "fatigue", "nausea"],
-    "diseasePredicted": "HEPATITIS_A",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "FATIGUE",
+      "NAUSEA"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.78,
-    "symptomsSeverity": ["SEVERE"],
-    "symptomsDuration": 12,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-10T10:00:00.000Z",
     "updatedAt": "2025-09-10T10:00:00.000Z"
@@ -1525,12 +1526,12 @@
     "age": 40,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["bloody diarrhea", "stomach pain"],
-    "diseasePredicted": "DYSENTERY",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.82,
-    "symptomsSeverity": ["SEVERE"],
-    "symptomsDuration": 4,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-08-15T19:00:00.000Z",
     "updatedAt": "2025-08-15T19:00:00.000Z"
@@ -1541,12 +1542,12 @@
     "age": 22,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["vomiting", "dehydration"],
-    "diseasePredicted": "CHOLERA",
+    "symptoms": [
+      "VOMITING",
+      "DEHYDRATION"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.85,
-    "symptomsSeverity": ["SEVERE"],
-    "symptomsDuration": 1,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-27T11:00:00.000Z",
     "updatedAt": "2025-09-27T11:00:00.000Z"
@@ -1557,12 +1558,12 @@
     "age": 22,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["fever", "chills"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "CHILLS"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.45,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 3,
-    "symptomsOnset": "SUDDEN",
     "status": "OBSOLETE",
     "createdAt": "2025-06-12T09:00:00.000Z",
     "updatedAt": "2025-06-15T09:00:00.000Z"
@@ -1573,12 +1574,12 @@
     "age": 22,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["stomach cramps", "diarrhea"],
-    "diseasePredicted": "GIARDIASIS",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.62,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 5,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-18T14:00:00.000Z",
     "updatedAt": "2025-09-18T14:00:00.000Z"
@@ -1589,12 +1590,12 @@
     "age": 22,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["sore throat", "runny nose"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.2,
-    "symptomsSeverity": ["VERY_MILD"],
-    "symptomsDuration": 4,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-26T17:00:00.000Z",
     "updatedAt": "2025-09-26T17:00:00.000Z"
@@ -1605,12 +1606,12 @@
     "age": 30,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["bloody diarrhea", "fever"],
-    "diseasePredicted": "DYSENTERY",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.8,
-    "symptomsSeverity": ["SEVERE"],
-    "symptomsDuration": 4,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-18T21:00:00.000Z",
     "updatedAt": "2025-09-18T21:00:00.000Z"
@@ -1621,12 +1622,12 @@
     "age": 30,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["headache", "fatigue"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "FATIGUE"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.3,
-    "symptomsSeverity": ["MILD"],
-    "symptomsDuration": 2,
-    "symptomsOnset": "GRADUAL",
     "status": "OBSOLETE",
     "createdAt": "2025-04-25T15:00:00.000Z",
     "updatedAt": "2025-04-27T15:00:00.000Z"
@@ -1637,12 +1638,12 @@
     "age": 30,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["fever", "cough"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "COUGH"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.4,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 5,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-25T20:00:00.000Z",
     "updatedAt": "2025-09-25T20:00:00.000Z"
@@ -1653,12 +1654,12 @@
     "age": 30,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["diarrhea", "vomiting"],
-    "diseasePredicted": "CHOLERA",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "VOMITING"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.9,
-    "symptomsSeverity": ["VERY_SEVERE"],
-    "symptomsDuration": 1,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-08-20T16:00:00.000Z",
     "updatedAt": "2025-08-20T16:00:00.000Z"
@@ -1669,12 +1670,11 @@
     "age": 27,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["abdominal pain"],
-    "diseasePredicted": "CRYPTOSPORIDIOSIS",
+    "symptoms": [
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.5,
-    "symptomsSeverity": ["MILD"],
-    "symptomsDuration": 5,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-11T14:00:00.000Z",
     "updatedAt": "2025-09-11T14:00:00.000Z"
@@ -1685,12 +1685,12 @@
     "age": 27,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["fever", "headache"],
-    "diseasePredicted": "TYPHOID",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.68,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 4,
-    "symptomsOnset": "GRADUAL",
     "status": "OBSOLETE",
     "createdAt": "2025-05-18T13:00:00.000Z",
     "updatedAt": "2025-05-22T13:00:00.000Z"
@@ -1701,12 +1701,13 @@
     "age": 27,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["jaundice", "nausea", "fatigue"],
-    "diseasePredicted": "HEPATITIS_A",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "NAUSEA",
+      "FATIGUE"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.75,
-    "symptomsSeverity": ["MODERATE", "SEVERE"],
-    "symptomsDuration": 11,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-15T18:00:00.000Z",
     "updatedAt": "2025-09-15T18:00:00.000Z"
@@ -1717,12 +1718,12 @@
     "age": 27,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["sore throat", "cough"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "COUGH"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.25,
-    "symptomsSeverity": ["VERY_MILD"],
-    "symptomsDuration": 3,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-27T10:30:00.000Z",
     "updatedAt": "2025-09-27T10:30:00.000Z"
@@ -1733,12 +1734,11 @@
     "age": 38,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["skin rash"],
+    "symptoms": [
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.3,
-    "symptomsSeverity": ["MILD"],
-    "symptomsDuration": 6,
-    "symptomsOnset": "SUDDEN",
     "status": "OBSOLETE",
     "createdAt": "2025-04-02T19:00:00.000Z",
     "updatedAt": "2025-04-08T19:00:00.000Z"
@@ -1749,12 +1749,13 @@
     "age": 38,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["fever", "chills", "body ache"],
-    "diseasePredicted": "TYPHOID",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "CHILLS",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.7,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 5,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-24T10:00:00.000Z",
     "updatedAt": "2025-09-24T10:00:00.000Z"
@@ -1765,12 +1766,12 @@
     "age": 38,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["diarrhea", "dehydration"],
-    "diseasePredicted": "CHOLERA",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "DEHYDRATION"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.91,
-    "symptomsSeverity": ["SEVERE"],
-    "symptomsDuration": 1,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-08-22T13:00:00.000Z",
     "updatedAt": "2025-08-22T13:00:00.000Z"
@@ -1781,12 +1782,12 @@
     "age": 38,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["stomach cramps", "bloating"],
-    "diseasePredicted": "GIARDIASIS",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.6,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 7,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-12T16:00:00.000Z",
     "updatedAt": "2025-09-12T16:00:00.000Z"
@@ -1797,12 +1798,12 @@
     "age": 24,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["fever", "cough"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "COUGH"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.4,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 3,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-25T10:00:00.000Z",
     "updatedAt": "2025-09-25T10:00:00.000Z"
@@ -1813,12 +1814,12 @@
     "age": 24,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["jaundice", "fatigue"],
-    "diseasePredicted": "HEPATITIS_A",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "FATIGUE"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.7,
-    "symptomsSeverity": ["MODERATE", "SEVERE"],
-    "symptomsDuration": 9,
-    "symptomsOnset": "GRADUAL",
     "status": "OBSOLETE",
     "createdAt": "2025-02-20T11:00:00.000Z",
     "updatedAt": "2025-03-01T11:00:00.000Z"
@@ -1829,12 +1830,12 @@
     "age": 24,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["bloody diarrhea", "fever"],
-    "diseasePredicted": "DYSENTERY",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.83,
-    "symptomsSeverity": ["SEVERE"],
-    "symptomsDuration": 2,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-20T15:00:00.000Z",
     "updatedAt": "2025-09-20T15:00:00.000Z"
@@ -1845,12 +1846,11 @@
     "age": 24,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["watery diarrhea"],
-    "diseasePredicted": "CRYPTOSPORIDIOSIS",
+    "symptoms": [
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.55,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 5,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-08-16T17:00:00.000Z",
     "updatedAt": "2025-08-16T17:00:00.000Z"
@@ -1861,12 +1861,12 @@
     "age": 33,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["headache", "fatigue"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "FATIGUE"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.25,
-    "symptomsSeverity": ["MILD"],
-    "symptomsDuration": 4,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-20T17:00:00.000Z",
     "updatedAt": "2025-09-20T17:00:00.000Z"
@@ -1877,12 +1877,13 @@
     "age": 33,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["fever", "body ache", "chills"],
-    "diseasePredicted": "TYPHOID",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN",
+      "CHILLS"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.72,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 6,
-    "symptomsOnset": "GRADUAL",
     "status": "OBSOLETE",
     "createdAt": "2025-07-15T20:00:00.000Z",
     "updatedAt": "2025-07-21T20:00:00.000Z"
@@ -1893,12 +1894,13 @@
     "age": 33,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["diarrhea", "dehydration", "vomiting"],
-    "diseasePredicted": "CHOLERA",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "DEHYDRATION",
+      "VOMITING"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.94,
-    "symptomsSeverity": ["VERY_SEVERE"],
-    "symptomsDuration": 1,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-25T22:00:00.000Z",
     "updatedAt": "2025-09-25T22:00:00.000Z"
@@ -1909,12 +1911,13 @@
     "age": 33,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["stomach cramps", "nausea", "bloating"],
-    "diseasePredicted": "GIARDIASIS",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "NAUSEA",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.63,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 8,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-08-24T19:00:00.000Z",
     "updatedAt": "2025-08-24T19:00:00.000Z"
@@ -1925,12 +1928,12 @@
     "age": 28,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["fever", "chills"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "CHILLS"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.5,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 2,
-    "symptomsOnset": "SUDDEN",
     "status": "OBSOLETE",
     "createdAt": "2025-06-02T20:00:00.000Z",
     "updatedAt": "2025-06-04T20:00:00.000Z"
@@ -1941,12 +1944,11 @@
     "age": 28,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["headache"],
+    "symptoms": [
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.2,
-    "symptomsSeverity": ["MILD"],
-    "symptomsDuration": 1,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-27T12:00:00.000Z",
     "updatedAt": "2025-09-27T12:00:00.000Z"
@@ -1957,12 +1959,12 @@
     "age": 28,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["diarrhea", "vomiting"],
-    "diseasePredicted": "CHOLERA",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "VOMITING"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.88,
-    "symptomsSeverity": ["SEVERE"],
-    "symptomsDuration": 1,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-25T16:00:00.000Z",
     "updatedAt": "2025-09-25T16:00:00.000Z"
@@ -1973,12 +1975,12 @@
     "age": 28,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["fever", "body ache"],
-    "diseasePredicted": "TYPHOID",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.65,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 5,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-08-21T10:00:00.000Z",
     "updatedAt": "2025-08-21T10:00:00.000Z"
@@ -1989,12 +1991,11 @@
     "age": 35,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["diarrhea"],
-    "diseasePredicted": "GIARDIASIS",
+    "symptoms": [
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.5,
-    "symptomsSeverity": ["MILD"],
-    "symptomsDuration": 4,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-14T13:00:00.000Z",
     "updatedAt": "2025-09-14T13:00:00.000Z"
@@ -2005,12 +2006,12 @@
     "age": 35,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["cough", "chest congestion"],
+    "symptoms": [
+      "COUGH",
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.4,
-    "symptomsSeverity": ["MILD"],
-    "symptomsDuration": 6,
-    "symptomsOnset": "GRADUAL",
     "status": "OBSOLETE",
     "createdAt": "2025-03-20T14:00:00.000Z",
     "updatedAt": "2025-03-26T14:00:00.000Z"
@@ -2021,12 +2022,12 @@
     "age": 35,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["jaundice", "fatigue"],
-    "diseasePredicted": "HEPATITIS_A",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "FATIGUE"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.72,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 10,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-02T11:00:00.000Z",
     "updatedAt": "2025-09-02T11:00:00.000Z"
@@ -2037,12 +2038,11 @@
     "age": 35,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["bloody diarrhea"],
-    "diseasePredicted": "DYSENTERY",
+    "symptoms": [
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.78,
-    "symptomsSeverity": ["SEVERE"],
-    "symptomsDuration": 3,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-26T13:00:00.000Z",
     "updatedAt": "2025-09-26T13:00:00.000Z"
@@ -2053,12 +2053,12 @@
     "age": 25,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["fatigue", "nausea"],
-    "diseasePredicted": "HEPATITIS_A",
+    "symptoms": [
+      "FATIGUE",
+      "NAUSEA"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.6,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 7,
-    "symptomsOnset": "GRADUAL",
     "status": "OBSOLETE",
     "createdAt": "2025-07-30T10:00:00.000Z",
     "updatedAt": "2025-08-06T10:00:00.000Z"
@@ -2069,12 +2069,12 @@
     "age": 25,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["fever", "sore throat"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.3,
-    "symptomsSeverity": ["MILD"],
-    "symptomsDuration": 3,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-27T09:30:00.000Z",
     "updatedAt": "2025-09-27T09:30:00.000Z"
@@ -2085,12 +2085,13 @@
     "age": 25,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["diarrhea", "vomiting", "dehydration"],
-    "diseasePredicted": "CHOLERA",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "VOMITING",
+      "DEHYDRATION"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.9,
-    "symptomsSeverity": ["SEVERE"],
-    "symptomsDuration": 2,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-26T15:00:00.000Z",
     "updatedAt": "2025-09-26T15:00:00.000Z"
@@ -2101,12 +2102,13 @@
     "age": 25,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["fever", "body ache", "headache"],
-    "diseasePredicted": "TYPHOID",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.75,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 6,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-08-10T13:00:00.000Z",
     "updatedAt": "2025-08-10T13:00:00.000Z"
@@ -2117,12 +2119,12 @@
     "age": 40,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["fever", "body ache"],
-    "diseasePredicted": "TYPHOID",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.65,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 3,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-23T16:45:00.000Z",
     "updatedAt": "2025-09-23T16:45:00.000Z"
@@ -2133,12 +2135,12 @@
     "age": 40,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["runny nose", "sore throat"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.18,
-    "symptomsSeverity": ["VERY_MILD"],
-    "symptomsDuration": 2,
-    "symptomsOnset": "SUDDEN",
     "status": "OBSOLETE",
     "createdAt": "2025-02-15T18:00:00.000Z",
     "updatedAt": "2025-02-17T18:00:00.000Z"
@@ -2149,12 +2151,13 @@
     "age": 40,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["jaundice", "fatigue", "nausea"],
-    "diseasePredicted": "HEPATITIS_A",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "FATIGUE",
+      "NAUSEA"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.78,
-    "symptomsSeverity": ["SEVERE"],
-    "symptomsDuration": 12,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-10T10:00:00.000Z",
     "updatedAt": "2025-09-10T10:00:00.000Z"
@@ -2165,12 +2168,12 @@
     "age": 40,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["bloody diarrhea", "stomach pain"],
-    "diseasePredicted": "DYSENTERY",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.82,
-    "symptomsSeverity": ["SEVERE"],
-    "symptomsDuration": 4,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-08-15T19:00:00.000Z",
     "updatedAt": "2025-08-15T19:00:00.000Z"
@@ -2181,12 +2184,12 @@
     "age": 22,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["vomiting", "dehydration"],
-    "diseasePredicted": "CHOLERA",
+    "symptoms": [
+      "VOMITING",
+      "DEHYDRATION"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.85,
-    "symptomsSeverity": ["SEVERE"],
-    "symptomsDuration": 1,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-27T11:00:00.000Z",
     "updatedAt": "2025-09-27T11:00:00.000Z"
@@ -2197,12 +2200,12 @@
     "age": 22,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["fever", "chills"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "CHILLS"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.45,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 3,
-    "symptomsOnset": "SUDDEN",
     "status": "OBSOLETE",
     "createdAt": "2025-06-12T09:00:00.000Z",
     "updatedAt": "2025-06-15T09:00:00.000Z"
@@ -2213,12 +2216,12 @@
     "age": 22,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["stomach cramps", "diarrhea"],
-    "diseasePredicted": "GIARDIASIS",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.62,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 5,
-    "symptomsOnset": "GRADUAL",
     "status": "ACTIVE",
     "createdAt": "2025-09-18T14:00:00.000Z",
     "updatedAt": "2025-09-18T14:00:00.000Z"
@@ -2229,12 +2232,12 @@
     "age": 22,
     "gender": "MALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["sore throat", "runny nose"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.2,
-    "symptomsSeverity": ["VERY_MILD"],
-    "symptomsDuration": 4,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-26T17:00:00.000Z",
     "updatedAt": "2025-09-26T17:00:00.000Z"
@@ -2245,12 +2248,12 @@
     "age": 30,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["bloody diarrhea", "fever"],
-    "diseasePredicted": "DYSENTERY",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "STOMACH_PAIN"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.8,
-    "symptomsSeverity": ["SEVERE"],
-    "symptomsDuration": 4,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-18T21:00:00.000Z",
     "updatedAt": "2025-09-18T21:00:00.000Z"
@@ -2261,12 +2264,12 @@
     "age": 30,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["headache", "fatigue"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "FATIGUE"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.3,
-    "symptomsSeverity": ["MILD"],
-    "symptomsDuration": 2,
-    "symptomsOnset": "GRADUAL",
     "status": "OBSOLETE",
     "createdAt": "2025-04-25T15:00:00.000Z",
     "updatedAt": "2025-04-27T15:00:00.000Z"
@@ -2277,12 +2280,12 @@
     "age": 30,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["fever", "cough"],
+    "symptoms": [
+      "STOMACH_PAIN",
+      "COUGH"
+    ],
     "diseasePredicted": "OTHER",
     "severity": 0.4,
-    "symptomsSeverity": ["MODERATE"],
-    "symptomsDuration": 5,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-09-25T20:00:00.000Z",
     "updatedAt": "2025-09-25T20:00:00.000Z"
@@ -2293,12 +2296,12 @@
     "age": 30,
     "gender": "FEMALE",
     "userType": "VOLUNTEER",
-    "symptoms": ["diarrhea", "vomiting"],
-    "diseasePredicted": "CHOLERA",
+    "symptoms": [
+      "STOMACH_PAIN",
+      "VOMITING"
+    ],
+    "diseasePredicted": "OTHER",
     "severity": 0.9,
-    "symptomsSeverity": ["VERY_SEVERE"],
-    "symptomsDuration": 1,
-    "symptomsOnset": "SUDDEN",
     "status": "ACTIVE",
     "createdAt": "2025-08-20T16:00:00.000Z",
     "updatedAt": "2025-08-20T16:00:00.000Z"

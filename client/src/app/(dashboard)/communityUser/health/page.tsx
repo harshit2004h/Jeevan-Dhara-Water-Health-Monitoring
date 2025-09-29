@@ -84,7 +84,7 @@ const healthTips = [
   {
     icon: AlertTriangle,
     title: 'Warning Signs',
-    tip: 'Watch for symptoms like diarrhea, vomiting, fever - could indicate water contamination'
+    tip: 'Watch for symptoms like diarrhea, VOMITING, fever - could indicate water contamination'
   },
   {
     icon: Heart,
@@ -119,25 +119,25 @@ const emergencyContacts = [
 const commonDiseases = [
   {
     name: 'Diarrhea',
-    symptoms: ['Loose stools', 'Stomach cramps', 'Dehydration'],
+    symptoms: ['Loose stools', 'Stomach cramps', 'DEHYDRATION'],
     prevention: ['Drink safe water', 'Practice good hygiene', 'Eat cooked food'],
     severity: 'medium'
   },
   {
-    name: 'Cholera',
-    symptoms: ['Severe diarrhea', 'Vomiting', 'Rapid dehydration'],
+    name: 'CHOLERA',
+    symptoms: ['Severe diarrhea', 'VOMITING', 'Rapid DEHYDRATION'],
     prevention: ['Boil drinking water', 'Avoid raw food', 'Wash hands frequently'],
     severity: 'high'
   },
   {
-    name: 'Typhoid',
+    name: 'TYPHOID',
     symptoms: ['High fever', 'Headache', 'Weakness', 'Stomach pain'],
     prevention: ['Drink purified water', 'Avoid ice', 'Eat hot, cooked food'],
     severity: 'high'
   },
   {
     name: 'Hepatitis A',
-    symptoms: ['Fatigue', 'Nausea', 'Jaundice', 'Stomach pain'],
+    symptoms: ['FATIGUE', 'NAUSEA', 'JAUNDICE', 'Stomach pain'],
     prevention: ['Safe water consumption', 'Good sanitation', 'Proper food handling'],
     severity: 'medium'
   }
@@ -306,7 +306,7 @@ export default function HealthResourcesPage() {
                   <ul className="space-y-3">
                     <li className="flex items-center space-x-3">
                       <AlertTriangle className="w-4 h-4 text-red-600" />
-                      <span className="text-sm">Severe dehydration (dizziness, dry mouth, little/no urination)</span>
+                      <span className="text-sm">Severe DEHYDRATION (dizziness, dry mouth, little/no urination)</span>
                     </li>
                     <li className="flex items-center space-x-3">
                       <AlertTriangle className="w-4 h-4 text-red-600" />

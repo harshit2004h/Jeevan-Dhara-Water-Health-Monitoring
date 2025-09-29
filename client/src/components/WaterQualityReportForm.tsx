@@ -56,7 +56,7 @@ interface WaterQualityReportFormProps {
 const parameterInfo = {
   phLevel: { unit: "pH", ideal: "6.5-8.5", range: "0-14" },
   hardness: { unit: "mg/L", ideal: "< 300", range: "0-1000" },
-  tds: { unit: "ppm", ideal: "< 500", range: "0-1500" },
+  solids: { unit: "mg/L", ideal: "< 500", range: "0-1000" },
   chloramines: { unit: "ppm", ideal: "< 4", range: "0-10" },
   sulfates: { unit: "mg/L", ideal: "< 250", range: "0-1000" },
   conductivity: { unit: "μS/cm", ideal: "< 800", range: "0-3000" },
@@ -115,7 +115,7 @@ export default function WaterQualityReportForm({
     defaultValues: {
       phLevel: 7,
       hardness: 0,
-      tds: 0,
+      solids: 0,
       chloramines: 0,
       sulfates: 0,
       conductivity: 0,
@@ -129,7 +129,7 @@ export default function WaterQualityReportForm({
       city: "",
       state: "",
       postalCode: "",
-      deviceId: "",
+      deviceId: 1,
     },
   });
 
@@ -205,12 +205,6 @@ export default function WaterQualityReportForm({
     switch (parameter) {
       case "phLevel":
         return value >= 6.5 && value <= 8.5 ? "text-green-600" : "text-red-600";
-      case "tds":
-        return value <= 500
-          ? "text-green-600"
-          : value <= 1000
-          ? "text-yellow-600"
-          : "text-red-600";
       case "turbidity":
         return value <= 1
           ? "text-green-600"
@@ -534,21 +528,21 @@ export default function WaterQualityReportForm({
                           type="button"
                           className="absolute left-1 z-10 h-8 w-8 rounded-l-md border-r border-gray-300 bg-gray-50 hover:bg-gray-100 flex items-center justify-center"
                           onClick={() => {
-                            const currentValue = field.value || "";
-                            const numValue = parseInt(currentValue) || 1;
-                            const newValue = Math.max(1, numValue - 1).toString();
+                            const currentValue = field.value || 1;
+                            const newValue = Math.max(1, currentValue - 1);
                             field.onChange(newValue);
                           }}
                         >
                           <Minus className="h-3 w-3" />
                         </button>
                         <Input
-                          type="text"
+                          type="number"
                           min="1"
                           placeholder="Enter device ID"
                           value={field.value || ""}
                           onChange={(e) => {
-                            field.onChange(e.target.value);
+                            const value = parseInt(e.target.value) || 1;
+                            field.onChange(value);
                           }}
                           className="pl-10 pr-10"
                         />
@@ -556,9 +550,8 @@ export default function WaterQualityReportForm({
                           type="button"
                           className="absolute right-1 z-10 h-8 w-8 rounded-r-md border-l border-gray-300 bg-gray-50 hover:bg-gray-100 flex items-center justify-center"
                           onClick={() => {
-                            const currentValue = field.value || "";
-                            const numValue = parseInt(currentValue) || 0;
-                            const newValue = (numValue + 1).toString();
+                            const currentValue = field.value || 1;
+                            const newValue = currentValue + 1;
                             field.onChange(newValue);
                           }}
                         >

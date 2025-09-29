@@ -249,10 +249,6 @@ export const getWaterQualityReportsByCluster = async (
         ? reports.reduce((sum, report) => sum + report.phLevel, 0) /
           reports.length
         : 0;
-    const avgTDS =
-      reports.length > 0
-        ? reports.reduce((sum, report) => sum + report.tds, 0) / reports.length
-        : 0;
     const avgTurbidity =
       reports.length > 0
         ? reports.reduce((sum, report) => sum + report.turbidity, 0) /
@@ -278,7 +274,6 @@ export const getWaterQualityReportsByCluster = async (
         looksBreakdown,
         averages: {
           phLevel: Number(avgPH.toFixed(2)),
-          tds: Number(avgTDS.toFixed(2)),
           turbidity: Number(avgTurbidity.toFixed(2)),
         },
       },
@@ -298,7 +293,7 @@ export const createWaterQualityReport = async (req: Request, res: Response) => {
       cognitoId,
       phLevel,
       hardness,
-      tds,
+      solids,
       chloramines,
       sulfates,
       conductivity,
@@ -320,7 +315,7 @@ export const createWaterQualityReport = async (req: Request, res: Response) => {
       !cognitoId ||
       phLevel === undefined ||
       hardness === undefined ||
-      tds === undefined ||
+      solids === undefined ||
       chloramines === undefined ||
       sulfates === undefined ||
       conductivity === undefined ||
@@ -460,7 +455,8 @@ export const createWaterQualityReport = async (req: Request, res: Response) => {
     //   }
     // );
 
-    const qualityPredicted = 0.99; // Extract the prediction value
+    const { potaility, confidence } = { potaility: 0, confidence: 0.45 };
+    const qualityPredicted = potaility === 1 ? confidence : 1 - confidence;
 
     //find user
     let user = null;
@@ -501,7 +497,7 @@ export const createWaterQualityReport = async (req: Request, res: Response) => {
       let reportData: any = {
         phLevel,
         hardness,
-        tds,
+        solids,
         userType,
         status,
         chloramines,

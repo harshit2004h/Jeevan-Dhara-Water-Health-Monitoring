@@ -800,7 +800,7 @@ const getTotalCasesByState = (req, res) => __awaiter(void 0, void 0, void 0, fun
         if (!state) {
             return res.status(400).json({ message: "State parameter is required." });
         }
-        // Get all health reports for the state from both self and others reports
+        // Get all health reports for the state from both self and OTHER reports
         const [selfReports, othersReports] = yield Promise.all([
             prisma.healthReportSelf.findMany({
                 where: {
@@ -875,7 +875,7 @@ const getTotalCasesByCity = (req, res) => __awaiter(void 0, void 0, void 0, func
         if (state) {
             locationFilter.state = state;
         }
-        // Get all health reports for the city from both self and others reports
+        // Get all health reports for the city from both self and OTHER reports
         const [selfReports, othersReports] = yield Promise.all([
             prisma.healthReportSelf.findMany({
                 where: {

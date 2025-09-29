@@ -107,7 +107,7 @@ export default function HealthOfficialAlertsPage() {
   const getCategoryIcon = (disease: string) => {
     switch (disease) {
       case "CHOLERA":
-      case "DYSENTERY":
+      case "HEPATITIS_E":
         return "🦠";
       case "TYPHOID":
       case "HEPATITIS_A":

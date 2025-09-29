@@ -92,7 +92,7 @@ export const getHealthReports = async (req: Request, res: Response) => {
       orderBy: { createdAt: "desc" },
     });
 
-    // Get all reports created by volunteers for others
+    // Get all reports created by volunteers for OTHER
     const othersReports = await prisma.healthReportOthers.findMany({
       include: {
         communityUser: {
@@ -284,7 +284,7 @@ export const getHealthReportById = async (req: Request, res: Response) => {
       },
     });
 
-    // If found in others reports, return it
+    // If found in OTHER reports, return it
     if (othersReport) {
       const formattedReport = {
         ...othersReport,
@@ -316,10 +316,7 @@ export const createHealthReport = async (req: Request, res: Response) => {
       age,
       gender,
       symptoms,
-      symptomsSeverity,
-      symptomsDuration,
-      symptomsOnset,
-      currentMedications,
+      currentMedication,
       chronicConditions,
       additionalNotes,
     } = req.body;
@@ -366,15 +363,18 @@ export const createHealthReport = async (req: Request, res: Response) => {
     //   age,
     //   gender,
     //   symptoms,
-    //   symptomsSeverity,
-    //   symptomsDuration,
-    //   symptomsOnset,
     // });
-    // const { diseasePredicted, severity } = mlResponse.data;
-    const { diseasePredicted, severity } = {
+    // const { diseasePredicted, severity, matchedSymptoms, precautions } = mlResponse.data;
+    const { diseasePredicted, severity, matchedSymptoms} = {
       diseasePredicted: "CHOLERA",
       severity: 0.9,
+      matchedSymptoms: symptoms || [],
     };
+
+    const precautions = [
+      "Drink plenty of fluids",
+      "Use oral rehydration salts"
+    ];
 
     // create health report
     console.log("Creating health report...");
@@ -382,14 +382,13 @@ export const createHealthReport = async (req: Request, res: Response) => {
     try {
       // Determine user type and set appropriate field
       let reportData: any = {
-        symptoms,
+        symptoms: symptoms || [],
         diseasePredicted,
         severity,
-        symptomsSeverity,
-        symptomsDuration,
-        symptomsOnset,
-        currentMedication: currentMedications,
-        chronicConditions: chronicConditions ? [chronicConditions] : [],
+        matchedSymptoms: matchedSymptoms || [],
+        precautions: precautions || [],
+        currentMedication: currentMedication,
+        chronicConditions: Array.isArray(chronicConditions) ? chronicConditions : (chronicConditions ? [chronicConditions] : []),
         additionalNotes,
         status: "ACTIVE",
         userType: user.role,
@@ -544,7 +543,7 @@ export const getHealthReportsOfUserById = async (
       orderBy: { createdAt: "desc" },
     });
 
-    // Get reports created by volunteers for others (if user is a community user)
+    // Get reports created by volunteers for OTHER (if user is a community user)
     let othersReports: any[] = [];
     if (userType === "COMMUNITY_USER") {
       othersReports = await prisma.healthReportOthers.findMany({
@@ -723,7 +722,7 @@ export const getHealthReportsByCluster = async (
       orderBy: { createdAt: "desc" },
     });
 
-    // Fetch reports created by volunteers for others
+    // Fetch reports created by volunteers for OTHER
     const healthReportsOthers = await prisma.healthReportOthers.findMany({
       where: whereConditionsOthers,
       include: {
@@ -842,9 +841,6 @@ export const createHealthReportForOthers = async (
       patientPostalCode,
       communityUserId,
       symptoms,
-      symptomsSeverity,
-      symptomsDuration,
-      symptomsOnset,
       currentMedications,
       chronicConditions,
       additionalNotes,
@@ -951,7 +947,7 @@ export const createHealthReportForOthers = async (
     const diseasePredicted: Disease = "CHOLERA";
     const severity = 0.9;
 
-    // Create health report for others
+    // Create health report for OTHER
     const newReport = await prisma.healthReportOthers.create({
       data: {
         reporterId,
@@ -963,9 +959,6 @@ export const createHealthReportForOthers = async (
         patientLocationId: patientLocation.id,
         symptoms,
         communityUserId,
-        symptomsSeverity,
-        symptomsDuration,
-        symptomsOnset,
         currentMedication: currentMedications,
         chronicConditions: chronicConditions ? [chronicConditions] : [],
         additionalNotes,
@@ -1038,12 +1031,12 @@ export const createHealthReportForOthers = async (
     }
 
     res.status(201).json({
-      message: "Health report for others created successfully.",
+      message: "Health report for OTHER created successfully.",
       data: newReport,
     });
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
-    console.error("Error creating health report for others:", error);
+    console.error("Error creating health report for OTHER:", error);
     return res.status(500).json({
       message: "Failed to create health report.",
       error: errorMessage,

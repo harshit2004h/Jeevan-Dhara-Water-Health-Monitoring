@@ -76,7 +76,7 @@ export default function CommunityAlertsPage() {
         alert.disease === "CHOLERA" ||
         alert.disease === "TYPHOID" ||
         alert.disease === "HEPATITIS_A" ||
-        alert.disease === "DYSENTERY" ||
+        alert.disease === "HEPATITIS_E" ||
         alert.disease === "GASTROENTERITIS"
     ).length,
     waterAlerts: allAlerts.filter(
@@ -98,7 +98,7 @@ export default function CommunityAlertsPage() {
           alert.disease === "CHOLERA" ||
           alert.disease === "TYPHOID" ||
           alert.disease === "HEPATITIS_A" ||
-          alert.disease === "DYSENTERY" ||
+          alert.disease === "HEPATITIS_E" ||
           alert.disease === "GASTROENTERITIS"
         );
       case "water":
@@ -150,8 +150,6 @@ export default function CommunityAlertsPage() {
   return (
     <DashboardLayout
       userType="communityUser"
-      userName={authUser?.userInfo.name}
-      userEmail={authUser?.userInfo.email}
     >
       <div className="space-y-6">
         <div className="flex justify-between items-center">

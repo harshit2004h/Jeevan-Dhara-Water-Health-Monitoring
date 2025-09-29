@@ -28,7 +28,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Slider } from "@/components/ui/slider";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
@@ -36,12 +35,9 @@ import { Separator } from "@/components/ui/separator";
 import {
   Activity,
   User,
-  Clock,
-  Droplets,
-  Shield,
-  FileText,
   Thermometer,
   AlertCircle,
+  FileText,
 } from "lucide-react";
 import { useState } from "react";
 import {
@@ -50,30 +46,55 @@ import {
 } from "@/state/api";
 
 const symptoms = [
-  { key: "diarrhea", label: "Diarrhea", icon: "💧", critical: true },
-  { key: "vomiting", label: "Vomiting", icon: "🤢", critical: true },
-  { key: "nausea", label: "Nausea", icon: "😰", critical: false },
-  { key: "stomachPain", label: "Stomach Pain", icon: "😣", critical: true },
-  { key: "fever", label: "Fever", icon: "🌡️", critical: true },
-  { key: "headache", label: "Headache", icon: "🤕", critical: false },
-  { key: "weakness", label: "Weakness/Fatigue", icon: "😴", critical: false },
-  { key: "dehydration", label: "Dehydration", icon: "🏜️", critical: true },
+  { key: "DIARRHOEA", label: "Diarrhea", icon: "💧", critical: true },
+  { key: "VOMITING", label: "Vomiting", icon: "🤢", critical: true },
+  { key: "NAUSEA", label: "Nausea", icon: "😰", critical: false },
+  { key: "STOMACH_PAIN", label: "Stomach Pain", icon: "😣", critical: true },
   {
-    key: "appetiteLoss",
+    key: "ABDOMINAL_PAIN",
+    label: "Abdominal Pain",
+    icon: "🤕",
+    critical: true,
+  },
+  { key: "HIGH_FEVER", label: "High Fever", icon: "🌡️", critical: true },
+  { key: "MILD_FEVER", label: "Mild Fever", icon: "�", critical: false },
+  { key: "FATIGUE", label: "Fatigue/Weakness", icon: "😴", critical: false },
+  { key: "DEHYDRATION", label: "Dehydration", icon: "🏜️", critical: true },
+  {
+    key: "LOSS_OF_APPETITE",
     label: "Loss of Appetite",
     icon: "🍽️",
     critical: false,
   },
-  { key: "muscleCramps", label: "Muscle Cramps", icon: "💪", critical: false },
-  { key: "dizziness", label: "Dizziness", icon: "😵", critical: false },
-  { key: "skinRash", label: "Skin Rash", icon: "🔴", critical: false },
-  { key: "bloodyStool", label: "Blood in Stool", icon: "🩸", critical: true },
+  { key: "MUSCLE_PAIN", label: "Muscle Pain", icon: "💪", critical: false },
+  { key: "JOINT_PAIN", label: "Joint Pain", icon: "🦴", critical: false },
+  { key: "COUGH", label: "Cough", icon: "🤧", critical: false },
   {
-    key: "jaundice",
-    label: "Jaundice (Yellow skin/eyes)",
+    key: "STOMACH_BLEEDING",
+    label: "Blood in Stool",
+    icon: "🩸",
+    critical: true,
+  },
+  {
+    key: "YELLOWISH_SKIN",
+    label: "Yellowish Skin",
     icon: "🟡",
     critical: true,
   },
+  { key: "DARK_URINE", label: "Dark Urine", icon: "🟤", critical: true },
+  { key: "SUNKEN_EYES", label: "Sunken Eyes", icon: "👁️", critical: true },
+  { key: "CHILLS", label: "Chills", icon: "🥶", critical: false },
+  { key: "ITCHING", label: "Itching", icon: "🫴", critical: false },
+  { key: "ACIDITY", label: "Acidity", icon: "🔥", critical: false },
+  { key: "CONSTIPATION", label: "Constipation", icon: "🚫", critical: false },
+  { key: "WEIGHT_LOSS", label: "Weight Loss", icon: "⚖️", critical: false },
+  {
+    key: "ULCERS_ON_TONGUE",
+    label: "Ulcers on Tongue",
+    icon: "�",
+    critical: false,
+  },
+  { key: "BELLY_PAIN", label: "Belly Pain", icon: "🤰", critical: true },
 ];
 
 const severityLabels = {
@@ -102,24 +123,9 @@ export default function SymptomReportForm({
     defaultValues: {
       age: 25,
       gender: undefined,
-      diarrhea: 0,
-      vomiting: 0,
-      nausea: 0,
-      stomachPain: 0,
-      fever: 0,
-      headache: 0,
-      weakness: 0,
-      dehydration: 0,
-      appetiteLoss: 0,
-      muscleCramps: 0,
-      dizziness: 0,
-      skinRash: 0,
-      bloodyStool: 0,
-      jaundice: 0,
-      symptomDuration: 1,
-      symptomOnset: undefined,
-      currentMedications: "",
-      chronicConditions: "",
+      symptoms: [],
+      currentMedication: "",
+      chronicConditions: [],
       additionalNotes: "",
     },
   });
@@ -159,6 +165,7 @@ export default function SymptomReportForm({
               : result.severity > 0.5
               ? "MEDIUM"
               : "LOW",
+          matchedSymptoms: result.matchedSymptoms || [],
           recommendation: getRecommendationForDisease(
             result.diseasePredicted,
             result.severity
@@ -186,11 +193,11 @@ export default function SymptomReportForm({
   const getRecommendationForDisease = (disease: string, severity: number) => {
     const recommendations: { [key: string]: string } = {
       CHOLERA:
-        "Seek immediate medical attention. Cholera requires prompt treatment to prevent severe dehydration.",
-      DYSENTERY:
+        "Seek immediate medical attention. CHOLERA requires prompt treatment to prevent severe DEHYDRATION.",
+      HEPATITIS_E:
         "Seek medical attention promptly. Blood in stool indicates serious infection requiring treatment.",
       TYPHOID:
-        "Consult a healthcare provider immediately. Typhoid fever requires antibiotic treatment.",
+        "Consult a healthcare provider immediately. TYPHOID fever requires antibiotic treatment.",
       HEPATITIS_A:
         "Consult a healthcare provider. Hepatitis A requires monitoring and supportive care.",
       GIARDIASIS:
@@ -207,17 +214,7 @@ export default function SymptomReportForm({
     );
   };
 
-  const getSeverityColor = (value: number) => {
-    if (value === 0) return "bg-gray-100 text-gray-600";
-    if (value <= 2) return "bg-green-100 text-green-700";
-    if (value <= 3) return "bg-yellow-100 text-yellow-700";
-    return "bg-red-100 text-red-700";
-  };
-
-  const hasSymptoms = symptoms.some((symptom) => {
-    const value = form.watch(symptom.key as keyof HealthReportSelfForm);
-    return typeof value === "number" && value > 0;
-  });
+  const hasSymptoms = form.watch("symptoms")?.length > 0;
 
   return (
     <Card className="w-full">
@@ -302,116 +299,68 @@ export default function SymptomReportForm({
               <div className="flex items-center space-x-2">
                 <Thermometer className="w-4 h-4 text-red-600" />
                 <h3 className="font-semibold">
-                  Symptoms (Rate severity: 0 = None, 5 = Very Severe)
+                  Symptoms (Select all that apply)
                 </h3>
               </div>
 
-              <div className="space-y-4">
-                {symptoms.map((symptom) => (
-                  <FormField
-                    key={symptom.key}
-                    control={form.control}
-                    name={symptom.key as keyof HealthReportSelfForm}
-                    render={({ field }) => (
-                      <FormItem>
-                        <div className="flex items-center justify-between">
-                          <FormLabel className="flex items-center space-x-2 text-sm">
-                            <span>{symptom.icon}</span>
-                            <span>{symptom.label}</span>
-                            {symptom.critical && (
-                              <Badge variant="destructive" className="text-xs">
-                                Critical
-                              </Badge>
-                            )}
-                          </FormLabel>
-                          <div className="flex items-center space-x-3">
-                            <Badge
-                              className={getSeverityColor(
-                                field.value as number
-                              )}
+              <FormField
+                control={form.control}
+                name="symptoms"
+                render={() => (
+                  <FormItem>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      {symptoms.map((symptom) => (
+                        <FormField
+                          key={symptom.key}
+                          control={form.control}
+                          name="symptoms"
+                          render={({ field }) => (
+                            <FormItem
+                              key={symptom.key}
+                              className="flex flex-row items-start space-x-3 space-y-0"
                             >
-                              {
-                                severityLabels[
-                                  field.value as number as keyof typeof severityLabels
-                                ]
-                              }
-                            </Badge>
-                          </div>
-                        </div>
-                        <FormControl>
-                          <Slider
-                            min={0}
-                            max={5}
-                            step={1}
-                            value={[field.value as number]}
-                            onValueChange={(value) => field.onChange(value[0])}
-                            className="w-full"
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                ))}
-              </div>
-            </div>
-
-            <Separator />
-
-            {/* Duration and Onset */}
-            <div className="space-y-4">
-              <div className="flex items-center space-x-2">
-                <Clock className="w-4 h-4 text-orange-600" />
-                <h3 className="font-semibold">Symptom Timeline</h3>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <FormField
-                  control={form.control}
-                  name="symptomDuration"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Duration (days)</FormLabel>
-                      <FormControl>
-                        <Input
-                          type="number"
-                          placeholder="1"
-                          {...field}
-                          onChange={(e) =>
-                            field.onChange(Number(e.target.value))
-                          }
+                              <FormControl>
+                                <Checkbox
+                                  checked={field.value?.includes(
+                                    symptom.key as any
+                                  )}
+                                  onCheckedChange={(checked) => {
+                                    return checked
+                                      ? field.onChange([
+                                          ...field.value,
+                                          symptom.key,
+                                        ])
+                                      : field.onChange(
+                                          field.value?.filter(
+                                            (value) => value !== symptom.key
+                                          )
+                                        );
+                                  }}
+                                />
+                              </FormControl>
+                              <div className="flex items-center space-x-2">
+                                <span>{symptom.icon}</span>
+                                <FormLabel className="text-sm font-normal">
+                                  {symptom.label}
+                                </FormLabel>
+                                {symptom.critical && (
+                                  <Badge
+                                    variant="destructive"
+                                    className="text-xs"
+                                  >
+                                    Critical
+                                  </Badge>
+                                )}
+                              </div>
+                            </FormItem>
+                          )}
                         />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="symptomOnset"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Symptom Onset</FormLabel>
-                      <Select
-                        onValueChange={field.onChange}
-                        defaultValue={field.value}
-                      >
-                        <FormControl>
-                          <SelectTrigger>
-                            <SelectValue placeholder="How did symptoms start?" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          <SelectItem value="SUDDEN">Sudden onset</SelectItem>
-                          <SelectItem value="GRADUAL">Gradual onset</SelectItem>
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
+                      ))}
+                    </div>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
             </div>
 
             <Separator />
@@ -426,7 +375,7 @@ export default function SymptomReportForm({
               <div className="space-y-4">
                 <FormField
                   control={form.control}
-                  name="currentMedications"
+                  name="currentMedication"
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Current Medications</FormLabel>
@@ -449,8 +398,22 @@ export default function SymptomReportForm({
                       <FormLabel>Chronic Health Conditions</FormLabel>
                       <FormControl>
                         <Input
-                          placeholder="List any chronic health conditions"
-                          {...field}
+                          placeholder="List any chronic health conditions (separate with commas)"
+                          value={
+                            Array.isArray(field.value)
+                              ? field.value.join(", ")
+                              : field.value || ""
+                          }
+                          onChange={(e) => {
+                            const value = e.target.value;
+                            const conditions = value
+                              ? value
+                                  .split(",")
+                                  .map((s) => s.trim())
+                                  .filter((s) => s)
+                              : [];
+                            field.onChange(conditions);
+                          }}
                         />
                       </FormControl>
                       <FormMessage />
@@ -505,7 +468,7 @@ export default function SymptomReportForm({
                     ? "Loading user information..."
                     : !authUser
                     ? "Please sign in to submit a report"
-                    : "Please report at least one symptom with severity greater than 0"}
+                    : "Please select at least one symptom"}
                 </p>
               )}
               {prediction && (
@@ -597,6 +560,27 @@ export default function SymptomReportForm({
                   {prediction.severity} RISK
                 </Badge>
               </div>
+
+              {/* Matched Symptoms Section */}
+              {prediction.matchedSymptoms && prediction.matchedSymptoms.length > 0 && (
+                <div className="space-y-2">
+                  <p className="text-sm font-medium text-gray-600">Matched Symptoms</p>
+                  <div className="flex flex-wrap gap-1">
+                    {prediction.matchedSymptoms.map((symptomKey: string) => {
+                      const symptom = symptoms.find(s => s.key === symptomKey);
+                      return (
+                        <Badge
+                          key={symptomKey}
+                          variant="outline"
+                          className="text-xs px-2 py-1"
+                        >
+                          {symptom ? `${symptom.icon} ${symptom.label}` : symptomKey.replace('_', ' ')}
+                        </Badge>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
 
               <div className="pt-3 border-t border-gray-200">
                 <p className="text-sm font-medium text-gray-600 mb-2">

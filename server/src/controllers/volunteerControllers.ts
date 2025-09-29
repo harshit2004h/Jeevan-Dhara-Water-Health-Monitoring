@@ -662,7 +662,7 @@ export const getPeopleSurveyedByVolunteerId = async (
       return res.status(400).json({ message: "Cognito ID is required." });
     }
 
-    // Get health reports submitted by the volunteer for others
+    // Get health reports submitted by the volunteer for OTHER
     const healthReports = await prisma.healthReportOthers.findMany({
       where: {
         reporterId: String(cognitoId),

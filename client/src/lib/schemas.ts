@@ -77,7 +77,7 @@ export type HealthOfficialOnboardingForm = z.infer<
 // Disease enum values from Prisma schema
 export const Disease = {
   CHOLERA: "CHOLERA",
-  DYSENTERY: "DYSENTERY",
+  HEPATITIS_E: "HEPATITIS_E",
   TYPHOID: "TYPHOID",
   HEPATITIS_A: "HEPATITIS_A",
   GIARDIASIS: "GIARDIASIS",
@@ -87,7 +87,7 @@ export const Disease = {
 
 export type Disease = (typeof Disease)[keyof typeof Disease];
 
-// Health Report Schema - Symptom-based for disease prediction
+// Health Report Schema - Updated to match new Prisma schema structure
 export const healthReportSchema = z.object({
   // Basic demographics for prediction
   age: z.number().min(1, "Age is required").max(120, "Age must be valid"),
@@ -95,34 +95,18 @@ export const healthReportSchema = z.object({
     required_error: "Gender is required",
   }),
 
-  // Individual symptoms with severity (0-5 scale, 0 = not present)
-  diarrhea: z.number().min(0).max(5),
-  vomiting: z.number().min(0).max(5),
-  nausea: z.number().min(0).max(5),
-  stomachPain: z.number().min(0).max(5),
-  fever: z.number().min(0).max(5),
-  headache: z.number().min(0).max(5),
-  weakness: z.number().min(0).max(5),
-  dehydration: z.number().min(0).max(5),
-  appetiteLoss: z.number().min(0).max(5),
-  muscleCramps: z.number().min(0).max(5),
-  dizziness: z.number().min(0).max(5),
-  skinRash: z.number().min(0).max(5),
-  bloodyStool: z.number().min(0).max(5),
-  jaundice: z.number().min(0).max(5),
-
-  // Duration and progression
-  symptomDuration: z
-    .number()
-    .min(1, "Duration must be at least 1 day")
-    .max(30, "Duration too long"),
-  symptomOnset: z.enum(["SUDDEN", "GRADUAL"], {
-    required_error: "Symptom onset is required",
-  }),
+  // Symptoms array - matching the Symptoms enum from Prisma
+  symptoms: z.array(z.enum([
+    "ACIDITY", "CHILLS", "ITCHING", "JOINT_PAIN", "STOMACH_PAIN", "SUNKEN_EYES",
+    "VOMITING", "DEHYDRATION", "FATIGUE", "ULCERS_ON_TONGUE", "YELLOWISH_SKIN",
+    "DARK_URINE", "DIARRHOEA", "HIGH_FEVER", "WEIGHT_LOSS", "COUGH", "NAUSEA",
+    "ABDOMINAL_PAIN", "CONSTIPATION", "LOSS_OF_APPETITE", "MILD_FEVER", 
+    "BELLY_PAIN", "MUSCLE_PAIN", "STOMACH_BLEEDING"
+  ])).min(1, "At least one symptom is required"),
 
   // Additional health info
-  currentMedications: z.string().optional(),
-  chronicConditions: z.string().optional(),
+  currentMedication: z.string().optional(),
+  chronicConditions: z.array(z.string()).optional(),
   additionalNotes: z.string().optional(),
 });
 
@@ -133,7 +117,7 @@ export const waterQualityReportSchema = z.object({
   // Chemical Parameters - matching backend controller
   phLevel: z.number().min(0).max(14, "pH level must be between 0 and 14"),
   hardness: z.number().min(0, "Hardness must be non-negative"),
-  tds: z.number().min(0, "TDS must be non-negative"),
+  solids: z.number().min(0, "Solids must be non-negative"),
   chloramines: z.number().min(0, "Chloramines must be non-negative"),
   sulfates: z.number().min(0, "Sulfates must be non-negative"),
   conductivity: z.number().min(0, "Conductivity must be non-negative"),
@@ -152,7 +136,9 @@ export const waterQualityReportSchema = z.object({
     "EARTHY",
     "FISHY",
     "OTHER"
-  ]).optional(),
+  ], {
+    required_error: "Water taste is required",
+  }),
   waterLooks: z.enum([
     "CLEAR",
     "CLOUDY",
@@ -163,7 +149,9 @@ export const waterQualityReportSchema = z.object({
     "FOAMY",
     "PARTICLES_VISIBLE",
     "OTHER"
-  ]).optional(),
+  ], {
+    required_error: "Water appearance is required",
+  }),
   waterSource: z.enum([
     "TAP_WATER",
     "WELL_WATER",
@@ -175,7 +163,9 @@ export const waterQualityReportSchema = z.object({
     "BOTTLED_WATER",
     "TANKER_WATER",
     "OTHER"
-  ]).optional(),
+  ], {
+    required_error: "Water source is required",
+  }),
   
   // Location Information
   address: z.string().min(5, "Address must be at least 5 characters").max(500, "Address must be less than 500 characters"),
@@ -184,7 +174,7 @@ export const waterQualityReportSchema = z.object({
   postalCode: z.string().min(5, "Postal code must be at least 5 characters").max(10, "Postal code must be less than 10 characters"),
   
   // Device Information
-  deviceId: z.string().min(1, "Device ID is required"),
+  deviceId: z.number().min(1, "Device ID must be a valid number"),
 });
 
 export type WaterQualityReportForm = z.infer<typeof waterQualityReportSchema>;

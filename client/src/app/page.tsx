@@ -167,7 +167,7 @@ const HeroSection = () => (
           <span className="text-teal-300 block mt-2">North-East India</span>
         </h1>
         <p className="text-lg md:text-xl text-blue-100 mb-8 max-w-4xl mx-auto leading-relaxed">
-          An AI-powered early detection and prevention system targeting cholera, typhoid, and diarrheal diseases 
+          An AI-powered early detection and prevention system targeting CHOLERA, TYPHOID, and diarrheal diseases 
           in Assam, Manipur, Meghalaya, and neighboring states through community health monitoring.
         </p>
       </div>
@@ -229,8 +229,8 @@ const ProblemSection = () => (
         {[
           {
             icon: <Droplets className="w-12 h-12" />,
-            title: "Cholera Outbreaks",
-            description: "Severe dehydration and death within hours if untreated. Endemic in flood-prone areas of Assam and Manipur.",
+            title: "CHOLERA Outbreaks",
+            description: "Severe DEHYDRATION and death within hours if untreated. Endemic in flood-prone areas of Assam and Manipur.",
             stats: "15,000+ cases annually",
             severity: "Critical",
             color: "bg-red-100 border-red-200 text-red-800",
@@ -238,7 +238,7 @@ const ProblemSection = () => (
           },
           {
             icon: <Activity className="w-12 h-12" />,
-            title: "Typhoid Fever",
+            title: "TYPHOID Fever",
             description: "High fever, headache, and abdominal pain. Common in areas with poor sanitation infrastructure.",
             stats: "25,000+ cases annually",
             severity: "High",

@@ -798,64 +798,14 @@ export const api = createApi({
       { cognitoId: string } & HealthReportSelfForm
     >({
       query: ({ cognitoId, ...formData }) => {
-        // Transform form data to controller format
-        const symptoms = [
-          "diarrhea",
-          "vomiting",
-          "nausea",
-          "stomachPain",
-          "fever",
-          "headache",
-          "weakness",
-          "dehydration",
-          "appetiteLoss",
-          "muscleCramps",
-          "dizziness",
-          "skinRash",
-          "bloodyStool",
-          "jaundice",
-        ];
-
-        const symptomsWithSeverity: Array<{
-          symptom: string;
-          severity: number;
-        }> = [];
-
-        symptoms.forEach((symptom) => {
-          const severityValue = formData[
-            symptom as keyof typeof formData
-          ] as number;
-          if (severityValue > 0) {
-            symptomsWithSeverity.push({
-              symptom: symptom,
-              severity: severityValue,
-            });
-          }
-        });
-
-        // Map severity numbers to enum values
-        const severityMap = {
-          0: "LOW",
-          1: "VERY_MILD",
-          2: "MILD",
-          3: "MODERATE",
-          4: "SEVERE",
-          5: "VERY_SEVERE",
-        } as const;
-
         // Create data in the format expected by the controller
         const controllerData = {
           cognitoId: cognitoId,
           age: formData.age,
           gender: formData.gender,
-          symptoms: symptomsWithSeverity.map((s) => s.symptom),
-          symptomsSeverity: symptomsWithSeverity.map(
-            (s) => severityMap[s.severity as keyof typeof severityMap]
-          ),
-          symptomsDuration: formData.symptomDuration,
-          symptomsOnset: formData.symptomOnset,
-          currentMedications: formData.currentMedications || "",
-          chronicConditions: formData.chronicConditions || "",
+          symptoms: formData.symptoms,
+          currentMedication: formData.currentMedication || "",
+          chronicConditions: formData.chronicConditions || [],
           additionalNotes: formData.additionalNotes || "",
         };
 
@@ -968,8 +918,8 @@ export const api = createApi({
       invalidatesTags: ["HealthReport"],
       async onQueryStarted(_, { queryFulfilled }) {
         await withToast(queryFulfilled, {
-          success: "Health report for others created successfully!",
-          error: "Failed to create health report for others",
+          success: "Health report for OTHER created successfully!",
+          error: "Failed to create health report for OTHER",
         });
       },
     }),

@@ -264,7 +264,7 @@ export const getTotalCasesByCluster = async (req: Request, res: Response) => {
       return res.status(404).json({ message: "Location cluster not found." });
     }
 
-    // Get all health reports for the cluster from both self and others reports
+    // Get all health reports for the cluster from both self and OTHER reports
     const [selfReports, othersReports] = await Promise.all([
       prisma.healthReportSelf.findMany({
         where: {

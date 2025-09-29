@@ -100,7 +100,7 @@ const getHealthReports = (req, res) => __awaiter(void 0, void 0, void 0, functio
             },
             orderBy: { createdAt: "desc" },
         });
-        // Get all reports created by volunteers for others
+        // Get all reports created by volunteers for OTHER
         const othersReports = yield prisma.healthReportOthers.findMany({
             include: {
                 communityUser: {
@@ -266,7 +266,7 @@ const getHealthReportById = (req, res) => __awaiter(void 0, void 0, void 0, func
                 },
             },
         });
-        // If found in others reports, return it
+        // If found in OTHER reports, return it
         if (othersReport) {
             const formattedReport = Object.assign(Object.assign({}, othersReport), { reportType: "reported_by_volunteer", user: othersReport.communityUser, reporter: othersReport.reporter, patientLocation: othersReport.patientLocation });
             return res.status(200).json(formattedReport);
@@ -286,7 +286,7 @@ const getHealthReportById = (req, res) => __awaiter(void 0, void 0, void 0, func
 exports.getHealthReportById = getHealthReportById;
 const createHealthReport = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
-        const { cognitoId, age, gender, symptoms, symptomsSeverity, symptomsDuration, symptomsOnset, currentMedications, chronicConditions, additionalNotes, } = req.body;
+        const { cognitoId, age, gender, symptoms, currentMedication, chronicConditions, additionalNotes, } = req.body;
         //find user
         let user = null;
         // Try to find user in CommunityUser table first
@@ -323,29 +323,30 @@ const createHealthReport = (req, res) => __awaiter(void 0, void 0, void 0, funct
         //   age,
         //   gender,
         //   symptoms,
-        //   symptomsSeverity,
-        //   symptomsDuration,
-        //   symptomsOnset,
         // });
-        // const { diseasePredicted, severity } = mlResponse.data;
-        const { diseasePredicted, severity } = {
+        // const { diseasePredicted, severity, matchedSymptoms, precautions } = mlResponse.data;
+        const { diseasePredicted, severity, matchedSymptoms } = {
             diseasePredicted: "CHOLERA",
             severity: 0.9,
+            matchedSymptoms: symptoms || [],
         };
+        const precautions = [
+            "Drink plenty of fluids",
+            "Use oral rehydration salts"
+        ];
         // create health report
         console.log("Creating health report...");
         let newReport;
         try {
             // Determine user type and set appropriate field
             let reportData = {
-                symptoms,
+                symptoms: symptoms || [],
                 diseasePredicted,
                 severity,
-                symptomsSeverity,
-                symptomsDuration,
-                symptomsOnset,
-                currentMedication: currentMedications,
-                chronicConditions: chronicConditions ? [chronicConditions] : [],
+                matchedSymptoms: matchedSymptoms || [],
+                precautions: precautions || [],
+                currentMedication: currentMedication,
+                chronicConditions: Array.isArray(chronicConditions) ? chronicConditions : (chronicConditions ? [chronicConditions] : []),
                 additionalNotes,
                 status: "ACTIVE",
                 userType: user.role,
@@ -479,7 +480,7 @@ const getHealthReportsOfUserById = (req, res) => __awaiter(void 0, void 0, void 
             },
             orderBy: { createdAt: "desc" },
         });
-        // Get reports created by volunteers for others (if user is a community user)
+        // Get reports created by volunteers for OTHER (if user is a community user)
         let othersReports = [];
         if (userType === "COMMUNITY_USER") {
             othersReports = yield prisma.healthReportOthers.findMany({
@@ -633,7 +634,7 @@ const getHealthReportsByCluster = (req, res) => __awaiter(void 0, void 0, void 0
             },
             orderBy: { createdAt: "desc" },
         });
-        // Fetch reports created by volunteers for others
+        // Fetch reports created by volunteers for OTHER
         const healthReportsOthers = yield prisma.healthReportOthers.findMany({
             where: whereConditionsOthers,
             include: {
@@ -717,7 +718,7 @@ const getHealthReportsByCluster = (req, res) => __awaiter(void 0, void 0, void 0
 exports.getHealthReportsByCluster = getHealthReportsByCluster;
 const createHealthReportForOthers = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
-        const { reporterId, patientName, patientAge, patientGender, patientPhone, patientEmail, patientAddress, patientCity, patientState, patientPostalCode, communityUserId, symptoms, symptomsSeverity, symptomsDuration, symptomsOnset, currentMedications, chronicConditions, additionalNotes, } = req.body;
+        const { reporterId, patientName, patientAge, patientGender, patientPhone, patientEmail, patientAddress, patientCity, patientState, patientPostalCode, communityUserId, symptoms, currentMedications, chronicConditions, additionalNotes, } = req.body;
         // Validate required fields
         if (!reporterId ||
             !patientName ||
@@ -803,7 +804,7 @@ const createHealthReportForOthers = (req, res) => __awaiter(void 0, void 0, void
         // const { diseasePredicted, severity } = mlResponse.data;
         const diseasePredicted = "CHOLERA";
         const severity = 0.9;
-        // Create health report for others
+        // Create health report for OTHER
         const newReport = yield prisma.healthReportOthers.create({
             data: {
                 reporterId,
@@ -815,9 +816,6 @@ const createHealthReportForOthers = (req, res) => __awaiter(void 0, void 0, void
                 patientLocationId: patientLocation.id,
                 symptoms,
                 communityUserId,
-                symptomsSeverity,
-                symptomsDuration,
-                symptomsOnset,
                 currentMedication: currentMedications,
                 chronicConditions: chronicConditions ? [chronicConditions] : [],
                 additionalNotes,
@@ -881,13 +879,13 @@ const createHealthReportForOthers = (req, res) => __awaiter(void 0, void 0, void
             yield triggerAlertCheck(communityUser.clusterId, severity);
         }
         res.status(201).json({
-            message: "Health report for others created successfully.",
+            message: "Health report for OTHER created successfully.",
             data: newReport,
         });
     }
     catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);
-        console.error("Error creating health report for others:", error);
+        console.error("Error creating health report for OTHER:", error);
         return res.status(500).json({
             message: "Failed to create health report.",
             error: errorMessage,
