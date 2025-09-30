@@ -37,6 +37,7 @@ import {
   Heart,
   ChevronLeft,
   ChevronRight,
+  Bot,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -88,6 +89,7 @@ const sidebarItems = {
       href: "/communityUser/facilities",
       icon: MapPin,
     },
+    {name: "AI Assistant", href: "/communityUser/ai-assistant", icon: Bot},
   ],
   healthOfficial: [
     { name: "Dashboard", href: "/healthOfficial/home", icon: Home },

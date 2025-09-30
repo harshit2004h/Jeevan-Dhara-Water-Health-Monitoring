@@ -351,7 +351,7 @@ const sendAlertByClusterId = (req, res) => __awaiter(void 0, void 0, void 0, fun
             const smsResults = yield Promise.allSettled(usersWithValidPhones.map((user) => __awaiter(void 0, void 0, void 0, function* () {
                 try {
                     const result = yield twilioClient.messages.create({
-                        body: `${severity} Alert: ${messageFinal} - Health Authority`,
+                        body: `${severity} Alert: ${message.English} - Health Authority`,
                         from: process.env.TWILIO_PHONE_NUMBER,
                         to: user.phone,
                     });

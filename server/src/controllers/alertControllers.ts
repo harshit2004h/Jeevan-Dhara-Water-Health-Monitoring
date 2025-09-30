@@ -428,7 +428,7 @@ export const sendAlertByClusterId = async (req: Request, res: Response) => {
         usersWithValidPhones.map(async (user) => {
           try {
             const result = await twilioClient.messages.create({
-              body: `${severity} Alert: ${messageFinal} - Health Authority`,
+              body: `${severity} Alert: ${message.English} - Health Authority`,
               from: process.env.TWILIO_PHONE_NUMBER!,
               to: user.phone,
             });
