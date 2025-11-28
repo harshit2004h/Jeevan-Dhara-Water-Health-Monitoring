@@ -8,7 +8,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Separator } from '@/components/ui/separator';
 import {
   Table,
   TableBody,
@@ -26,22 +25,16 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import {
-  UserCheck,
   Calendar,
   MapPin,
   Clock,
   CheckCircle,
-  XCircle,
-  AlertTriangle,
   Users,
-  Activity,
   Search,
-  Filter,
   Eye,
   ThumbsUp,
   ThumbsDown,
   Star,
-  Award,
   Target,
   FileText,
   Droplets,
@@ -92,7 +85,7 @@ export default function VolunteerAssignmentsPage() {
   // Update assignments when API data changes
   useEffect(() => {
     setAssignments(mockAssignments);
-  }, [tasks]);
+  }, [tasks, mockAssignments]);
 
   // Calculate stats from actual data
   const assignmentStats = {

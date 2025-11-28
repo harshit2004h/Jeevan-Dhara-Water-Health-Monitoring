@@ -149,11 +149,7 @@ export default function CommunityUserDashboard() {
     }
   };
   return (
-    <DashboardLayout
-      userType="communityUser"
-      userName={authUser?.userInfo.name}
-      userEmail={authUser?.userInfo.email}
-    >
+    <DashboardLayout userType="communityUser">
       <div className="space-y-6">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
@@ -331,7 +327,9 @@ export default function CommunityUserDashboard() {
               {isLoadingAlerts ? (
                 <div className="flex items-center justify-center py-8">
                   <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600"></div>
-                  <span className="ml-2 text-gray-500 text-sm">Loading alerts...</span>
+                  <span className="ml-2 text-gray-500 text-sm">
+                    Loading alerts...
+                  </span>
                 </div>
               ) : alertsError ? (
                 <div className="text-center py-8">
@@ -340,8 +338,9 @@ export default function CommunityUserDashboard() {
                     Failed to load alerts
                   </p>
                   <p className="text-red-400 text-xs mt-1">
-                    {"data" in alertsError && alertsError.data 
-                      ? (alertsError.data as any)?.message || "Please try again later"
+                    {"data" in alertsError && alertsError.data
+                      ? (alertsError.data as any)?.message ||
+                        "Please try again later"
                       : "Please try again later"}
                   </p>
                 </div>

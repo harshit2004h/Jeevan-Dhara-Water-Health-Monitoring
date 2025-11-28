@@ -315,8 +315,6 @@ export default function HealthReportPage() {
   return (
     <DashboardLayout
       userType="communityUser"
-      userName={authUser?.userInfo.name}
-      userEmail={authUser?.userInfo.email}
     >
       <div className="space-y-6">
         {/* Header Section */}

@@ -581,7 +581,7 @@ const TeamSection = () => (
           Smart India Hackathon 2025
         </h2>
         <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-          Developed as part of the Government of India's Smart India Hackathon initiative, 
+          Developed as part of the Government of India&apos;s Smart India Hackathon initiative, 
           addressing critical healthcare challenges in North-Eastern states.
         </p>
       </div>
@@ -660,8 +660,8 @@ const CTASection = () => (
         Join the Fight Against Water-Borne Diseases
       </h2>
       <p className="text-xl mb-8 text-blue-100 leading-relaxed">
-        Be part of India's most impactful healthcare innovation. Help us protect communities 
-        across North-Eastern India through technology-driven health monitoring.
+  Be part of India&apos;s most impactful healthcare innovation. Help us protect communities 
+  across North-Eastern India through technology-driven health monitoring.
       </p>
       <div className="flex flex-col sm:flex-row gap-4 justify-center">
         <Link href="/signup">

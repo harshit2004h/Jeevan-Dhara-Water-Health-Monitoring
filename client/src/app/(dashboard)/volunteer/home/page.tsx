@@ -171,7 +171,7 @@ export default function VolunteerDashboard() {
             <CardHeader>
               <CardTitle className="flex items-center">
                 <Activity className="w-5 h-5 mr-2 text-blue-500" />
-                Today's Field Activities
+                Today&apos;s Field Activities
               </CardTitle>
               <CardDescription>Your assigned tasks and activities for today</CardDescription>
             </CardHeader>
